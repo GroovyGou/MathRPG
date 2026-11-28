@@ -1,0 +1,498 @@
+{
+  "attribution": "from Mathlib's documentation (Apache-2.0); see THIRD_PARTY.md",
+  "card_rule": {
+    "explicit": {
+      "label": "the shorter form could not be checked",
+      "show": "statementExplicit"
+    },
+    "explicit_too_long": {
+      "label": "explicit form too long to show (roundTrip.explicitLength characters); the label of the outcome still applies",
+      "show": "statement"
+    },
+    "failed": {
+      "label": "not checked",
+      "show": "statementExplicit"
+    },
+    "ok": {
+      "label": "Same as Lean's statement (checked)",
+      "show": "statement"
+    }
+  },
+  "doc_base": "https://leanprover-community.github.io/mathlib4_docs/",
+  "doc_link": "doc_base + module with '.' replaced by '/' + '.html#' + name",
+  "entry": {
+    "doc": "Mathlib's docstring as written, or null",
+    "module": "declaring module, or null",
+    "roundTrip": "after `round-trip` (MR-0018): {outcome: ok | explicit | failed, check: syntactic | instances | reducible, +proof-holes (when a text round-tripped), reason (why the statement did not), explicitReason (why statementExplicit did not either), explicitLength}",
+    "statement": "ppExpr of the type",
+    "statementExplicit": "after `round-trip`, when roundTrip.outcome is not ok: the explicit print (pp.explicit, pp.coercions.types, pp.proofs.withType); left out when longer than 2000 characters (roundTrip.explicitLength gives its length)"
+  },
+  "parts": [
+    {
+      "from": 0,
+      "place_texts_ms": 212884,
+      "places": 146220,
+      "to": 127,
+      "wall_seconds": 216
+    },
+    {
+      "from": 128,
+      "place_texts_ms": 215785,
+      "places": 145939,
+      "to": 255,
+      "wall_seconds": 219
+    }
+  ],
+  "round_trip_parts": [
+    {
+      "from": 0,
+      "places": 4542,
+      "round_trip_ms": 116614,
+      "to": 3,
+      "wall_seconds": 142
+    },
+    {
+      "from": 4,
+      "places": 4531,
+      "round_trip_ms": 115297,
+      "to": 7,
+      "wall_seconds": 141
+    },
+    {
+      "from": 8,
+      "places": 4446,
+      "round_trip_ms": 109166,
+      "to": 11,
+      "wall_seconds": 132
+    },
+    {
+      "from": 12,
+      "places": 4501,
+      "round_trip_ms": 125406,
+      "to": 15,
+      "wall_seconds": 149
+    },
+    {
+      "from": 16,
+      "places": 4650,
+      "round_trip_ms": 123670,
+      "to": 19,
+      "wall_seconds": 147
+    },
+    {
+      "from": 20,
+      "places": 4709,
+      "round_trip_ms": 113759,
+      "to": 23,
+      "wall_seconds": 137
+    },
+    {
+      "from": 24,
+      "places": 4596,
+      "round_trip_ms": 130502,
+      "to": 27,
+      "wall_seconds": 153
+    },
+    {
+      "from": 28,
+      "places": 4510,
+      "round_trip_ms": 122556,
+      "to": 31,
+      "wall_seconds": 145
+    },
+    {
+      "from": 32,
+      "places": 4604,
+      "round_trip_ms": 123401,
+      "to": 35,
+      "wall_seconds": 146
+    },
+    {
+      "from": 36,
+      "places": 4551,
+      "round_trip_ms": 116334,
+      "to": 39,
+      "wall_seconds": 139
+    },
+    {
+      "from": 40,
+      "places": 4679,
+      "round_trip_ms": 127601,
+      "to": 43,
+      "wall_seconds": 151
+    },
+    {
+      "from": 44,
+      "places": 4448,
+      "round_trip_ms": 111805,
+      "to": 47,
+      "wall_seconds": 136
+    },
+    {
+      "from": 48,
+      "places": 4572,
+      "round_trip_ms": 115635,
+      "to": 51,
+      "wall_seconds": 139
+    },
+    {
+      "from": 52,
+      "places": 4504,
+      "round_trip_ms": 105012,
+      "to": 55,
+      "wall_seconds": 128
+    },
+    {
+      "from": 56,
+      "places": 4565,
+      "round_trip_ms": 103753,
+      "to": 59,
+      "wall_seconds": 127
+    },
+    {
+      "from": 60,
+      "places": 4655,
+      "round_trip_ms": 120512,
+      "to": 63,
+      "wall_seconds": 144
+    },
+    {
+      "from": 64,
+      "places": 4523,
+      "round_trip_ms": 145223,
+      "to": 67,
+      "wall_seconds": 230
+    },
+    {
+      "from": 68,
+      "places": 4543,
+      "round_trip_ms": 114872,
+      "to": 71,
+      "wall_seconds": 137
+    },
+    {
+      "from": 72,
+      "places": 4628,
+      "round_trip_ms": 133447,
+      "to": 75,
+      "wall_seconds": 221
+    },
+    {
+      "from": 76,
+      "places": 4559,
+      "round_trip_ms": 155442,
+      "to": 79,
+      "wall_seconds": 240
+    },
+    {
+      "from": 80,
+      "places": 4548,
+      "round_trip_ms": 128756,
+      "to": 83,
+      "wall_seconds": 151
+    },
+    {
+      "from": 84,
+      "places": 4554,
+      "round_trip_ms": 171970,
+      "to": 87,
+      "wall_seconds": 208
+    },
+    {
+      "from": 88,
+      "places": 4637,
+      "round_trip_ms": 118300,
+      "to": 91,
+      "wall_seconds": 142
+    },
+    {
+      "from": 92,
+      "places": 4535,
+      "round_trip_ms": 152617,
+      "to": 95,
+      "wall_seconds": 189
+    },
+    {
+      "from": 96,
+      "places": 4442,
+      "round_trip_ms": 149570,
+      "to": 99,
+      "wall_seconds": 178
+    },
+    {
+      "from": 100,
+      "places": 4645,
+      "round_trip_ms": 141297,
+      "to": 103,
+      "wall_seconds": 168
+    },
+    {
+      "from": 104,
+      "places": 4642,
+      "round_trip_ms": 147957,
+      "to": 107,
+      "wall_seconds": 175
+    },
+    {
+      "from": 108,
+      "places": 4587,
+      "round_trip_ms": 149265,
+      "to": 111,
+      "wall_seconds": 176
+    },
+    {
+      "from": 112,
+      "places": 4570,
+      "round_trip_ms": 104314,
+      "to": 115,
+      "wall_seconds": 128
+    },
+    {
+      "from": 116,
+      "places": 4625,
+      "round_trip_ms": 128171,
+      "to": 119,
+      "wall_seconds": 152
+    },
+    {
+      "from": 120,
+      "places": 4564,
+      "round_trip_ms": 128643,
+      "to": 123,
+      "wall_seconds": 153
+    },
+    {
+      "from": 124,
+      "places": 4555,
+      "round_trip_ms": 120143,
+      "to": 127,
+      "wall_seconds": 144
+    },
+    {
+      "from": 128,
+      "places": 4530,
+      "round_trip_ms": 117993,
+      "to": 131,
+      "wall_seconds": 142
+    },
+    {
+      "from": 132,
+      "places": 4646,
+      "round_trip_ms": 114362,
+      "to": 135,
+      "wall_seconds": 138
+    },
+    {
+      "from": 136,
+      "places": 4467,
+      "round_trip_ms": 132346,
+      "to": 139,
+      "wall_seconds": 156
+    },
+    {
+      "from": 140,
+      "places": 4658,
+      "round_trip_ms": 190922,
+      "to": 143,
+      "wall_seconds": 215
+    },
+    {
+      "from": 144,
+      "places": 4559,
+      "round_trip_ms": 155047,
+      "to": 147,
+      "wall_seconds": 212
+    },
+    {
+      "from": 148,
+      "places": 4541,
+      "round_trip_ms": 143966,
+      "to": 151,
+      "wall_seconds": 189
+    },
+    {
+      "from": 152,
+      "places": 4598,
+      "round_trip_ms": 165301,
+      "to": 155,
+      "wall_seconds": 197
+    },
+    {
+      "from": 156,
+      "places": 4576,
+      "round_trip_ms": 165738,
+      "to": 159,
+      "wall_seconds": 204
+    },
+    {
+      "from": 160,
+      "places": 4549,
+      "round_trip_ms": 144933,
+      "to": 163,
+      "wall_seconds": 172
+    },
+    {
+      "from": 164,
+      "places": 4499,
+      "round_trip_ms": 134789,
+      "to": 167,
+      "wall_seconds": 164
+    },
+    {
+      "from": 168,
+      "places": 4498,
+      "round_trip_ms": 134632,
+      "to": 171,
+      "wall_seconds": 163
+    },
+    {
+      "from": 172,
+      "places": 4572,
+      "round_trip_ms": 137679,
+      "to": 175,
+      "wall_seconds": 166
+    },
+    {
+      "from": 176,
+      "places": 4541,
+      "round_trip_ms": 131983,
+      "to": 179,
+      "wall_seconds": 156
+    },
+    {
+      "from": 180,
+      "places": 4599,
+      "round_trip_ms": 141308,
+      "to": 183,
+      "wall_seconds": 164
+    },
+    {
+      "from": 184,
+      "places": 4651,
+      "round_trip_ms": 121778,
+      "to": 187,
+      "wall_seconds": 145
+    },
+    {
+      "from": 188,
+      "places": 4454,
+      "round_trip_ms": 125643,
+      "to": 191,
+      "wall_seconds": 151
+    },
+    {
+      "from": 192,
+      "places": 4658,
+      "round_trip_ms": 122461,
+      "to": 195,
+      "wall_seconds": 148
+    },
+    {
+      "from": 196,
+      "places": 4464,
+      "round_trip_ms": 122618,
+      "to": 199,
+      "wall_seconds": 146
+    },
+    {
+      "from": 200,
+      "places": 4469,
+      "round_trip_ms": 124199,
+      "to": 203,
+      "wall_seconds": 147
+    },
+    {
+      "from": 204,
+      "places": 4410,
+      "round_trip_ms": 148536,
+      "to": 207,
+      "wall_seconds": 174
+    },
+    {
+      "from": 208,
+      "places": 4556,
+      "round_trip_ms": 140889,
+      "to": 211,
+      "wall_seconds": 166
+    },
+    {
+      "from": 212,
+      "places": 4544,
+      "round_trip_ms": 148922,
+      "to": 215,
+      "wall_seconds": 173
+    },
+    {
+      "from": 216,
+      "places": 4622,
+      "round_trip_ms": 119184,
+      "to": 219,
+      "wall_seconds": 143
+    },
+    {
+      "from": 220,
+      "places": 4674,
+      "round_trip_ms": 139558,
+      "to": 223,
+      "wall_seconds": 167
+    },
+    {
+      "from": 224,
+      "places": 4558,
+      "round_trip_ms": 119880,
+      "to": 227,
+      "wall_seconds": 146
+    },
+    {
+      "from": 228,
+      "places": 4520,
+      "round_trip_ms": 118925,
+      "to": 231,
+      "wall_seconds": 143
+    },
+    {
+      "from": 232,
+      "places": 4521,
+      "round_trip_ms": 114249,
+      "to": 235,
+      "wall_seconds": 139
+    },
+    {
+      "from": 236,
+      "places": 4523,
+      "round_trip_ms": 113946,
+      "to": 239,
+      "wall_seconds": 139
+    },
+    {
+      "from": 240,
+      "places": 4591,
+      "round_trip_ms": 121325,
+      "to": 243,
+      "wall_seconds": 147
+    },
+    {
+      "from": 244,
+      "places": 4633,
+      "round_trip_ms": 133262,
+      "to": 247,
+      "wall_seconds": 156
+    },
+    {
+      "from": 248,
+      "places": 4684,
+      "round_trip_ms": 137430,
+      "to": 251,
+      "wall_seconds": 161
+    },
+    {
+      "from": 252,
+      "places": 4574,
+      "round_trip_ms": 125301,
+      "to": 255,
+      "wall_seconds": 149
+    }
+  ],
+  "shard_of": "first two hex digits of FNV-1a 32 (offset 2166136261, prime 16777619) over the UTF-8 bytes of the name",
+  "shards": 256
+}

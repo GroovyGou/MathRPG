@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="monospace" font-size="12">
+<rect width="1200" height="760" fill="#15140F"/>
+<text x="110" y="28" fill="#E8B85C">The Reciprocity world in Mathlib: districts at their median rank; roads = direct "stands on" edges (width ~ log count); dashed = no bridge yet (fog)</text>
+<line x1="110" y1="478" x2="192" y2="517" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="1.1"><title>Quadratic reciprocity → Gauss and Jacobi sums: 1</title></line>
+<line x1="110" y1="478" x2="273" y2="548" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="3.8"><title>Quadratic reciprocity → Characters: 106</title></line>
+<line x1="110" y1="478" x2="355" y2="324" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="2.9"><title>Quadratic reciprocity → Cyclotomic: 26</title></line>
+<line x1="192" y1="517" x2="110" y2="478" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="2.5"><title>Gauss and Jacobi sums → Quadratic reciprocity: 15</title></line>
+<line x1="192" y1="517" x2="273" y2="548" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="4.0"><title>Gauss and Jacobi sums → Characters: 136</title></line>
+<line x1="192" y1="517" x2="355" y2="324" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="2.2"><title>Gauss and Jacobi sums → Cyclotomic: 9</title></line>
+<line x1="273" y1="548" x2="110" y2="478" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="2.0"><title>Characters → Quadratic reciprocity: 6</title></line>
+<line x1="273" y1="548" x2="192" y2="517" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="2.0"><title>Characters → Gauss and Jacobi sums: 6</title></line>
+<line x1="273" y1="548" x2="682" y2="507" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="1.4"><title>Characters → Galois theory: 2</title></line>
+<line x1="355" y1="324" x2="437" y2="374" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="2.0"><title>Cyclotomic → Number fields: 6</title></line>
+<line x1="355" y1="324" x2="600" y2="464" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="3.5"><title>Cyclotomic → Local fields, p-adics: 65</title></line>
+<line x1="355" y1="324" x2="682" y2="507" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="2.2"><title>Cyclotomic → Galois theory: 9</title></line>
+<line x1="437" y1="374" x2="273" y2="548" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="3.4"><title>Number fields → Characters: 58</title></line>
+<line x1="437" y1="374" x2="355" y2="324" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="4.6"><title>Number fields → Cyclotomic: 326</title></line>
+<line x1="437" y1="374" x2="518" y2="498" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="3.4"><title>Number fields → Ramification: 54</title></line>
+<line x1="437" y1="374" x2="682" y2="507" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="3.9"><title>Number fields → Galois theory: 114</title></line>
+<line x1="437" y1="374" x2="845" y2="150" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="1.6"><title>Number fields → L-series: 3</title></line>
+<line x1="518" y1="498" x2="682" y2="507" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="3.1"><title>Ramification → Galois theory: 34</title></line>
+<line x1="600" y1="464" x2="437" y2="374" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="2.1"><title>Local fields, p-adics → Number fields: 8</title></line>
+<line x1="763" y1="557" x2="682" y2="507" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="1.6"><title>Representations → Galois theory: 3</title></line>
+<line x1="845" y1="150" x2="110" y2="478" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="1.1"><title>L-series → Quadratic reciprocity: 1</title></line>
+<line x1="845" y1="150" x2="192" y2="517" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="2.0"><title>L-series → Gauss and Jacobi sums: 7</title></line>
+<line x1="845" y1="150" x2="273" y2="548" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="4.6"><title>L-series → Characters: 319</title></line>
+<line x1="845" y1="150" x2="927" y2="379" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="3.8"><title>L-series → Modular forms: 100</title></line>
+<line x1="927" y1="379" x2="845" y2="150" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="3.3"><title>Modular forms → L-series: 50</title></line>
+<line x1="1090" y1="600" x2="355" y2="324" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="2.3"><title>Fermat (FLT) → Cyclotomic: 10</title></line>
+<line x1="1090" y1="600" x2="437" y2="374" stroke="#8FB3FF" stroke-opacity="0.55" stroke-width="2.6"><title>Fermat (FLT) → Number fields: 18</title></line>
+<line x1="682" y1="507" x2="927" y2="379" stroke="#8D8676" stroke-dasharray="4 6" stroke-width="1.5"><title>Galois theory | Modular forms: no bridge in Mathlib yet (fog)</title></line>
+<text x="804" y="439" fill="#8D8676" text-anchor="middle">fog</text>
+<line x1="763" y1="557" x2="927" y2="379" stroke="#8D8676" stroke-dasharray="4 6" stroke-width="1.5"><title>Representations | Modular forms: no bridge in Mathlib yet (fog)</title></line>
+<text x="845" y="464" fill="#8D8676" text-anchor="middle">fog</text>
+<line x1="763" y1="557" x2="845" y2="150" stroke="#8D8676" stroke-dasharray="4 6" stroke-width="1.5"><title>Representations | L-series: no bridge in Mathlib yet (fog)</title></line>
+<text x="804" y="350" fill="#8D8676" text-anchor="middle">fog</text>
+<line x1="1008" y1="539" x2="927" y2="379" stroke="#8D8676" stroke-dasharray="4 6" stroke-width="1.5"><title>Modular forms | Hecke rings: no bridge in Mathlib yet (fog)</title></line>
+<text x="968" y="455" fill="#8D8676" text-anchor="middle">fog</text>
+<circle cx="110" cy="478" r="14" fill="#FF7333" fill-opacity="0.85"><title>Quadratic reciprocity: 173 places, median rank 76</title></circle>
+<text x="110" y="458" fill="#EBE6D8" text-anchor="middle">Quadratic reciprocity</text>
+<text x="110" y="506" fill="#8D8676" text-anchor="middle">173 . r~76</text>
+<circle cx="192" cy="517" r="9" fill="#E8B85C" fill-opacity="0.85"><title>Gauss and Jacobi sums: 34 places, median rank 59.0</title></circle>
+<text x="192" y="501" fill="#EBE6D8" text-anchor="middle">Gauss and Jacobi sums</text>
+<text x="192" y="540" fill="#8D8676" text-anchor="middle">34 . r~59</text>
+<circle cx="273" cy="548" r="15" fill="#E8B85C" fill-opacity="0.85"><title>Characters: 229 places, median rank 45</title></circle>
+<text x="273" y="527" fill="#EBE6D8" text-anchor="middle">Characters</text>
+<text x="273" y="577" fill="#8D8676" text-anchor="middle">229 . r~45</text>
+<circle cx="355" cy="324" r="16" fill="#E8B85C" fill-opacity="0.85"><title>Cyclotomic: 253 places, median rank 144</title></circle>
+<text x="355" y="303" fill="#EBE6D8" text-anchor="middle">Cyclotomic</text>
+<text x="355" y="354" fill="#8D8676" text-anchor="middle">253 . r~144</text>
+<circle cx="437" cy="374" r="29" fill="#E8B85C" fill-opacity="0.85"><title>Number fields: 1483 places, median rank 122</title></circle>
+<text x="437" y="339" fill="#EBE6D8" text-anchor="middle">Number fields</text>
+<text x="437" y="417" fill="#8D8676" text-anchor="middle">1483 . r~122</text>
+<circle cx="518" cy="498" r="15" fill="#E8B85C" fill-opacity="0.85"><title>Ramification: 201 places, median rank 67</title></circle>
+<text x="518" y="478" fill="#EBE6D8" text-anchor="middle">Ramification</text>
+<text x="518" y="527" fill="#8D8676" text-anchor="middle">201 . r~67</text>
+<circle cx="600" cy="464" r="22" fill="#E8B85C" fill-opacity="0.85"><title>Local fields, p-adics: 677 places, median rank 82</title></circle>
+<text x="600" y="437" fill="#EBE6D8" text-anchor="middle">Local fields, p-adics</text>
+<text x="600" y="500" fill="#8D8676" text-anchor="middle">677 . r~82</text>
+<circle cx="682" cy="507" r="18" fill="#E8B85C" fill-opacity="0.85"><title>Galois theory: 392 places, median rank 63.0</title></circle>
+<text x="682" y="484" fill="#EBE6D8" text-anchor="middle">Galois theory</text>
+<text x="682" y="539" fill="#8D8676" text-anchor="middle">392 . r~63</text>
+<circle cx="763" cy="557" r="32" fill="#E8B85C" fill-opacity="0.85"><title>Representations: 1935 places, median rank 41</title></circle>
+<text x="763" y="519" fill="#EBE6D8" text-anchor="middle">Representations</text>
+<text x="763" y="604" fill="#8D8676" text-anchor="middle">1935 . r~41</text>
+<circle cx="845" cy="150" r="21" fill="#E8B85C" fill-opacity="0.85"><title>L-series: 639 places, median rank 221</title></circle>
+<text x="845" y="123" fill="#EBE6D8" text-anchor="middle">L-series</text>
+<text x="845" y="185" fill="#8D8676" text-anchor="middle">639 . r~221</text>
+<circle cx="927" cy="379" r="24" fill="#FF7333" fill-opacity="0.85"><title>Modular forms: 901 places, median rank 120</title></circle>
+<text x="927" y="348" fill="#EBE6D8" text-anchor="middle">Modular forms</text>
+<text x="927" y="417" fill="#8D8676" text-anchor="middle">901 . r~120</text>
+<circle cx="1008" cy="539" r="9" fill="#E8B85C" fill-opacity="0.85"><title>Hecke rings: 21 places, median rank 49</title></circle>
+<text x="1008" y="524" fill="#EBE6D8" text-anchor="middle">Hecke rings</text>
+<text x="1008" y="562" fill="#8D8676" text-anchor="middle">21 . r~49</text>
+<circle cx="1090" cy="600" r="10" fill="#E8B85C" fill-opacity="0.85"><title>Fermat (FLT): 43 places, median rank 22</title></circle>
+<text x="1090" y="584" fill="#EBE6D8" text-anchor="middle">Fermat (FLT)</text>
+<text x="1090" y="624" fill="#8D8676" text-anchor="middle">43 . r~22</text>
+<text x="110" y="740" fill="#FF7333">Quadratic reciprocity | Modular forms: shared ground 24404 places, bridges 12</text>
+</svg>

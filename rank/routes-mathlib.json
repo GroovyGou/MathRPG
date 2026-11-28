@@ -1,0 +1,1894 @@
+{
+ "counts": {
+  "groups": 4617,
+  "routes": 9604,
+  "shortcuts": 9,
+  "hash_collisions": 231,
+  "unranked_routes_dropped": 0,
+  "gap_distribution": [
+   [
+    0,
+    224
+   ],
+   [
+    1,
+    4293
+   ],
+   [
+    2,
+    62
+   ],
+   [
+    3,
+    13
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    7,
+    1
+   ],
+   [
+    8,
+    2
+   ],
+   [
+    10,
+    1
+   ],
+   [
+    12,
+    1
+   ],
+   [
+    13,
+    1
+   ],
+   [
+    19,
+    1
+   ],
+   [
+    23,
+    1
+   ],
+   [
+    25,
+    1
+   ],
+   [
+    26,
+    1
+   ]
+  ]
+ },
+ "top_by_gap": [
+  {
+   "statement": "∀ {x_0 : ℕ}, ↑x_0 = 0 ↔ x_0 = 0",
+   "hash": "1886798043",
+   "gap": 26,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Int.ofNat_eq_zero",
+     "rank": 2,
+     "module": "Init.Data.Int.Lemmas",
+     "module_index": 85,
+     "direct_places": 3,
+     "only_here": [
+      "Int.ofNat_inj"
+     ]
+    },
+    {
+     "name": "Int.natCast_eq_zero",
+     "rank": 28,
+     "module": "Init.Data.Int.DivMod.Lemmas",
+     "module_index": 156,
+     "direct_places": 19,
+     "only_here": [
+      "Bool.Reflects",
+      "Bool.decEq",
+      "Int.add",
+      "Int.add_one_le_of_lt",
+      "Int.decEq",
+      "Int.le",
+      "Int.lt",
+      "Int.lt_or_gt_of_ne",
+      "Int.neg",
+      "Int.sub",
+      "Int.sub_eq_zero_of_eq",
+      "Int.sub_nonneg_of_le",
+      "Nat.decEq",
+      "Nat.lt",
+      "Nat.lt_or_gt_of_ne"
+     ],
+     "only_here_more": 2
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : ℕ}, ↑x_0 ≠ 0 ↔ x_0 ≠ 0",
+   "hash": "3051364642",
+   "gap": 25,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Int.ofNat_ne_zero",
+     "rank": 3,
+     "module": "Init.Data.Int.Lemmas",
+     "module_index": 85,
+     "direct_places": 4,
+     "only_here": [
+      "Int.ofNat_eq_zero",
+      "not_congr"
+     ]
+    },
+    {
+     "name": "Int.natCast_ne_zero",
+     "rank": 28,
+     "module": "Init.Data.Int.LemmasAux",
+     "module_index": 160,
+     "direct_places": 20,
+     "only_here": [
+      "Bool.Reflects",
+      "Bool.decEq",
+      "Bool.not",
+      "Int.add",
+      "Int.add_one_le_of_lt",
+      "Int.decEq",
+      "Int.le",
+      "Int.lt",
+      "Int.lt_or_gt_of_ne",
+      "Int.neg",
+      "Int.sub",
+      "Int.sub_eq_zero_of_eq",
+      "Int.sub_nonneg_of_le",
+      "Nat.decEq",
+      "Nat.lt"
+     ],
+     "only_here_more": 3
+    }
+   ]
+  },
+  {
+   "statement": "∀ (x_0 : Type u_1) [x_1 : AddMonoidWithOne x_0] (x_2 : ℕ) [x_3 : CharP x_0 x_2] (x_4 : ℕ), ↑x_4 = ↑(x_4 % x_2)",
+   "hash": "1938243375",
+   "gap": 23,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "CharP.cast_eq_mod",
+     "rank": 14,
+     "module": "Mathlib.Algebra.CharP.Defs",
+     "module_index": 3777,
+     "direct_places": 16,
+     "only_here": [
+      "AddMonoid",
+      "AddSemigroup",
+      "AddZero",
+      "AddZeroClass",
+      "Nat.add",
+      "Nat.cast_add",
+      "Nat.div",
+      "Nat.dvd_mul_right",
+      "Nat.mod_add_div",
+      "Nat.mul",
+      "Trans",
+      "add_zero"
+     ]
+    },
+    {
+     "name": "CharP.natCast_eq_natCast_mod",
+     "rank": 37,
+     "module": "Mathlib.Algebra.CharP.Basic",
+     "module_index": 3840,
+     "direct_places": 7,
+     "only_here": [
+      "CharP.natCast_eq_natCast'",
+      "Nat.ModEq.symm",
+      "Nat.mod_modEq"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 x_1 : ℕ}, x_0 + x_1 = 0 ↔ x_0 = 0 ∧ x_1 = 0",
+   "hash": "3950848345",
+   "gap": 19,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Nat.add_eq_zero_iff",
+     "rank": 2,
+     "module": "Init.Data.Nat.Lemmas",
+     "module_index": 103,
+     "direct_places": 2,
+     "only_here": [
+      "noConfusion_of_Nat"
+     ]
+    },
+    {
+     "name": "Nat.add_eq_zero",
+     "rank": 21,
+     "module": "Init.Data.Nat.Lemmas",
+     "module_index": 103,
+     "direct_places": 20,
+     "only_here": [
+      "Bool.Reflects",
+      "Bool.and",
+      "Bool.decEq",
+      "Int",
+      "Int.add",
+      "Int.add_one_le_of_lt",
+      "Int.le",
+      "Int.natCast_add",
+      "Int.natCast_nonneg",
+      "Int.neg",
+      "Int.sub",
+      "Int.sub_eq_zero_of_eq",
+      "Int.sub_nonneg_of_le",
+      "Nat.cast",
+      "Nat.decEq"
+     ],
+     "only_here_more": 4
+    }
+   ]
+  },
+  {
+   "statement": "∀ (x_0 : ℕ), 0 ≤ ↑x_0",
+   "hash": "3690338264",
+   "gap": 13,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Int.natCast_nonneg",
+     "rank": 6,
+     "module": "Init.Data.Int.Order",
+     "module_index": 90,
+     "direct_places": 5,
+     "only_here": []
+    },
+    {
+     "name": "Int.ofNat_nonneg",
+     "rank": 6,
+     "module": "Init.Data.Int.Order",
+     "module_index": 90,
+     "direct_places": 5,
+     "only_here": []
+    },
+    {
+     "name": "Int.ofNat_zero_le",
+     "rank": 19,
+     "module": "Init.Data.Int.Order",
+     "module_index": 90,
+     "direct_places": 6,
+     "only_here": [
+      "Int.ofNat_le",
+      "Nat.le",
+      "Nat.zero_le"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 x_1 x_2 x_3 : ℕ}, x_0 < x_2 → x_1 < x_3 → x_0 * x_1 < x_2 * x_3",
+   "hash": "3386474732",
+   "gap": 12,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Nat.mul_lt_mul_of_lt_of_lt",
+     "rank": 9,
+     "module": "Init.Data.Nat.Lemmas",
+     "module_index": 103,
+     "direct_places": 5,
+     "only_here": [
+      "Nat.mul_lt_mul_of_le_of_lt",
+      "Nat.zero_lt_of_lt"
+     ]
+    },
+    {
+     "name": "Nat.mul_lt_mul''",
+     "rank": 21,
+     "module": "Init.Data.Nat.Lemmas",
+     "module_index": 103,
+     "direct_places": 18,
+     "only_here": [
+      "Bool.decEq",
+      "Int",
+      "Int.add",
+      "Int.add_one_le_of_lt",
+      "Int.le",
+      "Int.natCast_nonneg",
+      "Int.neg",
+      "Int.sub",
+      "Int.sub_nonneg_of_le",
+      "Nat.cast",
+      "Nat.decLt",
+      "Nat.le_of_not_lt",
+      "Nat.mul_lt_mul_of_lt_of_le",
+      "le_of_le_of_eq",
+      "of_decide_eq_true"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u_1} [x_1 : CommSemiring x_0] {x_2 : Submonoid x_0}, x_2 ≤ IsUnit.submonoid x_0 → IsLocalization x_2 x_0",
+   "hash": "1668184323",
+   "gap": 10,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "IsLocalization.of_le_isUnit",
+     "rank": 10,
+     "module": "Mathlib.RingTheory.Localization.Basic",
+     "module_index": 3711,
+     "direct_places": 27,
+     "only_here": [
+      "Algebra.algebraMapSubmonoid",
+      "Algebra.algebraMapSubmonoid_self",
+      "Function.bijective_id",
+      "IsLocalization.of_le_isUnit_of_bijective"
+     ]
+    },
+    {
+     "name": "IsLocalization.self",
+     "rank": 20,
+     "module": "Mathlib.RingTheory.Localization.Basic",
+     "module_index": 3711,
+     "direct_places": 167,
+     "only_here": [
+      "AddCommMagma",
+      "AddCommMonoidWithOne",
+      "AddCommSemigroup",
+      "AddHomClass",
+      "AddMonoidHomClass",
+      "AddMonoidWithOne",
+      "AddSemigroup",
+      "AddZero",
+      "AddZeroClass",
+      "AlgEquiv.symm",
+      "Algebra",
+      "Algebra.algebraMap_eq_smul_one",
+      "Algebra.commutes",
+      "CommMagma",
+      "CommMonoid"
+     ],
+     "only_here_more": 129
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : ℕ} {x_1 : Fin (x_0 + 1)} {x_2 x_3 : Fin x_0}, x_1.succAbove x_2 = x_1.succAbove x_3 ↔ x_2 = x_3",
+   "hash": "651343783",
+   "gap": 8,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Fin.succAbove_right_inj",
+     "rank": 10,
+     "module": "Mathlib.Data.Fin.SuccPred",
+     "module_index": 3065,
+     "direct_places": 4,
+     "only_here": [
+      "Fin.succAbove_right_injective"
+     ]
+    },
+    {
+     "name": "Fin.succAbove_inj",
+     "rank": 18,
+     "module": "Mathlib.Order.Fin.Basic",
+     "module_index": 3068,
+     "direct_places": 67,
+     "only_here": [
+      "Bool.Reflects",
+      "DecidableLE",
+      "DecidableLT",
+      "DistribLattice",
+      "Fin.compare_eq_compare_val",
+      "Fin.decLe",
+      "Fin.decLt",
+      "Fin.le_iff_val_le_val",
+      "Fin.lt_def",
+      "Fin.strictMono_succAbove",
+      "Fin.val_eq_of_eq",
+      "Fin.val_injective",
+      "Fin.val_max",
+      "Fin.val_min",
+      "Function.Injective.linearOrder"
+     ],
+     "only_here_more": 49
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u_1} [x_1 : NontriviallyNormedField x_0] {x_2 : Type u_2} [x_3 : NormedAddCommGroup x_2] [x_4 : NormedSpace x_0 x_2] {x_5 : Set x_0} {x_6 : x_0 → x_2}, MeromorphicOn x_6 x_5 → (∀ x_8 ∈ x_5, meromorphicOrderAt x_6 x_8 ≠ ⊤) → ∀ᶠ (x_9 : x_0) in Filter.codiscreteWithin x_5, x_6 x_9 ≠ 0",
+   "hash": "2313660411",
+   "gap": 8,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "MeromorphicOn.eventually_codiscreteWithin_apply_ne_zero",
+     "rank": 145,
+     "module": "Mathlib.Analysis.Meromorphic.Order",
+     "module_index": 7945,
+     "direct_places": 264,
+     "only_here": [
+      "BiheytingAlgebra",
+      "BooleanAlgebra",
+      "BoundedOrder",
+      "CoheytingAlgebra",
+      "CompleteLattice",
+      "Disjoint",
+      "Filter",
+      "Filter.copy",
+      "Filter.disjoint_principal_right",
+      "Filter.eventually_iff",
+      "Filter.filter_eq",
+      "Filter.inter_mem",
+      "Filter.isGLB_sInf",
+      "Filter.isLUB_sSup",
+      "Filter.join"
+     ],
+     "only_here_more": 91
+    },
+    {
+     "name": "MeromorphicOn.codiscreteWithin_setOfPred_ne_zero",
+     "rank": 152,
+     "module": "Mathlib.Analysis.Meromorphic.IsolatedZeros",
+     "module_index": 7946,
+     "direct_places": 242,
+     "only_here": [
+      "AddLeftMono",
+      "AnalyticAt",
+      "AnalyticAt.analyticOrderAt_eq_zero",
+      "AnalyticAt.meromorphicOrderAt_eq",
+      "CharZero",
+      "CommMonoid",
+      "CommSemigroup",
+      "CovariantClass",
+      "Distrib.leftDistribClass",
+      "Distrib.rightDistribClass",
+      "DistribMulAction",
+      "ENat",
+      "ENat.map",
+      "ENat.map_eq_top_iff",
+      "ENat.map_natCast_eq_zero"
+     ],
+     "only_here_more": 69
+    },
+    {
+     "name": "MeromorphicAt.MeromorphicOn.codiscreteWithin_setOfPred_ne_zero",
+     "rank": 153,
+     "module": "Mathlib.Analysis.Meromorphic.IsolatedZeros",
+     "module_index": 7946,
+     "direct_places": 157,
+     "only_here": []
+    },
+    {
+     "name": "MeromorphicAt.MeromorphicOn.codiscreteWithin_setOf_ne_zero",
+     "rank": 153,
+     "module": "Mathlib.Analysis.Meromorphic.IsolatedZeros",
+     "module_index": 7946,
+     "direct_places": 157,
+     "only_here": []
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u_1} [x_1 : CommRing x_0], IsOpenMap (PrimeSpectrum.comap Polynomial.C)",
+   "hash": "1615338618",
+   "gap": 7,
+   "shortcut": true,
+   "routes": [
+    {
+     "name": "AlgebraicGeometry.Polynomial.isOpenMap_comap_C",
+     "rank": 62,
+     "module": "Mathlib.RingTheory.Spectrum.Prime.IsOpenComapC",
+     "module_index": 10796,
+     "direct_places": 63,
+     "only_here": [
+      "AlgebraicGeometry.Polynomial.imageOfDf",
+      "AlgebraicGeometry.Polynomial.imageOfDf_eq_comap_C_compl_zeroLocus",
+      "AlgebraicGeometry.Polynomial.isOpen_imageOfDf",
+      "BooleanAlgebra",
+      "BoundedOrder",
+      "DistribLattice",
+      "HImp",
+      "Lattice",
+      "OrderBot",
+      "OrderTop",
+      "PartialOrder",
+      "Preorder",
+      "PrimeSpectrum.zeroLocus_iUnion",
+      "SemilatticeInf",
+      "SemilatticeSup"
+     ],
+     "only_here_more": 17
+    },
+    {
+     "name": "Polynomial.isOpenMap_comap_C",
+     "rank": 69,
+     "module": "Mathlib.RingTheory.Spectrum.Prime.Polynomial",
+     "module_index": 6869,
+     "direct_places": 60,
+     "only_here": [
+      "AddMonoidAlgebra",
+      "DFunLike",
+      "Finset",
+      "Finset.ext",
+      "Finset.val_inj",
+      "Finsupp",
+      "FunLike",
+      "Function.Injective",
+      "IsClosed",
+      "Monoid",
+      "MulZeroClass",
+      "Multiset",
+      "Multiset.Mem",
+      "Multiset.Nodup.ext",
+      "NonAssocSemiring"
+     ],
+     "only_here_more": 14
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u_4} [x_1 : NormedRing x_0] [x_2 : HasSummableGeomSeries x_0] {x_3 : x_0}, ‖x_3‖ < 1 → IsUnit (1 - x_3)",
+   "hash": "4174035326",
+   "gap": 6,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "isUnit_one_sub_of_norm_lt_one",
+     "rank": 114,
+     "module": "Mathlib.Analysis.SpecificLimits.Normed",
+     "module_index": 6319,
+     "direct_places": 139,
+     "only_here": [
+      "Units",
+      "Units.oneSub"
+     ]
+    },
+    {
+     "name": "IsUnit.one_sub_of_norm_lt_one",
+     "rank": 120,
+     "module": "Mathlib.Analysis.SpecificLimits.Normed",
+     "module_index": 6319,
+     "direct_places": 138,
+     "only_here": [
+      "hasSummableGeomSeries_iff_isUnit"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Bool}, ¬x_0 = true → x_0 = false",
+   "hash": "4216269700",
+   "gap": 5,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Bool.of_not_eq_true",
+     "rank": 0,
+     "module": "Init.Core",
+     "module_index": 5,
+     "direct_places": 0,
+     "only_here": []
+    },
+    {
+     "name": "Bool.bool_eq_false",
+     "rank": 5,
+     "module": "Mathlib.Data.Bool.Basic",
+     "module_index": 2202,
+     "direct_places": 1,
+     "only_here": [
+      "Bool.bool_iff_false"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u} [x_1 : CategoryTheory.Category.{v, u} x_0] {x_2 : CategoryTheory.MorphismProperty x_0} {x_3 : CategoryTheory.Precoverage x_0} [x_4 : x_2.IsLocalAtSource x_3] {x_5 x_6 : x_0} {x_7 : x_5 ⟶ x_6} (x_8 : x_3.ZeroHypercover x_5), (∀ (x_9 : x_8.I₀), x_2 (CategoryTheory.CategoryStruct.comp",
+   "hash": "1584984959",
+   "gap": 5,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "CategoryTheory.MorphismProperty.IsLocalAtSource.of_zeroHypercover",
+     "rank": 7,
+     "module": "Mathlib.CategoryTheory.MorphismProperty.Local",
+     "module_index": 6828,
+     "direct_places": 10,
+     "only_here": []
+    },
+    {
+     "name": "CategoryTheory.MorphismProperty.of_zeroHypercover_source",
+     "rank": 12,
+     "module": "Mathlib.CategoryTheory.MorphismProperty.Local",
+     "module_index": 6828,
+     "direct_places": 79,
+     "only_here": [
+      "BddAbove",
+      "BddBelow",
+      "BoundedOrder",
+      "CategoryTheory.MorphismProperty.IsLocalAtSource.iff_of_zeroHypercover",
+      "CategoryTheory.PreZeroHypercover.restrictIndex",
+      "CategoryTheory.Precoverage.Small",
+      "CategoryTheory.Precoverage.ZeroHypercover.Small",
+      "CategoryTheory.Precoverage.ZeroHypercover.Small.Index",
+      "CategoryTheory.Precoverage.ZeroHypercover.Small.restrictFun",
+      "CategoryTheory.Precoverage.ZeroHypercover.restrictIndexOfSmall",
+      "CategoryTheory.Presieve",
+      "CategoryTheory.Presieve.exists_eq_ofArrows",
+      "CategoryTheory.Presieve.ofArrows.mk'",
+      "CategoryTheory.eqToHom",
+      "CompleteLattice"
+     ],
+     "only_here_more": 54
+    }
+   ]
+  },
+  {
+   "statement": "∀ (x_0 x_1 : ℕ), Finset.range (x_0 + x_1) = Finset.range x_0 ∪ Finset.map (addLeftEmbedding x_0) (Finset.range x_1)",
+   "hash": "2195045858",
+   "gap": 5,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Finset.range_add_eq_union",
+     "rank": 35,
+     "module": "Mathlib.Order.Interval.Finset.Nat",
+     "module_index": 3165,
+     "direct_places": 213,
+     "only_here": [
+      "AddZero",
+      "AddZeroClass",
+      "Bool.and",
+      "Bool.and_eq_true",
+      "Bool.and_self",
+      "Bool.and_true",
+      "Bool.decEq",
+      "Bool.not",
+      "Bool.not_eq_eq_eq_not",
+      "Bool.not_true",
+      "DFunLike",
+      "DecidableLE",
+      "DecidableLT",
+      "DerivingHelpers.and_true_curry",
+      "DerivingHelpers.deriving_lawful_beq_helper_nd"
+     ],
+     "only_here_more": 171
+    },
+    {
+     "name": "Finset.range_add",
+     "rank": 40,
+     "module": "Mathlib.Algebra.Group.Nat.Range",
+     "module_index": 5369,
+     "direct_places": 30,
+     "only_here": [
+      "Finset.union_val",
+      "Multiset.range_add_eq_union",
+      "Multiset.union"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u}, Function.Injective MaxTropical.trop",
+   "hash": "2349602164",
+   "gap": 5,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "MaxTropical.trop_injective",
+     "rank": 2,
+     "module": "Mathlib.Algebra.Tropical.Basic",
+     "module_index": 6792,
+     "direct_places": 3,
+     "only_here": []
+    },
+    {
+     "name": "MaxTropical.injective_trop",
+     "rank": 7,
+     "module": "Mathlib.Algebra.Tropical.Basic",
+     "module_index": 6792,
+     "direct_places": 5,
+     "only_here": [
+      "Equiv.injective",
+      "MaxTropical.tropEquiv"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u}, Function.Injective MaxTropical.untrop",
+   "hash": "1506612849",
+   "gap": 5,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "MaxTropical.untrop_injective",
+     "rank": 2,
+     "module": "Mathlib.Algebra.Tropical.Basic",
+     "module_index": 6792,
+     "direct_places": 3,
+     "only_here": []
+    },
+    {
+     "name": "MaxTropical.injective_untrop",
+     "rank": 7,
+     "module": "Mathlib.Algebra.Tropical.Basic",
+     "module_index": 6792,
+     "direct_places": 6,
+     "only_here": [
+      "Equiv.injective",
+      "Equiv.symm",
+      "MaxTropical.tropEquiv"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u}, Function.Injective MinTropical.trop",
+   "hash": "856569938",
+   "gap": 5,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "MinTropical.trop_injective",
+     "rank": 2,
+     "module": "Mathlib.Algebra.Tropical.Basic",
+     "module_index": 6792,
+     "direct_places": 3,
+     "only_here": []
+    },
+    {
+     "name": "MinTropical.injective_trop",
+     "rank": 7,
+     "module": "Mathlib.Algebra.Tropical.Basic",
+     "module_index": 6792,
+     "direct_places": 5,
+     "only_here": [
+      "Equiv.injective",
+      "MinTropical.tropEquiv"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u}, Function.Injective MinTropical.untrop",
+   "hash": "1098150793",
+   "gap": 5,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "MinTropical.untrop_injective",
+     "rank": 2,
+     "module": "Mathlib.Algebra.Tropical.Basic",
+     "module_index": 6792,
+     "direct_places": 3,
+     "only_here": []
+    },
+    {
+     "name": "MinTropical.injective_untrop",
+     "rank": 7,
+     "module": "Mathlib.Algebra.Tropical.Basic",
+     "module_index": 6792,
+     "direct_places": 6,
+     "only_here": [
+      "Equiv.injective",
+      "Equiv.symm",
+      "MinTropical.tropEquiv"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u_1} {x_1 : Type u_2} {x_2 : Type u_5} {x_3 : Type u_6} [x_4 : Semiring x_0] [x_5 : Semiring x_1] [x_6 : AddCommMonoid x_2] [x_7 : AddCommMonoid x_3] [x_8 : _root_.Module x_0 x_2] [x_9 : _root_.Module x_1 x_3] {x_10 : x_0 →+* x_1} [x_11 : RingHomSurjective x_10] {x_12 : x_2 →ₛₗ[x_10] x",
+   "hash": "2401476691",
+   "gap": 5,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Submodule.map_comap_eq_of_le",
+     "rank": 11,
+     "module": "Mathlib.Algebra.Module.Submodule.Range",
+     "module_index": 3260,
+     "direct_places": 43,
+     "only_here": [
+      "AddCommMagma",
+      "AddCommMonoidWithOne",
+      "AddCommSemigroup",
+      "AddHom",
+      "AddHom.funLike",
+      "AddMonoidWithOne",
+      "AddSemigroup",
+      "DFunLike",
+      "FunLike",
+      "MonoidHom",
+      "MulOne",
+      "MulOneClass",
+      "MulZeroOneClass",
+      "OneHom",
+      "OneHom.funLike"
+     ],
+     "only_here_more": 1
+    },
+    {
+     "name": "Submodule.map_comap_eq_self",
+     "rank": 16,
+     "module": "Mathlib.Algebra.Module.Submodule.Range",
+     "module_index": 3260,
+     "direct_places": 55,
+     "only_here": [
+      "AddMemClass",
+      "AddSubmonoid",
+      "AddSubmonoidClass",
+      "AddSubsemigroup",
+      "BddAbove",
+      "BddBelow",
+      "CompleteLattice",
+      "CompleteSemilatticeInf",
+      "CompleteSemilatticeSup",
+      "ConditionallyCompleteLattice",
+      "Lattice",
+      "SemilatticeInf",
+      "SemilatticeSup",
+      "Set",
+      "Set.Nonempty"
+     ],
+     "only_here_more": 13
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Prop} [x_1 : Decidable x_0], ¬x_0 → decide x_0 = false",
+   "hash": "1518156615",
+   "gap": 5,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "decide_eq_false",
+     "rank": 1,
+     "module": "Init.Prelude",
+     "module_index": 0,
+     "direct_places": 1,
+     "only_here": [
+      "Bool.Reflects"
+     ]
+    },
+    {
+     "name": "Bool.decide_false",
+     "rank": 6,
+     "module": "Mathlib.Data.Bool.Basic",
+     "module_index": 2202,
+     "direct_places": 1,
+     "only_here": [
+      "Bool.decide_false_iff"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u₁} [x_1 : CategoryTheory.Category.{v₁, u₁} x_0] {x_2 : x_0}, CategoryTheory.IsIso ⊤.arrow",
+   "hash": "1431003991",
+   "gap": 4,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "CategoryTheory.Subobject.top_arrow_isIso",
+     "rank": 26,
+     "module": "Mathlib.CategoryTheory.Subobject.Lattice",
+     "module_index": 4497,
+     "direct_places": 46,
+     "only_here": [
+      "CategoryTheory.Iso.isIso_hom",
+      "CategoryTheory.Mono",
+      "CategoryTheory.Subobject.underlyingIso",
+      "CategoryTheory.Subobject.underlyingIso_top_hom"
+     ]
+    },
+    {
+     "name": "CategoryTheory.Subobject.isIso_top_arrow",
+     "rank": 30,
+     "module": "Mathlib.CategoryTheory.Subobject.Lattice",
+     "module_index": 4497,
+     "direct_places": 43,
+     "only_here": [
+      "CategoryTheory.Subobject.isIso_arrow_iff_eq_top"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : ℤ}, IsUnit x_0 → x_0.natAbs = 1",
+   "hash": "2747492853",
+   "gap": 4,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Int.natAbs_of_isUnit",
+     "rank": 21,
+     "module": "Mathlib.Algebra.Group.Int.Units",
+     "module_index": 2920,
+     "direct_places": 19,
+     "only_here": [
+      "Int.units_natAbs",
+      "IsUnit.unit"
+     ]
+    },
+    {
+     "name": "Int.IsUnit.natAbs_eq",
+     "rank": 25,
+     "module": "Mathlib.Algebra.Group.Int.Units",
+     "module_index": 2920,
+     "direct_places": 18,
+     "only_here": [
+      "Int.isUnit_iff_natAbs_eq"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u_1} {x_1 : Set x_0}, x_1.Infinite → x_1.encard = ⊤",
+   "hash": "2299769468",
+   "gap": 4,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Set.Infinite.encard_eq",
+     "rank": 39,
+     "module": "Mathlib.Data.Set.Card",
+     "module_index": 3424,
+     "direct_places": 9,
+     "only_here": [
+      "ENat.card",
+      "ENat.card_eq_top_of_infinite",
+      "Infinite",
+      "Set.Elem",
+      "Set.Infinite.to_subtype"
+     ]
+    },
+    {
+     "name": "Set.encard_eq_top",
+     "rank": 43,
+     "module": "Mathlib.Data.Set.Card",
+     "module_index": 3424,
+     "direct_places": 5,
+     "only_here": [
+      "Set.encard_eq_top_iff"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Prop} [x_1 : Decidable x_0], x_0 → decide x_0 = true",
+   "hash": "714362103",
+   "gap": 4,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "decide_eq_true",
+     "rank": 1,
+     "module": "Init.Prelude",
+     "module_index": 0,
+     "direct_places": 1,
+     "only_here": [
+      "Bool.Reflects"
+     ]
+    },
+    {
+     "name": "Bool.decide_true",
+     "rank": 5,
+     "module": "Mathlib.Data.Bool.Basic",
+     "module_index": 2202,
+     "direct_places": 1,
+     "only_here": [
+      "Bool.decide_iff"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Prop} [x_1 : Decidable x_0], decide x_0 = false → ¬x_0",
+   "hash": "2400212142",
+   "gap": 4,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "of_decide_eq_false",
+     "rank": 2,
+     "module": "Init.Prelude",
+     "module_index": 0,
+     "direct_places": 3,
+     "only_here": [
+      "Bool.Reflects",
+      "Bool.ne_false_of_eq_true",
+      "decide_eq_true"
+     ]
+    },
+    {
+     "name": "Bool.of_decide_false",
+     "rank": 6,
+     "module": "Mathlib.Data.Bool.Basic",
+     "module_index": 2202,
+     "direct_places": 1,
+     "only_here": [
+      "Bool.decide_false_iff"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u_1} {x_1 : x_0} [x_2 : Add x_0] [x_3 : PartialOrder x_0], AddLECancellable x_1 → Function.Injective fun x_5 => x_1 + x_5",
+   "hash": "2356515220",
+   "gap": 3,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "AddLECancellable.injective_right",
+     "rank": 3,
+     "module": "Mathlib.Algebra.Order.Monoid.Unbundled.Basic",
+     "module_index": 2771,
+     "direct_places": 5,
+     "only_here": [
+      "le_antisymm"
+     ]
+    },
+    {
+     "name": "AddLECancellable.Injective",
+     "rank": 6,
+     "module": "Mathlib.Algebra.Order.Monoid.Unbundled.Basic",
+     "module_index": 2771,
+     "direct_places": 5,
+     "only_here": []
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : ℕ} (x_1 : BitVec x_0), x_1.msb = x_1.getMsbD 0",
+   "hash": "1917221571",
+   "gap": 3,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "BitVec.msb_eq_getMsbD",
+     "rank": 20,
+     "module": "Init.Data.BitVec.Lemmas",
+     "module_index": 191,
+     "direct_places": 3,
+     "only_here": []
+    },
+    {
+     "name": "BitVec.msb_eq_getMsbD_zero",
+     "rank": 23,
+     "module": "Init.Data.BitVec.Lemmas",
+     "module_index": 191,
+     "direct_places": 28,
+     "only_here": [
+      "BitVec.getLsb",
+      "BitVec.getLsbD",
+      "BitVec.getLsbD_eq_getElem",
+      "BitVec.getLsbD_of_ge",
+      "BitVec.getMsbD_eq_getLsbD",
+      "BitVec.getMsbD_of_ge",
+      "BitVec.msb_eq_getLsbD_last",
+      "Bool.and",
+      "Bool.true_and",
+      "GetElem",
+      "Nat.add",
+      "Nat.casesAuxOn",
+      "Nat.decLt",
+      "Nat.le",
+      "Nat.le_antisymm"
+     ],
+     "only_here_more": 10
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u}, Cardinal.mk x_0 < Cardinal.aleph0 ↔ Finite x_0",
+   "hash": "3466275915",
+   "gap": 3,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Cardinal.lt_aleph0_iff_finite",
+     "rank": 35,
+     "module": "Mathlib.SetTheory.Cardinal.Basic",
+     "module_index": 3420,
+     "direct_places": 13,
+     "only_here": [
+      "Cardinal.lift",
+      "Cardinal.lt_aleph0",
+      "Cardinal.mk_eq_nat_iff",
+      "Nat.cast",
+      "finite_iff_exists_equiv_fin",
+      "funext"
+     ]
+    },
+    {
+     "name": "Cardinal.mk_lt_aleph0_iff",
+     "rank": 38,
+     "module": "Mathlib.SetTheory.Cardinal.Basic",
+     "module_index": 3420,
+     "direct_places": 20,
+     "only_here": [
+      "Cardinal.aleph0_le_mk_iff",
+      "Cardinal.isEquivalent",
+      "Cardinal.linearOrder",
+      "Equiv.symm",
+      "Function.Embedding",
+      "Function.Embedding.congr",
+      "HasEquiv",
+      "Infinite",
+      "LinearOrder",
+      "Quotient.liftOn₂",
+      "Setoid",
+      "not_infinite_iff_finite",
+      "not_le"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : ℕ} [x_1 : NeZero x_0] {x_2 : Fin x_0}, 0 < x_2 → 0 < x_2.castSucc",
+   "hash": "496265208",
+   "gap": 3,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Fin.castSucc_pos",
+     "rank": 13,
+     "module": "Init.Data.Fin.Lemmas",
+     "module_index": 126,
+     "direct_places": 8,
+     "only_here": [
+      "Fin.lt_def"
+     ]
+    },
+    {
+     "name": "Fin.castSucc_pos'",
+     "rank": 16,
+     "module": "Mathlib.Data.Fin.SuccPred",
+     "module_index": 3065,
+     "direct_places": 8,
+     "only_here": [
+      "Fin.castSucc_pos_iff"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : ℕ} {x_1 x_2 : Fin x_0}, x_1 = x_2 → ↑x_1 = ↑x_2",
+   "hash": "789742265",
+   "gap": 3,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Fin.val_eq_of_eq",
+     "rank": 0,
+     "module": "Init.Prelude",
+     "module_index": 0,
+     "direct_places": 0,
+     "only_here": []
+    },
+    {
+     "name": "Fin.val_congr",
+     "rank": 3,
+     "module": "Init.Data.Fin.Basic",
+     "module_index": 32,
+     "direct_places": 1,
+     "only_here": [
+      "Fin.val_inj"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u_2} {x_1 : x_0} [x_2 : Preorder x_0] [x_3 : LocallyFiniteOrderBot x_0], (Finset.Iio x_1).Nonempty ↔ ¬IsMin x_1",
+   "hash": "1343890927",
+   "gap": 3,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Finset.nonempty_Iio",
+     "rank": 13,
+     "module": "Mathlib.Order.Interval.Finset.Basic",
+     "module_index": 3163,
+     "direct_places": 16,
+     "only_here": [
+      "Finset.mem_Iio",
+      "Finset.val_inj",
+      "Multiset",
+      "Multiset.Mem",
+      "Multiset.Nodup.ext",
+      "Set",
+      "Set.ext_iff",
+      "SetLike",
+      "funext",
+      "not_isMin_iff"
+     ]
+    },
+    {
+     "name": "Finset.Iio_nonempty",
+     "rank": 16,
+     "module": "Mathlib.Order.Interval.Finset.Basic",
+     "module_index": 3163,
+     "direct_places": 9,
+     "only_here": [
+      "Finset.Iio_eq_empty",
+      "Finset.empty",
+      "Finset.not_nonempty_iff_eq_empty"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u_2} {x_1 : x_0} [x_2 : Preorder x_0] [x_3 : LocallyFiniteOrderTop x_0], (Finset.Ioi x_1).Nonempty ↔ ¬IsMax x_1",
+   "hash": "4267331756",
+   "gap": 3,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Finset.nonempty_Ioi",
+     "rank": 13,
+     "module": "Mathlib.Order.Interval.Finset.Basic",
+     "module_index": 3163,
+     "direct_places": 16,
+     "only_here": [
+      "Finset.mem_Ioi",
+      "Finset.val_inj",
+      "Multiset",
+      "Multiset.Mem",
+      "Multiset.Nodup.ext",
+      "Set",
+      "Set.ext_iff",
+      "SetLike",
+      "funext",
+      "not_isMax_iff"
+     ]
+    },
+    {
+     "name": "Finset.Ioi_nonempty",
+     "rank": 16,
+     "module": "Mathlib.Order.Interval.Finset.Basic",
+     "module_index": 3163,
+     "direct_places": 9,
+     "only_here": [
+      "Finset.Ioi_eq_empty",
+      "Finset.empty",
+      "Finset.not_nonempty_iff_eq_empty"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u_1} {x_1 : x_0} [x_2 : Mul x_0] [x_3 : PartialOrder x_0], MulLECancellable x_1 → Function.Injective fun x_5 => x_1 * x_5",
+   "hash": "2573546551",
+   "gap": 3,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "MulLECancellable.injective_right",
+     "rank": 3,
+     "module": "Mathlib.Algebra.Order.Monoid.Unbundled.Basic",
+     "module_index": 2771,
+     "direct_places": 5,
+     "only_here": [
+      "le_antisymm"
+     ]
+    },
+    {
+     "name": "MulLECancellable.Injective",
+     "rank": 6,
+     "module": "Mathlib.Algebra.Order.Monoid.Unbundled.Basic",
+     "module_index": 2771,
+     "direct_places": 5,
+     "only_here": []
+    }
+   ]
+  },
+  {
+   "statement": "∀ (x_0 : ℕ) {x_1 : ℕ}, 0 < x_1 → x_1 * x_0 / x_1 = x_0",
+   "hash": "3294147940",
+   "gap": 3,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Nat.mul_div_right",
+     "rank": 13,
+     "module": "Init.Data.Nat.Div.Basic",
+     "module_index": 30,
+     "direct_places": 7,
+     "only_here": [
+      "Nat.add",
+      "Nat.add_div_right",
+      "Nat.recAux",
+      "Nat.zero_div"
+     ]
+    },
+    {
+     "name": "Nat.mul_div_cancel_left",
+     "rank": 16,
+     "module": "Init.Data.Nat.Div.Basic",
+     "module_index": 30,
+     "direct_places": 5,
+     "only_here": [
+      "Nat.mul_comm",
+      "Nat.mul_div_cancel"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 x_1 x_2 : ℕ}, 1 < x_0 → x_1 < x_2 → x_0 ^ x_1 < x_0 ^ x_2",
+   "hash": "94490458",
+   "gap": 3,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Nat.pow_lt_pow_of_lt",
+     "rank": 10,
+     "module": "Init.Data.Nat.Lemmas",
+     "module_index": 103,
+     "direct_places": 14,
+     "only_here": [
+      "Nat.add",
+      "Nat.add_right_comm",
+      "Nat.exists_eq_add_of_lt",
+      "Nat.lt_trans",
+      "Nat.mul",
+      "Nat.mul_lt_mul_of_lt_of_le",
+      "Nat.mul_one",
+      "Nat.pow_add",
+      "Nat.pow_lt_pow_succ",
+      "Nat.pow_pos",
+      "Nat.zero_lt_one"
+     ]
+    },
+    {
+     "name": "Nat.pow_lt_pow_right",
+     "rank": 13,
+     "module": "Init.Data.Nat.Lemmas",
+     "module_index": 103,
+     "direct_places": 4,
+     "only_here": [
+      "Nat.pow_lt_pow_iff_right"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 x_1 : ℕ}, x_0 < x_1 → x_1 - 1 - x_0 < x_1",
+   "hash": "1216231995",
+   "gap": 3,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Nat.sub_one_sub_lt_of_lt",
+     "rank": 7,
+     "module": "Init.Data.Nat.Basic",
+     "module_index": 21,
+     "direct_places": 8,
+     "only_here": [
+      "Nat.add",
+      "Nat.lt_add_right",
+      "Nat.one_pos",
+      "Nat.sub_add_eq",
+      "Nat.sub_lt",
+      "Nat.zero_lt_of_lt"
+     ]
+    },
+    {
+     "name": "Nat.sub_one_sub_lt",
+     "rank": 10,
+     "module": "Init.Data.Nat.Lemmas",
+     "module_index": 103,
+     "direct_places": 6,
+     "only_here": [
+      "Nat.sub_le",
+      "Nat.sub_one_lt_of_le",
+      "Nat.sub_pos_of_lt",
+      "Nat.sub_right_comm"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Prop} [x_1 : Decidable x_0], decide x_0 = true → x_0",
+   "hash": "3146536309",
+   "gap": 3,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "of_decide_eq_true",
+     "rank": 2,
+     "module": "Init.Prelude",
+     "module_index": 0,
+     "direct_places": 3,
+     "only_here": [
+      "Bool.Reflects",
+      "Bool.ne_true_of_eq_false",
+      "decide_eq_false"
+     ]
+    },
+    {
+     "name": "Bool.of_decide_true",
+     "rank": 5,
+     "module": "Mathlib.Data.Bool.Basic",
+     "module_index": 2202,
+     "direct_places": 1,
+     "only_here": [
+      "Bool.decide_iff"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "Filter.Tendsto Real.toNNReal Filter.atTop Filter.atTop",
+   "hash": "3086868341",
+   "gap": 3,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "tendsto_real_toNNReal_atTop",
+     "rank": 82,
+     "module": "Mathlib.Topology.Instances.NNReal.Lemmas",
+     "module_index": 6077,
+     "direct_places": 174,
+     "only_here": [
+      "Filter",
+      "Filter.filter_eq",
+      "Filter.map",
+      "Real.map_toNNReal_atTop",
+      "Set",
+      "Set.Subset",
+      "Set.Subset.antisymm",
+      "Set.Subset.rfl",
+      "Set.Subset.trans"
+     ]
+    },
+    {
+     "name": "Real.tendsto_toNNReal_atTop",
+     "rank": 85,
+     "module": "Mathlib.Topology.Instances.NNReal.Lemmas",
+     "module_index": 6077,
+     "direct_places": 167,
+     "only_here": [
+      "Filter.tendsto_id",
+      "Real.tendsto_toNNReal_atTop_iff"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ (x_0 : Type u) (x_1 : Type v) [x_2 : CommRing x_0] [x_3 : Ring x_1] [x_4 : Algebra x_0 x_1] [x_5 : Algebra.IsAlgebraic x_0 x_1], Nontrivial x_0",
+   "hash": "2580817244",
+   "gap": 2,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Algebra.nontrivial_of_isAlgebraic",
+     "rank": 65,
+     "module": "Mathlib.RingTheory.Algebraic.Defs",
+     "module_index": 3885,
+     "direct_places": 36,
+     "only_here": [
+      "AddCancelCommMonoid",
+      "AddMonoidAlgebra.algebra",
+      "AddMonoidAlgebra.semiring",
+      "AlgHom",
+      "AlgHom.funLike",
+      "Algebra.id",
+      "DFunLike",
+      "IsAlgebraic",
+      "IsLeftCancelAdd",
+      "NSMul",
+      "Nat.add",
+      "Nat.add_assoc",
+      "Nat.add_comm",
+      "Nat.add_left_cancel",
+      "Nat.add_zero"
+     ],
+     "only_here_more": 7
+    },
+    {
+     "name": "Algebra.IsAlgebraic.nontrivial",
+     "rank": 67,
+     "module": "Mathlib.RingTheory.Algebraic.Basic",
+     "module_index": 3913,
+     "direct_places": 15,
+     "only_here": [
+      "IsAlgebraic.nontrivial"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u} [x_1 : CategoryTheory.Category.{v, u} x_0] {x_2 : x_0 → x_0 → Type u_1} {x_3 : x_0 → Type w} [x_4 : (x_4 x_5 : x_0) → FunLike (x_2 x_4 x_5) (x_3 x_4) (x_3 x_5)] [x_5 : CategoryTheory.ConcreteCategory x_0 x_2] {x_6 x_7 x_8 : x_0} (x_9 : x_6 ⟶ x_7) (x_10 : x_7 ⟶ x_8), ⇑(CategoryTheory",
+   "hash": "3401424436",
+   "gap": 2,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "CategoryTheory.ConcreteCategory.coe_comp",
+     "rank": 4,
+     "module": "Mathlib.CategoryTheory.ConcreteCategory.Basic",
+     "module_index": 4035,
+     "direct_places": 7,
+     "only_here": []
+    },
+    {
+     "name": "CategoryTheory.hom_comp",
+     "rank": 6,
+     "module": "Mathlib.CategoryTheory.ConcreteCategory.Basic",
+     "module_index": 4035,
+     "direct_places": 8,
+     "only_here": [
+      "CategoryTheory.comp_apply"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u} [x_1 : CategoryTheory.Category.{v, u} x_0] {x_2 : x_0 → x_0 → Type u_1} {x_3 : x_0 → Type w} [x_4 : (x_4 x_5 : x_0) → FunLike (x_2 x_4 x_5) (x_3 x_4) (x_3 x_5)] [x_5 : CategoryTheory.ConcreteCategory x_0 x_2] {x_6 : x_0}, ⇑(CategoryTheory.ConcreteCategory.hom (CategoryTheory.Categor",
+   "hash": "2424583228",
+   "gap": 2,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "CategoryTheory.ConcreteCategory.coe_id",
+     "rank": 4,
+     "module": "Mathlib.CategoryTheory.ConcreteCategory.Basic",
+     "module_index": 4035,
+     "direct_places": 6,
+     "only_here": []
+    },
+    {
+     "name": "CategoryTheory.hom_id",
+     "rank": 6,
+     "module": "Mathlib.CategoryTheory.ConcreteCategory.Basic",
+     "module_index": 4035,
+     "direct_places": 7,
+     "only_here": [
+      "CategoryTheory.id_apply"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u} [x_1 : CategoryTheory.Category.{v, u} x_0] {x_2 x_3 : CategoryTheory.Functor x_0ᵒᵖ (Type v)} (x_4 : x_2 ⟶ x_3), (CategoryTheory.NatTrans.mapElements x_4).op.comp (CategoryTheory.Functor.Elements.toCostructuredArrow x_3) = (CategoryTheory.Functor.Elements.toCostructuredArrow x_2).com",
+   "hash": "1100204283",
+   "gap": 2,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "CategoryTheory.Functor.Elements.costructuredArrow_yoneda_equivalence_naturality",
+     "rank": 16,
+     "module": "Mathlib.CategoryTheory.Elements",
+     "module_index": 4135,
+     "direct_places": 66,
+     "only_here": [
+      "CategoryTheory.Functor.Elements.mapElementsOpCompToCostructuredArrow"
+     ]
+    },
+    {
+     "name": "CategoryTheory.NatTrans.mapElements_op_comp_toCostructuredArrow",
+     "rank": 17,
+     "module": "Mathlib.CategoryTheory.Elements",
+     "module_index": 4135,
+     "direct_places": 72,
+     "only_here": [
+      "CategoryTheory.CostructuredArrow.isoMk",
+      "CategoryTheory.CostructuredArrow.isoMk_hom_left",
+      "CategoryTheory.Iso.refl",
+      "CategoryTheory.NatTrans.mapElementsOpCompToCostructuredArrowIso",
+      "CategoryTheory.NatTrans.mapElementsOpCompToCostructuredArrowIso_hom_app",
+      "CategoryTheory.NatTrans.naturality_apply",
+      "CategoryTheory.ToType"
+     ]
+    },
+    {
+     "name": "CategoryTheory.CategoryOfElements.costructuredArrow_yoneda_equivalence_naturality",
+     "rank": 18,
+     "module": "Mathlib.CategoryTheory.Elements",
+     "module_index": 4135,
+     "direct_places": 56,
+     "only_here": []
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : ℕ} (x_1 : Fin (x_0 + 1)) (x_2 : Fin x_0), x_1.succAbove x_2 < x_1 ↔ x_2.castSucc < x_1",
+   "hash": "1588664109",
+   "gap": 2,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Fin.succAbove_lt_iff_castSucc_lt",
+     "rank": 31,
+     "module": "Mathlib.Data.Fin.SuccPred",
+     "module_index": 3065,
+     "direct_places": 15,
+     "only_here": [
+      "Fin.castSucc_lt_iff_succ_le",
+      "Fin.castSucc_lt_or_lt_succ",
+      "Fin.le_of_lt",
+      "Fin.not_lt",
+      "Fin.succAbove_of_castSucc_lt",
+      "Fin.succAbove_of_lt_succ",
+      "iff_false_right",
+      "iff_true_right"
+     ]
+    },
+    {
+     "name": "Fin.succAbove_lt_iff",
+     "rank": 33,
+     "module": "Mathlib.Data.Fin.SuccPred",
+     "module_index": 3065,
+     "direct_places": 87,
+     "only_here": [
+      "Bool.Reflects",
+      "Bool.not",
+      "DecidableLE",
+      "DecidableLT",
+      "Fin.compare_val",
+      "Fin.decLe",
+      "Fin.decLt",
+      "Fin.le_antisymm",
+      "Fin.le_antisymm_iff",
+      "Fin.le_def",
+      "Fin.le_total",
+      "Fin.le_trans",
+      "Fin.lt_def",
+      "Fin.val_castSucc",
+      "Fin.val_eq_of_eq"
+     ],
+     "only_here_more": 65
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u_1} {x_1 x_2 : Finset x_0}, x_1 ⊆ x_2 → ∀ {x_4 : x_0}, x_4 ∉ x_2 → x_4 ∉ x_1",
+   "hash": "3079411922",
+   "gap": 2,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Finset.notMem_mono",
+     "rank": 10,
+     "module": "Mathlib.Data.Finset.Defs",
+     "module_index": 3005,
+     "direct_places": 12,
+     "only_here": [
+      "mt"
+     ]
+    },
+    {
+     "name": "Finset.notMem_subset",
+     "rank": 11,
+     "module": "Mathlib.Data.Finset.Defs",
+     "module_index": 3005,
+     "direct_places": 12,
+     "only_here": []
+    },
+    {
+     "name": "Finset.not_mem_subset",
+     "rank": 12,
+     "module": "Mathlib.Data.Finset.Defs",
+     "module_index": 3005,
+     "direct_places": 12,
+     "only_here": []
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u_2} {x_1 : Type u_4} {x_2 : Type u_6} {x_3 : x_0 → x_1} {x_4 : x_1 → x_2} [x_5 : Zero x_2], x_4 ∘ x_3 = 0 → (∀ (x_7 : x_1), x_4 x_7 = 0 → x_7 ∈ Set.range x_3) → Function.Exact x_3 x_4",
+   "hash": "737143184",
+   "gap": 2,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Function.Exact.of_comp_eq_zero_of_ker_in_range",
+     "rank": 3,
+     "module": "Mathlib.Algebra.Exact.Basic",
+     "module_index": 3562,
+     "direct_places": 3,
+     "only_here": []
+    },
+    {
+     "name": "Function.Exact.of_comp_of_mem_range",
+     "rank": 5,
+     "module": "Mathlib.Algebra.Exact.Basic",
+     "module_index": 3562,
+     "direct_places": 4,
+     "only_here": [
+      "forall_apply_eq_imp_iff"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 : Type u_2} {x_1 : Type u_4} {x_2 : Type u_6} {x_3 : x_0 → x_1} {x_4 : x_1 → x_2} [x_5 : One x_2], x_4 ∘ x_3 = 1 → (∀ (x_7 : x_1), x_4 x_7 = 1 → x_7 ∈ Set.range x_3) → Function.MulExact x_3 x_4",
+   "hash": "3757031471",
+   "gap": 2,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Function.MulExact.of_comp_eq_one_of_ker_in_range",
+     "rank": 3,
+     "module": "Mathlib.Algebra.Exact.Basic",
+     "module_index": 3562,
+     "direct_places": 3,
+     "only_here": []
+    },
+    {
+     "name": "Function.MulExact.of_comp_of_mem_range",
+     "rank": 5,
+     "module": "Mathlib.Algebra.Exact.Basic",
+     "module_index": 3562,
+     "direct_places": 4,
+     "only_here": [
+      "forall_apply_eq_imp_iff"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 x_1 x_2 : ℤ}, -x_1 + x_0 ≤ x_2 → x_0 ≤ x_1 + x_2",
+   "hash": "3409400616",
+   "gap": 2,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Int.le_add_of_neg_add_le",
+     "rank": 19,
+     "module": "Init.Data.Int.Order",
+     "module_index": 90,
+     "direct_places": 6,
+     "only_here": [
+      "Int.add_le_add_left",
+      "Int.add_neg_cancel_left"
+     ]
+    },
+    {
+     "name": "Int.le_add_of_neg_add_le_left",
+     "rank": 21,
+     "module": "Init.Data.Int.Order",
+     "module_index": 90,
+     "direct_places": 6,
+     "only_here": [
+      "Int.add_comm",
+      "Int.le_add_of_sub_left_le"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 x_1 x_2 : ℤ}, -x_1 + x_0 < x_2 → x_0 < x_1 + x_2",
+   "hash": "282216261",
+   "gap": 2,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Int.lt_add_of_neg_add_lt",
+     "rank": 23,
+     "module": "Init.Data.Int.Order",
+     "module_index": 90,
+     "direct_places": 6,
+     "only_here": [
+      "Int.add_lt_add_left",
+      "Int.add_neg_cancel_left"
+     ]
+    },
+    {
+     "name": "Int.lt_add_of_neg_add_lt_left",
+     "rank": 25,
+     "module": "Init.Data.Int.Order",
+     "module_index": 90,
+     "direct_places": 6,
+     "only_here": [
+      "Int.add_comm",
+      "Int.lt_add_of_sub_left_lt"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 x_1 x_2 : ℤ}, x_0 ≤ x_1 + x_2 → -x_1 + x_0 ≤ x_2",
+   "hash": "826843638",
+   "gap": 2,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Int.neg_add_le_of_le_add",
+     "rank": 19,
+     "module": "Init.Data.Int.Order",
+     "module_index": 90,
+     "direct_places": 6,
+     "only_here": [
+      "Int.add_le_add_left",
+      "Int.neg_add_cancel_left"
+     ]
+    },
+    {
+     "name": "Int.neg_add_le_left_of_le_add",
+     "rank": 21,
+     "module": "Init.Data.Int.Order",
+     "module_index": 90,
+     "direct_places": 6,
+     "only_here": [
+      "Int.add_comm",
+      "Int.sub_left_le_of_le_add"
+     ]
+    }
+   ]
+  },
+  {
+   "statement": "∀ {x_0 x_1 x_2 : ℤ}, x_0 < x_1 + x_2 → -x_1 + x_0 < x_2",
+   "hash": "744149029",
+   "gap": 2,
+   "shortcut": false,
+   "routes": [
+    {
+     "name": "Int.neg_add_lt_of_lt_add",
+     "rank": 23,
+     "module": "Init.Data.Int.Order",
+     "module_index": 90,
+     "direct_places": 6,
+     "only_here": [
+      "Int.add_lt_add_left",
+      "Int.neg_add_cancel_left"
+     ]
+    },
+    {
+     "name": "Int.neg_add_lt_left_of_lt_add",
+     "rank": 25,
+     "module": "Init.Data.Int.Order",
+     "module_index": 90,
+     "direct_places": 6,
+     "only_here": [
+      "Int.add_comm",
+      "Int.sub_left_lt_of_lt_add"
+     ]
+    }
+   ]
+  }
+ ],
+ "landmarks": [],
+ "landmarks_without_second_route": [
+  "intermediate_value_Icc",
+  "isPreconnected_Icc",
+  "irrational_sqrt_two",
+  "Nat.exists_infinite_primes",
+  "Function.cantor_surjective",
+  "Finset.sum_range_id_mul_two",
+  "ZMod.wilsons_lemma",
+  "Cardinal.not_countable_real",
+  "Complex.exists_root",
+  "legendreSym.quadratic_reciprocity",
+  "Nat.Prime.two_le",
+  "zorn_le",
+  "Real.pi_gt_three"
+ ],
+ "scope": "same statement up to renaming of bound variables (Expr.hash, confirmed by the printed statement); equivalence up to definitional unfolding is not looked for",
+ "inputs": {
+  "keys": "rank/mathlib-keys.tsv",
+  "ranks": "rank/mathlib.tsv",
+  "theorems": 10048,
+  "ranked": 295010
+ }
+}

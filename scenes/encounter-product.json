@@ -1,0 +1,284 @@
+{
+  "banner": "picture, not proof",
+  "id": "encounter-product",
+  "layer": "V1",
+  "seed": "6a509af1949811c5",
+  "sources": [
+    {
+      "path": "world/encounters.toml",
+      "sha256": "85e88dc8ecbddc26ba634b52abdeccf7cc00ff1c9c51b2744e64409a41e7cb6c"
+    },
+    {
+      "path": "world/encounter.py",
+      "sha256": "9719f4e66b984adf5f0c21bc95d10409f5e2c9a8e82c9f63f29008e26df71860"
+    },
+    {
+      "path": "MathRPGLean/EpsDelta.lean",
+      "sha256": "f6f6e6f6f60ed71a9b85555265cd32d5f008f05a406e74452a83161c4b1bd448"
+    },
+    {
+      "path": "world/data/axiom-records.json",
+      "sha256": "99edae10cf177a3f32fd5fa2a90833d17fc965c02670c51c8e1323ace47e7842"
+    },
+    {
+      "path": "design/visual-grammar.md",
+      "sha256": "2d21c4cf2ea614de64054d0ae585aafcd1927610e2a9c9e5c54bec174752eecc"
+    }
+  ],
+  "spec": "mathrpg-scene/1",
+  "steps": [
+    {
+      "at": "0",
+      "op": "title",
+      "subtitle": "the Forge where Allies Multiply",
+      "text": "The Cube Forge"
+    },
+    {
+      "at": "4",
+      "label": "Lean source · MathRPG.EpsDelta.product_continuous_at_two",
+      "op": "statement",
+      "text": "∀ ε > 0, ∃ δ > 0, ∀ x : ℝ, |x - 2| < δ → |x * x ^ 2 - 8| < ε"
+    },
+    {
+      "at": "9",
+      "op": "caption",
+      "tex": "x $\\mapsto$ x $\\cdot$ x$^{2}$ is continuous at 2: for every $\\varepsilon$ $>$ 0 there is a $\\delta$ $>$ 0 such that $|$x $-$ 2$|$ $<$ $\\delta$ forces $|$x $\\cdot$ x$^{2}$ $-$ 8$|$ $<$ $\\varepsilon$.",
+      "text": "x ↦ x · x² is continuous at 2: for every ε > 0 there is a δ > 0 such that |x − 2| < δ forces |x · x² − 8| < ε."
+    },
+    {
+      "at": "15",
+      "op": "axes",
+      "x": [
+        "0",
+        "4"
+      ],
+      "y": [
+        "0",
+        "64"
+      ]
+    },
+    {
+      "at": "16",
+      "op": "plot",
+      "samples": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1/4",
+          "1/64"
+        ],
+        [
+          "1/2",
+          "1/8"
+        ],
+        [
+          "3/4",
+          "27/64"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "5/4",
+          "125/64"
+        ],
+        [
+          "3/2",
+          "27/8"
+        ],
+        [
+          "7/4",
+          "343/64"
+        ],
+        [
+          "2",
+          "8"
+        ],
+        [
+          "9/4",
+          "729/64"
+        ],
+        [
+          "5/2",
+          "125/8"
+        ],
+        [
+          "11/4",
+          "1331/64"
+        ],
+        [
+          "3",
+          "27"
+        ],
+        [
+          "13/4",
+          "2197/64"
+        ],
+        [
+          "7/2",
+          "343/8"
+        ],
+        [
+          "15/4",
+          "3375/64"
+        ],
+        [
+          "4",
+          "64"
+        ]
+      ]
+    },
+    {
+      "at": "18",
+      "op": "caption",
+      "tex": "Play 1: the Refuter names $\\varepsilon$ = 1",
+      "text": "Play 1: the Refuter names ε = 1"
+    },
+    {
+      "at": "19",
+      "axis": "y",
+      "center": "8",
+      "half": "1",
+      "label": "ε = 1",
+      "op": "band"
+    },
+    {
+      "at": "22",
+      "op": "caption",
+      "tex": "Prover (certified): $\\delta$ = 0.05",
+      "text": "Prover (certified): δ = 0.05"
+    },
+    {
+      "at": "22",
+      "axis": "x",
+      "center": "2",
+      "half": "1/20",
+      "label": "δ = 0.05",
+      "op": "window"
+    },
+    {
+      "at": "25",
+      "label": "Refuter's farthest try (no breach found): x = 2.04921875",
+      "op": "point",
+      "x": "2623/1280",
+      "y": "18046578367/2097152000"
+    },
+    {
+      "at": "28",
+      "holds": true,
+      "op": "verdict",
+      "tex": "x=\\tfrac{2623}{1280},\\quad f(x)\\approx 8.60528,\\quad |f(x)-8|\\approx 0.605279<\\varepsilon=1",
+      "text": "f(x) = x·x² at x = 2.04921875:  |f(x) − 8| = ≈0.60527914 < ε = 1"
+    },
+    {
+      "at": "32",
+      "op": "caption",
+      "tex": "Play 2: the Refuter names $\\varepsilon$ = 0.1",
+      "text": "Play 2: the Refuter names ε = 0.1"
+    },
+    {
+      "at": "33",
+      "axis": "y",
+      "center": "8",
+      "half": "1/10",
+      "label": "ε = 0.1",
+      "op": "band"
+    },
+    {
+      "at": "36",
+      "op": "caption",
+      "tex": "Prover (certified): $\\delta$ = 0.005",
+      "text": "Prover (certified): δ = 0.005"
+    },
+    {
+      "at": "36",
+      "axis": "x",
+      "center": "2",
+      "half": "1/200",
+      "label": "δ = 0.005",
+      "op": "window"
+    },
+    {
+      "at": "39",
+      "label": "Refuter's farthest try (no breach found): x = 2.004921875",
+      "op": "point",
+      "x": "25663/12800",
+      "y": "16901384109247/2097152000000"
+    },
+    {
+      "at": "42",
+      "holds": true,
+      "op": "verdict",
+      "tex": "x\\approx 2.00492,\\quad f(x)\\approx 8.05921,\\quad |f(x)-8|\\approx 0.0592080<\\varepsilon=\\tfrac{1}{10}",
+      "text": "f(x) = x·x² at x = 2.004921875:  |f(x) − 8| = ≈0.059207968 < ε = 0.1"
+    },
+    {
+      "at": "46",
+      "op": "caption",
+      "tex": "Play 3: the Refuter names $\\varepsilon$ = 0.001",
+      "text": "Play 3: the Refuter names ε = 0.001"
+    },
+    {
+      "at": "47",
+      "axis": "y",
+      "center": "8",
+      "half": "1/1000",
+      "label": "ε = 0.001",
+      "op": "band"
+    },
+    {
+      "at": "50",
+      "op": "caption",
+      "tex": "Prover (certified): $\\delta$ = 0.00005",
+      "text": "Prover (certified): δ = 0.00005"
+    },
+    {
+      "at": "50",
+      "axis": "x",
+      "center": "2",
+      "half": "1/20000",
+      "label": "δ = 0.00005",
+      "op": "window"
+    },
+    {
+      "at": "53",
+      "label": "Refuter's farthest try (no breach found): x = 2.00004921875",
+      "op": "point",
+      "x": "2560063/1280000",
+      "y": "16778454660882170047/2097152000000000000"
+    },
+    {
+      "at": "56",
+      "holds": true,
+      "op": "verdict",
+      "tex": "x\\approx 2.00005,\\quad f(x)\\approx 8.00059,\\quad |f(x)-8|\\approx 0.000590640<\\varepsilon=\\tfrac{1}{1000}",
+      "text": "f(x) = x·x² at x = 2.00004921875:  |f(x) − 8| = ≈0.00059063954 < ε = 0.001"
+    },
+    {
+      "at": "60",
+      "op": "caption",
+      "tex": "The product rule: x$\\cdot$x$^{2}$ $-$ 8 = (x $-$ 2)$\\cdot$x$^{2}$ + 2$\\cdot$(x$^{2}$ $-$ 4). The Squaring Gate (asked for $\\varepsilon$/4, and never giving $\\delta$ above 1, so x$^{2}$ $<$ 9) keeps the second part below $\\varepsilon$/2; the Mirror Post (asked for $\\varepsilon$/18) keeps the first below $\\varepsilon$/18 $\\cdot$ 9 = $\\varepsilon$/2. The Prover answers the smaller $\\delta$.",
+      "text": "The product rule: x·x² − 8 = (x − 2)·x² + 2·(x² − 4). The Squaring Gate (asked for ε/4, and never giving δ above 1, so x² < 9) keeps the second part below ε/2; the Mirror Post (asked for ε/18) keeps the first below ε/18 · 9 = ε/2. The Prover answers the smaller δ."
+    },
+    {
+      "at": "64",
+      "op": "caption",
+      "tex": "The Prover holds a kernel-checked winning strategy: $\\delta$ = min(identityDelta($\\varepsilon$/18), squareDelta($\\varepsilon$/4)) = min(1, $\\varepsilon$/20)",
+      "text": "The Prover holds a kernel-checked winning strategy: δ = min(identityDelta(ε/18), squareDelta(ε/4)) = min(1, ε/20)"
+    },
+    {
+      "at": "68",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "name": "MathRPG.EpsDelta.productDelta_wins",
+      "op": "certificate"
+    }
+  ],
+  "title": "The Cube Forge"
+}

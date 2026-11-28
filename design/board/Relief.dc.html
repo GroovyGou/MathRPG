@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>V2 Hasse relief</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+.night{--bg:#15140F;--panel:#1C1A15;--ink:#EBE6D8;--dim:#A39C89;--amber:#E8B85C;--amber2:#9C7A36;--amber3:#5E4A22;--blue:#8FB3FF;--blue2:#5672A6;--blue3:#33445F;--green:#6FD08C;--red:#FF8A80;--violet:#C9A3FF;--stone:#8C8677;--stone2:#4F4B41;--line:#3A362C}
+.paper{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1D1B16;--dim:#5F5A4F;--amber:#8A5A00;--amber2:#B88A3A;--amber3:#E2C58C;--blue:#2457A6;--blue2:#5F86C4;--blue3:#A9C0E4;--green:#1F7A3A;--red:#B3261E;--violet:#6B3FA0;--stone:#6E685B;--stone2:#B5AE9E;--line:#D8D2C2}
+.a{color:var(--amber)}.a2{color:var(--amber2)}.a3{color:var(--amber3)}.b{color:var(--blue)}.b2{color:var(--blue2)}.b3{color:var(--blue3)}
+.g{color:var(--green)}.s{color:var(--stone)}.s2{color:var(--stone2)}.d{color:var(--dim)}.w{font-weight:700}
+.aw{color:var(--amber);font-weight:700}.bw{color:var(--blue);font-weight:700}.gw{color:var(--green);font-weight:700}.sw{color:var(--stone);font-weight:700}
+a{color:#8FB3FF}a:hover{color:#B9CFFF}
+</style>
+</helmet>
+<div class="{{theme}}" style="background: var(--bg); color: var(--ink); font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; min-height: 1100px; box-sizing: border-box; padding: 32px 24px;">
+<div style="max-width: 1232px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap;">
+<span style="font-size: 28px; font-weight: 700; color: var(--amber);">V2</span>
+<span style="font-size: 18px;">Hasse relief, mathematical rank: plumbing folded, logic as ground; each place stands as high as its rank</span>
+</div>
+<div style="background: var(--panel); border: 1px solid var(--line); padding: 20px; overflow-x: auto; font-size: 13px; line-height: 1.3; white-space: pre;">
+<sc-for list="{{lines}}" as="line" hint-placeholder-count="50"><div><sc-for list="{{line.segs}}" as="s" hint-placeholder-count="1"><span class="{{s.c}}">{{s.t}}</span></sc-for></div></sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["night","paper"],"default":"night"},"$preview":{"width":1280,"height":1100}}'>
+// Real data: world/rank.py over the depth-6 cone of intermediate_value_Icc (818 declarations). Mathematical rank:
+// instances, projections and notation folded (183), logic as ground (107), structure members merged (73); 455 places.
+// Kind defaults from the binding. role: here = you, uses = Lemma 22.1 stands on it, usedby = stands on Lemma 22.1.
+var P = [["DenselyOrdered", "0.5", "Definition", 0, 7, false, "uses"],
+  ["Set.right_mem_Icc", "3.23", "Lemma", 3, 2, false, ""],
+  ["ConditionallyCompleteLinearOrder", "6.7", "Definition", 6, 9, false, "uses"],
+  ["Filter.sInf", "8.12", "Definition", 8, 11, false, ""],
+  ["ContinuousOn", "12.2", "Definition", 12, 11, true, ""],
+  ["IsPreconnected.intermediate_value", "17.2", "Lemma", 17, 1, true, ""],
+  ["IsClosed.Icc_subset_of_forall_mem_nhdsWithin", "20.1", "Proposition", 20, 1, true, ""],
+  ["isPreconnected_Icc", "22.1", "Lemma", 22, 1, true, "here"],
+  ["intermediate_value_Icc", "23.1", "Theorem", 23, 0, true, "usedby"],
+  ["isPreconnected_Icc_aux", "21.1", "Proposition", 21, 1, true, "uses"],
+  ["tfae_mem_nhdsGT", "17.3", "Proposition", 17, 1, true, ""],
+  ["Iio_mem_nhds", "14.2", "Proposition", 14, 1, true, ""],
+  ["nhds_basis_opens", "11.21", "Proposition", 11, 3, true, ""],
+  ["OrderTopology", "6.22", "Definition", 6, 14, false, "uses"],
+  ["DistribLattice", "5.8", "Definition", 5, 54, false, ""],
+  ["Set.left_mem_Icc", "3.18", "Lemma", 3, 2, false, ""]];
+var INITIAL = { Definition: 'D', Proposition: 'P', Lemma: 'L', Theorem: 'T' };
+function fam(kind) { return kind === 'Definition' ? 'b' : 'a'; }
+function S(t, c) { return { t: t, c: c || '' }; }
+
+function relief() {
+  var LEVELS = 39, PER = 1, TOP = 4, RULER = 7, GAP = 1;
+  var rows = TOP + (LEVELS + 1) * PER;
+  var x = RULER, placed = [];
+  P.forEach(function (p) {
+    var w = p[4] >= 8 ? 6 : p[4] >= 3 ? 4 : 3;
+    if (p[2] === 'Theorem') w = 7;
+    var label = INITIAL[p[2]] + p[1] + (p[5] ? '◆' : '');
+    var span = Math.max(w + 1, label.length);
+    placed.push({ p: p, x: x + Math.floor((span - w - 1) / 2), w: w, lx: x + Math.floor((span - label.length) / 2), label: label, span: span });
+    x += span + GAP;
+  });
+  var W = x + 2;
+  var grid = [], cls = [];
+  for (var r = 0; r < rows; r++) { grid.push(Array(W).fill(' ')); cls.push(Array(W).fill('')); }
+  function put(r, c, ch, k) { if (r >= 0 && r < rows && c >= 0 && c < W) { grid[r][c] = ch; cls[r][c] = k; } }
+  function text(r, c, s, k) { for (var i = 0; i < s.length; i++) put(r, c + i, s[i], k); }
+  // ruler: height axis
+  for (var lv = 0; lv <= LEVELS; lv++) {
+    var rr = TOP + (LEVELS - lv) * PER;
+    if (lv % 2 === 1) text(rr, 0, ('r' + lv).padStart(4) + ' ┤', 'd');
+  }
+  placed.forEach(function (q) {
+    var p = q.p, f = fam(p[2]), topRow = TOP + (LEVELS - p[3]) * PER;
+    for (var r = topRow; r < rows; r++) {
+      for (var c = 0; c < q.w; c++) put(r, q.x + c, r === topRow ? '▄' : '█', f);
+      put(r, q.x + q.w, r === topRow ? '▗' : '▓', f + '3');
+    }
+    var lk = p[6] === 'here' ? 'aw' : p[6] ? 'gw' : (f === 'b' ? 'bw' : 'aw');
+    text(topRow - 1, q.lx, q.label, lk);
+    if (p[6] === 'here') text(topRow - 2, q.x + Math.floor(q.w / 2), '@', 'aw');
+    if (p[6] === 'uses') text(topRow - 2, q.x + Math.floor(q.w / 2), '▾', 'gw');
+    if (p[6] === 'usedby') text(topRow - 2, q.x + Math.floor(q.w / 2), '▴', 'gw');
+  });
+  var out = [];
+  for (var r2 = 0; r2 < rows; r2++) {
+    var segs = [], cur = null;
+    for (var c2 = 0; c2 < W; c2++) {
+      if (cur && cur.c === cls[r2][c2]) cur.t += grid[r2][c2];
+      else { cur = S(grid[r2][c2], cls[r2][c2]); segs.push(cur); }
+    }
+    out.push(segs);
+  }
+  out.push([S('  r0 ┤', 'd'), S('░'.repeat(W - 6), 's')]);
+  out.push([S('      ', ''), S('░░ rank 0: 90 places that stand on no other place (DenselyOrdered, Preorder, …); logic lies below as ground ░░'.padEnd(W - 6, '░'), 's')]);
+  var bed = '▓▓ bedrock: Axiom propext ▓ Axiom Quot.sound ▓ Axiom Classical.choice ◆ ';
+  out.push([S('      ', ''), S('▓'.repeat(W - 6), 's2')]);
+  out.push([S('      ', ''), S(bed.padEnd(W - 6, '▓'), 'sw')]);
+  return { lines: out, W: W };
+}
+
+class Component extends DCLogic {
+  renderVals() {
+    var out = [];
+    out.push([S('YOU ARE HERE  ', 'aw'), S('Theorem 39.1 (Intermediate value)  ▸  Lemma 38.1 isPreconnected_Icc')]);
+    out.push([S('You stand at rank 38, one step below the summit. The longest chain under you runs 38 steps down to Preorder; places you stand on are marked ', 'd'), S('▾', 'gw'), S('.', 'd')]);
+    out.push([S(' ')]);
+    var r = relief();
+    out = out.concat(r.lines);
+    out.push([S(' ')]);
+    out.push([S('THE PLACES DRAWN', 'aw'), S('   (16 of the 982 places in the IVT world; true ranks, computed in Lean over all of Mathlib)', 'd')]);
+    var half = Math.ceil(P.length / 2);
+    for (var i = 0; i < half; i++) {
+      var row = [];
+      [P[i], P[i + half]].forEach(function (p, j) {
+        if (!p) return;
+        var f = fam(p[2]);
+        var mark = p[6] === 'here' ? '@' : p[6] === 'uses' ? '▾' : p[6] === 'usedby' ? '▴' : ' ';
+        row.push(S((j ? '     ' : '') + mark + ' ', mark === '@' ? 'aw' : 'gw'));
+        row.push(S((p[2] + ' ' + p[1]).padEnd(17), f + 'w'));
+        row.push(S((p[0] + (p[5] ? ' ◆' : '')).padEnd(38)));
+        row.push(S('▁ ', 'g'));
+      });
+      out.push(row);
+    }
+    out.push([S(' ')]);
+    out.push([S('KEYS  ', 'aw'), S('← → walk along a rank   ↑ climb to what uses this   ↓ descend a road   p open the paper view at this card', 'd')]);
+    return { theme: this.props.theme ?? 'night', lines: out.map(function (segs) { return { segs: segs.filter(function (s) { return s.t.length; }) }; }) };
+  }
+}
+</script>
+</body>
+</html>

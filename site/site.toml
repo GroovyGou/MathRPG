@@ -1,0 +1,17 @@
+# Settings of the demo site (tools/demo_site.py, MR-0081). Fill in the empty values before publishing;
+# until then the pages show a visible placeholder and `tools/demo_site.py build` prints a warning.
+
+title = "MathRPG: Army of Truth – Platonist Playground"
+
+# The public repository, once it has been created (for example https://github.com/<account>/MathRPG-lean).
+repo_url = "https://github.com/GroovyGou/MathRPG"
+
+# The host: "cloudflare" (Cloudflare Pages) or "github" (GitHub Pages). The privacy page names it.
+host = "cloudflare"
+
+# The privacy page's controller: the name of the person or organisation responsible for the site.
+controller = "groovestudies"
+
+privacy_contact = "privacy@groovestudies.com"
+privacy_date_en = "25 November 2026"
+privacy_date_tr = "25 Kasım 2026"

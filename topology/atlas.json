@@ -1,0 +1,5788 @@
+{
+ "definition": "gateways of A and B: maximal elements of C(A) ∩ C(B), C = closure under 'stands on'; places only; each environment computed alone",
+ "environments": [
+  {
+   "edges": 34360795,
+   "name": "mathlib",
+   "pairs": [
+    {
+     "gateway_count": 1,
+     "gateways": [
+      {
+       "in_world": {
+        "ivt": true,
+        "reciprocity": false
+       },
+       "name": "intermediate_value_Icc",
+       "rank": 39,
+       "stood_on_directly_by": {
+        "ivt": {
+         "count": 0,
+         "places": []
+        },
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "ivt": {
+         "count": 0,
+         "nearest": []
+        },
+        "reciprocity": {
+         "count": 1796,
+         "nearest": [
+          "LSeries.logMul",
+          "LSeries.term",
+          "ClassGroup.cardM",
+          "LSeries",
+          "LSeries.term_def",
+          "LSeries.term_def₀",
+          "LSeries.term_of_ne_zero",
+          "LSeries.term_zero",
+          "LSeriesHasSum",
+          "LSeriesSummable",
+          "NumberField.Set.primeIdealZetaSum",
+          "NumberField.rootDiscr",
+          "UpperHalfPlane.cuspFunction",
+          "ClassGroup.distinctElems",
+          "DirichletCharacter.LSeries_modOne_eq",
+          "LSeries.abscissaOfAbsConv",
+          "LSeries.pow_mul_term_eq",
+          "LSeries.term_add",
+          "LSeries.term_congr",
+          "LSeries.term_neg"
+         ]
+        }
+       }
+      }
+     ],
+     "shared": 982,
+     "worlds": [
+      "ivt",
+      "reciprocity"
+     ]
+    }
+   ],
+   "pin": {
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "toolchain": "leanprover/lean4:v4.36.0"
+   },
+   "places": 292159,
+   "rank_rule": "v1 (before 28.11.2026)",
+   "worlds": {
+    "ivt": {
+     "closure": 982,
+     "highest_rank": 39,
+     "median_rank": 5,
+     "names": 479,
+     "not_places": 104,
+     "not_places_listed": [
+      "And",
+      "And.casesOn",
+      "And.imp",
+      "And.imp_left",
+      "And.intro",
+      "And.left",
+      "And.right",
+      "Array",
+      "Bool",
+      "Classical.byContradiction",
+      "Classical.choice",
+      "Classical.not_not",
+      "Classical.propDecidable",
+      "Decidable",
+      "Decidable.byCases",
+      "Decidable.byCases.match_1",
+      "Decidable.byContradiction",
+      "Decidable.decide",
+      "Decidable.intro",
+      "Decidable.isFalse"
+     ],
+     "places": 375,
+     "source": "topology/ivt-world-3d.html"
+    },
+    "reciprocity": {
+     "closure": 62662,
+     "highest_rank": 263,
+     "median_rank": 81,
+     "names": 7056,
+     "not_places": 13,
+     "not_places_listed": [
+      "Characters",
+      "Cyclotomic",
+      "Fermat (FLT)",
+      "Galois theory",
+      "Gauss and Jacobi sums",
+      "Hecke rings",
+      "L-series",
+      "Local fields, p-adics",
+      "Modular forms",
+      "Number fields",
+      "Quadratic reciprocity",
+      "Ramification",
+      "Representations"
+     ],
+     "places": 7043,
+     "source": "topology/reciprocity-world-3d.html"
+    }
+   }
+  },
+  {
+   "edges": 35296553,
+   "name": "flt",
+   "pairs": [
+    {
+     "gateway_count": 1,
+     "gateways": [
+      {
+       "in_world": {
+        "flt": true,
+        "ivt": true
+       },
+       "name": "intermediate_value_Icc",
+       "rank": 38,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "Real.surjOn_sin"
+         ]
+        },
+        "ivt": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 1499,
+         "nearest": [
+          "Real.surjOn_sin",
+          "Real.bijOn_sin",
+          "Real.sinOrderIso",
+          "Real.arcsin",
+          "Complex.arg",
+          "Real.arccos",
+          "Real.arcsin_mem_Icc",
+          "Real.arcsin_projIcc",
+          "Real.continuous_arcsin",
+          "Real.sin_arcsin'",
+          "Complex.arg_of_re_nonneg",
+          "Complex.log",
+          "Real.arcsin_eq_of_sin_eq",
+          "Real.arcsin_le_pi_div_two",
+          "Real.continuousAt_arcsin",
+          "Real.continuous_arccos",
+          "Real.measurable_arcsin",
+          "Real.neg_pi_div_two_le_arcsin",
+          "Real.sin_arcsin",
+          "Complex.arg_eq_nhds_of_re_pos"
+         ]
+        },
+        "ivt": {
+         "count": 0,
+         "nearest": []
+        }
+       }
+      }
+     ],
+     "shared": 993,
+     "worlds": [
+      "flt",
+      "ivt"
+     ]
+    },
+    {
+     "gateway_count": 44,
+     "gateways": [
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": true
+       },
+       "name": "fermatLastTheoremThree",
+       "rank": 244,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "FermatLastTheorem.of_p_ge_5"
+         ]
+        },
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 5,
+         "nearest": [
+          "FermatLastTheorem.of_p_ge_5",
+          "FLT.Bosses.B2_implies_B1",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Field.absoluteGaloisGroup",
+       "rank": 86,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 2,
+         "places": [
+          "GaloisRep.IsIrreducible",
+          "GaloisRep"
+         ]
+        },
+        "reciprocity": {
+         "count": 5,
+         "places": [
+          "ContinuousCohomology.coe_tateShafarevich",
+          "ContinuousCohomology.mem_tateShafarevich",
+          "ContinuousCohomology.tateShafarevich_eq_iInf",
+          "ContinuousCohomology.tateShafarevich_eq_ker_pi",
+          "ContinuousCohomology.tateShafarevich"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 12,
+         "nearest": [
+          "GaloisRep",
+          "GaloisRep.IsIrreducible",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 5,
+         "nearest": [
+          "ContinuousCohomology.tateShafarevich",
+          "ContinuousCohomology.coe_tateShafarevich",
+          "ContinuousCohomology.mem_tateShafarevich",
+          "ContinuousCohomology.tateShafarevich_eq_iInf",
+          "ContinuousCohomology.tateShafarevich_eq_ker_pi"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "krullTopology",
+       "rank": 81,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 2,
+         "places": [
+          "GaloisRep.IsIrreducible",
+          "GaloisRep"
+         ]
+        },
+        "reciprocity": {
+         "count": 20,
+         "places": [
+          "cyclotomicCharacter.continuous",
+          "InfiniteGalois.isOpen_and_normal_iff_finite_and_isGalois",
+          "InfiniteGalois.GaloisInsertionIntermediateFieldClosedSubgroup",
+          "InfiniteGalois.isOpen_iff_finite",
+          "InfiniteGalois.IntermediateFieldEquivClosedSubgroup",
+          "InfiniteGalois.profiniteGalGrp",
+          "InfiniteGalois.continuousMulEquivToLimit",
+          "InfiniteGalois.mulEquivToLimit_symm_continuous",
+          "InfiniteGalois.normalAutEquivQuotient_apply",
+          "InfiniteGalois.normalAutEquivQuotient",
+          "InfiniteGalois.fixingSubgroup_isClosed",
+          "ContinuousCohomology.coe_tateShafarevich",
+          "ContinuousCohomology.mem_tateShafarevich",
+          "ContinuousCohomology.tateShafarevich_eq_iInf",
+          "ContinuousCohomology.tateShafarevich_eq_ker_pi",
+          "InfiniteGalois.fixingSubgroup_fixedField",
+          "InfiniteGalois.krullTopology_mem_nhds_one_iff_of_isGalois",
+          "ContinuousCohomology.tateShafarevich",
+          "InfiniteGalois.algEquivToLimit_continuous",
+          "InfiniteGalois.restrictNormalHom_continuous"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 12,
+         "nearest": [
+          "GaloisRep",
+          "GaloisRep.IsIrreducible",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 21,
+         "nearest": [
+          "InfiniteGalois.restrictNormalHom_continuous",
+          "InfiniteGalois.algEquivToLimit_continuous",
+          "ContinuousCohomology.tateShafarevich",
+          "ContinuousCohomology.coe_tateShafarevich",
+          "ContinuousCohomology.mem_tateShafarevich",
+          "ContinuousCohomology.tateShafarevich_eq_iInf",
+          "ContinuousCohomology.tateShafarevich_eq_ker_pi",
+          "InfiniteGalois.fixingSubgroup_fixedField",
+          "InfiniteGalois.krullTopology_mem_nhds_one_iff_of_isGalois",
+          "InfiniteGalois.fixingSubgroup_isClosed",
+          "InfiniteGalois.normalAutEquivQuotient",
+          "InfiniteGalois.normalAutEquivQuotient_apply",
+          "InfiniteGalois.mulEquivToLimit_symm_continuous",
+          "InfiniteGalois.continuousMulEquivToLimit",
+          "InfiniteGalois.profiniteGalGrp",
+          "InfiniteGalois.profiniteGalGrpIsoLimit",
+          "InfiniteGalois.IntermediateFieldEquivClosedSubgroup",
+          "InfiniteGalois.GaloisInsertionIntermediateFieldClosedSubgroup",
+          "InfiniteGalois.isOpen_iff_finite",
+          "InfiniteGalois.isOpen_and_normal_iff_finite_and_isGalois"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": true
+       },
+       "name": "fermatLastTheoremFour",
+       "rank": 69,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "FermatLastTheorem.of_p_ge_5"
+         ]
+        },
+        "reciprocity": {
+         "count": 1,
+         "places": [
+          "FermatLastTheorem.of_odd_primes"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 5,
+         "nearest": [
+          "FermatLastTheorem.of_p_ge_5",
+          "FLT.Bosses.B2_implies_B1",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 1,
+         "nearest": [
+          "FermatLastTheorem.of_odd_primes"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "FractionalIdeal.spanSingleton_inv",
+       "rank": 65,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "FractionalIdeal.spanSingleton_mul_inv"
+         ]
+        },
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 18,
+         "nearest": [
+          "FractionalIdeal.spanSingleton_mul_inv",
+          "FractionalIdeal.coe_ideal_span_singleton_mul_inv",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'.congr_simp",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'_eq",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_neg_mul",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_mul_mk_XYIdeal'",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 40,
+         "nearest": [
+          "NumberField.absNorm_differentIdeal",
+          "NumberField.discr_mem_differentIdeal",
+          "NumberField.isCoprime_differentIdeal_of_isCoprime_discr",
+          "NumberField.not_dvd_discr_iff_forall_liesOver",
+          "NumberField.not_dvd_discr_iff_forall_mem",
+          "NumberField.not_dvd_discr_iff_isUnramifiedIn",
+          "NumberField.natAbs_discr_eq_absNorm_differentIdeal_mul_natAbs_discr_pow",
+          "NumberField.discr_dvd_discr",
+          "NumberField.natAbs_discr_eq_natAbs_discr_pow_mul_natAbs_discr_pow",
+          "NumberField.exists_not_isUnramifiedIn",
+          "NumberField.linearDisjoint_of_isGalois_isCoprime_discr",
+          "IsCyclotomicExtension.Rat.discr",
+          "NumberField.exists_not_isUnramifiedAt_int",
+          "IsCyclotomicExtension.Rat.natAbs_discr",
+          "NumberField.exists_not_isUnramifiedAt_int_of_isGalois",
+          "NumberField.finrank_eq_one_of_unramified",
+          "IsCyclotomicExtension.Rat.adjoin_singleton_eq_top",
+          "bijective_algebraMap_int_of_finite_of_unramified",
+          "IsCyclotomicExtension.Rat.inertiaDeg_eq_of_not_dvd",
+          "IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": true
+       },
+       "name": "Representation.IsIrreducible",
+       "rank": 59,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "GaloisRep.IsIrreducible"
+         ]
+        },
+        "reciprocity": {
+         "count": 9,
+         "places": [
+          "Representation.IsIrreducible.finrank_eq_one_of_isMulCommutative",
+          "Representation.char_orthonormal",
+          "Representation.IsIrreducible.finrank_intertwiningMap_self",
+          "Representation.IsIrreducible.algebraMap_intertwiningMap_bijective_of_isAlgClosed",
+          "Representation.IsIrreducible.bijective_or_eq_zero",
+          "Representation.IsIrreducible.injective_or_eq_zero",
+          "Representation.IsIrreducible.surjective_or_eq_zero",
+          "Representation.irreducible_iff_isSimpleModule_asModule",
+          "Representation.isSimpleModule_iff_irreducible_ofModule"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 10,
+         "nearest": [
+          "GaloisRep.IsIrreducible",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 9,
+         "nearest": [
+          "Representation.irreducible_iff_isSimpleModule_asModule",
+          "Representation.isSimpleModule_iff_irreducible_ofModule",
+          "Representation.IsIrreducible.bijective_or_eq_zero",
+          "Representation.IsIrreducible.injective_or_eq_zero",
+          "Representation.IsIrreducible.surjective_or_eq_zero",
+          "Representation.IsIrreducible.algebraMap_intertwiningMap_bijective_of_isAlgClosed",
+          "Representation.IsIrreducible.finrank_intertwiningMap_self",
+          "Representation.char_orthonormal",
+          "Representation.IsIrreducible.finrank_eq_one_of_isMulCommutative"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "WeierstrassCurve.Affine.Point",
+       "rank": 58,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 14,
+         "places": [
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "WeierstrassCurve.galoisRep",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.Affine.Point.add_of_Y_eq",
+          "WeierstrassCurve.Affine.Point.add_some",
+          "WeierstrassCurve.Affine.Point.add",
+          "WeierstrassCurve.Affine.Point.neg_some",
+          "WeierstrassCurve.Affine.Point.neg_zero",
+          "WeierstrassCurve.Affine.Point.neg",
+          "WeierstrassCurve.Affine.Point.some.congr_simp",
+          "WeierstrassCurve.Affine.Point.some_ne_zero",
+          "WeierstrassCurve.Affine.Point.zero_def"
+         ]
+        },
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 20,
+         "nearest": [
+          "WeierstrassCurve.Affine.Point.neg",
+          "WeierstrassCurve.Affine.Point.some.congr_simp",
+          "WeierstrassCurve.Affine.Point.some_ne_zero",
+          "WeierstrassCurve.Affine.Point.zero_def",
+          "WeierstrassCurve.Affine.Point.neg_some",
+          "WeierstrassCurve.Affine.Point.neg_zero",
+          "WeierstrassCurve.Affine.Point.add",
+          "WeierstrassCurve.Affine.Point.add_of_Y_eq",
+          "WeierstrassCurve.Affine.Point.add_some",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 1,
+         "nearest": [
+          "WeierstrassCurve.LSeries"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Polynomial.degree_eq_degree_of_associated",
+       "rank": 52,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "finrank_quotient_span_eq_natDegree_norm"
+         ]
+        },
+        "reciprocity": {
+         "count": 1,
+         "places": [
+          "Polynomial.normalizedFactors_cyclotomic_card"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 12,
+         "nearest": [
+          "finrank_quotient_span_eq_natDegree_norm",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 1,
+         "nearest": [
+          "Polynomial.normalizedFactors_cyclotomic_card"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Polynomial.degree_C_mul_X_le",
+       "rank": 48,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "Polynomial.degree_linear_le"
+         ]
+        },
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 51,
+         "nearest": [
+          "Polynomial.degree_linear_le",
+          "Cubic.degree_of_b_eq_zero",
+          "Polynomial.degree_linear_lt",
+          "Polynomial.degree_quadratic_le",
+          "Cubic.degree_of_b_eq_zero'",
+          "Polynomial.degree_linear_lt_degree_C_mul_X_sq",
+          "Polynomial.degree_quadratic_lt",
+          "Polynomial.degree_quadratic",
+          "Polynomial.degree_quadratic_lt_degree_C_mul_X_cb",
+          "Polynomial.leadingCoeff_quadratic",
+          "Cubic.leadingCoeff_of_b_ne_zero",
+          "Polynomial.degree_cubic",
+          "Polynomial.natDegree_quadratic",
+          "Cubic.degree_of_a_ne_zero",
+          "Cubic.monic_of_b_eq_one",
+          "Cubic.natDegree_of_b_ne_zero",
+          "Cubic.degree_of_a_ne_zero'",
+          "Cubic.monic_of_b_eq_one'",
+          "Cubic.natDegree_of_b_ne_zero'",
+          "WeierstrassCurve.Affine.monic_polynomial"
+         ]
+        },
+        "reciprocity": {
+         "count": 14,
+         "nearest": [
+          "Ideal.card_stabilizer_eq_card_inertia_mul_finrank",
+          "Ideal.ncard_primesOver_mul_card_inertia_mul_finrank",
+          "Ideal.card_inertia_eq_ramificationIdxIn",
+          "Ideal.card_stabilizer_eq",
+          "IsInertiaField.rank_left",
+          "IsDecompositionField.rank_left",
+          "IsDecompositionField.inertiaDegIn_eq",
+          "IsDecompositionField.ramificationIdxIn_eq",
+          "IsDecompositionField.rank_right",
+          "IsInertiaField.rank_right",
+          "IsDecompositionField.inertiaDeg_eq",
+          "IsDecompositionField.ramificationIdx_eq",
+          "IsInertiaField.rank_decompositionField",
+          "IsCyclotomicExtension.Rat.galEquivZMod_stabilizer"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Nat.four_dvd_or_exists_odd_prime_and_dvd_of_two_lt",
+       "rank": 45,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "Nat.three_dvd_or_four_dvd_or_prime_dvd"
+         ]
+        },
+        "reciprocity": {
+         "count": 1,
+         "places": [
+          "FermatLastTheorem.of_odd_primes"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 6,
+         "nearest": [
+          "Nat.three_dvd_or_four_dvd_or_prime_dvd",
+          "FermatLastTheorem.of_p_ge_5",
+          "FLT.Bosses.B2_implies_B1",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 1,
+         "nearest": [
+          "FermatLastTheorem.of_odd_primes"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "AdjoinRoot.isDomain_of_prime",
+       "rank": 43,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 8,
+         "places": [
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "WeierstrassCurve.galoisRep",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_mul_mk_XYIdeal'",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_neg_mul",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'"
+         ]
+        },
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 16,
+         "nearest": [
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'.congr_simp",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'_eq",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_neg_mul",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_mul_mk_XYIdeal'",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 30,
+         "nearest": [
+          "KummerDedekind.quotMapEquivQuotQuotMap",
+          "KummerDedekind.normalizedFactorsMapEquivNormalizedFactorsMinPolyMk",
+          "KummerDedekind.quotMapEquivQuotQuotMap.congr_simp",
+          "KummerDedekind.quotMapEquivQuotQuotMap_symm_apply",
+          "KummerDedekind.emultiplicity_factors_map_eq_emultiplicity",
+          "KummerDedekind.normalizedFactorsMapEquivNormalizedFactorsMinPolyMk.congr_simp",
+          "KummerDedekind.normalizedFactorsMapEquivNormalizedFactorsMinPolyMk_symm_apply_eq_span",
+          "KummerDedekind.normalizedFactors_ideal_map_eq_normalizedFactors_min_poly_mk_map",
+          "KummerDedekind.Ideal.irreducible_map_of_irreducible_minpoly",
+          "NumberField.Ideal.primesOverSpanEquivMonicFactorsMod",
+          "RingOfIntegers.ZModXQuotSpanEquivQuotSpan",
+          "NumberField.Ideal.primesOverSpanEquivMonicFactorsMod.congr_simp",
+          "NumberField.Ideal.primesOverSpanEquivMonicFactorsMod_symm_apply",
+          "NumberField.Ideal.primesOverSpanEquivMonicFactorsMod_symm_apply_eq_span",
+          "NumberField.Ideal.ramificationIdx_primesOverSpanEquivMonicFactorsMod_symm_apply",
+          "RingOfIntegers.ZModXQuotSpanEquivQuotSpan_mk_apply",
+          "NumberField.Ideal.liesOver_primesOverSpanEquivMonicFactorsMod_symm",
+          "NumberField.Ideal.ramificationIdx_primesOverSpanEquivMonicFactorsMod_symm_apply'",
+          "RingOfIntegers.ZModXQuotSpanEquivQuotSpanPair",
+          "NumberField.Ideal.inertiaDeg_primesOverSpanEquivMonicFactorsMod_symm_apply"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Polynomial.eval_neg",
+       "rank": 42,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 2,
+         "places": [
+          "WeierstrassCurve.Affine.nonsingular_negAdd",
+          "WeierstrassCurve.Affine.equation_negAdd"
+         ]
+        },
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 18,
+         "nearest": [
+          "WeierstrassCurve.Affine.equation_negAdd",
+          "WeierstrassCurve.Affine.nonsingular_negAdd",
+          "WeierstrassCurve.Affine.nonsingular_add",
+          "WeierstrassCurve.Affine.Point.add",
+          "WeierstrassCurve.Affine.Point.add_of_Y_eq",
+          "WeierstrassCurve.Affine.Point.add_some",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_mul_mk_XYIdeal'",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 399,
+         "nearest": [
+          "UpperHalfPlane.hasSum_norm_sq_qExpansion_coeff_mul_exp",
+          "UpperHalfPlane.sum_range_norm_sq_qExpansion_coeff_mul_exp_le",
+          "jacobiTheta₂_functional_equation",
+          "HurwitzZeta.evenKernel_functional_equation",
+          "UpperHalfPlane.sum_range_norm_sq_qExpansion_coeff_le",
+          "jacobiTheta_S_smul",
+          "jacobiTheta₂'_functional_equation",
+          "HurwitzZeta.hurwitzEvenFEPair",
+          "HurwitzZeta.jacobiTheta₂'_functional_equation'",
+          "HurwitzZeta.completedCosZeta",
+          "HurwitzZeta.completedCosZeta₀",
+          "HurwitzZeta.completedHurwitzZetaEven",
+          "HurwitzZeta.completedHurwitzZetaEven₀",
+          "HurwitzZeta.hurwitzEvenFEPair_neg",
+          "HurwitzZeta.hurwitzEvenFEPair_zero_symm",
+          "HurwitzZeta.oddKernel_functional_equation",
+          "CuspFormClass.exists_sum_range_norm_sq_qExpansion_coeff_le_of_mem_strictPeriods",
+          "HurwitzZeta.completedCosZeta_eq",
+          "HurwitzZeta.completedCosZeta_neg",
+          "HurwitzZeta.completedCosZeta_residue_zero"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Int.ModEq.dvd",
+       "rank": 35,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "Int.ModEq.add_left_cancel"
+         ]
+        },
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 9,
+         "nearest": [
+          "Int.ModEq.add_left_cancel",
+          "Int.ModEq.neg",
+          "FreyPackage.of_not_FermatLastTheoremFor_p_ge_5",
+          "FreyPackage.fermatLastTheoremFor_p_ge_5",
+          "FLT.Bosses.B3_implies_B2",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 154,
+         "nearest": [
+          "MulChar.ofRootOfUnity",
+          "MulChar.ofRootOfUnity.congr_simp",
+          "MulChar.ofRootOfUnity_spec",
+          "MulChar.equiv_rootsOfUnity",
+          "MulChar.exists_mulChar_orderOf",
+          "MulChar.exists_mulChar_orderOf_eq_card_units",
+          "Subgroup.strictWidthInfty",
+          "Subgroup.strictPeriods_eq_zmultiples_strictWidthInfty",
+          "Subgroup.strictWidthInfty_nonneg",
+          "Subgroup.widthInfty",
+          "Subgroup.periods_eq_zmultiples_widthInfty",
+          "Subgroup.strictWidthInfty_mem_strictPeriods",
+          "Subgroup.widthInfty_nonneg",
+          "Subgroup.strictWidthInfty_pos_iff",
+          "Subgroup.widthInfty_mem_periods",
+          "Subgroup.isRegularAtInfty_iff",
+          "Subgroup.two_mul_widthInfty_mem_strictPeriods",
+          "Subgroup.widthInfty_pos_iff",
+          "MulChar.exists_apply_ne_one_of_hasEnoughRootsOfUnity",
+          "MulChar.mulEquiv_units"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "DoubleQuot.quotQuotEquivQuotOfLE",
+       "rank": 34,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "DoubleQuot.quotQuotEquivQuotOfLEₐ"
+         ]
+        },
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 13,
+         "nearest": [
+          "DoubleQuot.quotQuotEquivQuotOfLEₐ",
+          "WeierstrassCurve.Affine.CoordinateRing.quotientXYIdealEquiv",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 8,
+         "nearest": [
+          "NumberField.not_dvd_discr_iff_forall_liesOver",
+          "NumberField.not_dvd_discr_iff_forall_mem",
+          "NumberField.not_dvd_discr_iff_isUnramifiedIn",
+          "NumberField.exists_not_isUnramifiedIn",
+          "NumberField.exists_not_isUnramifiedAt_int",
+          "NumberField.exists_not_isUnramifiedAt_int_of_isGalois",
+          "NumberField.finrank_eq_one_of_unramified",
+          "bijective_algebraMap_int_of_finite_of_unramified"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Ideal.quotientEquivAlgOfEq",
+       "rank": 34,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 8,
+         "places": [
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "WeierstrassCurve.galoisRep",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.Affine.CoordinateRing.quotientXYIdealEquiv",
+          "Polynomial.quotientSpanCXSubCAlgEquiv",
+          "Polynomial.quotientSpanXSubCAlgEquiv"
+         ]
+        },
+        "reciprocity": {
+         "count": 2,
+         "places": [
+          "RingOfIntegers.ZModXQuotSpanEquivQuotSpan_mk_apply",
+          "RingOfIntegers.ZModXQuotSpanEquivQuotSpan"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 15,
+         "nearest": [
+          "Polynomial.quotientSpanXSubCAlgEquiv",
+          "Polynomial.quotientSpanCXSubCAlgEquiv",
+          "Polynomial.quotientSpanCXSubCXSubCAlgEquiv",
+          "WeierstrassCurve.Affine.CoordinateRing.quotientXYIdealEquiv",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 71,
+         "nearest": [
+          "Ideal.ramificationIdxIn_mul_ramificationIdxIn",
+          "Ideal.ramificationIdxIn_mul_ramificationIdxIn'",
+          "Ideal.ramificationIdxIn_ne_zero",
+          "Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn",
+          "RingOfIntegers.ZModXQuotSpanEquivQuotSpan",
+          "RingOfIntegers.ZModXQuotSpanEquivQuotSpan_mk_apply",
+          "RingOfIntegers.ZModXQuotSpanEquivQuotSpanPair",
+          "NumberField.Ideal.inertiaDeg_primesOverSpanEquivMonicFactorsMod_symm_apply",
+          "NumberField.Ideal.inertiaDeg_primesOverSpanEquivMonicFactorsMod_symm_apply'",
+          "Ideal.card_inertia_eq_ramificationIdxIn",
+          "Ideal.card_stabilizer_eq",
+          "IsInertiaField.rank_left",
+          "IsDecompositionField.rank_left",
+          "Ideal.relNorm_eq_pow_of_isPrime_isGalois",
+          "IsDecompositionField.inertiaDegIn_eq",
+          "IsDecompositionField.ramificationIdxIn_eq",
+          "IsDecompositionField.rank_right",
+          "IsInertiaField.rank_right",
+          "Ideal.relNorm_eq_pow_of_isMaximal",
+          "IsDecompositionField.inertiaDeg_eq"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Nat.Ioc_succ_singleton",
+       "rank": 33,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "Polynomial.Monic.not_irreducible_iff_exists_add_mul_eq_coeff"
+         ]
+        },
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 18,
+         "nearest": [
+          "Polynomial.Monic.not_irreducible_iff_exists_add_mul_eq_coeff",
+          "WeierstrassCurve.Affine.irreducible_polynomial",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'.congr_simp",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'_eq",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_neg_mul",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_mul_mk_XYIdeal'",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 8,
+         "nearest": [
+          "LSeriesSummable_of_sum_norm_bigO",
+          "LSeries_eq_mul_integral",
+          "LSeriesSummable_of_sum_norm_bigO_and_nonneg",
+          "LSeries_eq_mul_integral'",
+          "LSeries_tendsto_sub_mul_nhds_one_of_tendsto_sum_div",
+          "LSeries_eq_mul_integral_of_nonneg",
+          "LSeries_tendsto_sub_mul_nhds_one_of_tendsto_sum_div_and_nonneg",
+          "NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Int.even_iff",
+       "rank": 30,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 4,
+         "places": [
+          "FreyPackage.of_not_FermatLastTheoremFor_p_ge_5",
+          "Int.even_pow",
+          "Int.even_add",
+          "Int.even_mul"
+         ]
+        },
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 10,
+         "nearest": [
+          "Int.even_add",
+          "Int.even_mul",
+          "Int.even_pow",
+          "FreyPackage.of_not_FermatLastTheoremFor_p_ge_5",
+          "FreyPackage.fermatLastTheoremFor_p_ge_5",
+          "FLT.Bosses.B3_implies_B2",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 7,
+         "nearest": [
+          "Rat.num_den_even_padicVal_of_even_padicVal",
+          "Rat.isSquare_iff_even_factorization",
+          "HurwitzZeta.hurwitzZetaEven_one_sub_two_mul_nat",
+          "HurwitzZeta.hurwitzZetaOdd_neg_two_mul_nat",
+          "HurwitzZeta.hurwitzZeta_neg_nat",
+          "riemannZeta_neg_nat_eq_bernoulli'",
+          "riemannZeta_neg_nat_eq_bernoulli"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Ideal.span_pair_comm",
+       "rank": 21,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "Ideal.span_pair_add_left_mul"
+         ]
+        },
+        "reciprocity": {
+         "count": 1,
+         "places": [
+          "RingOfIntegers.ZModXQuotSpanEquivQuotSpanPair"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 17,
+         "nearest": [
+          "Ideal.span_pair_add_left_mul",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal_add_eq",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal_eq₁",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal_eq₂",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal_mul_XYIdeal",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_mul_mk_XYIdeal'",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 10,
+         "nearest": [
+          "RingOfIntegers.ZModXQuotSpanEquivQuotSpanPair",
+          "NumberField.Ideal.inertiaDeg_primesOverSpanEquivMonicFactorsMod_symm_apply",
+          "NumberField.Ideal.inertiaDeg_primesOverSpanEquivMonicFactorsMod_symm_apply'",
+          "IsCyclotomicExtension.Rat.inertiaDeg_eq_of_not_dvd",
+          "IsCyclotomicExtension.Rat.inertiaDegIn_eq_of_not_dvd",
+          "IsCyclotomicExtension.Rat.galEquivZMod_stabilizer",
+          "IsCyclotomicExtension.Rat.inertiaDegIn_eq",
+          "IsCyclotomicExtension.Rat.ramificationIdxIn_eq",
+          "IsCyclotomicExtension.Rat.inertiaDeg_eq",
+          "IsCyclotomicExtension.Rat.ramificationIdx_eq"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Int.gcd_eq_zero_iff",
+       "rank": 20,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "Int.gcd_pos_iff"
+         ]
+        },
+        "reciprocity": {
+         "count": 2,
+         "places": [
+          "EisensteinSeries.gammaSet_eq_gcd_mul_divIntMap",
+          "EisensteinSeries.finGcdMap_div"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 12,
+         "nearest": [
+          "Int.gcd_pos_iff",
+          "Int.gcd_ediv_gcd_ediv_gcd",
+          "Int.gcd_div_gcd_div_gcd",
+          "Int.exists_gcd_one",
+          "Int.exists_gcd_one'",
+          "FreyPackage.of_not_FermatLastTheoremFor_p_ge_5",
+          "FreyPackage.fermatLastTheoremFor_p_ge_5",
+          "FLT.Bosses.B3_implies_B2",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 43,
+         "nearest": [
+          "EisensteinSeries.finGcdMap_div",
+          "EisensteinSeries.gammaSet_eq_gcd_mul_divIntMap",
+          "EisensteinSeries.gammaSet_div_gcd_to_gammaSet10_bijection",
+          "EisensteinSeries.gammaSetDivGcdEquiv",
+          "EisensteinSeries.gammaSetDivGcdEquiv.congr_simp",
+          "EisensteinSeries.gammaSetDivGcdEquiv_eq",
+          "EisensteinSeries.vecMulSL_gcd",
+          "EisensteinSeries.vecMul_SL2_mem_gammaSet",
+          "EisensteinSeries.gammaSetEquiv",
+          "eisSummand_of_gammaSet_eq_divIntMap",
+          "EisensteinSeries.eisensteinSeries_slash_apply",
+          "EisensteinSeries.eisensteinSeriesSIF",
+          "EisensteinSeries.eisensteinSeriesSIF_apply",
+          "EisensteinSeries.eisensteinSeries_tendstoLocallyUniformlyOn",
+          "EisensteinSeries.isBoundedAtImInfty_eisensteinSeriesSIF",
+          "EisensteinSeries.eisensteinSeriesSIF_mdifferentiable",
+          "ModularForm.eisensteinSeriesMF",
+          "ModularForm.E",
+          "ModularForm.E.congr_simp",
+          "ModularForm.E₄"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "DFinsupp.linearEquivFunOnFintype",
+       "rank": 18,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "DirectSum.linearEquivFunOnFintype"
+         ]
+        },
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 16,
+         "nearest": [
+          "DirectSum.linearEquivFunOnFintype",
+          "Submodule.quotientEquivDirectSum",
+          "Ideal.quotientEquivDirectSum",
+          "Ideal.finrank_quotient_eq_sum",
+          "finrank_quotient_span_eq_natDegree_norm",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 2,
+         "nearest": [
+          "FDRep.simple_iff_end_is_rank_one",
+          "FDRep.simple_iff_char_is_norm_one"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Ideal.map_sup",
+       "rank": 18,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal_mul_XYIdeal"
+         ]
+        },
+        "reciprocity": {
+         "count": 1,
+         "places": [
+          "Ideal.ramificationIdx'_algebra_tower"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 13,
+         "nearest": [
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal_mul_XYIdeal",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_mul_mk_XYIdeal'",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 179,
+         "nearest": [
+          "Ideal.IsDecompositionRing",
+          "Ideal.isDecompositionRing_iff",
+          "Ideal.stabilizerEquiv.congr_simp",
+          "Ideal.coe_smul_primesOver",
+          "Ideal.coe_smul_primesOver_mk",
+          "Ideal.ramificationIdx'_comap_eq",
+          "Ideal.ramificationIdx'_map_eq",
+          "Ideal.ramificationIdx_comap_eq",
+          "Ideal.ramificationIdx_map_eq",
+          "Ideal.exists_smul_eq_of_isGaloisGroup",
+          "Ideal.isPretransitive_of_isGaloisGroup",
+          "Ideal.ramificationIdx_eq_of_isGaloisGroup",
+          "Ideal.ramificationIdxIn_eq_ramificationIdx",
+          "Ideal.ramificationIdx'_eq_one_of_map_localization",
+          "Ideal.ramificationIdx_eq_one_of_map_localization",
+          "quotAdjoinEquivQuotMap.congr_simp",
+          "Ideal.ramificationIdxIn_mul_ramificationIdxIn",
+          "Ideal.ramificationIdxIn_mul_ramificationIdxIn'",
+          "IsDecompositionField",
+          "IsDecompositionField.ringEquiv"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Int.Internal.Linear.Poly.isValidEq",
+       "rank": 17,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "Int.ModEq.add_left_cancel"
+         ]
+        },
+        "reciprocity": {
+         "count": 1,
+         "places": [
+          "ModularForm.prod_slash_sum_weights"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 9,
+         "nearest": [
+          "Int.ModEq.add_left_cancel",
+          "Int.ModEq.neg",
+          "FreyPackage.of_not_FermatLastTheoremFor_p_ge_5",
+          "FreyPackage.fermatLastTheoremFor_p_ge_5",
+          "FLT.Bosses.B3_implies_B2",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 122,
+         "nearest": [
+          "CochainComplex.ConnectData.homologyIsoNeg.congr_simp",
+          "CochainComplex.ConnectData.homologyIsoPos.congr_simp",
+          "tateComplex",
+          "tateComplex.map",
+          "tateComplex_d_neg",
+          "tateComplex_d_neg_one",
+          "tateComplex_d_ofNat",
+          "tateComplex.map_add",
+          "tateComplex.map_zero",
+          "tateComplexFunctor",
+          "TateCohomology.tateComplex.evalNeg",
+          "TateCohomology.tateComplex.evalNonneg",
+          "tateCohomologyFunctor",
+          "tateComplexFunctor_map",
+          "tateComplexFunctor_obj",
+          "TateCohomology.isoGroupCohomology",
+          "TateCohomology.isoGroupHomology",
+          "TateCohomology.map_tateComplexFunctor_shortExact",
+          "tateCohomology",
+          "TateCohomology.preservesFiniteColimits_tateComplexFunctor"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": true
+       },
+       "name": "FermatLastTheoremFor.mono",
+       "rank": 16,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "FermatLastTheorem.of_p_ge_5"
+         ]
+        },
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 5,
+         "nearest": [
+          "FermatLastTheorem.of_p_ge_5",
+          "FLT.Bosses.B2_implies_B1",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Ideal.span_singleton_neg",
+       "rank": 16,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 2,
+         "places": [
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal_mul_XYIdeal",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal_add_eq"
+         ]
+        },
+        "reciprocity": {
+         "count": 1,
+         "places": [
+          "RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_pow_le_of_mem_primesOver_of_mem_Icc"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 14,
+         "nearest": [
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal_add_eq",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal_mul_XYIdeal",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_mul_mk_XYIdeal'",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 70,
+         "nearest": [
+          "Rat.HeightOneSpectrum.span_natGenerator",
+          "Rat.HeightOneSpectrum.natGenerator_dvd_iff",
+          "Rat.HeightOneSpectrum.primesEquiv",
+          "RingOfIntegers.not_dvd_exponent_iff",
+          "RingOfIntegers.exponent_eq_sInf",
+          "NumberField.Ideal.primesOverSpanEquivMonicFactorsMod",
+          "RingOfIntegers.ZModXQuotSpanEquivQuotSpan",
+          "NumberField.Ideal.primesOverSpanEquivMonicFactorsMod.congr_simp",
+          "NumberField.Ideal.primesOverSpanEquivMonicFactorsMod_symm_apply",
+          "NumberField.Ideal.primesOverSpanEquivMonicFactorsMod_symm_apply_eq_span",
+          "NumberField.Ideal.ramificationIdx_primesOverSpanEquivMonicFactorsMod_symm_apply",
+          "RingOfIntegers.ZModXQuotSpanEquivQuotSpan_mk_apply",
+          "NumberField.Ideal.liesOver_primesOverSpanEquivMonicFactorsMod_symm",
+          "NumberField.Ideal.ramificationIdx_primesOverSpanEquivMonicFactorsMod_symm_apply'",
+          "RingOfIntegers.ZModXQuotSpanEquivQuotSpanPair",
+          "NumberField.Ideal.inertiaDeg_primesOverSpanEquivMonicFactorsMod_symm_apply",
+          "NumberField.Ideal.inertiaDeg_primesOverSpanEquivMonicFactorsMod_symm_apply'",
+          "Rat.HeightOneSpectrum.valuation_equiv_padicValuation",
+          "Rat.HeightOneSpectrum.withValEquiv",
+          "Rat.HeightOneSpectrum.adicCompletion.padicEquiv"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Ideal.map_span",
+       "rank": 15,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 4,
+         "places": [
+          "WeierstrassCurve.Affine.CoordinateRing.quotientXYIdealEquiv",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal_mul_XYIdeal",
+          "Polynomial.quotientSpanCXSubCAlgEquiv",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal_neg_mul"
+         ]
+        },
+        "reciprocity": {
+         "count": 6,
+         "places": [
+          "IsCyclotomicExtension.Rat.map_eq_span_zeta_sub_one_pow",
+          "RingOfIntegers.ZModXQuotSpanEquivQuotSpanPair",
+          "NumberField.Ideal.primesOverSpanEquivMonicFactorsMod_symm_apply_eq_span",
+          "RingOfIntegers.ZModXQuotSpanEquivQuotSpan_mk_apply",
+          "RingOfIntegers.ZModXQuotSpanEquivQuotSpan",
+          "KummerDedekind.normalizedFactorsMapEquivNormalizedFactorsMinPolyMk_symm_apply_eq_span"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 21,
+         "nearest": [
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal_neg_mul",
+          "Polynomial.quotientSpanCXSubCAlgEquiv",
+          "Polynomial.quotientSpanCXSubCXSubCAlgEquiv",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal_mul_XYIdeal",
+          "WeierstrassCurve.Affine.CoordinateRing.quotientXYIdealEquiv",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'.congr_simp",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'_eq",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_neg_mul",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_mul_mk_XYIdeal'",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt"
+         ]
+        },
+        "reciprocity": {
+         "count": 100,
+         "nearest": [
+          "Ideal.inertiaDegIn_ne_zero",
+          "Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn",
+          "KummerDedekind.quotMapEquivQuotQuotMap",
+          "KummerDedekind.normalizedFactorsMapEquivNormalizedFactorsMinPolyMk",
+          "KummerDedekind.quotMapEquivQuotQuotMap.congr_simp",
+          "KummerDedekind.quotMapEquivQuotQuotMap_symm_apply",
+          "KummerDedekind.emultiplicity_factors_map_eq_emultiplicity",
+          "KummerDedekind.normalizedFactorsMapEquivNormalizedFactorsMinPolyMk.congr_simp",
+          "KummerDedekind.normalizedFactorsMapEquivNormalizedFactorsMinPolyMk_symm_apply_eq_span",
+          "KummerDedekind.normalizedFactors_ideal_map_eq_normalizedFactors_min_poly_mk_map",
+          "KummerDedekind.Ideal.irreducible_map_of_irreducible_minpoly",
+          "NumberField.Ideal.primesOverSpanEquivMonicFactorsMod",
+          "RingOfIntegers.ZModXQuotSpanEquivQuotSpan",
+          "NumberField.Ideal.primesOverSpanEquivMonicFactorsMod.congr_simp",
+          "NumberField.Ideal.primesOverSpanEquivMonicFactorsMod_symm_apply",
+          "NumberField.Ideal.primesOverSpanEquivMonicFactorsMod_symm_apply_eq_span",
+          "NumberField.Ideal.ramificationIdx_primesOverSpanEquivMonicFactorsMod_symm_apply",
+          "RingOfIntegers.ZModXQuotSpanEquivQuotSpan_mk_apply",
+          "NumberField.Ideal.liesOver_primesOverSpanEquivMonicFactorsMod_symm",
+          "NumberField.Ideal.ramificationIdx_primesOverSpanEquivMonicFactorsMod_symm_apply'"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Ideal.map_top",
+       "rank": 13,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal_neg_mul"
+         ]
+        },
+        "reciprocity": {
+         "count": 3,
+         "places": [
+          "Ideal.rank_prime_pow_ramificationIdx",
+          "Ideal.IsDedekindDomain.emultiplicity_map_eq_ramificationIdx'_mul",
+          "Ideal.ramificationIdx'_algebra_tower"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 17,
+         "nearest": [
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal_neg_mul",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'.congr_simp",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'_eq",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_neg_mul",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_mul_mk_XYIdeal'",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 160,
+         "nearest": [
+          "Ideal.coe_smul_primesOver",
+          "Ideal.coe_smul_primesOver_mk",
+          "Ideal.ramificationIdx'_comap_eq",
+          "Ideal.ramificationIdx'_map_eq",
+          "Ideal.ramificationIdx_comap_eq",
+          "Ideal.ramificationIdx_map_eq",
+          "Ideal.exists_smul_eq_of_isGaloisGroup",
+          "Ideal.isPretransitive_of_isGaloisGroup",
+          "Ideal.ramificationIdx_eq_of_isGaloisGroup",
+          "Ideal.ramificationIdxIn_eq_ramificationIdx",
+          "Ideal.ramificationIdx'_eq_one_of_map_localization",
+          "Ideal.ramificationIdx_eq_one_of_map_localization",
+          "Ideal.ramificationIdxIn_mul_ramificationIdxIn",
+          "Ideal.ramificationIdxIn_mul_ramificationIdxIn'",
+          "Ideal.inertiaDeg_eq_of_isGaloisGroup",
+          "Ideal.inertiaDegIn_eq_inertiaDeg",
+          "IsDecompositionField.primesOver_eq_singleton",
+          "Ideal.inertiaDegIn_mul_inertiaDegIn",
+          "Algebra.isUnramifiedAt_bot",
+          "Algebra.isUnramifiedIn_bot"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "max_eq_right_of_lt",
+       "rank": 13,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "WeierstrassCurve.Affine.CoordinateRing.degree_norm_smul_basis"
+         ]
+        },
+        "reciprocity": {
+         "count": 1,
+         "places": [
+          "hensels_lemma"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 14,
+         "nearest": [
+          "WeierstrassCurve.Affine.CoordinateRing.degree_norm_smul_basis",
+          "WeierstrassCurve.Affine.CoordinateRing.degree_norm_ne_one",
+          "WeierstrassCurve.Affine.CoordinateRing.natDegree_norm_ne_one",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 364,
+         "nearest": [
+          "padicNorm.add_eq_max_of_ne",
+          "PadicSeq.stationary",
+          "PadicSeq.stationaryPoint",
+          "PadicSeq.norm",
+          "PadicSeq.stationaryPoint.congr_simp",
+          "PadicSeq.stationaryPoint_spec",
+          "PadicSeq.valuation",
+          "PadicSeq.lift_index_left",
+          "PadicSeq.lift_index_left_left",
+          "PadicSeq.lift_index_right",
+          "PadicSeq.norm.congr_simp",
+          "PadicSeq.norm_const",
+          "PadicSeq.norm_eq",
+          "PadicSeq.norm_eq_zpow_neg_valuation",
+          "PadicSeq.norm_nonneg",
+          "PadicSeq.norm_one",
+          "PadicSeq.norm_zero_iff",
+          "PadicSeq.norm_equiv",
+          "PadicSeq.norm_mul",
+          "PadicSeq.norm_neg"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Int.Nonneg.div",
+       "rank": 12,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "Nat.three_dvd_or_four_dvd_or_prime_dvd"
+         ]
+        },
+        "reciprocity": {
+         "count": 3,
+         "places": [
+          "ModularForm.sturm_bound_levelOne_nat",
+          "ModularForm.dimension_level_one",
+          "EisensteinSeries.q_expansion_bernoulli"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 6,
+         "nearest": [
+          "Nat.three_dvd_or_four_dvd_or_prime_dvd",
+          "FermatLastTheorem.of_p_ge_5",
+          "FLT.Bosses.B2_implies_B1",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 152,
+         "nearest": [
+          "sub_one_mul_padicValNat_factorial",
+          "sub_one_mul_padicValNat_factorial_lt_of_ne_zero",
+          "padicValNat_factorial_lt_of_ne_zero",
+          "padicValNat_factorial_le",
+          "sub_one_mul_padicValNat_choose_eq_sub_sum_digits'",
+          "sub_one_mul_padicValNat_choose_eq_sub_sum_digits",
+          "ZMod.pow_div_two_eq_neg_one_or_one",
+          "ZMod.euler_criterion_units",
+          "ZMod.euler_criterion",
+          "quadraticCharFun_eq_pow_of_char_ne_two",
+          "quadraticCharFun_mul",
+          "quadraticChar",
+          "legendreSym",
+          "quadraticChar_apply",
+          "quadraticChar_eq_one_of_char_two",
+          "quadraticChar_eq_pow_of_char_ne_two",
+          "quadraticChar_eq_zero_iff",
+          "jacobiSym",
+          "legendreSym.at_one",
+          "legendreSym.at_zero"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Submodule.mem_torsionBy_iff",
+       "rank": 12,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 4,
+         "places": [
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "WeierstrassCurve.galoisRep"
+         ]
+        },
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 10,
+         "nearest": [
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 47,
+         "nearest": [
+          "exists_linearIndependent_algEquiv_apply",
+          "IsGalois.normalBasis",
+          "IsGalois.normalBasis_apply",
+          "MulChar.exists_apply_ne_one_of_hasEnoughRootsOfUnity",
+          "MulChar.mulEquiv_units",
+          "DirichletCharacter.exists_apply_ne_one_of_hasEnoughRootsOfUnity",
+          "DirichletCharacter.mulEquiv_units",
+          "MulChar.card_eq_card_units_of_hasEnoughRootsOfUnity",
+          "DirichletCharacter.card_eq_totient_of_hasEnoughRootsOfUnity",
+          "DirichletCharacter.sum_characters_eq_zero",
+          "MulChar.domRestrictHom_surjective",
+          "MulChar.mulCharEquiv",
+          "DirichletCharacter.sum_characters_eq",
+          "MulChar.mulCharEquiv_symm_apply_apply",
+          "MulChar.restrictHom_surjective",
+          "DirichletCharacter.sum_char_inv_mul_char_eq",
+          "MulChar.apply_mulCharEquiv",
+          "MulChar.subgroupOrderIsoSubgroupMulChar",
+          "MulChar.card_subgroupOrderIsoSubgroupMulChar",
+          "MulChar.mem_subgroupOrderIsoSubgroupMulChar_iff"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "even_neg",
+       "rank": 12,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 2,
+         "places": [
+          "FreyPackage.of_not_FermatLastTheoremFor_p_ge_5",
+          "Even.neg"
+         ]
+        },
+        "reciprocity": {
+         "count": 1,
+         "places": [
+          "Rat.num_den_even_padicVal_of_even_padicVal"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 8,
+         "nearest": [
+          "Even.neg",
+          "FreyPackage.of_not_FermatLastTheoremFor_p_ge_5",
+          "FreyPackage.fermatLastTheoremFor_p_ge_5",
+          "FLT.Bosses.B3_implies_B2",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 2,
+         "nearest": [
+          "Rat.num_den_even_padicVal_of_even_padicVal",
+          "Rat.isSquare_iff_even_factorization"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "AlgEquiv.ofRingEquiv",
+       "rank": 9,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 2,
+         "places": [
+          "DoubleQuot.quotQuotEquivQuotOfLEₐ",
+          "DoubleQuot.quotQuotEquivQuotSupₐ"
+         ]
+        },
+        "reciprocity": {
+         "count": 1,
+         "places": [
+          "NumberField.discr_eq_discr_of_ringEquiv"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 16,
+         "nearest": [
+          "DoubleQuot.quotQuotEquivQuotSupₐ",
+          "DoubleQuot.quotQuotEquivQuotOfLEₐ",
+          "Polynomial.quotientSpanCXSubCAlgEquiv",
+          "Polynomial.quotientSpanCXSubCXSubCAlgEquiv",
+          "WeierstrassCurve.Affine.CoordinateRing.quotientXYIdealEquiv",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 83,
+         "nearest": [
+          "IsGaloisGroup.mulEquivAlgEquiv.congr_simp",
+          "IsGaloisGroup.mulEquivCongr",
+          "IsDecompositionField.of_isGaloisGroup",
+          "IsGaloisGroup.map_mulEquivAlgEquiv_fixingSubgroup",
+          "IsGaloisGroup.mulEquivCongr'",
+          "IsGaloisGroup.mulEquivCongr.congr_simp",
+          "IsGaloisGroup.mulEquivCongr_apply_smul",
+          "IsInertiaField.of_isGaloisGroup",
+          "IsGaloisGroup.mulEquivCongr'_apply_smul",
+          "IsGaloisGroup.mulEquivCongr_symm_apply_smul",
+          "IsGaloisGroup.mulEquivCongr_mapSubgroup_fixingSubgroup",
+          "IsGaloisGroup.intermediateFieldEquivSubgroup",
+          "IsGaloisGroup.intermediateFieldEquivSubgroup_apply",
+          "IsGaloisGroup.intermediateFieldEquivSubgroup_symm_apply",
+          "IsGaloisGroup.ofDual_intermediateFieldEquivSubgroup_apply",
+          "IsGaloisGroup.fixedPoints_fixingSubgroup",
+          "IsGaloisGroup.intermediateFieldEquivSubgroup_symm_apply_toDual",
+          "IsGaloisGroup.fixingSubgroup_fixedPoints",
+          "IsGaloisGroup.fixingSubgroup_range_algebraMap'",
+          "KummerDedekind.quotMapEquivQuotQuotMap"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": true
+       },
+       "name": "FermatLastTheorem",
+       "rank": 8,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 4,
+         "places": [
+          "flt",
+          "FermatLastTheorem.of_p_ge_5",
+          "PNat.pow_add_pow_ne_pow_of_FermatLastTheorem",
+          "FLT.Bosses.B1"
+         ]
+        },
+        "reciprocity": {
+         "count": 1,
+         "places": [
+          "FermatLastTheorem.of_odd_primes"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 7,
+         "nearest": [
+          "FLT.Bosses.B1",
+          "PNat.pow_add_pow_ne_pow_of_FermatLastTheorem",
+          "FermatLastTheorem.of_p_ge_5",
+          "FLT.Bosses.B2_implies_B1",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 1,
+         "nearest": [
+          "FermatLastTheorem.of_odd_primes"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Int.Nonneg.num",
+       "rank": 8,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "Nat.three_dvd_or_four_dvd_or_prime_dvd"
+         ]
+        },
+        "reciprocity": {
+         "count": 5,
+         "places": [
+          "ModularForm.sturm_bound_levelOne_nat",
+          "ModularForm.dimension_level_one",
+          "EisensteinSeries.q_expansion_bernoulli",
+          "LucasLehmer.X.ω_pow_trace",
+          "LucasLehmer.X.pow_ω"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 6,
+         "nearest": [
+          "Nat.three_dvd_or_four_dvd_or_prime_dvd",
+          "FermatLastTheorem.of_p_ge_5",
+          "FLT.Bosses.B2_implies_B1",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 228,
+         "nearest": [
+          "padicValNat_factorial_mul",
+          "Rep.FiniteCyclicGroup.resolution_quasiIso",
+          "Rep.FiniteCyclicGroup.resolution",
+          "Rep.FiniteCyclicGroup.coinvariantsTensorResolutionIso",
+          "Rep.FiniteCyclicGroup.homResolutionIso",
+          "Rep.FiniteCyclicGroup.resolution_complex",
+          "Rep.FiniteCyclicGroup.resolution_π",
+          "Rep.FiniteCyclicGroup.coinvariantsTensorResolutionIso_hom_f_hom_apply",
+          "Rep.FiniteCyclicGroup.coinvariantsTensorResolutionIso_inv_f_hom_apply",
+          "Rep.FiniteCyclicGroup.homResolutionIso_hom_f_hom_apply",
+          "Rep.FiniteCyclicGroup.homResolutionIso_inv_f_hom_apply_hom_toFun",
+          "ZMod.pow_div_two_eq_neg_one_or_one",
+          "Rep.FiniteCyclicGroup.groupHomologyIsoEven",
+          "Rep.FiniteCyclicGroup.groupHomologyIsoOdd",
+          "Rep.FiniteCyclicGroup.groupCohomologyIsoEven",
+          "Rep.FiniteCyclicGroup.groupCohomologyIsoOdd",
+          "Rep.FiniteCyclicGroup.groupHomologyIsoEven.congr_simp",
+          "Rep.FiniteCyclicGroup.groupHomologyIsoOdd.congr_simp",
+          "Rep.FiniteCyclicGroup.groupHomologyπEven",
+          "Rep.FiniteCyclicGroup.groupHomologyπOdd"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "LinearMap.uniqueOfRight",
+       "rank": 8,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "LinearEquiv.uniqueOfSubsingleton"
+         ]
+        },
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 29,
+         "nearest": [
+          "LinearEquiv.uniqueOfSubsingleton",
+          "Module.Basis.uniqueBasis",
+          "WeierstrassCurve.Affine.CoordinateRing.basis",
+          "WeierstrassCurve.Affine.CoordinateRing.basis_apply",
+          "WeierstrassCurve.Affine.CoordinateRing.basis_one",
+          "WeierstrassCurve.Affine.CoordinateRing.basis_zero",
+          "WeierstrassCurve.Affine.CoordinateRing.exists_smul_basis_eq",
+          "WeierstrassCurve.Affine.CoordinateRing.smul_basis_eq_zero",
+          "WeierstrassCurve.Affine.CoordinateRing.map_injective",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'.congr_simp",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'_eq",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_neg_mul",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_mul_mk_XYIdeal'",
+          "WeierstrassCurve.Affine.CoordinateRing.norm_smul_basis",
+          "WeierstrassCurve.Affine.CoordinateRing.degree_norm_smul_basis",
+          "WeierstrassCurve.Affine.CoordinateRing.degree_norm_ne_one",
+          "WeierstrassCurve.Affine.CoordinateRing.natDegree_norm_ne_one",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.galoisRep"
+         ]
+        },
+        "reciprocity": {
+         "count": 26,
+         "nearest": [
+          "LSeriesSummable_of_sum_norm_bigO",
+          "LSeriesSummable_of_sum_norm_bigO_and_nonneg",
+          "LSeries_eq_mul_integral'",
+          "LSeries_eq_mul_integral_of_nonneg",
+          "LSeries_tendsto_sub_mul_nhds_one_of_tendsto_sum_div_and_nonneg",
+          "ZetaAsymptotics.tendsto_riemannZeta_sub_one_div_Gammaℝ",
+          "riemannZeta_one",
+          "completedRiemannZeta_one",
+          "riemannZeta_conj",
+          "riemannZeta_one_ne_zero",
+          "completedRiemannZeta_conj",
+          "completedRiemannZeta₀_one",
+          "riemannZeta_eventually_ne_zero_nhds_one",
+          "completedRiemannZeta₀_zero",
+          "conj_completedRiemannZeta_half_add_mul_I",
+          "completedRiemannZeta_half_add_mul_I_im",
+          "deriv_riemannZeta_zero",
+          "ofReal_hardyZ",
+          "abs_hardyZ",
+          "hardyZ_eq_zero_iff"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Positive.val_pow",
+       "rank": 7,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 2,
+         "places": [
+          "PNat.pow_add_pow_ne_pow",
+          "PNat.pow_add_pow_ne_pow_of_FermatLastTheorem"
+         ]
+        },
+        "reciprocity": {
+         "count": 2,
+         "places": [
+          "two_mul_riemannZeta_eq_tsum_int_inv_pow_of_even",
+          "SlashInvariantForm.wt_eq_zero_of_eq_const"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 2,
+         "nearest": [
+          "PNat.pow_add_pow_ne_pow_of_FermatLastTheorem",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 76,
+         "nearest": [
+          "SlashInvariantForm.wt_eq_zero_of_eq_const",
+          "ModularFormClass.levelOne_neg_weight_eq_zero",
+          "ModularForm.levelOne_neg_weight_rank_zero",
+          "ModularForm.isZero_of_neg_weight",
+          "two_mul_riemannZeta_eq_tsum_int_inv_pow_of_even",
+          "EisensteinSeries.e2Summand_zero_eq_two_riemannZeta_two",
+          "tsum_eisSummand_eq_tsum_sigma_mul_cexp_pow",
+          "EisensteinSeries.hasSum_e2Summand_symmetricIcc",
+          "EisensteinSeries.q_expansion_riemannZeta",
+          "EisensteinSeries.G2_eq_tsum_cexp",
+          "EisensteinSeries.q_expansion_bernoulli",
+          "EisensteinSeries.summable_e2Summand_symmetricIcc",
+          "EisensteinSeries.E2_eq_tsum_cexp",
+          "EisensteinSeries.E_qExpansion_coeff",
+          "EisensteinSeries.G2_T_transform",
+          "EisensteinSeries.tendsto_e2Summand_atTop_nhds_zero",
+          "ModularForm.logDeriv_eta_eq_E2",
+          "E2_mdifferentiable",
+          "EisensteinSeries.E_qExpansion_coeff_zero",
+          "EisensteinSeries.G2_eq_tsum_symmetricIco"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "WeierstrassCurve.baseChange",
+       "rank": 7,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "WeierstrassCurve.Affine.baseChange"
+         ]
+        },
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 12,
+         "nearest": [
+          "WeierstrassCurve.Affine.baseChange",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 1,
+         "nearest": [
+          "WeierstrassCurve.LSeries"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "ContinuousMonoidHom",
+       "rank": 6,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 2,
+         "places": [
+          "GaloisRep.IsIrreducible",
+          "GaloisRep"
+         ]
+        },
+        "reciprocity": {
+         "count": 56,
+         "places": [
+          "InfiniteGalois.profiniteGalGrpIsoLimit",
+          "InfiniteGalois.profiniteGalGrp",
+          "InfiniteGalois.continuousMulEquivToLimit",
+          "InfiniteGalois.mulEquivToLimit_symm_continuous",
+          "InfiniteGalois.isOpen_mulEquivToLimit_image_fixingSubgroup",
+          "InfiniteGalois.mulEquivToLimit.congr_simp",
+          "InfiniteGalois.limitToAlgEquiv_apply",
+          "InfiniteGalois.limitToAlgEquiv_symm_apply",
+          "InfiniteGalois.mulEquivToLimit",
+          "InfiniteGalois.limitToAlgEquiv",
+          "InfiniteGalois.mk_toAlgEquivAux",
+          "InfiniteGalois.proj_adjoin_singleton_val",
+          "ContinuousCohomology.coe_tateShafarevich",
+          "ContinuousCohomology.mem_tateShafarevich",
+          "ContinuousCohomology.tateShafarevich_eq_iInf",
+          "ContinuousCohomology.tateShafarevich_eq_ker_pi",
+          "ContinuousCohomology.tateShafarevich",
+          "InfiniteGalois.proj_of_le",
+          "InfiniteGalois.algEquivToLimit_continuous",
+          "InfiniteGalois.finGaloisGroupFunctor_map_proj_eq_proj"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 12,
+         "nearest": [
+          "GaloisRep",
+          "GaloisRep.IsIrreducible",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 59,
+         "nearest": [
+          "ContRepresentation.coindV",
+          "ContRepresentation.coe_coindV",
+          "ContRepresentation.mem_coindV",
+          "ContRepresentation.coind",
+          "ContRepresentation.coind.congr_simp",
+          "ContRepresentation.coind₁Equivcoind",
+          "ContRepresentation.coind₁Res",
+          "ContRepresentation.coind₁ResMap",
+          "ContRepresentation.coind₁Res_apply",
+          "ContRepresentation.coind₁Map_comp_coind₁ResMap",
+          "ContRepresentation.coind₁ResMap_apply",
+          "ContRepresentation.coind₁ResMap_comp_coind₁Map_restrict",
+          "ContRepresentation.coind₁ResMap_comp_coind₁ι_restrict",
+          "ContinuousCohomology.resolutionMap",
+          "ContinuousCohomology.resolutionMap_comp_d",
+          "ContinuousCohomology.resolutionMap_succ",
+          "ContinuousCohomology.resolutionMap_zero",
+          "ContinuousCohomology.resolutionMap_comp",
+          "ContinuousCohomology.resolutionMap_id",
+          "ContinuousCohomology.cochainsMap"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Positive.val_mul",
+       "rank": 6,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 2,
+         "places": [
+          "PNat.pow_add_pow_ne_pow",
+          "PNat.pow_add_pow_ne_pow_of_FermatLastTheorem"
+         ]
+        },
+        "reciprocity": {
+         "count": 2,
+         "places": [
+          "two_mul_riemannZeta_eq_tsum_int_inv_pow_of_even",
+          "SlashInvariantForm.wt_eq_zero_of_eq_const"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 2,
+         "nearest": [
+          "PNat.pow_add_pow_ne_pow_of_FermatLastTheorem",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 76,
+         "nearest": [
+          "SlashInvariantForm.wt_eq_zero_of_eq_const",
+          "ModularFormClass.levelOne_neg_weight_eq_zero",
+          "ModularForm.levelOne_neg_weight_rank_zero",
+          "ModularForm.isZero_of_neg_weight",
+          "two_mul_riemannZeta_eq_tsum_int_inv_pow_of_even",
+          "EisensteinSeries.e2Summand_zero_eq_two_riemannZeta_two",
+          "tsum_eisSummand_eq_tsum_sigma_mul_cexp_pow",
+          "EisensteinSeries.hasSum_e2Summand_symmetricIcc",
+          "EisensteinSeries.q_expansion_riemannZeta",
+          "EisensteinSeries.G2_eq_tsum_cexp",
+          "EisensteinSeries.q_expansion_bernoulli",
+          "EisensteinSeries.summable_e2Summand_symmetricIcc",
+          "EisensteinSeries.E2_eq_tsum_cexp",
+          "EisensteinSeries.E_qExpansion_coeff",
+          "EisensteinSeries.G2_T_transform",
+          "EisensteinSeries.tendsto_e2Summand_atTop_nhds_zero",
+          "ModularForm.logDeriv_eta_eq_E2",
+          "E2_mdifferentiable",
+          "EisensteinSeries.E_qExpansion_coeff_zero",
+          "EisensteinSeries.G2_eq_tsum_symmetricIco"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Positive.val_one",
+       "rank": 6,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 2,
+         "places": [
+          "PNat.pow_add_pow_ne_pow",
+          "PNat.pow_add_pow_ne_pow_of_FermatLastTheorem"
+         ]
+        },
+        "reciprocity": {
+         "count": 2,
+         "places": [
+          "two_mul_riemannZeta_eq_tsum_int_inv_pow_of_even",
+          "SlashInvariantForm.wt_eq_zero_of_eq_const"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 2,
+         "nearest": [
+          "PNat.pow_add_pow_ne_pow_of_FermatLastTheorem",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 76,
+         "nearest": [
+          "SlashInvariantForm.wt_eq_zero_of_eq_const",
+          "ModularFormClass.levelOne_neg_weight_eq_zero",
+          "ModularForm.levelOne_neg_weight_rank_zero",
+          "ModularForm.isZero_of_neg_weight",
+          "two_mul_riemannZeta_eq_tsum_int_inv_pow_of_even",
+          "EisensteinSeries.e2Summand_zero_eq_two_riemannZeta_two",
+          "tsum_eisSummand_eq_tsum_sigma_mul_cexp_pow",
+          "EisensteinSeries.hasSum_e2Summand_symmetricIcc",
+          "EisensteinSeries.q_expansion_riemannZeta",
+          "EisensteinSeries.G2_eq_tsum_cexp",
+          "EisensteinSeries.q_expansion_bernoulli",
+          "EisensteinSeries.summable_e2Summand_symmetricIcc",
+          "EisensteinSeries.E2_eq_tsum_cexp",
+          "EisensteinSeries.E_qExpansion_coeff",
+          "EisensteinSeries.G2_T_transform",
+          "EisensteinSeries.tendsto_e2Summand_atTop_nhds_zero",
+          "ModularForm.logDeriv_eta_eq_E2",
+          "E2_mdifferentiable",
+          "EisensteinSeries.E_qExpansion_coeff_zero",
+          "EisensteinSeries.G2_eq_tsum_symmetricIco"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "neg_sub_left",
+       "rank": 5,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal_add_eq"
+         ]
+        },
+        "reciprocity": {
+         "count": 1,
+         "places": [
+          "LSeries_eq_mul_integral"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 14,
+         "nearest": [
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal_add_eq",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal_mul_XYIdeal",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_mul_mk_XYIdeal'",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 6,
+         "nearest": [
+          "LSeries_eq_mul_integral",
+          "LSeries_eq_mul_integral'",
+          "LSeries_tendsto_sub_mul_nhds_one_of_tendsto_sum_div",
+          "LSeries_eq_mul_integral_of_nonneg",
+          "LSeries_tendsto_sub_mul_nhds_one_of_tendsto_sum_div_and_nonneg",
+          "NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "Fin.val_cast",
+       "rank": 3,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "WeierstrassCurve.Affine.CoordinateRing.basis_apply"
+         ]
+        },
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 26,
+         "nearest": [
+          "WeierstrassCurve.Affine.CoordinateRing.basis_apply",
+          "WeierstrassCurve.Affine.CoordinateRing.basis_one",
+          "WeierstrassCurve.Affine.CoordinateRing.basis_zero",
+          "WeierstrassCurve.Affine.CoordinateRing.exists_smul_basis_eq",
+          "WeierstrassCurve.Affine.CoordinateRing.smul_basis_eq_zero",
+          "WeierstrassCurve.Affine.CoordinateRing.map_injective",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'.congr_simp",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'_eq",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_neg_mul",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_mul_mk_XYIdeal'",
+          "WeierstrassCurve.Affine.CoordinateRing.norm_smul_basis",
+          "WeierstrassCurve.Affine.CoordinateRing.degree_norm_smul_basis",
+          "WeierstrassCurve.Affine.CoordinateRing.degree_norm_ne_one",
+          "WeierstrassCurve.Affine.CoordinateRing.natDegree_norm_ne_one",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3"
+         ]
+        },
+        "reciprocity": {
+         "count": 51,
+         "nearest": [
+          "ZMod.ringEquivCongr.congr_simp",
+          "modularCyclotomicCharacter",
+          "IsPrimitiveRoot.autToPow_eq_modularCyclotomicCharacter",
+          "modularCyclotomicCharacter.congr_simp",
+          "modularCyclotomicCharacter.unique",
+          "MulChar.exists_apply_ne_one_of_hasEnoughRootsOfUnity",
+          "MulChar.mulEquiv_units",
+          "DirichletCharacter.exists_apply_ne_one_of_hasEnoughRootsOfUnity",
+          "DirichletCharacter.mulEquiv_units",
+          "MulChar.card_eq_card_units_of_hasEnoughRootsOfUnity",
+          "DirichletCharacter.card_eq_totient_of_hasEnoughRootsOfUnity",
+          "DirichletCharacter.sum_characters_eq_zero",
+          "MulChar.domRestrictHom_surjective",
+          "MulChar.mulCharEquiv",
+          "DirichletCharacter.sum_characters_eq",
+          "MulChar.mulCharEquiv_symm_apply_apply",
+          "MulChar.restrictHom_surjective",
+          "DirichletCharacter.sum_char_inv_mul_char_eq",
+          "MulChar.apply_mulCharEquiv",
+          "MulChar.subgroupOrderIsoSubgroupMulChar"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "WithBot.bot_ne_zero",
+       "rank": 3,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "Nat.WithBot.add_eq_three_iff"
+         ]
+        },
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 18,
+         "nearest": [
+          "Nat.WithBot.add_eq_three_iff",
+          "WeierstrassCurve.Affine.irreducible_polynomial",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'.congr_simp",
+          "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'_eq",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_neg_mul",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_mul_mk_XYIdeal'",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 114,
+         "nearest": [
+          "isCusp_iff_of_relIndex_ne_zero",
+          "IsCusp.of_isFiniteRelIndex",
+          "Subgroup.Commensurable.isCusp_iff",
+          "IsCusp.of_isFiniteRelIndex_conj",
+          "Subgroup.IsArithmetic.isCusp_iff_isCusp_SL2Z",
+          "Subgroup.widthInfty_pos_iff",
+          "Subgroup.strictWidthInfty_pos",
+          "cosetToCuspOrbit",
+          "Subgroup.widthInfty_pos",
+          "cosetToCuspOrbit.congr_simp",
+          "cosetToCuspOrbit_apply_mk",
+          "surjective_cosetToCuspOrbit",
+          "NumberField.not_dvd_discr_iff_forall_liesOver",
+          "NumberField.not_dvd_discr_iff_forall_mem",
+          "NumberField.not_dvd_discr_iff_isUnramifiedIn",
+          "CuspFormClass.zero_at_infty_slash",
+          "ModularFormClass.bdd_at_infty_slash",
+          "ModularFormClass.exists_petersson_le",
+          "ModularFormClass.exists_bound",
+          "ModularForm.eisensteinSeriesMF"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "isEmpty_iff",
+       "rank": 1,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "FLT.Bosses.B4_implies_B3"
+         ]
+        },
+        "reciprocity": {
+         "count": 1,
+         "places": [
+          "Representation.char_orthonormal"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 6,
+         "nearest": [
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt",
+          "PNat.pow_add_pow_ne_pow"
+         ]
+        },
+        "reciprocity": {
+         "count": 81,
+         "nearest": [
+          "Ideal.ramificationIdxIn",
+          "Ideal.ramificationIdx_eq_of_isGaloisGroup",
+          "Ideal.ramificationIdxIn_eq_ramificationIdx",
+          "Ideal.ramificationIdxIn_mul_ramificationIdxIn",
+          "Ideal.ramificationIdxIn_mul_ramificationIdxIn'",
+          "Ideal.ramificationIdxIn_ne_zero",
+          "Representation.char_orthonormal",
+          "Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn",
+          "Algebra.IsUnramifiedIn.ramificationIdx_eq_one",
+          "Ideal.ramificationIdx_eq_one_of_isUnramifiedAt",
+          "NumberField.Ideal.ramificationIdx_primesOverSpanEquivMonicFactorsMod_symm_apply",
+          "NumberField.Ideal.ramificationIdx_primesOverSpanEquivMonicFactorsMod_symm_apply'",
+          "NumberField.FinitePlace.equivHeightOneSpectrum_symm_apply_algebraMap",
+          "Algebra.isUnramifiedIn_iff_forall_ramificationIdx_eq_one",
+          "Algebra.isUnramifiedAt_iff_of_isDedekindDomain",
+          "Ideal.card_inertia_eq_ramificationIdxIn",
+          "Ideal.card_stabilizer_eq",
+          "IsInertiaField.rank_left",
+          "IsDecompositionField.rank_left",
+          "Ideal.relNorm_eq_pow_of_isPrime_isGalois"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "flt": true,
+        "reciprocity": false
+       },
+       "name": "iff_congr",
+       "rank": 0,
+       "stood_on_directly_by": {
+        "flt": {
+         "count": 1,
+         "places": [
+          "WeierstrassCurve.Affine.nonsingular_neg"
+         ]
+        },
+        "reciprocity": {
+         "count": 1,
+         "places": [
+          "ZMod.euler_criterion"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "flt": {
+         "count": 21,
+         "nearest": [
+          "WeierstrassCurve.Affine.nonsingular_neg",
+          "WeierstrassCurve.Affine.Point.neg",
+          "WeierstrassCurve.Affine.Point.neg_some",
+          "WeierstrassCurve.Affine.Point.neg_zero",
+          "WeierstrassCurve.Affine.nonsingular_add",
+          "WeierstrassCurve.Affine.Point.add",
+          "WeierstrassCurve.Affine.Point.add_of_Y_eq",
+          "WeierstrassCurve.Affine.Point.add_some",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_neg_mul",
+          "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_mul_mk_XYIdeal'",
+          "WeierstrassCurve.nTorsion",
+          "WeierstrassCurve.galoisRep",
+          "FLT.Bosses.B4",
+          "FreyPackage.mazur",
+          "FLT.Bosses.B4_implies_B3",
+          "FLT.Bosses.B4_proof",
+          "FLT.Bosses.B3_proof",
+          "FLT.Bosses.B2_proof",
+          "FLT.Bosses.B1_proof",
+          "flt"
+         ]
+        },
+        "reciprocity": {
+         "count": 122,
+         "nearest": [
+          "ZMod.euler_criterion",
+          "quadraticCharFun_eq_pow_of_char_ne_two",
+          "quadraticCharFun_mul",
+          "quadraticChar",
+          "legendreSym",
+          "quadraticChar_apply",
+          "quadraticChar_eq_one_of_char_two",
+          "quadraticChar_eq_pow_of_char_ne_two",
+          "quadraticChar_eq_zero_iff",
+          "jacobiSym",
+          "legendreSym.at_one",
+          "legendreSym.at_zero",
+          "legendreSym.congr_simp",
+          "legendreSym.mod",
+          "legendreSym.mul",
+          "quadraticChar_eq_pow_of_char_ne_two'",
+          "quadraticChar_neg_one",
+          "quadraticChar_one_iff_isSquare",
+          "quadraticChar_sq_one'",
+          "quadraticChar_zero"
+         ]
+        }
+       }
+      }
+     ],
+     "shared": 33858,
+     "worlds": [
+      "flt",
+      "reciprocity"
+     ]
+    },
+    {
+     "gateway_count": 1,
+     "gateways": [
+      {
+       "in_world": {
+        "ivt": true,
+        "reciprocity": false
+       },
+       "name": "intermediate_value_Icc",
+       "rank": 38,
+       "stood_on_directly_by": {
+        "ivt": {
+         "count": 0,
+         "places": []
+        },
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "ivt": {
+         "count": 0,
+         "nearest": []
+        },
+        "reciprocity": {
+         "count": 1726,
+         "nearest": [
+          "LSeries.logMul",
+          "LSeries.term",
+          "ClassGroup.cardM",
+          "LSeries",
+          "LSeries.term_def",
+          "LSeries.term_def₀",
+          "LSeries.term_of_ne_zero",
+          "LSeries.term_zero",
+          "LSeriesHasSum",
+          "LSeriesSummable",
+          "NumberField.Set.primeIdealZetaSum",
+          "NumberField.rootDiscr",
+          "UpperHalfPlane.cuspFunction",
+          "ClassGroup.distinctElems",
+          "DirichletCharacter.LSeries_modOne_eq",
+          "LSeries.abscissaOfAbsConv",
+          "LSeries.pow_mul_term_eq",
+          "LSeries.term_add",
+          "LSeries.term_congr",
+          "LSeries.term_neg"
+         ]
+        }
+       }
+      }
+     ],
+     "shared": 993,
+     "worlds": [
+      "ivt",
+      "reciprocity"
+     ]
+    }
+   ],
+   "pin": {
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "toolchain": "leanprover/lean4:v4.35.0"
+   },
+   "places": 291500,
+   "rank_rule": "v1 (before 28.11.2026)",
+   "worlds": {
+    "flt": {
+     "closure": 34127,
+     "highest_rank": 249,
+     "median_rank": 21,
+     "names": 1,
+     "not_places": 0,
+     "not_places_listed": [],
+     "places": 34127,
+     "source": "closure:PNat.pow_add_pow_ne_pow"
+    },
+    "ivt": {
+     "closure": 993,
+     "highest_rank": 38,
+     "median_rank": 5,
+     "names": 479,
+     "not_places": 105,
+     "not_places_listed": [
+      "And",
+      "And.casesOn",
+      "And.imp",
+      "And.imp_left",
+      "And.intro",
+      "And.left",
+      "And.right",
+      "Array",
+      "Bool",
+      "Classical.byContradiction",
+      "Classical.choice",
+      "Classical.not_not",
+      "Classical.propDecidable",
+      "Decidable",
+      "Decidable.byCases",
+      "Decidable.byCases.match_1",
+      "Decidable.byContradiction",
+      "Decidable.decide",
+      "Decidable.intro",
+      "Decidable.isFalse"
+     ],
+     "places": 374,
+     "source": "topology/ivt-world-3d.html"
+    },
+    "reciprocity": {
+     "closure": 60493,
+     "highest_rank": 261,
+     "median_rank": 82,
+     "names": 7056,
+     "not_places": 301,
+     "not_places_listed": [
+      "AbstractMeasure.amiceTransformEquivₐ",
+      "AbstractMeasure.amiceTransformₐ",
+      "AbstractMeasure.coeff_amiceTransformₐ",
+      "AbstractMeasure.convolveFunRight_eq_sum",
+      "AbstractMeasure.mulMahler",
+      "AbstractMeasure.mulMahler.congr_simp",
+      "AbstractMeasure.mulMahler_apply",
+      "AbstractMeasure.mulMahler_mul",
+      "AbstractMeasure.mul_apply_eq_sum",
+      "AddChar.compAddChar_traceChar",
+      "AddChar.compAddChar_traceChar_algebraMap",
+      "AddChar.isPrimitive_traceChar",
+      "AddChar.map_traceChar_apply_eq_mulShift",
+      "AddChar.mk_traceChar_apply_eq_one",
+      "AddChar.mk_traceChar_apply_eq_one_add_smul",
+      "AddChar.traceChar",
+      "AddChar.traceChar.congr_simp",
+      "AddChar.traceChar_apply",
+      "AddChar.traceChar_apply_algEquiv",
+      "AddChar.traceChar_apply_eq_one_iff"
+     ],
+     "places": 6755,
+     "source": "topology/reciprocity-world-3d.html"
+    }
+   }
+  },
+  {
+   "edges": 375312081,
+   "name": "rh",
+   "pairs": [
+    {
+     "gateway_count": 3,
+     "gateways": [
+      {
+       "in_world": {
+        "ivt": true,
+        "rh": false
+       },
+       "name": "intermediate_value_Icc",
+       "rank": 39,
+       "stood_on_directly_by": {
+        "ivt": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "ivt": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 14575,
+         "nearest": [
+          "CompanionTheory.Exh.exhaustion_of_three",
+          "CompanionTheory.Exh.standardCosocleGL_of_seg",
+          "CompanionTheory.Groth.cls_of",
+          "CompanionTheory.RgFd.gapNorm_of",
+          "CompanionTheory.Zuck.zuckDualT_thrS",
+          "CompanionTheory.Zuck.zuckT_thrS",
+          "Formalism.BasicNotions.orderOf_unit_class_eq_two_pow",
+          "Formalism.FourierDecayAlt.P.CutBP.thmBpAt_main4Cpt",
+          "Formalism.FourierDecayAlt.P.CutSE.actual_compact_theorem",
+          "Formalism.FrobeniusOrbits.Principal.diff_smul_eq",
+          "Formalism.FrobeniusOrbits.galE_conjE",
+          "Formalism.FrobeniusOrbits.galE_eq_one_iff",
+          "Formalism.FrobeniusOrbits.hostDiscr_of",
+          "Formalism.FrobeniusOrbits.hostEta",
+          "Formalism.HC.D7.exact",
+          "Formalism.HC.D7.frob_art",
+          "Formalism.HC.D7.gal_eq",
+          "Formalism.HC.D7.inertia_art",
+          "Formalism.HC.D7.psQ",
+          "Formalism.HC.D7.sqq"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "ivt": true,
+        "rh": false
+       },
+       "name": "nhdsWithin_eq_map_subtype_coe",
+       "rank": 28,
+       "stood_on_directly_by": {
+        "ivt": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "ivt": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 38,
+         "nearest": [
+          "GlobalTheory.NLink.InertStep.main_alt_alt",
+          "GlobalTheory.NLink.splitPrime_hyps_alt",
+          "GlobalTheory.TheoremBQD.main_alt_alt",
+          "GlobalTheory.NLink.rowsAD_in_setting_alt",
+          "GlobalTheory.T.embedding_jumps_aux2_of_setup",
+          "UpperTheory.N.n_at_bounds_of_setup",
+          "UpperTheory.N.onAt_eq_two_bounds_of_setup",
+          "UpperTheory.N.rowThreeAt_of_setup_alt",
+          "UpperTheory.V.Cj.H.fnProj",
+          "UpperTheory.N.exists_nonneg_c_constants_of_prints",
+          "UpperTheory.N.exists_nonneg_threeC_constants_of_prints",
+          "UpperTheory.N.exists_nonneg_twoC_constants_of_prints",
+          "UpperTheory.V.Cj.H.hodgeEx",
+          "UpperTheory.N.at23_family_alt",
+          "UpperTheory.N.starSF_of_prints",
+          "UpperTheory.V.Cj.partH",
+          "GlobalTheory.NLinkClose.main_alt_alt",
+          "UpperTheory.N.boundAtTwoThree_linked_of_recT",
+          "GlobalTheory.T.conclF_of_family_facts_and_bound_at_two_three",
+          "UpperTheory.GalC.linkN_of_twGood_galoisPreconditions"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "ivt": true,
+        "rh": false
+       },
+       "name": "Set.nonempty_iff_ne_empty",
+       "rank": 9,
+       "stood_on_directly_by": {
+        "ivt": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 2,
+         "places": [
+          "GlobalTheory.UPoinc.DeepSame.deep_eq_of_congMod",
+          "GlobalTheory.UPoinc.GalLab.main"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "ivt": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 1933,
+         "nearest": [
+          "GlobalTheory.ArchDefinite.archAt_nonempty_of_definite",
+          "GlobalTheory.BlockTh.theta_family_block",
+          "GlobalTheory.CanonBirat.canonicalExtension_extends_iff_modification",
+          "GlobalTheory.ChF.colength_bound_split_place_chart",
+          "GlobalTheory.ChF.unramified_companion_chart_characters",
+          "GlobalTheory.CompHS.canId_nonempty",
+          "GlobalTheory.CompHt.htChar_of_pointOver",
+          "GlobalTheory.CompanionTheory.Ar.Flat.exists_gen_of_unitAn",
+          "GlobalTheory.CompanionTheory.Ar.TopTower.comp_data",
+          "GlobalTheory.CompanionTheory.Relay.component_norm_constant_models",
+          "GlobalTheory.CompanionTheory.Relay.cusp_weight_regularisations_tied",
+          "GlobalTheory.CovInt.SqLev.smul_intZ_sq_nonneg_of_sq_dvd",
+          "GlobalTheory.CovInt.smul_intZ_nonneg_away",
+          "GlobalTheory.CoverComp.forms_mul_comp",
+          "GlobalTheory.CoverConj.galRul_eq_cmul_complex",
+          "GlobalTheory.CoverDatum.datum_eq_hat_free",
+          "GlobalTheory.CoverDesc.ruleDown_mem",
+          "GlobalTheory.DeRham.charpoly_push_eq_map_charpoly",
+          "GlobalTheory.DetLine.detLineTrivial_of_toroidal",
+          "GlobalTheory.EqvAct.equivariant_linearization_pullback"
+         ]
+        }
+       }
+      }
+     ],
+     "shared": 984,
+     "worlds": [
+      "rh",
+      "ivt"
+     ]
+    },
+    {
+     "gateway_count": 504,
+     "gateways": [
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": true
+       },
+       "name": "NumberField.Ideal.tendsto_norm_le_div_atTop",
+       "rank": 263,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 1,
+         "places": [
+          "UpperTheory.Reformulated.B.Qp7.summable_absNorm_rpow_inv"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 494,
+         "nearest": [
+          "UpperTheory.Reformulated.B.Qp7.summable_absNorm_rpow_inv",
+          "GroundTheory.Global.summable_absNorm_rpow_inv",
+          "GroundTheory.Automorphic.GJStandardL.summable_residueCard_inv_sq",
+          "GroundTheory.Global.HeckeCharacter.continuousOn_primeLogSum",
+          "GroundTheory.Global.HeckeCharacter.summable_norm_coeffTerm",
+          "GroundTheory.Global.summable_norm_mul_cpow",
+          "GroundTheory.Global.tsum_ofReal_zetaTerm_lt_top",
+          "GroundTheory.Global.HeckeCharacter.hasSum_term_LCoeff",
+          "GroundTheory.Global.HeckeCharacter.summable_norm_coeffTerm_asIdeal",
+          "GroundTheory.Global.hasSum_divisorSum",
+          "GroundTheory.Global.integrable_finiteZetaBound",
+          "UpperTheory.V.Z.Inf.genFE",
+          "GlobalTheory.CompanionTheory.EisTF.zFinLim",
+          "GlobalTheory.CompanionTheory.EisTestFun.zFinPos",
+          "GroundTheory.Global.HeckeCharacter.LFunction_eq_tsum_coeffTerm",
+          "GroundTheory.Global.HeckeCharacter.LSeriesSummable_LCoeff",
+          "GroundTheory.Global.hasSum_LSeries_term_divisorSum",
+          "GroundTheory.Global.integrable_zetaBound",
+          "GroundTheory.Global.summable_goodTerm",
+          "UpperTheory.lintegral_idele_rat_polyDecay_mul_norm_rpow_lt_top"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": true
+       },
+       "name": "NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT",
+       "rank": 263,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 9,
+         "places": [
+          "GroundTheory.Global.rootNumber_mul_volume",
+          "GroundTheory.Global.tendsto_sub_one_mul_continuedDedekindZeta",
+          "GroundTheory.Global.HeckeCharacter.continuation_ne_zero_of_not_sq",
+          "GlobalTheory.dedekindZeta_eulerProduct_mul_sub_one_entire_ne_zero",
+          "GlobalTheory.ChebCyc.primeSum_add_log_isBigO",
+          "GlobalTheory.Mem.ZetaPole.not_injective_double_primes",
+          "GlobalTheory.ZetaPole.bdd_right",
+          "GroundTheory.Global.tendsto_sub_one_mul_dedekindZetaReal",
+          "ReciprocityTheory.Neutral.Bridge.DedekindZetaReal.tendsto_zetaReal"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 1446,
+         "nearest": [
+          "GroundTheory.Global.tendsto_sub_one_mul_dedekindZetaReal",
+          "ReciprocityTheory.Neutral.Bridge.DedekindZetaReal.tendsto_zetaReal",
+          "GroundTheory.Global.eventually_summable_dedekindZetaTerm",
+          "GroundTheory.Global.exists_abs_primeIdealZetaSum_add_log_le",
+          "GlobalTheory.ZetaPole.bdd_right",
+          "GroundTheory.Global.tendsto_primeIdealZetaSum_univ_atTop",
+          "GroundTheory.Global.tendsto_primeIdealZetaSum_univ_div_neg_log",
+          "GlobalTheory.ChebCyc.primeSum_add_log_isBigO",
+          "GlobalTheory.Mem.ZetaPole.not_injective_double_primes",
+          "GlobalTheory.ZetaPole.zeta_simple_pole",
+          "GroundTheory.Global.hasDirichletDensity_of_isBoundedUnder_abs_sub",
+          "GroundTheory.Global.hasDirichletDensity_univ",
+          "GroundTheory.Global.hasDirichletDensity_zero_of_isBoundedUnder",
+          "GroundTheory.Global.tendsto_primeIdealZetaSum_univ_div_univ",
+          "PositivityTheory.RgJS.PrimeSumConvergence.not_summable_all",
+          "GlobalTheory.Bauer.not_forall_two_liesOver",
+          "GlobalTheory.Mem.FieldsEx.aut_eq_one",
+          "GlobalTheory.RayMaximal.closure_isFrob_eq_top",
+          "GlobalTheory.dedekindZeta_eulerProduct_mul_sub_one_entire_ne_zero",
+          "GlobalTheory.not_forall_exists_two_liesOver_absNorm_eq"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "ModularForm.sturm_bound_levelOne",
+       "rank": 253,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 43,
+         "nearest": [
+          "GlobalTheory.HeckeFamilyMatrices.EichlerShimura.exists_per_add_cj_per",
+          "GlobalTheory.HeckeFamilyMatrices.Comm.heckeDiamond_commute_mod_coboundaries_gamma1Gamma0_alt",
+          "GlobalTheory.HeckeFamilyMatrices.hecke_semisimple_at_newform",
+          "GlobalTheory.KZ.SSPotBr.ssPotB_at_newform",
+          "UpperTheory.V.Af.Rn.eigOfLow",
+          "UpperTheory.V.Br.repEig_of_printsH_of_hermEx",
+          "UpperTheory.V.Af.repNewform",
+          "UpperTheory.V.Z.Kato.WeilSphericalRecords.TwistNewform.exists_newform_attached_twist_of_kills_mu",
+          "UpperTheory.V.Z.Kato.WeilSphericalRecords.twNew_alt",
+          "UpperTheory.V.Br.repNewAE_of_printsH_of_repEig",
+          "GlobalTheory.KZ.HeckeProj.heckeProj_newform",
+          "UpperTheory.V.Z.Kato.Joint.kato_global_admissibility_of_admissible",
+          "UpperTheory.V.Z.Kato.Joint.kato_global_unit_law_of_smoothed_classes",
+          "UpperTheory.V.Z.Kato.Final.zetaUr",
+          "UpperTheory.V.Z.Kato.WeilSphericalRecords.twoS",
+          "UpperTheory.V.Br.autNewformA_of_printsH",
+          "UpperTheory.V.Z.Kato.WeilSphericalRecords.katoTwoW_of_printsH_of_rT_of_quadBC2",
+          "UpperTheory.V.Sd.propEG_of_printsH",
+          "UpperTheory.V.Z.Kato.WeilSphericalRecords.katoTwoW_of_printsH",
+          "UpperTheory.V.Z.Sym.W.prop_eg_complex_of_printed_hida"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "ModularForm.dimension_level_one",
+       "rank": 251,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 20,
+         "nearest": [
+          "GlobalTheory.HeckeFamilyMatrices.EichlerShimura.exists_per_add_cj_per",
+          "GlobalTheory.HeckeFamilyMatrices.Comm.heckeDiamond_commute_mod_coboundaries_gamma1Gamma0_alt",
+          "GlobalTheory.HeckeFamilyMatrices.hecke_semisimple_at_newform",
+          "GlobalTheory.KZ.SSPotBr.ssPotB_at_newform",
+          "GlobalTheory.KZ.HeckeProj.heckeProj_newform",
+          "UpperTheory.V.Z.Kato.Joint.kato_global_admissibility_of_admissible",
+          "UpperTheory.V.Z.Kato.Joint.kato_global_unit_law_of_smoothed_classes",
+          "UpperTheory.V.Z.Kato.Final.zetaUr",
+          "UpperTheory.V.Z.Kato.WeilSphericalRecords.twoS",
+          "UpperTheory.V.Z.Kato.WeilSphericalRecords.katoTwoW_of_printsH_of_rT_of_quadBC2",
+          "UpperTheory.V.Z.Kato.WeilSphericalRecords.katoTwoW_of_printsH",
+          "UpperTheory.V.HV.DescentVanishingReductions.vwin_of_hypotheses_H_E_alt",
+          "UpperTheory.V.HV.DescentVanishingReductions.v_window_of_automorphy_csd_ss_mono_odd",
+          "UpperTheory.One.Join.v_window_of_depth_zero_residual_bc_cm",
+          "UpperTheory.One.Join.automorphic_window_of_inputs",
+          "UpperTheory.One.vwin_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter",
+          "LFunction_ne_zero_of_half_lt_re",
+          "riemannHypothesis"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "NumberField.dedekindZeta_residue_ne_zero",
+       "rank": 251,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 5,
+         "places": [
+          "PositivityTheory.Lord.zeta_pole",
+          "GlobalTheory.dedekindZeta_eulerProduct_mul_sub_one_entire_ne_zero",
+          "GlobalTheory.ChebCyc.primeSum_add_log_isBigO",
+          "GlobalTheory.Mem.ZetaPole.not_injective_double_primes",
+          "GroundTheory.Global.exists_abs_primeIdealZetaSum_add_log_le"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 1398,
+         "nearest": [
+          "GroundTheory.Global.exists_abs_primeIdealZetaSum_add_log_le",
+          "GroundTheory.Global.tendsto_primeIdealZetaSum_univ_atTop",
+          "GroundTheory.Global.tendsto_primeIdealZetaSum_univ_div_neg_log",
+          "GlobalTheory.ChebCyc.primeSum_add_log_isBigO",
+          "GlobalTheory.Mem.ZetaPole.not_injective_double_primes",
+          "GroundTheory.Global.hasDirichletDensity_of_isBoundedUnder_abs_sub",
+          "GroundTheory.Global.hasDirichletDensity_univ",
+          "GroundTheory.Global.hasDirichletDensity_zero_of_isBoundedUnder",
+          "GroundTheory.Global.tendsto_primeIdealZetaSum_univ_div_univ",
+          "PositivityTheory.RgJS.PrimeSumConvergence.not_summable_all",
+          "GlobalTheory.Bauer.not_forall_two_liesOver",
+          "GlobalTheory.Mem.FieldsEx.aut_eq_one",
+          "GlobalTheory.RayMaximal.closure_isFrob_eq_top",
+          "GlobalTheory.dedekindZeta_eulerProduct_mul_sub_one_entire_ne_zero",
+          "GlobalTheory.not_forall_exists_two_liesOver_absNorm_eq",
+          "GroundTheory.Global.hasDirichletDensity_iff_of_subset_of_isBoundedUnder",
+          "GroundTheory.Global.hasDirichletDensity_primesAbove_iff",
+          "GroundTheory.Global.hasDirichletDensity_zero_of_finite",
+          "PositivityTheory.RgJS.PrimeSumConvergence.div",
+          "UpperTheory.V.Z.Tf.GOne.thin"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "ModularForm.discriminant_eq_E₄_cube_sub_E₆_sq",
+       "rank": 250,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 3839,
+         "nearest": [
+          "Formalism.L2.KerInert.AlgP.klein_forms_algebraic",
+          "Formalism.L2.KerInert.AlgP.torsion_points_algebraic",
+          "Formalism.L2.KerInert.JetsModel.eisenstein_invariants_algebraic",
+          "Formalism.L2.KerInert.Sigma.secondEisensteinAlgebraic",
+          "Formalism.L2.KerInert.endomorphisms_integral_inert",
+          "Formalism.L2.KerInert.genus_one_witt_exists",
+          "Formalism.L2.KerInert.unitSubstLoc_of",
+          "Formalism.L2.Th1.Top.good_model_exists_all_primes",
+          "Formalism.MainNotions.Ext.CutA.cube_second_of_determinant_formula",
+          "GlobalTheory.AlgebraicitySecondEisenstein.main",
+          "GlobalTheory.ArchLinePair.exists_orbit_pair_archimedean_line",
+          "GlobalTheory.ArrowLiftAut.theta_lift_isSmoothAutomorphic",
+          "GlobalTheory.ArtinClassCM.inertia_fixes",
+          "GlobalTheory.AvgCuspType.cusp_average_isCuspOfType",
+          "GlobalTheory.BotIntertw.reads_of_fock",
+          "GlobalTheory.CMModel.TorsMemVal.main",
+          "GlobalTheory.CMModel.stable_sym_mem",
+          "GlobalTheory.CMUnit.unif_setup",
+          "GlobalTheory.CosetOrth.exists_read_of_wd",
+          "GlobalTheory.CosetOrth.heis_two_finPt"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "Nat.infinite_setOfPred_prime_and_modEq",
+       "rank": 250,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 6,
+         "nearest": [
+          "UpperTheory.LiteratureTheorems.published_results_first",
+          "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+          "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter",
+          "LFunction_ne_zero_of_half_lt_re",
+          "riemannHypothesis"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "IsPrimitiveRoot.integralPowerBasis_gen",
+       "rank": 246,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 30,
+         "nearest": [
+          "GlobalTheory.Mum.exists_labCover_of_pelOK",
+          "GlobalTheory.Mum.has_of_base",
+          "GlobalTheory.T.hasSemiAbelianUniformisation_complete_normal_base",
+          "GlobalTheory.UChart.exists_sab_pelUnif_of_norm",
+          "GlobalTheory.UCanon.FamFrom.main",
+          "GlobalTheory.T.mumford_family_from_regular_base_coordinates",
+          "GlobalTheory.UCanon.exists_canon_through",
+          "GlobalTheory.T.exists_canonical_family_through_degenerating_family",
+          "GlobalTheory.UCanon.exists_taut_through",
+          "GlobalTheory.T.exists_tautological_chart_versality",
+          "GlobalTheory.UCanon.exists_tautB_chart_at",
+          "GlobalTheory.T.exists_pointRigid_tautological_chart_unitary_boundary",
+          "GlobalTheory.UCanon.uPre_of_boundary_pointRigid",
+          "GlobalTheory.T.exists_tripleChart_unitary_boundary_pointRigid",
+          "GlobalTheory.UChart.uPre_of_boundary",
+          "GlobalTheory.T.exists_tripleChart_unitary_boundary_point",
+          "GlobalTheory.UChartJoin.rigidForFan_of_uStB",
+          "GlobalTheory.T.rigidBoundaryChartsForFan_of_unitarySeparation",
+          "GlobalTheory.RigChart.rigidForFan_holds",
+          "GlobalTheory.T.rigidBoundaryChartsForFan_unitaryDatum"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "IsCyclotomicExtension.Rat.inertiaDegIn_eq",
+       "rank": 245,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 42,
+         "nearest": [
+          "UpperTheory.V.FW.sgnCyc",
+          "UpperTheory.V.CF.kwRam",
+          "UpperTheory.V.CF.kwRamSub",
+          "UpperTheory.V.CF.kwAbsRam",
+          "UpperTheory.V.Ws.diesEx",
+          "UpperTheory.V.X.kwl",
+          "UpperTheory.V.FW.cyc",
+          "UpperTheory.V.X.zOne",
+          "UpperTheory.V.Cu.chainIV_alt",
+          "UpperTheory.V.FW.ferreroWashington",
+          "UpperTheory.V.Ws.deep_tower_residue_chain_exists",
+          "UpperTheory.V.X.propZ",
+          "UpperTheory.V.Fr.b0",
+          "UpperTheory.V.Ws.proMod_of_pmEx_of_ctx2_of_kPair_of_star",
+          "UpperTheory.V.Fr.frame_ex",
+          "UpperTheory.V.Fr.gd_ex",
+          "UpperTheory.V.Fr.host_ex",
+          "UpperTheory.V.HV.Core.of_four_alt",
+          "UpperTheory.V.Cu.modularity_rank_four_of_promodularity_case_three",
+          "UpperTheory.V.Z.J.admissible_typeI_even_level_alt"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "IsCyclotomicExtension.Rat.ramificationIdxIn_eq",
+       "rank": 245,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 42,
+         "nearest": [
+          "UpperTheory.V.FW.sgnCyc",
+          "UpperTheory.V.CF.kwRam",
+          "UpperTheory.V.CF.kwRamSub",
+          "UpperTheory.V.CF.kwAbsRam",
+          "UpperTheory.V.Ws.diesEx",
+          "UpperTheory.V.X.kwl",
+          "UpperTheory.V.FW.cyc",
+          "UpperTheory.V.X.zOne",
+          "UpperTheory.V.Cu.chainIV_alt",
+          "UpperTheory.V.FW.ferreroWashington",
+          "UpperTheory.V.Ws.deep_tower_residue_chain_exists",
+          "UpperTheory.V.X.propZ",
+          "UpperTheory.V.Fr.b0",
+          "UpperTheory.V.Ws.proMod_of_pmEx_of_ctx2_of_kPair_of_star",
+          "UpperTheory.V.Fr.frame_ex",
+          "UpperTheory.V.Fr.gd_ex",
+          "UpperTheory.V.Fr.host_ex",
+          "UpperTheory.V.HV.Core.of_four_alt",
+          "UpperTheory.V.Cu.modularity_rank_four_of_promodularity_case_three",
+          "UpperTheory.V.Z.J.admissible_typeI_even_level_alt"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "riemannZeta_eq_zero_iff_of_re_nonpos",
+       "rank": 245,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 1,
+         "nearest": [
+          "riemannHypothesis"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "NumberField.Units.exist_unique_eq_mul_prod",
+       "rank": 244,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 1,
+         "places": [
+          "UpperTheory.V.Ws.Tw.muChar"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 143,
+         "nearest": [
+          "GlobalTheory.Asc.VanBessel.gen_is",
+          "GlobalTheory.CompanionTheory.HCCusp.Bd.sum",
+          "GlobalTheory.CompanionTheory.HCCusp.bd_span",
+          "GlobalTheory.CompanionTheory.HCCusp.half_of_bound",
+          "GlobalTheory.CompanionTheory.HCCusp.inner_io_der_skew",
+          "GlobalTheory.HandTame.handP₂",
+          "GlobalTheory.LiftTame.lift_periods_tame",
+          "GlobalTheory.T.fourierJacobiPeriod_all_data_isTameThetaFunctional",
+          "GlobalTheory.CompanionTheory.HCCusp.bd_inf",
+          "GlobalTheory.CompanionTheory.HCCusp.finite_of_bound",
+          "GlobalTheory.T.besselPeriod_handedDown_isTameThetaFunctional",
+          "GlobalTheory.T.derivative_skew_adjoint_cusp_forms",
+          "GlobalTheory.T.thetaLift_periods_isTameThetaFunctional",
+          "GlobalTheory.CompanionTheory.HCCusp.GenEig.quad_symm",
+          "GlobalTheory.CompanionTheory.HCCusp.bd_ktype",
+          "GlobalTheory.CompanionTheory.HCCusp.inner_der_der",
+          "GlobalTheory.CompanionTheory.HCCusp.GenEig.bd_of_quad",
+          "GlobalTheory.CompanionTheory.HCCusp.GenEig.exists_gelfOp",
+          "GlobalTheory.CompanionTheory.HCCusp.bd_of_casimir",
+          "GlobalTheory.CompanionTheory.HCCusp.GenEig.bd_der"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "Derivative.serreDerivative_slash_equivariant",
+       "rank": 243,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 20,
+         "nearest": [
+          "GlobalTheory.HeckeFamilyMatrices.EichlerShimura.exists_per_add_cj_per",
+          "GlobalTheory.HeckeFamilyMatrices.Comm.heckeDiamond_commute_mod_coboundaries_gamma1Gamma0_alt",
+          "GlobalTheory.HeckeFamilyMatrices.hecke_semisimple_at_newform",
+          "GlobalTheory.KZ.SSPotBr.ssPotB_at_newform",
+          "GlobalTheory.KZ.HeckeProj.heckeProj_newform",
+          "UpperTheory.V.Z.Kato.Joint.kato_global_admissibility_of_admissible",
+          "UpperTheory.V.Z.Kato.Joint.kato_global_unit_law_of_smoothed_classes",
+          "UpperTheory.V.Z.Kato.Final.zetaUr",
+          "UpperTheory.V.Z.Kato.WeilSphericalRecords.twoS",
+          "UpperTheory.V.Z.Kato.WeilSphericalRecords.katoTwoW_of_printsH_of_rT_of_quadBC2",
+          "UpperTheory.V.Z.Kato.WeilSphericalRecords.katoTwoW_of_printsH",
+          "UpperTheory.V.HV.DescentVanishingReductions.vwin_of_hypotheses_H_E_alt",
+          "UpperTheory.V.HV.DescentVanishingReductions.v_window_of_automorphy_csd_ss_mono_odd",
+          "UpperTheory.One.Join.v_window_of_depth_zero_residual_bc_cm",
+          "UpperTheory.One.Join.automorphic_window_of_inputs",
+          "UpperTheory.One.vwin_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter",
+          "LFunction_ne_zero_of_half_lt_re",
+          "riemannHypothesis"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "NumberField.Units.finrank_eq",
+       "rank": 242,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 4751,
+         "nearest": [
+          "GlobalTheory.ColClassNumber.classNumber_closed",
+          "GlobalTheory.Core.LevLow.admissibleRanks_of_mass_formula",
+          "GlobalTheory.CoverComp.forms_mul_comp",
+          "GlobalTheory.CoverConj.galRul_eq_cmul_complex",
+          "GlobalTheory.EtaBoundForm.exists_etaOK",
+          "GlobalTheory.Fam.MemberCount.rankMu_of_cols",
+          "GlobalTheory.FinalJoin2.Cover.exists_cover_of_fieldOK",
+          "GlobalTheory.Glob.vol_eq_massI_of_two_le_rank",
+          "GlobalTheory.LowDat.exists_lower",
+          "GlobalTheory.MemberRanks.columnRowRanks_admissible_of_massFormula",
+          "GlobalTheory.OrbitAdapt.shortRule_change_mat",
+          "GlobalTheory.QuadSymbol.exactSequence",
+          "GlobalTheory.RatAut.automorphy_target",
+          "GlobalTheory.T.definiteBottom_stage_transport_same_constants",
+          "GlobalTheory.T.exists_dictionary_by_marking_rule",
+          "GlobalTheory.T.finprod_nonsplit_sign_totallyPositive_eq_one",
+          "GlobalTheory.T.memberDictionary_real_equivariant_onto_triangular",
+          "GlobalTheory.ThetaSumDescent.exists_cusp_thetaSum",
+          "GlobalTheory.TraceClasses.exists_global",
+          "GlobalTheory.UnitaryClasses.part2"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "DirichletCharacter.LFunction_apply_one_ne_zero",
+       "rank": 241,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 25,
+         "nearest": [
+          "Formalism.MainNotions.ShortIntervalPrimes.proposition_six_norm_family_of_admitted",
+          "QH.pair_exists",
+          "Formalism.MainNotions.prop_two_six_congruence_family_of_literature",
+          "QH.pairEx",
+          "Formalism.MainNotions.chosenThin_of_boxesN",
+          "UpperTheory.T3.supplyOfAdmOf",
+          "Formalism.MainNotions.chosenThin_closed",
+          "UpperTheory.Top.supplyOfAdm",
+          "GlobalTheory.Top.designExists_of_tuSize_aux4n_litThin",
+          "UpperTheory.Top.supplyChi",
+          "UpperTheory.Top.recS",
+          "UpperTheory.Top.classSel",
+          "GlobalTheory.Fc.nonempty_hyps_of_allRows_alt",
+          "UpperTheory.Top.shape_closed_link_n_of_green",
+          "UpperTheory.Top.zero_free_all_of_green_v_win",
+          "UpperTheory.Top.every_character_of_green_v_win",
+          "UpperTheory.LiteratureTheorems.published_results_first",
+          "GlobalTheory.Fc.S0.StageU.hypotheses_nonempty_of_unramified_exponents_alt",
+          "UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound",
+          "UpperTheory.Lit.every_character_of_theta_integrals_local_matching"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "NumberField.finite_of_discr_bdd",
+       "rank": 241,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 15,
+         "nearest": [
+          "PositivityTheory.Lit1.GF.globalFiniteness",
+          "UpperTheory.LiteratureTheorems.global_finiteness_of_literature",
+          "UpperTheory.LiteratureTheorems.global_finiteness_of_open",
+          "UpperTheory.LiteratureTheorems.galois_cohomology_from_literature",
+          "UpperTheory.LiteratureTheorems.literature_cohomology",
+          "UpperTheory.LiteratureTheorems.literature_nonexistence",
+          "UpperTheory.One.Join.v_window_of_depth_zero_residual_bc_cm",
+          "UpperTheory.LiteratureTheorems.published_results_eigen",
+          "UpperTheory.One.Join.automorphic_window_of_inputs",
+          "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+          "UpperTheory.One.vwin_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter",
+          "LFunction_ne_zero_of_half_lt_re",
+          "riemannHypothesis"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "riemannZeta_ne_zero_of_one_le_re",
+       "rank": 241,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 25,
+         "nearest": [
+          "Formalism.MainNotions.ShortIntervalPrimes.proposition_six_norm_family_of_admitted",
+          "QH.pair_exists",
+          "Formalism.MainNotions.prop_two_six_congruence_family_of_literature",
+          "QH.pairEx",
+          "Formalism.MainNotions.chosenThin_of_boxesN",
+          "UpperTheory.T3.supplyOfAdmOf",
+          "Formalism.MainNotions.chosenThin_closed",
+          "UpperTheory.Top.supplyOfAdm",
+          "GlobalTheory.Top.designExists_of_tuSize_aux4n_litThin",
+          "UpperTheory.Top.supplyChi",
+          "UpperTheory.Top.recS",
+          "UpperTheory.Top.classSel",
+          "GlobalTheory.Fc.nonempty_hyps_of_allRows_alt",
+          "UpperTheory.Top.shape_closed_link_n_of_green",
+          "UpperTheory.Top.zero_free_all_of_green_v_win",
+          "UpperTheory.Top.every_character_of_green_v_win",
+          "UpperTheory.LiteratureTheorems.published_results_first",
+          "GlobalTheory.Fc.S0.StageU.hypotheses_nonempty_of_unramified_exponents_alt",
+          "UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound",
+          "UpperTheory.Lit.every_character_of_theta_integrals_local_matching"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "NumberField.exists_not_isUnramifiedAt_int",
+       "rank": 240,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 84,
+         "nearest": [
+          "PositivityTheory.Rg.BcB.F.F0.archimedean_existence_of_compatibility",
+          "PositivityTheory.Rg.BcB.F.F0.archEx_of_compat",
+          "UpperTheory.Zero.ConvolutionTheory.EB.cmbEll_of",
+          "UpperTheory.Zero.ConvolutionTheory.EB.rEndo_of",
+          "PositivityTheory.Rg.BcB.F.F0.archEx_holds",
+          "UpperTheory.Zero.ConvolutionTheory.EB.cmbEll",
+          "PositivityTheory.Rg.BcB.F.Ex0.frameEx0_plug",
+          "UpperTheory.Zero.ConvolutionTheory.EB.endoP",
+          "PositivityTheory.Rg.BcB.F.Ex0.frameEx0",
+          "UpperTheory.Zero.ConvolutionTheory.EB.endoBlockG",
+          "UpperTheory.V.Z.Mult.stableGA",
+          "UpperTheory.Zero.ConvolutionTheory.EB.rStable",
+          "UpperTheory.V.Z.Mult.stableBlockSA",
+          "UpperTheory.Zero.ConvolutionTheory.EB.stableP",
+          "UpperTheory.Zero.ConvolutionTheory.EB.stableBlockG",
+          "UpperTheory.V.Z.Tf.GaloisFromTraceFormula.runTh_of_pi",
+          "UpperTheory.V.Z.Tf.GaloisFromTraceFormula.runTh",
+          "UpperTheory.Gal.Desc.weakAll",
+          "UpperTheory.V.Z.Tf.SR.descWeakAll",
+          "PositivityTheory.Rg.BcB.Plug2B.bci_of"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "log_deriv_riemannZeta_add_inv_sub_bounded",
+       "rank": 239,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 25,
+         "nearest": [
+          "Formalism.MainNotions.ShortIntervalPrimes.proposition_six_norm_family_of_admitted",
+          "QH.pair_exists",
+          "Formalism.MainNotions.prop_two_six_congruence_family_of_literature",
+          "QH.pairEx",
+          "Formalism.MainNotions.chosenThin_of_boxesN",
+          "UpperTheory.T3.supplyOfAdmOf",
+          "Formalism.MainNotions.chosenThin_closed",
+          "UpperTheory.Top.supplyOfAdm",
+          "GlobalTheory.Top.designExists_of_tuSize_aux4n_litThin",
+          "UpperTheory.Top.supplyChi",
+          "UpperTheory.Top.recS",
+          "UpperTheory.Top.classSel",
+          "GlobalTheory.Fc.nonempty_hyps_of_allRows_alt",
+          "UpperTheory.Top.shape_closed_link_n_of_green",
+          "UpperTheory.Top.zero_free_all_of_green_v_win",
+          "UpperTheory.Top.every_character_of_green_v_win",
+          "UpperTheory.LiteratureTheorems.published_results_first",
+          "GlobalTheory.Fc.S0.StageU.hypotheses_nonempty_of_unramified_exponents_alt",
+          "UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound",
+          "UpperTheory.Lit.every_character_of_theta_integrals_local_matching"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "RingOfIntegers.isPrincipalIdealRing_of_abs_discr_lt",
+       "rank": 238,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 1,
+         "places": [
+          "UpperTheory.V.UnitaryThreeInertia.frame_class_one"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 17,
+         "nearest": [
+          "UpperTheory.V.UnitaryThreeInertia.frame_class_one",
+          "UpperTheory.V.Pr.symmetric_cube_theorem_of_endomorphisms_alt",
+          "UpperTheory.V.UnitaryThreeInertia.countV_of_finiteness_duality_euler_host",
+          "UpperTheory.V.X.So.hostVanE",
+          "UpperTheory.V.Z.Win.Dn.ends_of_alt",
+          "UpperTheory.V.Z.Win.Dn.ends_u_alt",
+          "UpperTheory.V.Z.Win.Dn.ends0_alt",
+          "UpperTheory.V.Z.J.count_v_of_printed_bound_k_reduced_unitary_lift",
+          "UpperTheory.V.HV.DescentVanishingReductions.vwin_of_hypotheses_H_E_alt",
+          "UpperTheory.V.HV.DescentVanishingReductions.v_window_of_automorphy_csd_ss_mono_odd",
+          "UpperTheory.One.Join.v_window_of_depth_zero_residual_bc_cm",
+          "UpperTheory.One.Join.automorphic_window_of_inputs",
+          "UpperTheory.One.vwin_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter",
+          "LFunction_ne_zero_of_half_lt_re",
+          "riemannHypothesis"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "deriv_riemannZeta_zero",
+       "rank": 238,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 19,
+         "nearest": [
+          "QH.pair_exists",
+          "QH.pairEx",
+          "UpperTheory.T3.supplyOfAdmOf",
+          "UpperTheory.Top.supplyOfAdm",
+          "UpperTheory.Top.supplyChi",
+          "UpperTheory.Top.recS",
+          "UpperTheory.Top.classSel",
+          "GlobalTheory.Fc.nonempty_hyps_of_allRows_alt",
+          "UpperTheory.Top.zero_free_all_of_green_v_win",
+          "UpperTheory.Top.every_character_of_green_v_win",
+          "UpperTheory.LiteratureTheorems.published_results_first",
+          "GlobalTheory.Fc.S0.StageU.hypotheses_nonempty_of_unramified_exponents_alt",
+          "UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound",
+          "UpperTheory.Lit.every_character_of_theta_integrals_local_matching",
+          "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+          "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter",
+          "LFunction_ne_zero_of_half_lt_re",
+          "riemannHypothesis"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "EisensteinSeries.hasSum_qExpansion_E2",
+       "rank": 236,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 45,
+         "nearest": [
+          "GlobalTheory.AlgebraicitySecondEisenstein.main",
+          "GlobalTheory.CMModel.TorsMemVal.main",
+          "GlobalTheory.FN.gal_sl_io_of_cong",
+          "GlobalTheory.IsogFormula.main",
+          "GlobalTheory.AlgTau.main",
+          "GlobalTheory.CMModel.torsion_coords_mem_of_odd",
+          "GlobalTheory.CMSize.main",
+          "GlobalTheory.FN.reciprocity_large_level",
+          "GlobalTheory.valuation_derivWeierstrassP_torsion_odd",
+          "GlobalTheory.CMModel.modelAt_of_stable_torsion",
+          "GlobalTheory.CMModel.weierstrassP_sub_two_mul_unit",
+          "GlobalTheory.FNRecip.main",
+          "GlobalTheory.SzTau.main",
+          "GlobalTheory.JetIntElliptic.core",
+          "GlobalTheory.FN.exists_ringEquiv_coeff_conj",
+          "GlobalTheory.FN.frac_nonempty",
+          "GlobalTheory.FN.tower_exists",
+          "UpperTheory.V.Z.Kato.Joint.towerEx",
+          "GlobalTheory.CMModel.exists_mem_valuation_cube_eq_Δ",
+          "GlobalTheory.CMModel.modelAt_one_of_sqProd_mem"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "NumberField.IsCMField.unitsMulComplexConjInv_ker",
+       "rank": 236,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 1,
+         "places": [
+          "GlobalTheory.CMVal.Conv.summable_norm_rpow"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 17,
+         "nearest": [
+          "GlobalTheory.CMVal.Conv.summable_norm_rpow",
+          "GlobalTheory.DeformedSum.Series.series_differentiable",
+          "GlobalTheory.DerivAtOrigin.series_weightTwo",
+          "GlobalTheory.DerivAtOrigin.derivFormula_two",
+          "GlobalTheory.DerivAtOrigin.statement",
+          "GlobalTheory.LatConjEll.latConj",
+          "GlobalTheory.RoadELatAlg.latAlg_of_siegelKlingen",
+          "GlobalTheory.JoinFun.joinOut_of_jetInt",
+          "GlobalTheory.JoinFun.joinOut_of_five",
+          "UpperTheory.LiteratureTheorems.join_out_of_literature",
+          "UpperTheory.LiteratureTheorems.literature_nonexistence",
+          "UpperTheory.LiteratureTheorems.published_results_eigen",
+          "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+          "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter",
+          "LFunction_ne_zero_of_half_lt_re",
+          "riemannHypothesis"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "ZMod.LFunction_one_sub",
+       "rank": 236,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 16,
+         "nearest": [
+          "UpperTheory.V.ML.vChar",
+          "UpperTheory.V.ML.psiOf",
+          "UpperTheory.V.ML.iv",
+          "UpperTheory.V.Odd.killPow",
+          "UpperTheory.V.Odd.stickBound",
+          "UpperTheory.V.Odd.thmBcFree_of",
+          "UpperTheory.V.HV.Core.of_four_alt",
+          "UpperTheory.V.HV.DescentVanishingReductions.vwin_of_hypotheses_H_E_alt",
+          "UpperTheory.V.HV.DescentVanishingReductions.v_window_of_automorphy_csd_ss_mono_odd",
+          "UpperTheory.One.Join.v_window_of_depth_zero_residual_bc_cm",
+          "UpperTheory.One.Join.automorphic_window_of_inputs",
+          "UpperTheory.One.vwin_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter",
+          "LFunction_ne_zero_of_half_lt_re",
+          "riemannHypothesis"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "HurwitzZeta.hurwitzZeta_neg_nat",
+       "rank": 234,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 16,
+         "nearest": [
+          "UpperTheory.V.ML.vChar",
+          "UpperTheory.V.ML.psiOf",
+          "UpperTheory.V.ML.iv",
+          "UpperTheory.V.Odd.killPow",
+          "UpperTheory.V.Odd.stickBound",
+          "UpperTheory.V.Odd.thmBcFree_of",
+          "UpperTheory.V.HV.Core.of_four_alt",
+          "UpperTheory.V.HV.DescentVanishingReductions.vwin_of_hypotheses_H_E_alt",
+          "UpperTheory.V.HV.DescentVanishingReductions.v_window_of_automorphy_csd_ss_mono_odd",
+          "UpperTheory.One.Join.v_window_of_depth_zero_residual_bc_cm",
+          "UpperTheory.One.Join.automorphic_window_of_inputs",
+          "UpperTheory.One.vwin_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter",
+          "LFunction_ne_zero_of_half_lt_re",
+          "riemannHypothesis"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "IsCyclotomicExtension.Rat.isCMField",
+       "rank": 234,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 1,
+         "places": [
+          "UpperTheory.V.FW.cyc"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 55,
+         "nearest": [
+          "GlobalTheory.Mum.has_of_base",
+          "GlobalTheory.T.hasSemiAbelianUniformisation_complete_normal_base",
+          "GlobalTheory.UChart.exists_sab_pelUnif_of_norm",
+          "GlobalTheory.UCanon.FamFrom.main",
+          "GlobalTheory.T.mumford_family_from_regular_base_coordinates",
+          "GlobalTheory.UCanon.exists_canon_through",
+          "GlobalTheory.T.exists_canonical_family_through_degenerating_family",
+          "GlobalTheory.UCanon.exists_taut_through",
+          "GlobalTheory.T.exists_tautological_chart_versality",
+          "GlobalTheory.UCanon.exists_tautB_chart_at",
+          "GlobalTheory.T.exists_pointRigid_tautological_chart_unitary_boundary",
+          "GlobalTheory.UCanon.uPre_of_boundary_pointRigid",
+          "GlobalTheory.T.exists_tripleChart_unitary_boundary_pointRigid",
+          "GlobalTheory.UChart.uPre_of_boundary",
+          "GlobalTheory.T.exists_tripleChart_unitary_boundary_point",
+          "GlobalTheory.UChartJoin.rigidForFan_of_uStB",
+          "GlobalTheory.T.rigidBoundaryChartsForFan_of_unitarySeparation",
+          "GlobalTheory.RigChart.rigidForFan_holds",
+          "GlobalTheory.T.rigidBoundaryChartsForFan_unitaryDatum",
+          "GlobalTheory.TorKSField.toroidalForFanKS"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "NumberField.IsCMField.ringOfIntegersComplexConj_eq_self_iff",
+       "rank": 234,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 2,
+         "places": [
+          "UpperTheory.One.M.B.levSplit",
+          "GlobalTheory.OffBad.offbad_alt"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 3366,
+         "nearest": [
+          "GlobalTheory.AdForm.Rebase.exists_step",
+          "GlobalTheory.AdForm.TupEx.stepCh_all",
+          "GlobalTheory.AdForm.rd_dia_sum",
+          "GlobalTheory.AdForm.twLev_prime",
+          "GlobalTheory.CarriedPart.witness_real",
+          "GlobalTheory.CenFrame.cen_twisted",
+          "GlobalTheory.ChainOnto.eigSpan_of_parts",
+          "GlobalTheory.ChainOnto.parBoundW",
+          "GlobalTheory.ChainOnto.parOfVal_of_parts",
+          "GlobalTheory.ChainTw.bounded_first_member",
+          "GlobalTheory.ColClassNumber.classNumber_closed",
+          "GlobalTheory.Core.LevLow.admissibleRanks_of_mass_formula",
+          "GlobalTheory.CovInt.smul_intZ_nonneg_away",
+          "GlobalTheory.CoverComp.forms_mul_comp",
+          "GlobalTheory.CoverConj.galRul_eq_cmul_complex",
+          "GlobalTheory.DownLift.Sat.partner_inert",
+          "GlobalTheory.DownLift.Sat.partner_split",
+          "GlobalTheory.EigSplit.is_split_of_hk3_good_summand_eigen",
+          "GlobalTheory.EtaBoundForm.exists_etaOK",
+          "GlobalTheory.EvenOnto.eig_parOfVal_indep"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div",
+       "rank": 232,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 25,
+         "nearest": [
+          "Formalism.MainNotions.ShortIntervalPrimes.proposition_six_norm_family_of_admitted",
+          "QH.pair_exists",
+          "Formalism.MainNotions.prop_two_six_congruence_family_of_literature",
+          "QH.pairEx",
+          "Formalism.MainNotions.chosenThin_of_boxesN",
+          "UpperTheory.T3.supplyOfAdmOf",
+          "Formalism.MainNotions.chosenThin_closed",
+          "UpperTheory.Top.supplyOfAdm",
+          "GlobalTheory.Top.designExists_of_tuSize_aux4n_litThin",
+          "UpperTheory.Top.supplyChi",
+          "UpperTheory.Top.recS",
+          "UpperTheory.Top.classSel",
+          "GlobalTheory.Fc.nonempty_hyps_of_allRows_alt",
+          "UpperTheory.Top.shape_closed_link_n_of_green",
+          "UpperTheory.Top.zero_free_all_of_green_v_win",
+          "UpperTheory.Top.every_character_of_green_v_win",
+          "UpperTheory.LiteratureTheorems.published_results_first",
+          "GlobalTheory.Fc.S0.StageU.hypotheses_nonempty_of_unramified_exponents_alt",
+          "UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound",
+          "UpperTheory.Lit.every_character_of_theta_integrals_local_matching"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "riemannZeta_eulerProduct_hasProd",
+       "rank": 232,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 10,
+         "nearest": [
+          "GlobalTheory.SqTop.square_top_term_joined_estimates",
+          "GlobalTheory.BigTop.Fun.Close.fittedFunction_at_zero_close_alt",
+          "GlobalTheory.BigTop.Fun.Close.fourier_coefficient_fit_of_join_alt",
+          "UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound",
+          "UpperTheory.Lit.every_character_of_theta_integrals_local_matching",
+          "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+          "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter",
+          "LFunction_ne_zero_of_half_lt_re",
+          "riemannHypothesis"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "ArithmeticFunction.LSeriesHasSum_zeta",
+       "rank": 231,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 18,
+         "nearest": [
+          "GlobalTheory.FlagMeas.genLinVolume",
+          "GlobalTheory.FlagMeas.Bound.flagMeasureBound",
+          "GlobalTheory.NonzeroFlag.nonzeroFlagBound",
+          "GlobalTheory.CountFinal.countingTheorem_of_volumeStep",
+          "GlobalTheory.CountBridge.count_typed_of_volumeStep",
+          "GlobalTheory.CountConstants.count_constants_of_siegelWeil",
+          "GlobalTheory.IrrRowConcrete.irr_row_closed",
+          "GlobalTheory.CountRow.row_counts_of_ties_alt",
+          "GlobalTheory.CountRowByName.row_counts_of_labels_alt",
+          "GlobalTheory.Fc.AllAtMemberStage0.allRows_of_open0_alt",
+          "GlobalTheory.Fc.S0.StageU.hypotheses_nonempty_of_unramified_exponents_alt",
+          "UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound",
+          "UpperTheory.Lit.every_character_of_theta_integrals_local_matching",
+          "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+          "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter",
+          "LFunction_ne_zero_of_half_lt_re",
+          "riemannHypothesis"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "DirichletCharacter.differentiableAt_completedLFunction",
+       "rank": 231,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 19,
+         "nearest": [
+          "QH.pair_exists",
+          "QH.pairEx",
+          "UpperTheory.T3.supplyOfAdmOf",
+          "UpperTheory.Top.supplyOfAdm",
+          "UpperTheory.Top.supplyChi",
+          "UpperTheory.Top.recS",
+          "UpperTheory.Top.classSel",
+          "GlobalTheory.Fc.nonempty_hyps_of_allRows_alt",
+          "UpperTheory.Top.zero_free_all_of_green_v_win",
+          "UpperTheory.Top.every_character_of_green_v_win",
+          "UpperTheory.LiteratureTheorems.published_results_first",
+          "GlobalTheory.Fc.S0.StageU.hypotheses_nonempty_of_unramified_exponents_alt",
+          "UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound",
+          "UpperTheory.Lit.every_character_of_theta_integrals_local_matching",
+          "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+          "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter",
+          "LFunction_ne_zero_of_half_lt_re",
+          "riemannHypothesis"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "riemannZeta_four",
+       "rank": 231,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 3839,
+         "nearest": [
+          "Formalism.L2.KerInert.AlgP.klein_forms_algebraic",
+          "Formalism.L2.KerInert.AlgP.torsion_points_algebraic",
+          "Formalism.L2.KerInert.JetsModel.eisenstein_invariants_algebraic",
+          "Formalism.L2.KerInert.Sigma.secondEisensteinAlgebraic",
+          "Formalism.L2.KerInert.endomorphisms_integral_inert",
+          "Formalism.L2.KerInert.genus_one_witt_exists",
+          "Formalism.L2.KerInert.unitSubstLoc_of",
+          "Formalism.L2.Th1.Top.good_model_exists_all_primes",
+          "Formalism.MainNotions.Ext.CutA.cube_second_of_determinant_formula",
+          "GlobalTheory.AlgebraicitySecondEisenstein.main",
+          "GlobalTheory.ArchLinePair.exists_orbit_pair_archimedean_line",
+          "GlobalTheory.ArrowLiftAut.theta_lift_isSmoothAutomorphic",
+          "GlobalTheory.ArtinClassCM.inertia_fixes",
+          "GlobalTheory.AvgCuspType.cusp_average_isCuspOfType",
+          "GlobalTheory.BotIntertw.reads_of_fock",
+          "GlobalTheory.CMModel.TorsMemVal.main",
+          "GlobalTheory.CMModel.stable_sym_mem",
+          "GlobalTheory.CMUnit.unif_setup",
+          "GlobalTheory.CosetOrth.exists_read_of_wd",
+          "GlobalTheory.CosetOrth.heis_two_finPt"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "NumberField.IsCMField.complexConj_torsion",
+       "rank": 230,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 27,
+         "nearest": [
+          "UpperTheory.V.Sd.twist_of_printed_results",
+          "UpperTheory.V.Cu2.kapEx_alt",
+          "UpperTheory.V.Cu.tauEx'",
+          "UpperTheory.V.Th.linked_rigid_of_printed_adjoint_lifting",
+          "UpperTheory.V.Z.Win.Birth.fourth_initial_of_prints_h",
+          "UpperTheory.V.Z.Win.Dn.rigid_end_two_w_of_printed_adjoint_lifting",
+          "UpperTheory.V.Z.Win.Dn.rigEnd3_alt",
+          "UpperTheory.V.Z.Win.RR.rigII_a_alt",
+          "UpperTheory.V.Z.J.hostRigidUE_alt",
+          "UpperTheory.V.Z.J.rigIUE_alt",
+          "UpperTheory.V.Z.Sym.Top.linkedEnd_alt",
+          "UpperTheory.V.Z.J.linkedUnlE_alt",
+          "UpperTheory.V.Z.J.linkedUnlE_holds_alt",
+          "UpperTheory.V.Z.Win.Dn.ends_u_alt",
+          "UpperTheory.V.Z.Win.Dn.ends0_alt",
+          "UpperTheory.V.Z.J.count_i_of_printed_bound_k_kato_automorphy",
+          "UpperTheory.V.Z.J.count_v_of_printed_bound_k_reduced_unitary_lift",
+          "UpperTheory.V.HV.DescentVanishingReductions.sp4In0_alt",
+          "UpperTheory.V.HV.DescentVanishingReductions.vwin_of_hypotheses_H_E_alt",
+          "UpperTheory.V.HV.DescentVanishingReductions.v_window_of_automorphy_csd_ss_mono_odd"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "NumberField.IsCMField.starRing",
+       "rank": 230,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 27,
+         "places": [
+          "GlobalTheory.KFiDat.termLaw_of_xi",
+          "GlobalTheory.JetsFromTables.jetLossAll_of_jetSplitAmb",
+          "GlobalTheory.ClassSumSpanCore.classSumsSpan_of_pins_core",
+          "GlobalTheory.AdTh.SerCore.ad_value_core",
+          "GlobalTheory.AdTh.SerCore.ad_value_core_nc",
+          "GlobalTheory.PtId.ad_value_ofCore",
+          "GlobalTheory.PtId.ad_value_ofFive",
+          "GlobalTheory.PtId.ad_value_ofPre",
+          "GlobalTheory.GalOne.IoCmp.ioAt_of_conj_ofFive",
+          "GlobalTheory.PtId.OneScalar.exists_scalar_ofPre",
+          "GlobalTheory.PtIdCore.exists_scalar_core",
+          "GlobalTheory.SerAll.ioAt_transfer",
+          "GlobalTheory.AdTh.PhaseMap.io_eq_phase_smul_ofCore",
+          "GlobalTheory.AdTh.PhaseMap.io_eq_phase_smul_ofFive",
+          "GlobalTheory.AdTh.PhaseMap.io_eq_phase_smul_ofPre",
+          "GlobalTheory.AdTh.PhaseMapCore.io_eq_phase_smul_core",
+          "GlobalTheory.AdTh.PhaseMapCore.io_eq_phase_smul_core_nc",
+          "GlobalTheory.GalOne.PhaseAt.io_eq_phase_smul_at_ofFive",
+          "GlobalTheory.SerLetters.io_eq_phase_smul_letters",
+          "GlobalTheory.ClassSumRule.exists_cusp_isThClsD_core"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 10354,
+         "nearest": [
+          "Formalism.IndefR.Eqv.KerDiag.comm_pureTensorO",
+          "Formalism.IndefR.Fin.ptStable",
+          "Formalism.IndefR.IndefiniteRealisation.F",
+          "Formalism.IndefR.IndefiniteRealisation.FramesEx",
+          "Formalism.IndefR.IndefiniteRealisationExtends",
+          "Formalism.IndefR.IndefiniteRealisationNormalisation",
+          "Formalism.IndefR.LevelRealisationRankEquality.indefinite_realisation_base_rank_eq",
+          "Formalism.IndefR.LevelRealisationRankEquality.indefinite_realisation_mu_eq",
+          "Formalism.IndefR.RealTBAlt",
+          "Formalism.L2.G.ServT.closed_servF_of_servT_of_dGamSize",
+          "Formalism.L2.GlobalTheoryTheory.IntegralLatticeDensity.theta_link_holds",
+          "Formalism.L2.GlobalTheoryTheory.IntegralLatticeDensity.vector_bound_link",
+          "Formalism.L2.GlobalTheoryTheory.LocalLatticeBases.S0.slopeLine_of_tied",
+          "Formalism.L2.Indef.Tree.DepthTie.leafDepthRam_core_sat",
+          "Formalism.L2.Ker.Cd.PairingIndexBounds.Eq.J.eqP_of_paths",
+          "Formalism.L2.KerInert.AlgP.klein_forms_algebraic",
+          "Formalism.L2.KerInert.AlgP.torsion_points_algebraic",
+          "Formalism.L2.KerInert.JetsModel.eisenstein_invariants_algebraic",
+          "Formalism.L2.KerInert.Sigma.secondEisensteinAlgebraic",
+          "Formalism.L2.KerInert.endomorphisms_integral_inert"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "NumberField.mixedEmbedding.covolume_integerLattice",
+       "rank": 230,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 76,
+         "nearest": [
+          "Formalism.L2.SG.Pf.Cnt.formulaCT_holds",
+          "GlobalTheory.Fam.MemberFrame.member_frame_of_standing_hypotheses_window_three",
+          "GlobalTheory.tFrame_of_ranksRow_three",
+          "GlobalTheory.Core.LevLow.eventually_le_trace",
+          "GlobalTheory.TypeAsm.TopGap.typeBound_of_gap",
+          "GlobalTheory.ranks_and_frame_of_tied_class_alt",
+          "GlobalTheory.Core.Deg.smallOn_univ_unconditional",
+          "GlobalTheory.T.ranksF_tFrame_closed_of_mass_ratio",
+          "GlobalTheory.bothRowsFromSiegelWeil_alt",
+          "Formalism.MainNotions.Wire.famGLmin_of_realPlaceSecondLayer",
+          "GlobalTheory.Fc.row_hTu_cTmin_alt",
+          "GlobalTheory.LoopRowBoundsGap.rows_along_family",
+          "GlobalTheory.Fc.nonempty_hyps_of_allRows_alt",
+          "GlobalTheory.FlagMeas.Bound.flagMeasureBound",
+          "GlobalTheory.rowsPos_typeP",
+          "GlobalTheory.NonzeroFlag.nonzeroFlagBound",
+          "Formalism.L2.SG.LoopsTies.loopRowS_of_raised",
+          "GlobalTheory.CountFinal.countingTheorem_of_volumeStep",
+          "GlobalTheory.CountBridge.count_typed_of_volumeStep",
+          "GlobalTheory.LoopRowsCloseGap.loop_rows_closed_gap"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "analyticOn_riemannZeta",
+       "rank": 230,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 19,
+         "nearest": [
+          "QH.pair_exists",
+          "QH.pairEx",
+          "UpperTheory.T3.supplyOfAdmOf",
+          "UpperTheory.Top.supplyOfAdm",
+          "UpperTheory.Top.supplyChi",
+          "UpperTheory.Top.recS",
+          "UpperTheory.Top.classSel",
+          "GlobalTheory.Fc.nonempty_hyps_of_allRows_alt",
+          "UpperTheory.Top.zero_free_all_of_green_v_win",
+          "UpperTheory.Top.every_character_of_green_v_win",
+          "UpperTheory.LiteratureTheorems.published_results_first",
+          "GlobalTheory.Fc.S0.StageU.hypotheses_nonempty_of_unramified_exponents_alt",
+          "UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound",
+          "UpperTheory.Lit.every_character_of_theta_integrals_local_matching",
+          "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+          "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter",
+          "LFunction_ne_zero_of_half_lt_re",
+          "riemannHypothesis"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "riemannZeta_eq_inv_sub_add",
+       "rank": 229,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 25,
+         "nearest": [
+          "Formalism.MainNotions.ShortIntervalPrimes.proposition_six_norm_family_of_admitted",
+          "QH.pair_exists",
+          "Formalism.MainNotions.prop_two_six_congruence_family_of_literature",
+          "QH.pairEx",
+          "Formalism.MainNotions.chosenThin_of_boxesN",
+          "UpperTheory.T3.supplyOfAdmOf",
+          "Formalism.MainNotions.chosenThin_closed",
+          "UpperTheory.Top.supplyOfAdm",
+          "GlobalTheory.Top.designExists_of_tuSize_aux4n_litThin",
+          "UpperTheory.Top.supplyChi",
+          "UpperTheory.Top.recS",
+          "UpperTheory.Top.classSel",
+          "GlobalTheory.Fc.nonempty_hyps_of_allRows_alt",
+          "UpperTheory.Top.shape_closed_link_n_of_green",
+          "UpperTheory.Top.zero_free_all_of_green_v_win",
+          "UpperTheory.Top.every_character_of_green_v_win",
+          "UpperTheory.LiteratureTheorems.published_results_first",
+          "GlobalTheory.Fc.S0.StageU.hypotheses_nonempty_of_unramified_exponents_alt",
+          "UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound",
+          "UpperTheory.Lit.every_character_of_theta_integrals_local_matching"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "CuspForm.hasSum_L",
+       "rank": 228,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 14,
+         "nearest": [
+          "UpperTheory.V.Z.Kato.Joint.kato_global_unit_law_of_smoothed_classes",
+          "UpperTheory.V.Z.Kato.Final.zetaUr",
+          "UpperTheory.V.Z.Kato.WeilSphericalRecords.twoS",
+          "UpperTheory.V.Z.Kato.WeilSphericalRecords.katoTwoW_of_printsH_of_rT_of_quadBC2",
+          "UpperTheory.V.Z.Kato.WeilSphericalRecords.katoTwoW_of_printsH",
+          "UpperTheory.V.HV.DescentVanishingReductions.vwin_of_hypotheses_H_E_alt",
+          "UpperTheory.V.HV.DescentVanishingReductions.v_window_of_automorphy_csd_ss_mono_odd",
+          "UpperTheory.One.Join.v_window_of_depth_zero_residual_bc_cm",
+          "UpperTheory.One.Join.automorphic_window_of_inputs",
+          "UpperTheory.One.vwin_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter",
+          "LFunction_ne_zero_of_half_lt_re",
+          "riemannHypothesis"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "NumberField.IsCMField.complexConj_apply_eq_self",
+       "rank": 228,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 5028,
+         "nearest": [
+          "Formalism.L2.SG.PoincareAmplitudeLowerBounds.theoremS_rec2P",
+          "GlobalTheory.AdForm.Rebase.exists_step",
+          "GlobalTheory.AdForm.TupEx.stepCh_all",
+          "GlobalTheory.AdForm.rd_dia_sum",
+          "GlobalTheory.AdForm.twLev_prime",
+          "GlobalTheory.ArrowLiftAut.theta_lift_isSmoothAutomorphic",
+          "GlobalTheory.AutMult.MultAssembly.phiOf_spec",
+          "GlobalTheory.AvgCuspType.cusp_average_isCuspOfType",
+          "GlobalTheory.CarriedPart.witness_real",
+          "GlobalTheory.CenFrame.cen_twisted",
+          "GlobalTheory.Chain.LiftReg.liftProps_obj",
+          "GlobalTheory.ChainOnto.eigSpan_of_parts",
+          "GlobalTheory.ChainOnto.parBoundW",
+          "GlobalTheory.ChainOnto.parOfVal_of_parts",
+          "GlobalTheory.ChainTw.bounded_first_member",
+          "GlobalTheory.ColClassNumber.classNumber_closed",
+          "GlobalTheory.CompanionTheory.HCCusp.Bd.sum",
+          "GlobalTheory.CompanionTheory.HCCusp.bd_span",
+          "GlobalTheory.CompanionTheory.HCCusp.half_of_bound",
+          "GlobalTheory.CompanionTheory.HCCusp.inner_io_der_skew"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "NumberField.IsCMField.equivInfinitePlace_apply",
+       "rank": 228,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 2,
+         "places": [
+          "UpperTheory.Gal.TP.Chr.muEmb",
+          "GlobalTheory.EtaInfSign.quadChar_eq_infSign"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 110,
+         "nearest": [
+          "UpperTheory.GalN.V.conjP_alt",
+          "GlobalTheory.JetIntElliptic.core",
+          "GlobalTheory.EtaInfSign.quadChar_eq_infSign",
+          "GlobalTheory.PolarizedWeight.exists_isWeight",
+          "GlobalTheory.T.quadraticHeckeCharCM_eq_ideleInfiniteSign_finiteTrivial",
+          "UpperTheory.ConvolutionTheory.D.muEx",
+          "UpperTheory.Gal.Int.Row.exists_weights",
+          "GlobalTheory.ConsEta.eta_eq_infSign",
+          "UpperTheory.Gal.TP.Chr.muEmb",
+          "GlobalTheory.ConsEta.exists_open_subgroup_eta_consistent",
+          "GlobalTheory.DerivAtOrigin.derivFormula_two",
+          "UpperTheory.Gal.TP.Chr.chrEx_holds",
+          "GlobalTheory.DerivAtOrigin.statement",
+          "GlobalTheory.T.exists_unitary_hecke_character_norm",
+          "UpperTheory.Gal.TP.Chr.chrPairs_holds",
+          "GlobalTheory.GoodCsdTwist.exists_goodCsd_twist",
+          "PositivityTheory.Rg.BcB.F.Fok.Mu2.quadratic_character_square",
+          "GlobalTheory.T.exists_good_conjSelfDual_twist_split_unramified",
+          "PositivityTheory.Rg.BcB.F.Fok.Mu3.muExists",
+          "UpperTheory.Gal.Int.Row.galoisLocalGlobal_of_placeClassCompatibility"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "NumberField.dedekindZeta_residue_def",
+       "rank": 228,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 1,
+         "places": [
+          "GlobalTheory.NormOneVol.glVol_one"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 730,
+         "nearest": [
+          "GlobalTheory.NormOneVol.glVol_one",
+          "GlobalTheory.FlagMeas.genLinVolume",
+          "GlobalTheory.SlabFinVol.glVol_lt_top",
+          "GlobalTheory.FlagMeas.Bound.flagMeasureBound",
+          "GlobalTheory.SlabFinVol.covol_unitSlab_lt_top",
+          "GlobalTheory.NonzeroFlag.nonzeroFlagBound",
+          "GlobalTheory.T.covolume_unitDetNormSlab_latticeAut_lt_top",
+          "GlobalTheory.CountFinal.countingTheorem_of_volumeStep",
+          "GlobalTheory.GLInfReduction.exists_cover_of_finite_measure",
+          "GlobalTheory.CountBridge.count_typed_of_volumeStep",
+          "GlobalTheory.CovolGL.isFiniteMeasure_quotMeasure",
+          "DiscreteGroups.T1.G.CP.cp_vol",
+          "GlobalTheory.CompanionTheory.CuspInvariant.memL2_of_bounded_continuous_invariant",
+          "GlobalTheory.CompanionTheory.PeterssonSkew.pet_lie_add",
+          "GlobalTheory.CountConstants.count_constants_of_siegelWeil",
+          "GlobalTheory.CovolGL.isMulRightInvariant",
+          "GlobalTheory.DiscChar.isSqInt_of_bounded",
+          "PositivityTheory.AdelicQuotientData.fundamental_domain_of",
+          "PositivityTheory.PRW.GKD.memL2_normalised_cusp_form",
+          "PositivityTheory.jumpWindows.bounded_invariant_functions_in_L2"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "RiemannHypothesis",
+       "rank": 228,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 1,
+         "places": [
+          "riemannHypothesis"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 1,
+         "nearest": [
+          "riemannHypothesis"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "IsUnramifiedAtInfinitePlaces.card_infinitePlace",
+       "rank": 227,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 12,
+         "nearest": [
+          "UpperTheory.V.ZK.lemmaK",
+          "UpperTheory.V.ZK.lemmaK_of_litN_alt",
+          "UpperTheory.V.ZK.lemmaK_litN_alt",
+          "UpperTheory.V.HV.DescentVanishingReductions.vwin_of_hypotheses_H_E_alt",
+          "UpperTheory.V.HV.DescentVanishingReductions.v_window_of_automorphy_csd_ss_mono_odd",
+          "UpperTheory.One.Join.v_window_of_depth_zero_residual_bc_cm",
+          "UpperTheory.One.Join.automorphic_window_of_inputs",
+          "UpperTheory.One.vwin_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter",
+          "LFunction_ne_zero_of_half_lt_re",
+          "riemannHypothesis"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "NumberField.maximalRealSubfield_eq_top_iff_isTotallyReal",
+       "rank": 227,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 46,
+         "nearest": [
+          "UpperTheory.V.Z.Bc.solC_alt",
+          "UpperTheory.V.Af.solvable_descent_of_printed_hida",
+          "UpperTheory.V.Z.Bc.isAutR_of_isAutC_comp_galEmb_of_odd_quadratic_char",
+          "UpperTheory.V.Z.Win.aUpDownOf_alt",
+          "automorphic_of_gsp4_rigid_solvable_galois",
+          "UpperTheory.V.Af.rankTwoAutomorphyDescends_of_printsH",
+          "UpperTheory.V.Th.End3.autCsd0_comp_galEmb_of_isPair_of_isIrr_of_isAut",
+          "UpperTheory.V.Z.Win.Dn.aUpDown_alt",
+          "UpperTheory.V.Z.Win.aUpDown_alt",
+          "UpperTheory.V.Z.Win.Dn.aAcross_alt",
+          "UpperTheory.V.Z.Win.Dn.automorphy_up_base_change",
+          "UpperTheory.V.Z.Win.Dn.down'_alt",
+          "UpperTheory.V.Z.Win.aAcross2'",
+          "UpperTheory.V.Th.End3.isAutCsdA_twist_comp_galEmb_of_repIso_of_flagged",
+          "UpperTheory.V.Z.Win.Dn.across'_alt",
+          "UpperTheory.V.Z.Win.Dn.across2'_alt",
+          "UpperTheory.V.Z.Win.Dn.downCsdK_of_printsH",
+          "UpperTheory.V.Z.Win.Dn.exists_cm_field_twist_h1",
+          "UpperTheory.V.Z.Win.Dn.rigid_end_two_w_of_printed_adjoint_lifting",
+          "UpperTheory.V.Th.rigSp4_alt"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "NumberField.InfinitePlace.orbitRelEquiv_apply_mk''",
+       "rank": 226,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 19,
+         "nearest": [
+          "PositivityTheory.Lit1.GEN.X.altSum",
+          "PositivityTheory.Lit1.GEN.X.lemmaX",
+          "PositivityTheory.Lit1.GEN.globalEulerChar_full",
+          "UpperTheory.LiteratureTheorems.global_euler_char_of_literature",
+          "UpperTheory.LiteratureTheorems.global_euler_char_of_open",
+          "UpperTheory.LiteratureTheorems.greenberg_wiles_of_literature",
+          "UpperTheory.LiteratureTheorems.greenberg_wiles_of_open",
+          "UpperTheory.LiteratureTheorems.galois_cohomology_from_literature",
+          "UpperTheory.LiteratureTheorems.literature_cohomology",
+          "UpperTheory.LiteratureTheorems.literature_nonexistence",
+          "UpperTheory.One.Join.v_window_of_depth_zero_residual_bc_cm",
+          "UpperTheory.LiteratureTheorems.published_results_eigen",
+          "UpperTheory.One.Join.automorphic_window_of_inputs",
+          "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+          "UpperTheory.One.vwin_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter",
+          "LFunction_ne_zero_of_half_lt_re",
+          "riemannHypothesis"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "IsCyclotomicExtension.Rat.torsionOrder_eq",
+       "rank": 225,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 1997,
+         "nearest": [
+          "GlobalTheory.TwInputs.SmallField.lg_fieldOk",
+          "GlobalTheory.HeightCounting.Up.ListModel.nonempty_grid",
+          "GlobalTheory.TwInputs.PlacesAt.evLgG_placesOk",
+          "UpperTheory.V.FW.sgnCyc",
+          "GlobalTheory.T.eventually_auxiliary_places_split_distinct",
+          "GlobalTheory.HeightCounting.Up.sizes_host_at_record",
+          "GlobalTheory.Mem.EtaTilde.exists_etaTilde",
+          "GlobalTheory.T.eventually_sizes_congruences_hostFacts_columnChoices",
+          "GlobalTheory.Mem.Th.RecFun.exists_chrIs",
+          "GlobalTheory.RawLift.exists_hecke_resEta",
+          "GlobalTheory.T.exists_unramifiedHeckeChar_halfExponent_restrict_quadratic",
+          "GlobalTheory.WeilParts.exists_isEtaTilde_unramified",
+          "PositivityTheory.Rg.Sw.Glob.LocLawH.chi_exp",
+          "GlobalTheory.BottomDeg.scalar_exists",
+          "GlobalTheory.CenterVac.om_vac_eq_smul",
+          "GlobalTheory.CompactFockAction.compactFockAll",
+          "GlobalTheory.CompanionTheory.HeckeEtaExist.heckeEta",
+          "GlobalTheory.ConjVacFix.vacFix_of_unrPl",
+          "GlobalTheory.FockRealNeg.om_pureTensorO_neg",
+          "GlobalTheory.HeckeSignEta.resEta_of_sign"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "NumberField.canonicalEmbedding.integralBasis_repr_apply",
+       "rank": 225,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 805,
+         "nearest": [
+          "GlobalTheory.CuspValues.jEvExists",
+          "GlobalTheory.HolDict.range_evAt_eq_adel_image",
+          "GlobalTheory.T.stableForms_eq_sum_thetaSeries_freeLowerRows",
+          "GlobalTheory.CuspValues.jEvExists_and_jEvBar",
+          "GlobalTheory.DefLift.ThetaMap.exists_member",
+          "GlobalTheory.Dict.holSub0_le_span_shortGen",
+          "GlobalTheory.LargeCover.holSub0_le_span_shortGen_upto",
+          "GlobalTheory.SupFull.bdd_mem_span_shortGen",
+          "GlobalTheory.T.hilbertModel_extremalValues_eq_holomorphicCuspForms",
+          "GlobalTheory.ConjReading.jEvExists_and_jEvBar",
+          "GlobalTheory.CuspFormValues.jEvExists",
+          "GlobalTheory.FlatAnyLevel.holSub0_le_span_cusp_upto",
+          "GlobalTheory.IntCuspLat.exists_smul_nonneg_large",
+          "GlobalTheory.LargeCover.exists_smul_nonneg_of_dvd",
+          "GlobalTheory.MemberLatFull.den_of_large",
+          "GlobalTheory.RawSpan.holSub0_le_span_raw",
+          "GlobalTheory.SupFull.exists_datum_span",
+          "GlobalTheory.T.cuspForms_vanishing_off_frames_le_span_shortTheta",
+          "GlobalTheory.TorusMixedDecay.prod_mul_sum_mixS_le",
+          "GlobalTheory.TorusMixedSum.sum_mixS_le"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "NumberField.mixedEmbedding.norm_unit_smul",
+       "rank": 225,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 1,
+         "places": [
+          "GlobalTheory.NormOneVol.torsion_mul_covol"
+         ]
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 1304,
+         "nearest": [
+          "GlobalTheory.NormOneVol.torsion_mul_covol",
+          "GlobalTheory.NormOneVol.glVol_one",
+          "GlobalTheory.idealCharacter_LSeries_continuation",
+          "GlobalTheory.FlagMeas.genLinVolume",
+          "GlobalTheory.SlabFinVol.glVol_lt_top",
+          "GlobalTheory.dedekindZeta_eulerProduct_mul_sub_one_entire",
+          "GlobalTheory.CMVal.IsHeckeL.ne_zero_nat",
+          "GlobalTheory.FlagMeas.Bound.flagMeasureBound",
+          "GlobalTheory.HeckeOne.entire_of_not_normPow",
+          "GlobalTheory.SlabFinVol.covol_unitSlab_lt_top",
+          "GlobalTheory.dedekindZeta_eulerProduct_mul_sub_one_entire_ne_zero",
+          "GlobalTheory.idealCharacterL_continuation_ne_zero_one",
+          "GlobalTheory.CMVal.heckeL_ne_zero_nat",
+          "GlobalTheory.NonzeroFlag.nonzeroFlagBound",
+          "GlobalTheory.NormCharL.exists_continuous_ne_zero_one",
+          "GlobalTheory.Published.HeckeLEntireAndNonzeroAtOne_holds",
+          "GlobalTheory.T.covolume_unitDetNormSlab_latticeAut_lt_top",
+          "GlobalTheory.ToricDistribution.exists_isHeckeL",
+          "GlobalTheory.ToricDistribution.exists_isHeckeL_of_hasInf",
+          "GlobalTheory.CountFinal.countingTheorem_of_volumeStep"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "NumberField.one_le_house_of_isIntegral",
+       "rank": 225,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 407,
+         "nearest": [
+          "GlobalTheory.T.stableForms_eq_sum_thetaSeries_freeLowerRows",
+          "GlobalTheory.Dict.holSub0_le_span_shortGen",
+          "GlobalTheory.LargeCover.holSub0_le_span_shortGen_upto",
+          "GlobalTheory.SupFull.bdd_mem_span_shortGen",
+          "GlobalTheory.FlatAnyLevel.holSub0_le_span_cusp_upto",
+          "GlobalTheory.IntCuspLat.exists_smul_nonneg_large",
+          "GlobalTheory.LargeCover.exists_smul_nonneg_of_dvd",
+          "GlobalTheory.MemberLatFull.den_of_large",
+          "GlobalTheory.RawSpan.holSub0_le_span_raw",
+          "GlobalTheory.SupFull.exists_datum_span",
+          "GlobalTheory.T.cuspForms_vanishing_off_frames_le_span_shortTheta",
+          "GlobalTheory.cusp_le_span_shortGen",
+          "GlobalTheory.ClassSumSpan.rdU_mem_span_raw",
+          "GlobalTheory.CovGmin.PrismSpan.cusp_sub_span",
+          "GlobalTheory.Dict.holSub0_le_span_cusp",
+          "GlobalTheory.Dict.holSub0_le_span_short_rec",
+          "GlobalTheory.FlatAnyLevel.NeatUnf.onto",
+          "GlobalTheory.IntCuspLat.exists_smul_nonneg",
+          "GlobalTheory.LargeCover.exists_smul_nonneg_all",
+          "GlobalTheory.T.cuspForms_le_span_shortThetaSeries"
+         ]
+        }
+       }
+      },
+      {
+       "in_world": {
+        "reciprocity": true,
+        "rh": false
+       },
+       "name": "CuspForm.differentiable_L",
+       "rank": 224,
+       "stood_on_directly_by": {
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        },
+        "rh": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "reciprocity": {
+         "count": 0,
+         "nearest": []
+        },
+        "rh": {
+         "count": 14,
+         "nearest": [
+          "UpperTheory.V.Z.Kato.Joint.kato_global_unit_law_of_smoothed_classes",
+          "UpperTheory.V.Z.Kato.Final.zetaUr",
+          "UpperTheory.V.Z.Kato.WeilSphericalRecords.twoS",
+          "UpperTheory.V.Z.Kato.WeilSphericalRecords.katoTwoW_of_printsH_of_rT_of_quadBC2",
+          "UpperTheory.V.Z.Kato.WeilSphericalRecords.katoTwoW_of_printsH",
+          "UpperTheory.V.HV.DescentVanishingReductions.vwin_of_hypotheses_H_E_alt",
+          "UpperTheory.V.HV.DescentVanishingReductions.v_window_of_automorphy_csd_ss_mono_odd",
+          "UpperTheory.One.Join.v_window_of_depth_zero_residual_bc_cm",
+          "UpperTheory.One.Join.automorphic_window_of_inputs",
+          "UpperTheory.One.vwin_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "UpperTheory.FinalTheorems.everyCharacter",
+          "LFunction_ne_zero_of_half_lt_re",
+          "riemannHypothesis"
+         ]
+        }
+       }
+      }
+     ],
+     "shared": 54710,
+     "worlds": [
+      "rh",
+      "reciprocity"
+     ]
+    },
+    {
+     "gateway_count": 1,
+     "gateways": [
+      {
+       "in_world": {
+        "ivt": true,
+        "reciprocity": false
+       },
+       "name": "intermediate_value_Icc",
+       "rank": 39,
+       "stood_on_directly_by": {
+        "ivt": {
+         "count": 0,
+         "places": []
+        },
+        "reciprocity": {
+         "count": 0,
+         "places": []
+        }
+       },
+       "stood_on_through": {
+        "ivt": {
+         "count": 0,
+         "nearest": []
+        },
+        "reciprocity": {
+         "count": 1198,
+         "nearest": [
+          "LSeries.logMul",
+          "LSeries.term",
+          "ClassGroup.cardM",
+          "LSeries",
+          "LSeries.term_def",
+          "LSeries.term_def₀",
+          "LSeries.term_of_ne_zero",
+          "LSeries.term_zero",
+          "LSeriesHasSum",
+          "LSeriesSummable",
+          "NumberField.Set.primeIdealZetaSum",
+          "NumberField.rootDiscr",
+          "UpperHalfPlane.cuspFunction",
+          "ClassGroup.distinctElems",
+          "DirichletCharacter.LSeries_modOne_eq",
+          "LSeries.abscissaOfAbsConv",
+          "LSeries.pow_mul_term_eq",
+          "LSeries.term_add",
+          "LSeries.term_congr",
+          "LSeries.term_of_ne_zero'"
+         ]
+        }
+       }
+      }
+     ],
+     "shared": 982,
+     "worlds": [
+      "ivt",
+      "reciprocity"
+     ]
+    }
+   ],
+   "pin": {
+    "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "toolchain": "leanprover/lean4:v4.37.0-rc1"
+   },
+   "places": 1010172,
+   "rank_rule": "v1 (before 28.11.2026)",
+   "worlds": {
+    "ivt": {
+     "closure": 984,
+     "highest_rank": 39,
+     "median_rank": 5,
+     "names": 479,
+     "not_places": 104,
+     "not_places_listed": [
+      "And",
+      "And.casesOn",
+      "And.imp",
+      "And.imp_left",
+      "And.intro",
+      "And.left",
+      "And.right",
+      "Array",
+      "Bool",
+      "Classical.byContradiction",
+      "Classical.choice",
+      "Classical.not_not",
+      "Classical.propDecidable",
+      "Decidable",
+      "Decidable.byCases",
+      "Decidable.byCases.match_1",
+      "Decidable.byContradiction",
+      "Decidable.decide",
+      "Decidable.intro",
+      "Decidable.isFalse"
+     ],
+     "places": 375,
+     "source": "topology/ivt-world-3d.html"
+    },
+    "reciprocity": {
+     "closure": 57753,
+     "highest_rank": 263,
+     "median_rank": 81,
+     "names": 7056,
+     "not_places": 13,
+     "not_places_listed": [
+      "Characters",
+      "Cyclotomic",
+      "Fermat (FLT)",
+      "Galois theory",
+      "Gauss and Jacobi sums",
+      "Hecke rings",
+      "L-series",
+      "Local fields, p-adics",
+      "Modular forms",
+      "Number fields",
+      "Quadratic reciprocity",
+      "Ramification",
+      "Representations"
+     ],
+     "places": 7043,
+     "source": "topology/reciprocity-world-3d.html"
+    },
+    "rh": {
+     "closure": 780705,
+     "highest_rank": 344,
+     "median_rank": 270,
+     "names": 14575,
+     "not_places": 0,
+     "not_places_listed": [],
+     "places": 14575,
+     "source": "topology/rh-world-3d.json"
+    }
+   }
+  }
+ ],
+ "format": "mathrpg-atlas/1",
+ "pin_difference": {
+  "note": "environments use different pins; names are matched only inside one environment, never across",
+  "pins": {
+   "flt": {
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "toolchain": "leanprover/lean4:v4.35.0"
+   },
+   "mathlib": {
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "toolchain": "leanprover/lean4:v4.36.0"
+   },
+   "rh": {
+    "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "toolchain": "leanprover/lean4:v4.37.0-rc1"
+   }
+  }
+ }
+}

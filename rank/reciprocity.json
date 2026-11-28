@@ -1,0 +1,3416 @@
+{
+ "districts": [
+  {
+   "district": "Quadratic reciprocity",
+   "places": 173,
+   "median_rank": 76,
+   "highest": [
+    [
+     "AddChar.FiniteField.primitiveChar_to_Complex_isPrimitive",
+     223
+    ]
+   ],
+   "stands_on": {
+    "Gauss and Jacobi sums": 2,
+    "Characters": 17,
+    "Cyclotomic": 47,
+    "Number fields": 0,
+    "Ramification": 0,
+    "Local fields, p-adics": 0,
+    "Galois theory": 2,
+    "Representations": 0,
+    "L-series": 0,
+    "Modular forms": 0,
+    "Hecke rings": 0,
+    "Fermat (FLT)": 0
+   },
+   "direct_roads_out": {
+    "Gauss and Jacobi sums": 1,
+    "Characters": 106,
+    "Cyclotomic": 26,
+    "Number fields": 0,
+    "Ramification": 0,
+    "Local fields, p-adics": 0,
+    "Galois theory": 0,
+    "Representations": 0,
+    "L-series": 0,
+    "Modular forms": 0,
+    "Hecke rings": 0,
+    "Fermat (FLT)": 0
+   }
+  },
+  {
+   "district": "Gauss and Jacobi sums",
+   "places": 34,
+   "median_rank": 59.0,
+   "highest": [
+    [
+     "jacobiSum_mul_jacobiSum_inv",
+     151
+    ]
+   ],
+   "stands_on": {
+    "Quadratic reciprocity": 15,
+    "Characters": 60,
+    "Cyclotomic": 35,
+    "Number fields": 0,
+    "Ramification": 0,
+    "Local fields, p-adics": 0,
+    "Galois theory": 2,
+    "Representations": 0,
+    "L-series": 0,
+    "Modular forms": 0,
+    "Hecke rings": 0,
+    "Fermat (FLT)": 0
+   },
+   "direct_roads_out": {
+    "Quadratic reciprocity": 15,
+    "Characters": 136,
+    "Cyclotomic": 9,
+    "Number fields": 0,
+    "Ramification": 0,
+    "Local fields, p-adics": 0,
+    "Galois theory": 0,
+    "Representations": 0,
+    "L-series": 0,
+    "Modular forms": 0,
+    "Hecke rings": 0,
+    "Fermat (FLT)": 0
+   }
+  },
+  {
+   "district": "Characters",
+   "places": 229,
+   "median_rank": 45,
+   "highest": [
+    [
+     "MulChar.star_apply'",
+     114
+    ]
+   ],
+   "stands_on": {
+    "Quadratic reciprocity": 5,
+    "Gauss and Jacobi sums": 3,
+    "Cyclotomic": 0,
+    "Number fields": 0,
+    "Ramification": 0,
+    "Local fields, p-adics": 0,
+    "Galois theory": 2,
+    "Representations": 0,
+    "L-series": 0,
+    "Modular forms": 0,
+    "Hecke rings": 0,
+    "Fermat (FLT)": 0
+   },
+   "direct_roads_out": {
+    "Quadratic reciprocity": 6,
+    "Gauss and Jacobi sums": 6,
+    "Cyclotomic": 0,
+    "Number fields": 0,
+    "Ramification": 0,
+    "Local fields, p-adics": 0,
+    "Galois theory": 2,
+    "Representations": 0,
+    "L-series": 0,
+    "Modular forms": 0,
+    "Hecke rings": 0,
+    "Fermat (FLT)": 0
+   }
+  },
+  {
+   "district": "Cyclotomic",
+   "places": 253,
+   "median_rank": 144,
+   "highest": [
+    [
+     "IsCyclotomicExtension.discr_prime_pow_eq_unit_mul_pow",
+     158
+    ]
+   ],
+   "stands_on": {
+    "Quadratic reciprocity": 0,
+    "Gauss and Jacobi sums": 0,
+    "Characters": 0,
+    "Number fields": 2,
+    "Ramification": 0,
+    "Local fields, p-adics": 179,
+    "Galois theory": 8,
+    "Representations": 0,
+    "L-series": 0,
+    "Modular forms": 0,
+    "Hecke rings": 0,
+    "Fermat (FLT)": 0
+   },
+   "direct_roads_out": {
+    "Quadratic reciprocity": 0,
+    "Gauss and Jacobi sums": 0,
+    "Characters": 0,
+    "Number fields": 6,
+    "Ramification": 0,
+    "Local fields, p-adics": 65,
+    "Galois theory": 9,
+    "Representations": 0,
+    "L-series": 0,
+    "Modular forms": 0,
+    "Hecke rings": 0,
+    "Fermat (FLT)": 0
+   }
+  },
+  {
+   "district": "Number fields",
+   "places": 1483,
+   "median_rank": 122,
+   "highest": [
+    [
+     "NumberField.Ideal.tendsto_norm_le_div_atTop",
+     263
+    ]
+   ],
+   "stands_on": {
+    "Quadratic reciprocity": 0,
+    "Gauss and Jacobi sums": 0,
+    "Characters": 57,
+    "Cyclotomic": 139,
+    "Ramification": 32,
+    "Local fields, p-adics": 3,
+    "Galois theory": 106,
+    "Representations": 0,
+    "L-series": 14,
+    "Modular forms": 0,
+    "Hecke rings": 0,
+    "Fermat (FLT)": 0
+   },
+   "direct_roads_out": {
+    "Quadratic reciprocity": 0,
+    "Gauss and Jacobi sums": 0,
+    "Characters": 58,
+    "Cyclotomic": 326,
+    "Ramification": 54,
+    "Local fields, p-adics": 0,
+    "Galois theory": 114,
+    "Representations": 0,
+    "L-series": 3,
+    "Modular forms": 0,
+    "Hecke rings": 0,
+    "Fermat (FLT)": 0
+   }
+  },
+  {
+   "district": "Ramification",
+   "places": 201,
+   "median_rank": 67,
+   "highest": [
+    [
+     "Ideal.ncard_primesOver_mul_ncard_primesOver",
+     112
+    ]
+   ],
+   "stands_on": {
+    "Quadratic reciprocity": 0,
+    "Gauss and Jacobi sums": 0,
+    "Characters": 0,
+    "Cyclotomic": 0,
+    "Number fields": 0,
+    "Local fields, p-adics": 0,
+    "Galois theory": 74,
+    "Representations": 0,
+    "L-series": 0,
+    "Modular forms": 0,
+    "Hecke rings": 0,
+    "Fermat (FLT)": 0
+   },
+   "direct_roads_out": {
+    "Quadratic reciprocity": 0,
+    "Gauss and Jacobi sums": 0,
+    "Characters": 0,
+    "Cyclotomic": 0,
+    "Number fields": 0,
+    "Local fields, p-adics": 0,
+    "Galois theory": 34,
+    "Representations": 0,
+    "L-series": 0,
+    "Modular forms": 0,
+    "Hecke rings": 0,
+    "Fermat (FLT)": 0
+   }
+  },
+  {
+   "district": "Local fields, p-adics",
+   "places": 677,
+   "median_rank": 82,
+   "highest": [
+    [
+     "PadicComplex.norm_eq_norm",
+     174
+    ]
+   ],
+   "stands_on": {
+    "Quadratic reciprocity": 0,
+    "Gauss and Jacobi sums": 0,
+    "Characters": 0,
+    "Cyclotomic": 0,
+    "Number fields": 10,
+    "Ramification": 0,
+    "Galois theory": 0,
+    "Representations": 0,
+    "L-series": 0,
+    "Modular forms": 0,
+    "Hecke rings": 0,
+    "Fermat (FLT)": 0
+   },
+   "direct_roads_out": {
+    "Quadratic reciprocity": 0,
+    "Gauss and Jacobi sums": 0,
+    "Characters": 0,
+    "Cyclotomic": 0,
+    "Number fields": 8,
+    "Ramification": 0,
+    "Galois theory": 0,
+    "Representations": 0,
+    "L-series": 0,
+    "Modular forms": 0,
+    "Hecke rings": 0,
+    "Fermat (FLT)": 0
+   }
+  },
+  {
+   "district": "Galois theory",
+   "places": 392,
+   "median_rank": 63.0,
+   "highest": [
+    [
+     "IsGaloisGroup.restrictHom_smul_under",
+     111
+    ]
+   ],
+   "stands_on": {
+    "Quadratic reciprocity": 0,
+    "Gauss and Jacobi sums": 0,
+    "Characters": 0,
+    "Cyclotomic": 0,
+    "Number fields": 0,
+    "Ramification": 0,
+    "Local fields, p-adics": 2,
+    "Representations": 0,
+    "L-series": 0,
+    "Modular forms": 0,
+    "Hecke rings": 0,
+    "Fermat (FLT)": 0
+   },
+   "direct_roads_out": {
+    "Quadratic reciprocity": 0,
+    "Gauss and Jacobi sums": 0,
+    "Characters": 0,
+    "Cyclotomic": 0,
+    "Number fields": 0,
+    "Ramification": 0,
+    "Local fields, p-adics": 0,
+    "Representations": 0,
+    "L-series": 0,
+    "Modular forms": 0,
+    "Hecke rings": 0,
+    "Fermat (FLT)": 0
+   }
+  },
+  {
+   "district": "Representations",
+   "places": 1935,
+   "median_rank": 41,
+   "highest": [
+    [
+     "groupCohomology.exists_mul_galRestrict_of_norm_eq_one",
+     88
+    ]
+   ],
+   "stands_on": {
+    "Quadratic reciprocity": 0,
+    "Gauss and Jacobi sums": 0,
+    "Characters": 0,
+    "Cyclotomic": 0,
+    "Number fields": 0,
+    "Ramification": 0,
+    "Local fields, p-adics": 0,
+    "Galois theory": 5,
+    "L-series": 0,
+    "Modular forms": 0,
+    "Hecke rings": 0,
+    "Fermat (FLT)": 0
+   },
+   "direct_roads_out": {
+    "Quadratic reciprocity": 0,
+    "Gauss and Jacobi sums": 0,
+    "Characters": 0,
+    "Cyclotomic": 0,
+    "Number fields": 0,
+    "Ramification": 0,
+    "Local fields, p-adics": 0,
+    "Galois theory": 3,
+    "L-series": 0,
+    "Modular forms": 0,
+    "Hecke rings": 0,
+    "Fermat (FLT)": 0
+   }
+  },
+  {
+   "district": "L-series",
+   "places": 639,
+   "median_rank": 221,
+   "highest": [
+    [
+     "Nat.infinite_setOf_prime_and_modEq",
+     251
+    ]
+   ],
+   "stands_on": {
+    "Quadratic reciprocity": 6,
+    "Gauss and Jacobi sums": 6,
+    "Characters": 110,
+    "Cyclotomic": 31,
+    "Number fields": 0,
+    "Ramification": 0,
+    "Local fields, p-adics": 0,
+    "Galois theory": 0,
+    "Representations": 0,
+    "Modular forms": 53,
+    "Hecke rings": 0,
+    "Fermat (FLT)": 0
+   },
+   "direct_roads_out": {
+    "Quadratic reciprocity": 1,
+    "Gauss and Jacobi sums": 7,
+    "Characters": 319,
+    "Cyclotomic": 0,
+    "Number fields": 0,
+    "Ramification": 0,
+    "Local fields, p-adics": 0,
+    "Galois theory": 0,
+    "Representations": 0,
+    "Modular forms": 100,
+    "Hecke rings": 0,
+    "Fermat (FLT)": 0
+   }
+  },
+  {
+   "district": "Modular forms",
+   "places": 901,
+   "median_rank": 120,
+   "highest": [
+    [
+     "ModularForm.evalE₄E₆_mvPolynomialEquiv_symm",
+     254
+    ]
+   ],
+   "stands_on": {
+    "Quadratic reciprocity": 0,
+    "Gauss and Jacobi sums": 0,
+    "Characters": 14,
+    "Cyclotomic": 0,
+    "Number fields": 0,
+    "Ramification": 0,
+    "Local fields, p-adics": 0,
+    "Galois theory": 0,
+    "Representations": 0,
+    "L-series": 106,
+    "Hecke rings": 0,
+    "Fermat (FLT)": 0
+   },
+   "direct_roads_out": {
+    "Quadratic reciprocity": 0,
+    "Gauss and Jacobi sums": 0,
+    "Characters": 0,
+    "Cyclotomic": 0,
+    "Number fields": 0,
+    "Ramification": 0,
+    "Local fields, p-adics": 0,
+    "Galois theory": 0,
+    "Representations": 0,
+    "L-series": 50,
+    "Hecke rings": 0,
+    "Fermat (FLT)": 0
+   }
+  },
+  {
+   "district": "Hecke rings",
+   "places": 21,
+   "median_rank": 49,
+   "highest": [
+    [
+     "IsHeckeTriple.commensurable_conjAct_right",
+     51
+    ]
+   ],
+   "stands_on": {
+    "Quadratic reciprocity": 0,
+    "Gauss and Jacobi sums": 0,
+    "Characters": 0,
+    "Cyclotomic": 0,
+    "Number fields": 0,
+    "Ramification": 0,
+    "Local fields, p-adics": 0,
+    "Galois theory": 0,
+    "Representations": 0,
+    "L-series": 0,
+    "Modular forms": 0,
+    "Fermat (FLT)": 0
+   },
+   "direct_roads_out": {
+    "Quadratic reciprocity": 0,
+    "Gauss and Jacobi sums": 0,
+    "Characters": 0,
+    "Cyclotomic": 0,
+    "Number fields": 0,
+    "Ramification": 0,
+    "Local fields, p-adics": 0,
+    "Galois theory": 0,
+    "Representations": 0,
+    "L-series": 0,
+    "Modular forms": 0,
+    "Fermat (FLT)": 0
+   }
+  },
+  {
+   "district": "Fermat (FLT)",
+   "places": 43,
+   "median_rank": 22,
+   "highest": [
+    [
+     "fermatLastTheoremThree",
+     246
+    ]
+   ],
+   "stands_on": {
+    "Quadratic reciprocity": 0,
+    "Gauss and Jacobi sums": 0,
+    "Characters": 0,
+    "Cyclotomic": 108,
+    "Number fields": 297,
+    "Ramification": 0,
+    "Local fields, p-adics": 0,
+    "Galois theory": 4,
+    "Representations": 0,
+    "L-series": 0,
+    "Modular forms": 0,
+    "Hecke rings": 0
+   },
+   "direct_roads_out": {
+    "Quadratic reciprocity": 0,
+    "Gauss and Jacobi sums": 0,
+    "Characters": 0,
+    "Cyclotomic": 10,
+    "Number fields": 18,
+    "Ramification": 0,
+    "Local fields, p-adics": 0,
+    "Galois theory": 0,
+    "Representations": 0,
+    "L-series": 0,
+    "Modular forms": 0,
+    "Hecke rings": 0
+   }
+  }
+ ],
+ "pairs": {
+  "Quadratic reciprocity | Gauss and Jacobi sums": {
+   "shared_ground": 15694,
+   "bridges": 36,
+   "highest_shared": [
+    [
+     "CyclotomicField.isCyclotomicExtension",
+     148
+    ],
+    [
+     "IsCyclotomicExtension.adjoin_roots_cyclotomic_eq_adjoin_nth_roots",
+     147
+    ],
+    [
+     "Polynomial.isRoot_cyclotomic_iff",
+     147
+    ],
+    [
+     "IsPrimitiveRoot.isRoot_cyclotomic",
+     146
+    ],
+    [
+     "Polynomial.cyclotomic_eq_prod_X_sub_primitiveRoots",
+     145
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "gaussSum_eq_zero_of_isPrimitive_of_not_isPrimitive",
+     51
+    ],
+    [
+     "gaussSum_mulShift_of_isPrimitive",
+     52
+    ],
+    [
+     "gaussSum_mul_gaussSum_eq_card",
+     59
+    ],
+    [
+     "gaussSum_one_left",
+     59
+    ],
+    [
+     "gaussSum_mul_gaussSum_pow_orderOf_sub_one",
+     60
+    ]
+   ]
+  },
+  "Quadratic reciprocity | Characters": {
+   "shared_ground": 14854,
+   "bridges": 181,
+   "highest_shared": [
+    [
+     "Complex.inv_eq_conj",
+     112
+    ],
+    [
+     "RCLike.inv_eq_conj",
+     111
+    ],
+    [
+     "RCLike.conj_mul",
+     110
+    ],
+    [
+     "RCLike.mul_conj",
+     109
+    ],
+    [
+     "RCLike.ext",
+     108
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "ZMod.χ₄",
+     40
+    ],
+    [
+     "ZMod.χ₈",
+     40
+    ],
+    [
+     "ZMod.χ₈'",
+     40
+    ],
+    [
+     "ZMod.isQuadratic_χ₄",
+     41
+    ],
+    [
+     "ZMod.isQuadratic_χ₈",
+     41
+    ]
+   ]
+  },
+  "Quadratic reciprocity | Cyclotomic": {
+   "shared_ground": 16218,
+   "bridges": 23,
+   "highest_shared": [
+    [
+     "Complex.arg_eq_pi_iff",
+     140
+    ],
+    [
+     "Complex.arg_real_mul",
+     139
+    ],
+    [
+     "Complex.isPrimitiveRoot_exp",
+     139
+    ],
+    [
+     "Complex.arg_mem_Ioc",
+     138
+    ],
+    [
+     "Complex.isPrimitiveRoot_exp_of_coprime",
+     138
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "AddChar.PrimitiveAddChar",
+     142
+    ],
+    [
+     "AddChar.primitiveZModChar",
+     149
+    ],
+    [
+     "AddChar.FiniteField.primitiveChar",
+     150
+    ],
+    [
+     "FiniteField.two_pow_card",
+     150
+    ],
+    [
+     "jacobiSum_mul_jacobiSum_inv",
+     151
+    ]
+   ]
+  },
+  "Quadratic reciprocity | Number fields": {
+   "shared_ground": 27096,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Complex.isAlgClosed",
+     221
+    ],
+    [
+     "Complex.exists_root",
+     220
+    ],
+    [
+     "Differentiable.apply_eq_of_tendsto_cocompact",
+     219
+    ],
+    [
+     "Differentiable.exists_eq_const_of_bounded",
+     218
+    ],
+    [
+     "Differentiable.exists_const_forall_eq_of_bounded",
+     217
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Quadratic reciprocity | Ramification": {
+   "shared_ground": 13225,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "IsGalois.of_separable_splitting_field",
+     100
+    ],
+    [
+     "Algebra.isSeparable_of_separable_splitting_field",
+     99
+    ],
+    [
+     "IntermediateField.isSeparable_adjoin_iff_isSeparable",
+     98
+    ],
+    [
+     "le_separableClosure_iff",
+     97
+    ],
+    [
+     "separableClosure",
+     96
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Quadratic reciprocity | Local fields, p-adics": {
+   "shared_ground": 17091,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Real.continuousAt_rpow",
+     146
+    ],
+    [
+     "Real.continuousAt_rpow_of_pos",
+     145
+    ],
+    [
+     "Real.abs_rpow_le_exp_log_mul",
+     144
+    ],
+    [
+     "Real.continuousAt_rpow_of_ne",
+     144
+    ],
+    [
+     "Real.abs_rpow_le_abs_rpow",
+     143
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Quadratic reciprocity | Galois theory": {
+   "shared_ground": 13464,
+   "bridges": 6,
+   "highest_shared": [
+    [
+     "Algebra.isSeparable_of_separable_splitting_field",
+     99
+    ],
+    [
+     "IntermediateField.isSeparable_adjoin_iff_isSeparable",
+     98
+    ],
+    [
+     "le_separableClosure_iff",
+     97
+    ],
+    [
+     "separableClosure",
+     96
+    ],
+    [
+     "Field.isSeparable_add",
+     95
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "AddChar.traceChar_ne_one",
+     102
+    ],
+    [
+     "AddChar.isPrimitive_traceChar",
+     103
+    ],
+    [
+     "AddChar.FiniteField.primitiveChar",
+     150
+    ],
+    [
+     "jacobiSum_mul_jacobiSum_inv",
+     151
+    ],
+    [
+     "AddChar.FiniteField.primitiveChar_to_Complex",
+     222
+    ]
+   ]
+  },
+  "Quadratic reciprocity | Representations": {
+   "shared_ground": 12674,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "AlgebraicClosure.isAlgClosed",
+     83
+    ],
+    [
+     "AlgHom.card",
+     82
+    ],
+    [
+     "AlgebraicClosure.isAlgebraic",
+     82
+    ],
+    [
+     "AlgHom.card_of_splits",
+     81
+    ],
+    [
+     "AlgebraicClosure.Monics.map_eq_prod",
+     81
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Quadratic reciprocity | L-series": {
+   "shared_ground": 25406,
+   "bridges": 12,
+   "highest_shared": [
+    [
+     "Complex.isAlgClosed",
+     221
+    ],
+    [
+     "Complex.exists_root",
+     220
+    ],
+    [
+     "Differentiable.apply_eq_of_tendsto_cocompact",
+     219
+    ],
+    [
+     "Differentiable.exists_eq_const_of_bounded",
+     218
+    ],
+    [
+     "Differentiable.exists_const_forall_eq_of_bounded",
+     217
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "ZMod.LFunction_stdAddChar_eq_expZeta",
+     234
+    ],
+    [
+     "ZMod.LFunction_dft",
+     235
+    ],
+    [
+     "ZMod.LFunction_one_sub",
+     236
+    ],
+    [
+     "ZMod.completedLFunction_one_sub_even",
+     236
+    ],
+    [
+     "ZMod.completedLFunction_one_sub_odd",
+     236
+    ]
+   ]
+  },
+  "Quadratic reciprocity | Modular forms": {
+   "shared_ground": 24404,
+   "bridges": 12,
+   "highest_shared": [
+    [
+     "Complex.norm_deriv_le_of_forall_mem_sphere_norm_le",
+     214
+    ],
+    [
+     "Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le",
+     213
+    ],
+    [
+     "DiffContOnCl.circleIntegral_one_div_sub_center_pow_smul",
+     212
+    ],
+    [
+     "Complex.circleIntegral_one_div_sub_center_pow_smul_of_differentiable_on_off_countable",
+     211
+    ],
+    [
+     "Complex.circleIntegral_one_div_sub_pow_smul_of_differentiable_on_off_countable",
+     210
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "ZMod.LFunction_stdAddChar_eq_expZeta",
+     234
+    ],
+    [
+     "ZMod.LFunction_dft",
+     235
+    ],
+    [
+     "ZMod.LFunction_one_sub",
+     236
+    ],
+    [
+     "ZMod.completedLFunction_one_sub_even",
+     236
+    ],
+    [
+     "ZMod.completedLFunction_one_sub_odd",
+     236
+    ]
+   ]
+  },
+  "Quadratic reciprocity | Hecke rings": {
+   "shared_ground": 1716,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Nat.card_eq_zero_of_infinite",
+     37
+    ],
+    [
+     "Cardinal.mk_toNat_of_infinite",
+     36
+    ],
+    [
+     "Nat.card_congr",
+     36
+    ],
+    [
+     "Nat.card_eq_fintype_card",
+     36
+    ],
+    [
+     "Nat.card_eq_one_iff_unique",
+     36
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Quadratic reciprocity | Fermat (FLT)": {
+   "shared_ground": 27042,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Complex.isAlgClosed",
+     221
+    ],
+    [
+     "Complex.exists_root",
+     220
+    ],
+    [
+     "Differentiable.apply_eq_of_tendsto_cocompact",
+     219
+    ],
+    [
+     "Differentiable.exists_eq_const_of_bounded",
+     218
+    ],
+    [
+     "Differentiable.exists_const_forall_eq_of_bounded",
+     217
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Gauss and Jacobi sums | Characters": {
+   "shared_ground": 14624,
+   "bridges": 67,
+   "highest_shared": [
+    [
+     "Complex.inv_eq_conj",
+     112
+    ],
+    [
+     "RCLike.inv_eq_conj",
+     111
+    ],
+    [
+     "RCLike.conj_mul",
+     110
+    ],
+    [
+     "RCLike.mul_conj",
+     109
+    ],
+    [
+     "RCLike.ext",
+     108
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "gaussSum",
+     12
+    ],
+    [
+     "jacobiSum",
+     12
+    ],
+    [
+     "jacobiSum_ringHomComp",
+     13
+    ],
+    [
+     "gaussSum_mulShift",
+     17
+    ],
+    [
+     "gaussSum_mulShift_eq",
+     18
+    ]
+   ]
+  },
+  "Gauss and Jacobi sums | Cyclotomic": {
+   "shared_ground": 15500,
+   "bridges": 18,
+   "highest_shared": [
+    [
+     "Complex.isPrimitiveRoot_exp",
+     139
+    ],
+    [
+     "Complex.isPrimitiveRoot_exp_of_coprime",
+     138
+    ],
+    [
+     "Complex.isPrimitiveRoot_exp_of_isCoprime",
+     137
+    ],
+    [
+     "Complex.exp_eq_one_iff",
+     136
+    ],
+    [
+     "Complex.log_exp",
+     135
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "FiniteField.two_pow_card",
+     150
+    ],
+    [
+     "jacobiSum_mul_jacobiSum_inv",
+     151
+    ],
+    [
+     "quadraticChar_two",
+     151
+    ],
+    [
+     "FiniteField.isSquare_two_iff",
+     152
+    ],
+    [
+     "legendreSym.at_two",
+     152
+    ]
+   ]
+  },
+  "Gauss and Jacobi sums | Number fields": {
+   "shared_ground": 15691,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "CyclotomicField.isCyclotomicExtension",
+     148
+    ],
+    [
+     "IsCyclotomicExtension.adjoin_roots_cyclotomic_eq_adjoin_nth_roots",
+     147
+    ],
+    [
+     "Polynomial.isRoot_cyclotomic_iff",
+     147
+    ],
+    [
+     "IsPrimitiveRoot.isRoot_cyclotomic",
+     146
+    ],
+    [
+     "Polynomial.cyclotomic_eq_prod_X_sub_primitiveRoots",
+     145
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Gauss and Jacobi sums | Ramification": {
+   "shared_ground": 12656,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "IsGalois.of_separable_splitting_field",
+     100
+    ],
+    [
+     "Algebra.isSeparable_of_separable_splitting_field",
+     99
+    ],
+    [
+     "IntermediateField.isSeparable_adjoin_iff_isSeparable",
+     98
+    ],
+    [
+     "le_separableClosure_iff",
+     97
+    ],
+    [
+     "separableClosure",
+     96
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Gauss and Jacobi sums | Local fields, p-adics": {
+   "shared_ground": 14468,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Complex.log_exp",
+     135
+    ],
+    [
+     "Complex.arg_mul_cos_add_sin_mul_I",
+     134
+    ],
+    [
+     "Complex.log_one",
+     134
+    ],
+    [
+     "Complex.arg_one",
+     133
+    ],
+    [
+     "Real.arcsin_sin",
+     133
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Gauss and Jacobi sums | Galois theory": {
+   "shared_ground": 12618,
+   "bridges": 1,
+   "highest_shared": [
+    [
+     "Algebra.isSeparable_of_separable_splitting_field",
+     99
+    ],
+    [
+     "IntermediateField.isSeparable_adjoin_iff_isSeparable",
+     98
+    ],
+    [
+     "le_separableClosure_iff",
+     97
+    ],
+    [
+     "separableClosure",
+     96
+    ],
+    [
+     "Field.isSeparable_add",
+     95
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "jacobiSum_mul_jacobiSum_inv",
+     151
+    ]
+   ]
+  },
+  "Gauss and Jacobi sums | Representations": {
+   "shared_ground": 11940,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "AlgebraicClosure.isAlgClosed",
+     83
+    ],
+    [
+     "AlgHom.card",
+     82
+    ],
+    [
+     "AlgebraicClosure.isAlgebraic",
+     82
+    ],
+    [
+     "AlgHom.card_of_splits",
+     81
+    ],
+    [
+     "AlgebraicClosure.Monics.map_eq_prod",
+     81
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Gauss and Jacobi sums | L-series": {
+   "shared_ground": 14041,
+   "bridges": 11,
+   "highest_shared": [
+    [
+     "Polynomial.isRoot_cyclotomic_iff",
+     147
+    ],
+    [
+     "IsPrimitiveRoot.isRoot_cyclotomic",
+     146
+    ],
+    [
+     "Polynomial.cyclotomic_eq_prod_X_sub_primitiveRoots",
+     145
+    ],
+    [
+     "Polynomial.cyclotomic_eq_X_pow_sub_one_div",
+     144
+    ],
+    [
+     "Polynomial.cyclotomic_ne_zero",
+     144
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "DirichletCharacter.norm_gaussSum_inv",
+     117
+    ],
+    [
+     "DirichletCharacter.rootNumber",
+     142
+    ],
+    [
+     "DirichletCharacter.rootNumber.congr_simp",
+     143
+    ],
+    [
+     "DirichletCharacter.rootNumber_modOne",
+     143
+    ],
+    [
+     "DirichletCharacter.IsPrimitive.completedLFunction_one_sub",
+     237
+    ]
+   ]
+  },
+  "Gauss and Jacobi sums | Modular forms": {
+   "shared_ground": 13056,
+   "bridges": 7,
+   "highest_shared": [
+    [
+     "Complex.exp_eq_one_iff",
+     136
+    ],
+    [
+     "Complex.log_exp",
+     135
+    ],
+    [
+     "Complex.arg_mul_cos_add_sin_mul_I",
+     134
+    ],
+    [
+     "Complex.log_one",
+     134
+    ],
+    [
+     "Complex.arg_one",
+     133
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "DirichletCharacter.IsPrimitive.completedLFunction_one_sub",
+     237
+    ],
+    [
+     "DirichletCharacter.rootNumber_mul_rootNumber_inv",
+     242
+    ],
+    [
+     "DirichletCharacter.norm_rootNumber",
+     243
+    ],
+    [
+     "DirichletCharacter.rootNumber_ne_zero",
+     243
+    ],
+    [
+     "DirichletCharacter.LFunction_eq_zero_iff_of_re_nonpos",
+     244
+    ]
+   ]
+  },
+  "Gauss and Jacobi sums | Hecke rings": {
+   "shared_ground": 1712,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Nat.card_eq_zero_of_infinite",
+     37
+    ],
+    [
+     "Cardinal.mk_toNat_of_infinite",
+     36
+    ],
+    [
+     "Nat.card_congr",
+     36
+    ],
+    [
+     "Nat.card_eq_fintype_card",
+     36
+    ],
+    [
+     "Nat.card_eq_one_iff_unique",
+     36
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Gauss and Jacobi sums | Fermat (FLT)": {
+   "shared_ground": 15619,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "CyclotomicField.isCyclotomicExtension",
+     148
+    ],
+    [
+     "IsCyclotomicExtension.adjoin_roots_cyclotomic_eq_adjoin_nth_roots",
+     147
+    ],
+    [
+     "Polynomial.isRoot_cyclotomic_iff",
+     147
+    ],
+    [
+     "IsPrimitiveRoot.isRoot_cyclotomic",
+     146
+    ],
+    [
+     "Polynomial.cyclotomic_eq_prod_X_sub_primitiveRoots",
+     145
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Characters | Cyclotomic": {
+   "shared_ground": 14958,
+   "bridges": 60,
+   "highest_shared": [
+    [
+     "RCLike.mul_conj",
+     109
+    ],
+    [
+     "RCLike.ext",
+     108
+    ],
+    [
+     "RCLike.ext_iff",
+     107
+    ],
+    [
+     "RCLike.ofReal_im",
+     106
+    ],
+    [
+     "RCLike.ofReal_pow",
+     106
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "FiniteField.two_pow_card",
+     150
+    ],
+    [
+     "jacobiSum_mul_jacobiSum_inv",
+     151
+    ],
+    [
+     "quadraticChar_two",
+     151
+    ],
+    [
+     "FiniteField.isSquare_two_iff",
+     152
+    ],
+    [
+     "legendreSym.at_two",
+     152
+    ]
+   ]
+  },
+  "Characters | Number fields": {
+   "shared_ground": 17666,
+   "bridges": 26,
+   "highest_shared": [
+    [
+     "RCLike.conj_mul",
+     110
+    ],
+    [
+     "RCLike.mul_conj",
+     109
+    ],
+    [
+     "RCLike.ext",
+     108
+    ],
+    [
+     "RCLike.ext_iff",
+     107
+    ],
+    [
+     "RCLike.ofReal_im",
+     106
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "MulChar.subgroupOrderIsoSubgroupMulChar.congr_simp",
+     97
+    ],
+    [
+     "NumberField.HeckeCharacter.restrict",
+     116
+    ],
+    [
+     "NumberField.HeckeCharacter.IsUnramifiedAt",
+     117
+    ],
+    [
+     "NumberField.HeckeCharacter.localValue",
+     117
+    ],
+    [
+     "NumberField.HeckeCharacter.restrict_apply",
+     117
+    ]
+   ]
+  },
+  "Characters | Ramification": {
+   "shared_ground": 13650,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "IsGalois.of_separable_splitting_field",
+     100
+    ],
+    [
+     "Algebra.isSeparable_of_separable_splitting_field",
+     99
+    ],
+    [
+     "IntermediateField.isSeparable_adjoin_iff_isSeparable",
+     98
+    ],
+    [
+     "separableClosure.isPurelyInseparable",
+     98
+    ],
+    [
+     "le_separableClosure_iff",
+     97
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Characters | Local fields, p-adics": {
+   "shared_ground": 14174,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "RCLike",
+     104
+    ],
+    [
+     "Real.denselyNormedField",
+     104
+    ],
+    [
+     "Real.normedCommRing",
+     103
+    ],
+    [
+     "Real.normedField",
+     103
+    ],
+    [
+     "Real.normedAddCommGroup",
+     102
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Characters | Galois theory": {
+   "shared_ground": 14956,
+   "bridges": 8,
+   "highest_shared": [
+    [
+     "Algebra.isSeparable_of_separable_splitting_field",
+     99
+    ],
+    [
+     "IntermediateField.isSeparable_adjoin_iff_isSeparable",
+     98
+    ],
+    [
+     "le_separableClosure_iff",
+     97
+    ],
+    [
+     "separableClosure",
+     96
+    ],
+    [
+     "Field.isSeparable_add",
+     95
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "AddChar.traceChar_ne_one",
+     102
+    ],
+    [
+     "AddChar.isPrimitive_traceChar",
+     103
+    ],
+    [
+     "jacobiSum_mul_jacobiSum_inv",
+     151
+    ],
+    [
+     "IsCyclotomicExtension.Rat.intermediateFieldEquivSubgroupChar",
+     154
+    ],
+    [
+     "IsCyclotomicExtension.Rat.card_intermediateFieldEquivSubgroupChar",
+     155
+    ]
+   ]
+  },
+  "Characters | Representations": {
+   "shared_ground": 13590,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "AlgebraicClosure.isAlgClosed",
+     83
+    ],
+    [
+     "AlgHom.card",
+     82
+    ],
+    [
+     "AlgebraicClosure.isAlgebraic",
+     82
+    ],
+    [
+     "AlgHom.card_of_splits",
+     81
+    ],
+    [
+     "AlgebraicClosure.Monics.map_eq_prod",
+     81
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Characters | L-series": {
+   "shared_ground": 15696,
+   "bridges": 185,
+   "highest_shared": [
+    [
+     "Complex.inv_eq_conj",
+     112
+    ],
+    [
+     "RCLike.inv_eq_conj",
+     111
+    ],
+    [
+     "RCLike.conj_mul",
+     110
+    ],
+    [
+     "RCLike.mul_conj",
+     109
+    ],
+    [
+     "RCLike.ext",
+     108
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "DirichletCharacter.apply_eq_toArithmeticFunction_apply",
+     41
+    ],
+    [
+     "DirichletCharacter.isMultiplicative_toArithmeticFunction",
+     41
+    ],
+    [
+     "DirichletCharacter.mul_convolution_distrib",
+     41
+    ],
+    [
+     "DirichletCharacter.modOne_eq_one'",
+     42
+    ],
+    [
+     "DirichletCharacter.modOne_eq_one",
+     43
+    ]
+   ]
+  },
+  "Characters | Modular forms": {
+   "shared_ground": 12659,
+   "bridges": 123,
+   "highest_shared": [
+    [
+     "RCLike.conj_mul",
+     110
+    ],
+    [
+     "RCLike.mul_conj",
+     109
+    ],
+    [
+     "RCLike.ext",
+     108
+    ],
+    [
+     "RCLike.ext_iff",
+     107
+    ],
+    [
+     "RCLike.ofReal_im",
+     106
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "DirichletCharacter.completedLFunction",
+     229
+    ],
+    [
+     "DirichletCharacter.completedLFunction.congr_simp",
+     230
+    ],
+    [
+     "ArithmeticFunction.LSeriesHasSum_zeta",
+     231
+    ],
+    [
+     "DirichletCharacter.LFunction",
+     231
+    ],
+    [
+     "DirichletCharacter.completedLFunction_modOne_eq",
+     231
+    ]
+   ]
+  },
+  "Characters | Hecke rings": {
+   "shared_ground": 1741,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Subgroup.index_ne_zero",
+     38
+    ],
+    [
+     "Subgroup.relIndex_mul_index",
+     38
+    ],
+    [
+     "Nat.card_eq_zero_of_infinite",
+     37
+    ],
+    [
+     "Subgroup.FiniteIndex",
+     37
+    ],
+    [
+     "Subgroup.relIndex",
+     37
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Characters | Fermat (FLT)": {
+   "shared_ground": 15597,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "RCLike.conj_mul",
+     110
+    ],
+    [
+     "RCLike.mul_conj",
+     109
+    ],
+    [
+     "RCLike.ext",
+     108
+    ],
+    [
+     "RCLike.ext_iff",
+     107
+    ],
+    [
+     "RCLike.ofReal_im",
+     106
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Cyclotomic | Number fields": {
+   "shared_ground": 17643,
+   "bridges": 148,
+   "highest_shared": [
+    [
+     "Complex.arg_eq_pi_iff",
+     140
+    ],
+    [
+     "Complex.arg_real_mul",
+     139
+    ],
+    [
+     "Complex.isPrimitiveRoot_exp",
+     139
+    ],
+    [
+     "Complex.arg_mem_Ioc",
+     138
+    ],
+    [
+     "Complex.isPrimitiveRoot_exp_of_coprime",
+     138
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "IsCyclotomicExtension.numberField",
+     69
+    ],
+    [
+     "IsPrimitiveRoot.finite_quotient_span_sub_one",
+     93
+    ],
+    [
+     "IsPrimitiveRoot.finite_quotient_span_sub_one'",
+     94
+    ],
+    [
+     "IsCyclotomicExtension.Rat.nrRealPlaces_eq_zero",
+     117
+    ],
+    [
+     "IsCyclotomicExtension.Rat.isTotallyComplex",
+     118
+    ]
+   ]
+  },
+  "Cyclotomic | Ramification": {
+   "shared_ground": 13085,
+   "bridges": 38,
+   "highest_shared": [
+    [
+     "IsGalois.of_separable_splitting_field",
+     100
+    ],
+    [
+     "Algebra.isSeparable_of_separable_splitting_field",
+     99
+    ],
+    [
+     "IntermediateField.isSeparable_adjoin_iff_isSeparable",
+     98
+    ],
+    [
+     "le_separableClosure_iff",
+     97
+    ],
+    [
+     "separableClosure",
+     96
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "IsCyclotomicExtension.Rat.inertiaDegIn_eq_of_prime_pow",
+     163
+    ],
+    [
+     "IsCyclotomicExtension.Rat.ncard_primesOver_of_prime_pow",
+     163
+    ],
+    [
+     "IsCyclotomicExtension.Rat.ramificationIdxIn_eq_of_prime_pow",
+     163
+    ],
+    [
+     "IsCyclotomicExtension.Rat.inertiaDegIn_eq_of_prime",
+     164
+    ],
+    [
+     "IsCyclotomicExtension.Rat.inertiaDeg_eq_of_prime",
+     164
+    ]
+   ]
+  },
+  "Cyclotomic | Local fields, p-adics": {
+   "shared_ground": 15296,
+   "bridges": 18,
+   "highest_shared": [
+    [
+     "Complex.arg_eq_pi_iff",
+     140
+    ],
+    [
+     "Complex.arg_real_mul",
+     139
+    ],
+    [
+     "Complex.arg_mem_Ioc",
+     138
+    ],
+    [
+     "Complex.norm_mul_cos_add_sin_mul_I",
+     137
+    ],
+    [
+     "Complex.norm_mul_exp_arg_mul_I",
+     136
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "cyclotomicCharacter.toFun.congr_simp",
+     107
+    ],
+    [
+     "cyclotomicCharacter",
+     132
+    ],
+    [
+     "cyclotomicCharacter.continuous",
+     133
+    ],
+    [
+     "Polynomial.eval_one_cyclotomic_not_prime_pow",
+     151
+    ],
+    [
+     "IsPrimitiveRoot.norm_toInteger_sub_one_eq_one",
+     153
+    ]
+   ]
+  },
+  "Cyclotomic | Galois theory": {
+   "shared_ground": 13245,
+   "bridges": 150,
+   "highest_shared": [
+    [
+     "Algebra.isSeparable_of_separable_splitting_field",
+     99
+    ],
+    [
+     "IntermediateField.isSeparable_adjoin_iff_isSeparable",
+     98
+    ],
+    [
+     "le_separableClosure_iff",
+     97
+    ],
+    [
+     "separableClosure",
+     96
+    ],
+    [
+     "Field.isSeparable_add",
+     95
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "IsCyclotomicExtension.isGalois",
+     101
+    ],
+    [
+     "IsCyclotomicExtension.isAbelianGalois",
+     102
+    ],
+    [
+     "cyclotomicCharacter.continuous",
+     133
+    ],
+    [
+     "Polynomial.natDegree_of_dvd_cyclotomic_of_irreducible",
+     148
+    ],
+    [
+     "Polynomial.irreducible_of_dvd_cyclotomic_of_natDegree",
+     149
+    ]
+   ]
+  },
+  "Cyclotomic | Representations": {
+   "shared_ground": 12429,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Algebra.norm_eq_prod_embeddings",
+     84
+    ],
+    [
+     "Algebra.prod_embeddings_eq_finrank_pow",
+     83
+    ],
+    [
+     "AlgebraicClosure.isAlgClosed",
+     83
+    ],
+    [
+     "AlgHom.card",
+     82
+    ],
+    [
+     "AlgebraicClosure.isAlgebraic",
+     82
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Cyclotomic | L-series": {
+   "shared_ground": 15223,
+   "bridges": 32,
+   "highest_shared": [
+    [
+     "Complex.arg_eq_pi_iff",
+     140
+    ],
+    [
+     "Complex.arg_real_mul",
+     139
+    ],
+    [
+     "Complex.isPrimitiveRoot_exp",
+     139
+    ],
+    [
+     "Complex.arg_mem_Ioc",
+     138
+    ],
+    [
+     "Complex.isPrimitiveRoot_exp_of_coprime",
+     138
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "ArithmeticFunction.vonMangoldt.residueClass_apply",
+     222
+    ],
+    [
+     "ArithmeticFunction.vonMangoldt.residueClass_eq",
+     223
+    ],
+    [
+     "ArithmeticFunction.vonMangoldt.LSeries_residueClass_eq",
+     236
+    ],
+    [
+     "ArithmeticFunction.vonMangoldt.eqOn_LFunctionResidueClassAux",
+     241
+    ],
+    [
+     "ArithmeticFunction.vonMangoldt.LFunctionResidueClassAux_real",
+     242
+    ]
+   ]
+  },
+  "Cyclotomic | Modular forms": {
+   "shared_ground": 14233,
+   "bridges": 30,
+   "highest_shared": [
+    [
+     "Complex.arg_eq_pi_iff",
+     140
+    ],
+    [
+     "Complex.arg_real_mul",
+     139
+    ],
+    [
+     "Complex.arg_mem_Ioc",
+     138
+    ],
+    [
+     "Complex.norm_mul_cos_add_sin_mul_I",
+     137
+    ],
+    [
+     "Complex.exp_eq_one_iff",
+     136
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "ArithmeticFunction.vonMangoldt.LSeries_residueClass_eq",
+     236
+    ],
+    [
+     "ArithmeticFunction.vonMangoldt.eqOn_LFunctionResidueClassAux",
+     241
+    ],
+    [
+     "ArithmeticFunction.vonMangoldt.LFunctionResidueClassAux_real",
+     242
+    ],
+    [
+     "ArithmeticFunction.vonMangoldt.LSeries_residueClass_lower_bound",
+     243
+    ],
+    [
+     "ArithmeticFunction.vonMangoldt.tendsto_sum_residueClass_div_atTop",
+     243
+    ]
+   ]
+  },
+  "Cyclotomic | Hecke rings": {
+   "shared_ground": 1726,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Nat.card_eq_zero_of_infinite",
+     37
+    ],
+    [
+     "Cardinal.mk_toNat_of_infinite",
+     36
+    ],
+    [
+     "Nat.card_congr",
+     36
+    ],
+    [
+     "Nat.card_eq_fintype_card",
+     36
+    ],
+    [
+     "Nat.card_eq_one_iff_unique",
+     36
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Cyclotomic | Fermat (FLT)": {
+   "shared_ground": 17349,
+   "bridges": 1,
+   "highest_shared": [
+    [
+     "Complex.arg_eq_pi_iff",
+     140
+    ],
+    [
+     "Complex.arg_real_mul",
+     139
+    ],
+    [
+     "Complex.isPrimitiveRoot_exp",
+     139
+    ],
+    [
+     "Complex.arg_mem_Ioc",
+     138
+    ],
+    [
+     "Complex.isPrimitiveRoot_exp_of_coprime",
+     138
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "fermatLastTheoremThree",
+     246
+    ]
+   ]
+  },
+  "Number fields | Ramification": {
+   "shared_ground": 17775,
+   "bridges": 72,
+   "highest_shared": [
+    [
+     "IsGaloisGroup.restrictHom_smul_under",
+     111
+    ],
+    [
+     "IsGaloisGroup.algebraMap_restrictHom_smul",
+     110
+    ],
+    [
+     "IsGaloisGroup.restrictHom_surjective",
+     110
+    ],
+    [
+     "IsGaloisGroup.restrictHom",
+     109
+    ],
+    [
+     "IsGaloisGroup.of_isScalarTower",
+     108
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "KummerDedekind.quotMapEquivQuotQuotMap.congr_simp",
+     87
+    ],
+    [
+     "NumberField.Ideal.primesOverSpanEquivMonicFactorsMod",
+     94
+    ],
+    [
+     "NumberField.RingOfIntegers.ZModXQuotSpanEquivQuotSpan",
+     94
+    ],
+    [
+     "NumberField.Ideal.primesOverSpanEquivMonicFactorsMod.congr_simp",
+     95
+    ],
+    [
+     "NumberField.Ideal.primesOverSpanEquivMonicFactorsMod_symm_apply",
+     95
+    ]
+   ]
+  },
+  "Number fields | Local fields, p-adics": {
+   "shared_ground": 18732,
+   "bridges": 34,
+   "highest_shared": [
+    [
+     "Filter.Tendsto.rpow",
+     147
+    ],
+    [
+     "Real.continuousAt_rpow",
+     146
+    ],
+    [
+     "Real.continuousAt_rpow_of_pos",
+     145
+    ],
+    [
+     "Real.abs_rpow_le_exp_log_mul",
+     144
+    ],
+    [
+     "Real.continuousAt_rpow_of_ne",
+     144
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "Rat.IsIntegralClosure.intEquiv",
+     72
+    ],
+    [
+     "Rat.HeightOneSpectrum.natGenerator",
+     73
+    ],
+    [
+     "Rat.IsIntegralClosure.intEquiv.congr_simp",
+     73
+    ],
+    [
+     "Rat.IsIntegralClosure.intEquiv_apply_eq_ringOfIntegersEquiv",
+     73
+    ],
+    [
+     "Rat.HeightOneSpectrum.natGenerator.congr_simp",
+     74
+    ]
+   ]
+  },
+  "Number fields | Galois theory": {
+   "shared_ground": 16924,
+   "bridges": 360,
+   "highest_shared": [
+    [
+     "Algebra.isSeparable_of_separable_splitting_field",
+     99
+    ],
+    [
+     "IntermediateField.isSeparable_adjoin_iff_isSeparable",
+     98
+    ],
+    [
+     "IntermediateField.normalClosure.isSeparable",
+     98
+    ],
+    [
+     "le_separableClosure_iff",
+     97
+    ],
+    [
+     "separableClosure",
+     96
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "NumberField.ComplexEmbedding.exists_comp_symm_eq_of_comp_eq",
+     87
+    ],
+    [
+     "NumberField.RingOfIntegers.dvd_norm",
+     87
+    ],
+    [
+     "NumberField.InfinitePlace.ComplexEmbedding.exists_comp_symm_eq_of_comp_eq",
+     88
+    ],
+    [
+     "NumberField.RingOfIntegers.isUnit_norm_of_isGalois",
+     88
+    ],
+    [
+     "RingOfIntegers.dvd_norm",
+     88
+    ]
+   ]
+  },
+  "Number fields | Representations": {
+   "shared_ground": 15016,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Algebra.norm_eq_prod_automorphisms",
+     85
+    ],
+    [
+     "Algebra.norm_eq_prod_embeddings",
+     84
+    ],
+    [
+     "Algebra.prod_embeddings_eq_finrank_pow",
+     83
+    ],
+    [
+     "AlgebraicClosure.isAlgClosed",
+     83
+    ],
+    [
+     "AlgHom.card",
+     82
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Number fields | L-series": {
+   "shared_ground": 31592,
+   "bridges": 4,
+   "highest_shared": [
+    [
+     "Complex.isAlgClosed",
+     221
+    ],
+    [
+     "Complex.exists_root",
+     220
+    ],
+    [
+     "Real.Gamma_one_half_eq",
+     220
+    ],
+    [
+     "Differentiable.apply_eq_of_tendsto_cocompact",
+     219
+    ],
+    [
+     "integral_gaussian_Ioi",
+     219
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "NumberField.HeckeCharacter.LSeries",
+     135
+    ],
+    [
+     "NumberField.dedekindZeta",
+     135
+    ],
+    [
+     "WeierstrassCurve.LSeries",
+     135
+    ],
+    [
+     "NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT",
+     263
+    ]
+   ]
+  },
+  "Number fields | Modular forms": {
+   "shared_ground": 28359,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "integral_gaussian_complex",
+     217
+    ],
+    [
+     "integral_gaussian",
+     216
+    ],
+    [
+     "integral_gaussian_sq_complex",
+     215
+    ],
+    [
+     "Complex.norm_deriv_le_of_forall_mem_sphere_norm_le",
+     214
+    ],
+    [
+     "integrable_exp_neg_mul_sq_iff",
+     214
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Number fields | Hecke rings": {
+   "shared_ground": 1797,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Subgroup.finiteIndex_of_le",
+     40
+    ],
+    [
+     "Subgroup.index_dvd_of_le",
+     39
+    ],
+    [
+     "Subgroup.finiteIndex_iff",
+     38
+    ],
+    [
+     "Subgroup.index_comap",
+     38
+    ],
+    [
+     "Subgroup.index_ne_zero",
+     38
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Number fields | Fermat (FLT)": {
+   "shared_ground": 33509,
+   "bridges": 1,
+   "highest_shared": [
+    [
+     "Complex.volume_ball",
+     224
+    ],
+    [
+     "InnerProductSpace.volume_ball_of_dim_even",
+     223
+    ],
+    [
+     "InnerProductSpace.volume_ball",
+     222
+    ],
+    [
+     "Complex.isAlgClosed",
+     221
+    ],
+    [
+     "EuclideanSpace.volume_ball",
+     221
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "fermatLastTheoremThree",
+     246
+    ]
+   ]
+  },
+  "Ramification | Local fields, p-adics": {
+   "shared_ground": 12629,
+   "bridges": 4,
+   "highest_shared": [
+    [
+     "IntermediateField.isSeparable_adjoin_pair_of_isSeparable",
+     94
+    ],
+    [
+     "Algebra.IsSeparable.trans",
+     93
+    ],
+    [
+     "IsSeparable.of_algebra_isSeparable_of_isSeparable",
+     92
+    ],
+    [
+     "IntermediateField.isSeparable_adjoin_simple_iff_isSeparable",
+     91
+    ],
+    [
+     "Field.finSepDegree_eq_finrank_iff",
+     90
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "Ideal.torsionMapQuot_injective'",
+     165
+    ],
+    [
+     "Ideal.torsionMapQuot_inj'",
+     166
+    ],
+    [
+     "NumberField.torsionOrder_dvd_absNorm_sub_one'",
+     166
+    ],
+    [
+     "IsCyclotomicExtension.Rat.galEquivZMod_stabilizer",
+     245
+    ]
+   ]
+  },
+  "Ramification | Galois theory": {
+   "shared_ground": 13713,
+   "bridges": 71,
+   "highest_shared": [
+    [
+     "Algebra.isSeparable_of_separable_splitting_field",
+     99
+    ],
+    [
+     "IntermediateField.isSeparable_adjoin_iff_isSeparable",
+     98
+    ],
+    [
+     "IntermediateField.normalClosure.isSeparable",
+     98
+    ],
+    [
+     "le_separableClosure_iff",
+     97
+    ],
+    [
+     "separableClosure",
+     96
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn",
+     81
+    ],
+    [
+     "Ideal.card_stabilizer_eq_card_inertia_mul_finrank",
+     101
+    ],
+    [
+     "Ideal.ncard_primesOver_mul_card_inertia_mul_finrank",
+     102
+    ],
+    [
+     "Ideal.card_inertia_eq_ramificationIdxIn",
+     103
+    ],
+    [
+     "Ideal.IsInertiaRing.finrank_top",
+     104
+    ]
+   ]
+  },
+  "Ramification | Representations": {
+   "shared_ground": 12368,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "AlgebraicClosure.isAlgClosed",
+     83
+    ],
+    [
+     "AlgHom.card",
+     82
+    ],
+    [
+     "AlgebraicClosure.isAlgebraic",
+     82
+    ],
+    [
+     "AlgHom.card_of_splits",
+     81
+    ],
+    [
+     "AlgebraicClosure.Monics.map_eq_prod",
+     81
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Ramification | L-series": {
+   "shared_ground": 12445,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Ideal.irreducible_pow_sup",
+     79
+    ],
+    [
+     "Ideal.sup_eq_prod_inf_factors",
+     78
+    ],
+    [
+     "Ideal.count_le_of_ideal_ge",
+     77
+    ],
+    [
+     "Ideal.sup_mul_inf",
+     76
+    ],
+    [
+     "Ideal.isPrime_of_prime",
+     75
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Ramification | Modular forms": {
+   "shared_ground": 11318,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "LinearMap.det_ring",
+     73
+    ],
+    [
+     "LinearMap.det_smul",
+     73
+    ],
+    [
+     "LinearEquiv.isUnit_det'",
+     72
+    ],
+    [
+     "LinearMap.det_toMatrix",
+     72
+    ],
+    [
+     "LinearEquiv.det_mul_det_symm",
+     71
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Ramification | Hecke rings": {
+   "shared_ground": 1765,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Subgroup.index_ne_zero",
+     38
+    ],
+    [
+     "Subgroup.relIndex_mul_index",
+     38
+    ],
+    [
+     "Nat.card_eq_zero_of_infinite",
+     37
+    ],
+    [
+     "Subgroup.FiniteIndex",
+     37
+    ],
+    [
+     "Subgroup.index_comap_of_surjective",
+     37
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Ramification | Fermat (FLT)": {
+   "shared_ground": 15369,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "IntermediateField.isSeparable_adjoin_iff_isSeparable",
+     98
+    ],
+    [
+     "le_separableClosure_iff",
+     97
+    ],
+    [
+     "separableClosure",
+     96
+    ],
+    [
+     "Field.isSeparable_add",
+     95
+    ],
+    [
+     "Field.isSeparable_mul",
+     95
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Local fields, p-adics | Galois theory": {
+   "shared_ground": 13419,
+   "bridges": 19,
+   "highest_shared": [
+    [
+     "IntermediateField.isSeparable_adjoin_pair_of_isSeparable",
+     94
+    ],
+    [
+     "Algebra.IsSeparable.trans",
+     93
+    ],
+    [
+     "IsSeparable.of_algebra_isSeparable_of_isSeparable",
+     92
+    ],
+    [
+     "IntermediateField.isSeparable_adjoin_simple_iff_isSeparable",
+     91
+    ],
+    [
+     "Field.finSepDegree_eq_finrank_iff",
+     90
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "IsGalois.exists_intermediateField_finrank_pow_prime_le_le",
+     85
+    ],
+    [
+     "IsGalois.exists_intermediateField_finrank_pow_prime_ge",
+     86
+    ],
+    [
+     "IsGalois.exists_intermediateField_finrank_pow_prime_le",
+     86
+    ],
+    [
+     "IsGalois.exists_intermediateField_finrank_pow_prime",
+     87
+    ],
+    [
+     "cyclotomicCharacter.continuous",
+     133
+    ]
+   ]
+  },
+  "Local fields, p-adics | Representations": {
+   "shared_ground": 12184,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "AlgebraicClosure.isAlgClosed",
+     83
+    ],
+    [
+     "AlgebraicClosure.isAlgebraic",
+     82
+    ],
+    [
+     "AlgebraicClosure.Monics.map_eq_prod",
+     81
+    ],
+    [
+     "AlgebraicClosure",
+     80
+    ],
+    [
+     "AlgebraicClosure.le_maxIdeal",
+     80
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Local fields, p-adics | L-series": {
+   "shared_ground": 16629,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Filter.Tendsto.rpow",
+     147
+    ],
+    [
+     "Real.continuousAt_rpow",
+     146
+    ],
+    [
+     "Real.continuousAt_rpow_of_pos",
+     145
+    ],
+    [
+     "Real.abs_rpow_le_exp_log_mul",
+     144
+    ],
+    [
+     "Real.continuousAt_rpow_of_ne",
+     144
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Local fields, p-adics | Modular forms": {
+   "shared_ground": 15569,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Filter.Tendsto.rpow",
+     147
+    ],
+    [
+     "Real.continuousAt_rpow",
+     146
+    ],
+    [
+     "Real.continuousAt_rpow_of_pos",
+     145
+    ],
+    [
+     "Real.abs_rpow_le_exp_log_mul",
+     144
+    ],
+    [
+     "Real.continuousAt_rpow_of_ne",
+     144
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Local fields, p-adics | Hecke rings": {
+   "shared_ground": 1686,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Nat.card_congr",
+     36
+    ],
+    [
+     "Nat.card_eq_fintype_card",
+     36
+    ],
+    [
+     "Nat.card_eq_one_iff_unique",
+     36
+    ],
+    [
+     "Nat.card_prod",
+     36
+    ],
+    [
+     "Cardinal.aleph0_le_mk",
+     35
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Local fields, p-adics | Fermat (FLT)": {
+   "shared_ground": 17847,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Filter.Tendsto.rpow",
+     147
+    ],
+    [
+     "Real.continuousAt_rpow",
+     146
+    ],
+    [
+     "Real.continuousAt_rpow_of_pos",
+     145
+    ],
+    [
+     "Real.abs_rpow_le_exp_log_mul",
+     144
+    ],
+    [
+     "Real.continuousAt_rpow_of_ne",
+     144
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Galois theory | Representations": {
+   "shared_ground": 14111,
+   "bridges": 8,
+   "highest_shared": [
+    [
+     "AlgebraicClosure.isAlgClosed",
+     83
+    ],
+    [
+     "AlgebraicClosure.isAlgebraic",
+     82
+    ],
+    [
+     "AlgebraicClosure.Monics.map_eq_prod",
+     81
+    ],
+    [
+     "AlgebraicClosure",
+     80
+    ],
+    [
+     "AlgebraicClosure.le_maxIdeal",
+     80
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "ContinuousCohomology.tateShafarevich",
+     86
+    ],
+    [
+     "groupCohomology.norm_ofAlgebraAutOnUnits_eq",
+     86
+    ],
+    [
+     "ContinuousCohomology.coe_tateShafarevich",
+     87
+    ],
+    [
+     "ContinuousCohomology.mem_tateShafarevich",
+     87
+    ],
+    [
+     "ContinuousCohomology.tateShafarevich_eq_iInf",
+     87
+    ]
+   ]
+  },
+  "Galois theory | L-series": {
+   "shared_ground": 14441,
+   "bridges": 1,
+   "highest_shared": [
+    [
+     "Module.equiv_free_prod_directSum",
+     85
+    ],
+    [
+     "Module.equiv_directSum_of_isTorsion",
+     84
+    ],
+    [
+     "Submodule.exists_isInternal_prime_power_torsion_of_pid",
+     83
+    ],
+    [
+     "Submodule.isInternal_prime_power_torsion_of_pid",
+     82
+    ],
+    [
+     "Submodule.isInternal_prime_power_torsion",
+     81
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT",
+     263
+    ]
+   ]
+  },
+  "Galois theory | Modular forms": {
+   "shared_ground": 11732,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "LinearMap.det_smul",
+     73
+    ],
+    [
+     "LinearMap.det_toMatrix",
+     72
+    ],
+    [
+     "LinearMap.det_eq_det_toMatrix_of_finset",
+     71
+    ],
+    [
+     "LinearMap.coe_det",
+     70
+    ],
+    [
+     "LinearMap.detAux_def''",
+     70
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Galois theory | Hecke rings": {
+   "shared_ground": 1789,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Subgroup.relIndex_eq_zero_of_le_right",
+     41
+    ],
+    [
+     "Finite.card_eq_zero_of_embedding",
+     40
+    ],
+    [
+     "Finite.card_eq_zero_of_injective",
+     39
+    ],
+    [
+     "Subgroup.index_dvd_of_le",
+     39
+    ],
+    [
+     "Finite.card_eq_zero_of_surjective",
+     38
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Galois theory | Fermat (FLT)": {
+   "shared_ground": 14501,
+   "bridges": 1,
+   "highest_shared": [
+    [
+     "IntermediateField.isSeparable_adjoin_iff_isSeparable",
+     98
+    ],
+    [
+     "le_separableClosure_iff",
+     97
+    ],
+    [
+     "separableClosure",
+     96
+    ],
+    [
+     "Field.isSeparable_add",
+     95
+    ],
+    [
+     "Field.isSeparable_mul",
+     95
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "fermatLastTheoremThree",
+     246
+    ]
+   ]
+  },
+  "Representations | L-series": {
+   "shared_ground": 13319,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "LinearMap.det_toMatrix",
+     72
+    ],
+    [
+     "Module.free_of_finite_type_torsion_free'",
+     72
+    ],
+    [
+     "LinearMap.det_eq_det_toMatrix_of_finset",
+     71
+    ],
+    [
+     "Module.basisOfFiniteTypeTorsionFree'",
+     71
+    ],
+    [
+     "LinearMap.coe_det",
+     70
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Representations | Modular forms": {
+   "shared_ground": 11280,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "finrank_eq_one_iff_of_ne_zero'",
+     73
+    ],
+    [
+     "LinearMap.det_toMatrix",
+     72
+    ],
+    [
+     "finrank_eq_one_iff_of_ne_zero",
+     72
+    ],
+    [
+     "FiniteDimensional.range_basisSingleton",
+     71
+    ],
+    [
+     "LinearMap.det_eq_det_toMatrix_of_finset",
+     71
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Representations | Hecke rings": {
+   "shared_ground": 1749,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Subgroup.index_ne_zero",
+     38
+    ],
+    [
+     "Nat.card_eq_zero_of_infinite",
+     37
+    ],
+    [
+     "Subgroup.FiniteIndex",
+     37
+    ],
+    [
+     "Cardinal.mk_toNat_of_infinite",
+     36
+    ],
+    [
+     "Nat.card_congr",
+     36
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Representations | Fermat (FLT)": {
+   "shared_ground": 13443,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Algebra.norm_eq_prod_automorphisms",
+     85
+    ],
+    [
+     "Algebra.norm_eq_prod_embeddings",
+     84
+    ],
+    [
+     "Algebra.prod_embeddings_eq_finrank_pow",
+     83
+    ],
+    [
+     "AlgebraicClosure.isAlgClosed",
+     83
+    ],
+    [
+     "AlgHom.card",
+     82
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "L-series | Modular forms": {
+   "shared_ground": 30340,
+   "bridges": 490,
+   "highest_shared": [
+    [
+     "Complex.tsum_exp_neg_quadratic",
+     221
+    ],
+    [
+     "fourier_gaussian_pi'",
+     220
+    ],
+    [
+     "integral_cexp_quadratic",
+     219
+    ],
+    [
+     "GaussianFourier.integral_cexp_neg_mul_sq_add_real_mul_I",
+     218
+    ],
+    [
+     "TendstoLocallyUniformlyOn.deriv",
+     218
+    ]
+   ],
+   "lowest_bridges": [
+    [
+     "HurwitzZeta.evenKernel",
+     119
+    ],
+    [
+     "HurwitzZeta.jacobiTheta₂''",
+     119
+    ],
+    [
+     "HurwitzZeta.evenKernel_def",
+     120
+    ],
+    [
+     "HurwitzZeta.jacobiTheta₂''_neg_left",
+     120
+    ],
+    [
+     "HurwitzZeta.evenKernel_neg",
+     121
+    ]
+   ]
+  },
+  "L-series | Hecke rings": {
+   "shared_ground": 1723,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Nat.card_eq_zero_of_infinite",
+     37
+    ],
+    [
+     "Cardinal.mk_toNat_of_infinite",
+     36
+    ],
+    [
+     "Nat.card_congr",
+     36
+    ],
+    [
+     "Nat.card_eq_fintype_card",
+     36
+    ],
+    [
+     "Cardinal.aleph0_le_mk",
+     35
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "L-series | Fermat (FLT)": {
+   "shared_ground": 28595,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Complex.isAlgClosed",
+     221
+    ],
+    [
+     "Complex.exists_root",
+     220
+    ],
+    [
+     "Real.Gamma_one_half_eq",
+     220
+    ],
+    [
+     "Differentiable.apply_eq_of_tendsto_cocompact",
+     219
+    ],
+    [
+     "integral_gaussian_Ioi",
+     219
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Modular forms | Hecke rings": {
+   "shared_ground": 1826,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Subgroup.Commensurable.trans",
+     46
+    ],
+    [
+     "Subgroup.Commensurable.smul",
+     45
+    ],
+    [
+     "Subgroup.IsFiniteRelIndex.trans",
+     45
+    ],
+    [
+     "Subgroup.Commensurable.map",
+     44
+    ],
+    [
+     "Subgroup.relIndex_ne_zero_trans",
+     44
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Modular forms | Fermat (FLT)": {
+   "shared_ground": 27203,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "integral_gaussian_complex",
+     217
+    ],
+    [
+     "integral_gaussian",
+     216
+    ],
+    [
+     "integral_gaussian_sq_complex",
+     215
+    ],
+    [
+     "Complex.norm_deriv_le_of_forall_mem_sphere_norm_le",
+     214
+    ],
+    [
+     "integrable_exp_neg_mul_sq_iff",
+     214
+    ]
+   ],
+   "lowest_bridges": []
+  },
+  "Hecke rings | Fermat (FLT)": {
+   "shared_ground": 1739,
+   "bridges": 0,
+   "highest_shared": [
+    [
+     "Nat.card_eq_zero_of_infinite",
+     37
+    ],
+    [
+     "Cardinal.mk_toNat_of_infinite",
+     36
+    ],
+    [
+     "Nat.card_congr",
+     36
+    ],
+    [
+     "Nat.card_eq_fintype_card",
+     36
+    ],
+    [
+     "Nat.card_eq_one_iff_unique",
+     36
+    ]
+   ],
+   "lowest_bridges": []
+  }
+ },
+ "focus": {
+  "pair": "Quadratic reciprocity | Modular forms",
+  "shared_ground": 24404,
+  "bridges": 12,
+  "highest_shared": [
+   [
+    "Complex.norm_deriv_le_of_forall_mem_sphere_norm_le",
+    214
+   ],
+   [
+    "Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le",
+    213
+   ],
+   [
+    "DiffContOnCl.circleIntegral_one_div_sub_center_pow_smul",
+    212
+   ],
+   [
+    "Complex.circleIntegral_one_div_sub_center_pow_smul_of_differentiable_on_off_countable",
+    211
+   ],
+   [
+    "Complex.circleIntegral_one_div_sub_pow_smul_of_differentiable_on_off_countable",
+    210
+   ]
+  ],
+  "lowest_bridges": [
+   [
+    "ZMod.LFunction_stdAddChar_eq_expZeta",
+    234
+   ],
+   [
+    "ZMod.LFunction_dft",
+    235
+   ],
+   [
+    "ZMod.LFunction_one_sub",
+    236
+   ],
+   [
+    "ZMod.completedLFunction_one_sub_even",
+    236
+   ],
+   [
+    "ZMod.completedLFunction_one_sub_odd",
+    236
+   ]
+  ],
+  "areas_under_Quadratic reciprocity": [
+   [
+    "Mathlib.Algebra.Group",
+    1506
+   ],
+   [
+    "Mathlib.Algebra.Order",
+    1207
+   ],
+   [
+    "Mathlib.Data.Set",
+    891
+   ],
+   [
+    "Mathlib.Order.Filter",
+    837
+   ],
+   [
+    "Mathlib.Algebra.Polynomial",
+    772
+   ],
+   [
+    "Mathlib.Topology.Algebra",
+    757
+   ],
+   [
+    "Mathlib.Analysis.Normed",
+    665
+   ],
+   [
+    "Mathlib.MeasureTheory.Function",
+    643
+   ],
+   [
+    "Mathlib.MeasureTheory.Measure",
+    622
+   ],
+   [
+    "Init.Data.Nat",
+    558
+   ],
+   [
+    "Mathlib.Analysis.Calculus",
+    529
+   ],
+   [
+    "Init.Data.Int",
+    525
+   ]
+  ],
+  "areas_under_Modular forms": [
+   [
+    "Mathlib.Algebra.Group",
+    1721
+   ],
+   [
+    "Mathlib.Algebra.Order",
+    1459
+   ],
+   [
+    "Mathlib.Topology.Algebra",
+    1230
+   ],
+   [
+    "Mathlib.Analysis.Calculus",
+    1170
+   ],
+   [
+    "Mathlib.Data.Set",
+    1026
+   ],
+   [
+    "Mathlib.Order.Filter",
+    1006
+   ],
+   [
+    "Mathlib.Analysis.Normed",
+    957
+   ],
+   [
+    "Mathlib.MeasureTheory.Measure",
+    889
+   ],
+   [
+    "Mathlib.MeasureTheory.Function",
+    838
+   ],
+   [
+    "Mathlib.Analysis.SpecialFunctions",
+    751
+   ],
+   [
+    "Mathlib.MeasureTheory.Integral",
+    743
+   ],
+   [
+    "Init.Data.Int",
+    612
+   ]
+  ]
+ },
+ "seconds": 13
+}

@@ -1,0 +1,455 @@
+{
+  "after": {
+    "explicit": 880,
+    "failed": 150,
+    "ok": 3512
+  },
+  "before": {
+    "explicit": 943,
+    "failed": 271,
+    "ok": 3328
+  },
+  "checks_after": {
+    "explicit:instances": 12,
+    "explicit:instances+proof-holes": 67,
+    "explicit:reducible": 158,
+    "explicit:reducible+proof-holes": 181,
+    "explicit:syntactic": 462,
+    "ok:instances": 348,
+    "ok:instances+analyze": 45,
+    "ok:instances+sort": 5,
+    "ok:reducible": 159,
+    "ok:reducible+analyze": 42,
+    "ok:syntactic": 2821,
+    "ok:syntactic+analyze": 76,
+    "ok:syntactic+sort": 16
+  },
+  "made_from": {
+    "packages": {
+      "Cli": "50810f72af7618bee62fe9800dc26e806c188703",
+      "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+    },
+    "toolchain": "leanprover/lean4:v4.36.0"
+  },
+  "metavariables_left": {
+    "after": 75,
+    "became": {
+      "explicit -> explicit": 32,
+      "failed -> failed": 43,
+      "ok via analyze": 163,
+      "ok via sort": 21
+    },
+    "before": 259,
+    "examples": {
+      "explicit -> explicit": [
+        "AddEquiv.lpBCF",
+        "Algebra.Presentation.ofBijectiveAlgebraMap_dimension",
+        "BddDistLat.comp_apply",
+        "CategoryTheory.Functor.weightedLimFlipObj'_obj",
+        "CategoryTheory.Grothendieck.pre_obj_fiber"
+      ],
+      "failed -> failed": [
+        "AddCommGrpCat.comp_apply",
+        "AddCommGrpCat.uliftFunctor_additive",
+        "AlgebraicGeometry.LocallyRingedSpace.toΓSpecSheafedSpace_app_spec_assoc",
+        "AlgebraicGeometry.PresheafedSpace.coeCarrier",
+        "AlgebraicGeometry.Scheme.Hom.cover_f"
+      ],
+      "ok via analyze": [
+        "AddSemigrp.Hom",
+        "AlgebraicGeometry.AffineTargetMorphismProperty.ext",
+        "AlgebraicGeometry.AlgebraicCycle.weilDivisors",
+        "AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine",
+        "AlgebraicGeometry.Flat.isIso_of_surjective_of_mono"
+      ],
+      "ok via sort": [
+        "AlgebraicGeometry.Scheme.Hom.opensFunctor",
+        "AlgebraicGeometry.Scheme.IsGermInjective",
+        "AlgebraicGeometry.Scheme.Modules.fullyFaithfulToPresheafOfModules",
+        "AlgebraicGeometry.Scheme.RationalMap.comp",
+        "AlgebraicGeometry.specTargetImageRingHom"
+      ]
+    }
+  },
+  "outcome_changed": {
+    "other_than_recovery": [],
+    "places": 184
+  },
+  "places": 4542,
+  "shards": {
+    "from": 0,
+    "to": 3
+  },
+  "top_explicit_reasons_after": [
+    {
+      "count": 56,
+      "example": {
+        "name": "AddCommGrpCat.uliftFunctor_additive",
+        "reason": "elaboration error: metavariables left (the text does not fix every argument)"
+      },
+      "reason": "elaboration error: metavariables left (the text does not fix every argument)",
+      "share": 0.3733
+    },
+    {
+      "count": 39,
+      "example": {
+        "name": "AddMonoidHom.associator_eq_zero_iff_associative",
+        "reason": "truncated: ⋯ in the text"
+      },
+      "reason": "truncated: ⋯ in the text",
+      "share": 0.26
+    },
+    {
+      "count": 14,
+      "example": {
+        "name": "AddCommGrpCat.comp_apply",
+        "reason": "elaboration error: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression x1 has type `Type u_1` which does not have the necessary form."
+      },
+      "reason": "elaboration error: Invalid field notation: Field projection operates on types of the form ",
+      "share": 0.0933
+    },
+    {
+      "count": 14,
+      "example": {
+        "name": "Bundle.mdifferentiableWithinAt_section_of_subsingleton",
+        "reason": "elaboration error: Unknown identifier `MDiffAt`"
+      },
+      "reason": "elaboration error: Unknown identifier …",
+      "share": 0.0933
+    },
+    {
+      "count": 4,
+      "example": {
+        "name": "CategoryTheory.Limits.colimitCoconeOfUnique_cocone_ι",
+        "reason": "mismatch: elaborates to a different term"
+      },
+      "reason": "mismatch: elaborates to a different term",
+      "share": 0.0267
+    },
+    {
+      "count": 4,
+      "example": {
+        "name": "CategoryTheory.MonoidalClosed.uncurry_pre_app",
+        "reason": "parse error: <input>:5:9: expected token"
+      },
+      "reason": "parse error: <input>:N:N: expected token",
+      "share": 0.0267
+    },
+    {
+      "count": 2,
+      "example": {
+        "name": "MvPolynomial.exists_finset_rename",
+        "reason": "elaboration error: cannot coerce to sort s"
+      },
+      "reason": "elaboration error: cannot coerce to sort s",
+      "share": 0.0133
+    },
+    {
+      "count": 2,
+      "example": {
+        "name": "ModularForm.coe_norm",
+        "reason": "elaboration error: failed to synthesize instance of type class Fintype (↥ℋ ⧸ 𝒢.subgroupOf ℋ) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+      },
+      "reason": "elaboration error: failed to synthesize instance of type class Fintype (↥ℋ ⧸ 𝒢.subgroupOf ",
+      "share": 0.0133
+    },
+    {
+      "count": 1,
+      "example": {
+        "name": "SSet.Truncated.StrictSegal.spineToSimplex_map",
+        "reason": "elaboration error: Application type mismatch: The argument ?m.61 has type ?m.60 ≤ n + 1 but is expected to have type autoParam (m + 1 ≤ n + 1) SSet.Truncated.StrictSegal._auto_1 in the application sx.spineToSimplex (m +"
+      },
+      "reason": "elaboration error: Application type mismatch: The argument ?m.N has type ?m.N ≤ n + N but ",
+      "share": 0.0067
+    },
+    {
+      "count": 1,
+      "example": {
+        "name": "CommGroup.equiv_prod_multiplicative_zmod_of_finite",
+        "reason": "elaboration error: Application type mismatch: The argument Pi.instMul has type Mul ((i : ι) → Multiplicative (ZMod ?m.12)) but is expected to have type Mul ((i : ι) → Multiplicative (ZMod ?m.9)) in the application @MulE"
+      },
+      "reason": "elaboration error: Application type mismatch: The argument Pi.instMul has type Mul ((i : ι",
+      "share": 0.0067
+    },
+    {
+      "count": 1,
+      "example": {
+        "name": "Topology.CWComplex.cellFrontier_subset_finite_closedCell",
+        "reason": "elaboration error: Function expected at I but this term has type ?m.18 n i Note: Expected a function because this term is being applied to the argument m"
+      },
+      "reason": "elaboration error: Function expected at I but this term has type ?m.N n i Note: Expected a",
+      "share": 0.0067
+    },
+    {
+      "count": 1,
+      "example": {
+        "name": "Submonoid.mem_closure_iff_of_fintype",
+        "reason": "elaboration error: Function expected at a but this term has type ?m.14 Note: Expected a function because this term is being applied to the argument i"
+      },
+      "reason": "elaboration error: Function expected at a but this term has type ?m.N Note: Expected a fun",
+      "share": 0.0067
+    },
+    {
+      "count": 1,
+      "example": {
+        "name": "CStarAlgebra.exists_sum_four_unitary",
+        "reason": "elaboration error: Function expected at c but this term has type ?m.34 x u Note: Expected a function because this term is being applied to the argument i"
+      },
+      "reason": "elaboration error: Function expected at c but this term has type ?m.N x u Note: Expected a",
+      "share": 0.0067
+    },
+    {
+      "count": 1,
+      "example": {
+        "name": "forall_existsUnique_iff",
+        "reason": "elaboration error: Function expected at f but this term has type ?m.7 Note: Expected a function because this term is being applied to the argument a"
+      },
+      "reason": "elaboration error: Function expected at f but this term has type ?m.N Note: Expected a fun",
+      "share": 0.0067
+    },
+    {
+      "count": 1,
+      "example": {
+        "name": "FirstOrder.Language.DirectLimit.exists_quotient_mk'_sigma_mk'_eq",
+        "reason": "elaboration error: Function expected at y but this term has type ?m.15 G f x i Note: Expected a function because this term is being applied to the argument a"
+      },
+      "reason": "elaboration error: Function expected at y but this term has type ?m.N G f x i Note: Expect",
+      "share": 0.0067
+    },
+    {
+      "count": 1,
+      "example": {
+        "name": "exists_sum_eq_one_iff_pairwise_coprime'",
+        "reason": "elaboration error: Function expected at μ but this term has type ?m.18 Note: Expected a function because this term is being applied to the argument i"
+      },
+      "reason": "elaboration error: Function expected at μ but this term has type ?m.N Note: Expected a fun",
+      "share": 0.0067
+    },
+    {
+      "count": 1,
+      "example": {
+        "name": "Finset.rado_selection",
+        "reason": "elaboration error: Function expected at χ but this term has type ?m.10 g Note: Expected a function because this term is being applied to the argument x"
+      },
+      "reason": "elaboration error: Function expected at χ but this term has type ?m.N g Note: Expected a f",
+      "share": 0.0067
+    },
+    {
+      "count": 1,
+      "example": {
+        "name": "Rep.resIndAdjunction_unit_app",
+        "reason": "elaboration error: failed to solve universe constraint max (max u v) w =?= max u w while trying to unify Rep.ind S.subtype (Rep.res S.subtype B) ≅ Rep.coind.{u, v, v, max u w u v} S.subtype (Rep.res S.subtype B) : Type "
+      },
+      "reason": "elaboration error: failed to solve universe constraint max (max u v) w =?= max u w while t",
+      "share": 0.0067
+    },
+    {
+      "count": 1,
+      "example": {
+        "name": "prod_mem_ideal_map_of_mem_conductor",
+        "reason": "elaboration error: failed to synthesize instance of type class GetElem (Type u_1) S ?m.4 ?m.5 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+      },
+      "reason": "elaboration error: failed to synthesize instance of type class GetElem (Type u_N) S ?m.N ?",
+      "share": 0.0067
+    },
+    {
+      "count": 1,
+      "example": {
+        "name": "Filter.EventuallyEq.mfderiv_eq",
+        "reason": "elaboration error: failed to synthesize instance of type class HMod ((I : ModelWithCorners ?m.1 ?m.3 ?m.6) → {M : Type ?u.130} → [inst : TopologicalSpace M] → [inst_11 : ChartedSpace ?m.6 M] → {E' : Type ?u.129} → [inst"
+      },
+      "reason": "elaboration error: failed to synthesize instance of type class HMod ((I : ModelWithCorners",
+      "share": 0.0067
+    }
+  ],
+  "top_reasons_after": [
+    {
+      "count": 180,
+      "example": {
+        "name": "AddCircle.liftIco_eq_lift_Icc",
+        "reason": "truncated: ⋯ in the text"
+      },
+      "reason": "truncated: ⋯ in the text",
+      "share": 0.1748
+    },
+    {
+      "count": 170,
+      "example": {
+        "name": "AEMeasurable.complex_ofReal",
+        "reason": "mismatch: elaborates to a different term"
+      },
+      "reason": "mismatch: elaborates to a different term",
+      "share": 0.165
+    },
+    {
+      "count": 75,
+      "example": {
+        "name": "AddCommGrpCat.comp_apply",
+        "reason": "elaboration error: metavariables left (the text does not fix every argument)"
+      },
+      "reason": "elaboration error: metavariables left (the text does not fix every argument)",
+      "share": 0.0728
+    },
+    {
+      "count": 65,
+      "example": {
+        "name": "AddEquiv.val_piAddUnits_apply",
+        "reason": "elaboration error: invalid coercion notation, expected type is not known"
+      },
+      "reason": "elaboration error: invalid coercion notation, expected type is not known",
+      "share": 0.0631
+    },
+    {
+      "count": 14,
+      "example": {
+        "name": "Bundle.mdifferentiableWithinAt_section_of_subsingleton",
+        "reason": "elaboration error: Unknown identifier `MDiffAt`"
+      },
+      "reason": "elaboration error: Unknown identifier …",
+      "share": 0.0136
+    },
+    {
+      "count": 8,
+      "example": {
+        "name": "AddSubgroup.relIndex_bot_left",
+        "reason": "elaboration error: Invalid field notation: Type of ⊥ is not known; cannot resolve field `relIndex` Hint: Consider replacing the field projection with a call to one of the following: • `AddSubgroup.relIndex` • `Subgroup."
+      },
+      "reason": "elaboration error: Invalid field notation: Type of ⊥ is not known; cannot resolve field … ",
+      "share": 0.0078
+    },
+    {
+      "count": 8,
+      "example": {
+        "name": "CategoryTheory.Monad.ofMon_η",
+        "reason": "elaboration error: failed to synthesize instance of type class CategoryTheory.MonoidalCategory (CategoryTheory.Functor C C) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta."
+      },
+      "reason": "elaboration error: failed to synthesize instance of type class CategoryTheory.MonoidalCate",
+      "share": 0.0078
+    },
+    {
+      "count": 8,
+      "example": {
+        "name": "Complex.pow_cpow_ofNat_inv",
+        "reason": "elaboration error: failed to synthesize instance of type class Inv ℕ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+      },
+      "reason": "elaboration error: failed to synthesize instance of type class Inv ℕ Hint: Type class inst",
+      "share": 0.0078
+    },
+    {
+      "count": 8,
+      "example": {
+        "name": "DomMulAct.isClosedEmbedding_mk_symm",
+        "reason": "elaboration error: typeclass instance problem is stuck TopologicalSpace ?m.9 Note: Lean will not try to resolve this typeclass instance problem because the type argument to `TopologicalSpace` contains metavariables. Thi"
+      },
+      "reason": "elaboration error: typeclass instance problem is stuck TopologicalSpace ?m.N Note: Lean wi",
+      "share": 0.0078
+    },
+    {
+      "count": 7,
+      "example": {
+        "name": "ContRepresentation.Equiv.coe_symm",
+        "reason": "elaboration error: cannot coerce to function ?m.36"
+      },
+      "reason": "elaboration error: cannot coerce to function ?m.N",
+      "share": 0.0068
+    },
+    {
+      "count": 6,
+      "example": {
+        "name": "AlgebraicGeometry.Scheme.germToFunctionField.congr_simp",
+        "reason": "elaboration error: cannot coerce to sort ?m.4"
+      },
+      "reason": "elaboration error: cannot coerce to sort ?m.N",
+      "share": 0.0058
+    },
+    {
+      "count": 6,
+      "example": {
+        "name": "ENNReal.natCast_ne_top",
+        "reason": "elaboration error: failed to synthesize instance of type class Top ℕ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+      },
+      "reason": "elaboration error: failed to synthesize instance of type class Top ℕ Hint: Type class inst",
+      "share": 0.0058
+    },
+    {
+      "count": 5,
+      "example": {
+        "name": "ArchimedeanClass.closedBallAddSubgroup_top",
+        "reason": "elaboration error: Invalid field notation: Type of ⊤ is not known; cannot resolve field `closedBallAddSubgroup` Hint: Consider replacing the field projection with a call to one of the following: • `ArchimedeanClass.clos"
+      },
+      "reason": "elaboration error: Invalid field notation: Type of ⊤ is not known; cannot resolve field … ",
+      "share": 0.0049
+    },
+    {
+      "count": 4,
+      "example": {
+        "name": "Homogenization.weight_ofPoint",
+        "reason": "elaboration error: failed to synthesize instance of type class Ring ℕ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+      },
+      "reason": "elaboration error: failed to synthesize instance of type class Ring ℕ Hint: Type class ins",
+      "share": 0.0039
+    },
+    {
+      "count": 4,
+      "example": {
+        "name": "Equiv.homeomorph",
+        "reason": "elaboration error: failed to synthesize instance of type class TopologicalSpace α Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+      },
+      "reason": "elaboration error: failed to synthesize instance of type class TopologicalSpace α Hint: Ty",
+      "share": 0.0039
+    },
+    {
+      "count": 4,
+      "example": {
+        "name": "AugmentedSimplexCategory.equivAugmentedSimplicialObjectFunctorCompToArrowIso_hom_app_left",
+        "reason": "elaboration error: stuck at solving universe constraint ?u.37 + 1 =?= max 1 ?u.34 while trying to unify Opposite.{?u.34} ?m.31 : Sort (max 1 ?u.34) with Opposite.{?u.34} ?m.31 : Sort (max 1 ?u.34)"
+      },
+      "reason": "elaboration error: stuck at solving universe constraint ?u.N + N =?= max N ?u.N while tryi",
+      "share": 0.0039
+    },
+    {
+      "count": 4,
+      "example": {
+        "name": "Filter.smul_filter_bot",
+        "reason": "elaboration error: typeclass instance problem is stuck Bot ?m.11 Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Bot` contains metavariables. This argument must be fully "
+      },
+      "reason": "elaboration error: typeclass instance problem is stuck Bot ?m.N Note: Lean will not try to",
+      "share": 0.0039
+    },
+    {
+      "count": 4,
+      "example": {
+        "name": "CategoryTheory.ObjectProperty.congr_preservesColimit",
+        "reason": "elaboration error: typeclass instance problem is stuck CategoryTheory.Category.{?u.26, ?u.25} (?m.20 K e) Note: Lean will not try to resolve this typeclass instance problem because the type argument to `CategoryTheory.C"
+      },
+      "reason": "elaboration error: typeclass instance problem is stuck CategoryTheory.Category.{?u.N, ?u.N",
+      "share": 0.0039
+    },
+    {
+      "count": 4,
+      "example": {
+        "name": "gc_lowerBounds_upperBounds",
+        "reason": "elaboration error: typeclass instance problem is stuck LE ?m.19 Note: Lean will not try to resolve this typeclass instance problem because the type argument to `LE` contains metavariables. This argument must be fully de"
+      },
+      "reason": "elaboration error: typeclass instance problem is stuck LE ?m.N Note: Lean will not try to ",
+      "share": 0.0039
+    },
+    {
+      "count": 4,
+      "example": {
+        "name": "MeasureTheory.diracProbaEquiv",
+        "reason": "elaboration error: typeclass instance problem is stuck MeasurableSpace ?m.16 Note: Lean will not try to resolve this typeclass instance problem because the type argument to `MeasurableSpace` contains metavariables. This"
+      },
+      "reason": "elaboration error: typeclass instance problem is stuck MeasurableSpace ?m.N Note: Lean wil",
+      "share": 0.0039
+    }
+  ],
+  "what": "MR-0021: round trip (MR-0018) of shards lo..hi with the recovery of 'metavariables left' (the default text elaborated against the sort of the type, then the pp.analyze print), against the same shards without it. A sample: the 256 shards and rank/round-trip-mathlib.json are not rewritten; the full re-run is for the host."
+}

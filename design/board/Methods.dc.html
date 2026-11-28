@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A4 Methods</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+.night{--bg:#15140F;--panel:#1C1A15;--ink:#EBE6D8;--dim:#A39C89;--amber:#E8B85C;--blue:#8FB3FF;--green:#6FD08C;--red:#FF8A80;--violet:#C9A3FF;--teal:#6FD3C8;--stone:#8C8677;--line:#3A362C}
+.paper{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1D1B16;--dim:#5F5A4F;--amber:#8A5A00;--blue:#2457A6;--green:#1F7A3A;--red:#B3261E;--violet:#6B3FA0;--teal:#11746C;--stone:#6E685B;--line:#D8D2C2}
+.a{color:var(--amber)}.b{color:var(--blue)}.g{color:var(--green)}.r{color:var(--red)}.v{color:var(--violet)}.t{color:var(--teal)}.s{color:var(--stone)}.d{color:var(--dim)}.w{font-weight:700}
+.aw{color:var(--amber);font-weight:700}.vw{color:var(--violet);font-weight:700}.tw{color:var(--teal);font-weight:700}.gw{color:var(--green);font-weight:700}.rw{color:var(--red);font-weight:700}
+a{color:#8FB3FF}a:hover{color:#B9CFFF}
+</style>
+</helmet>
+<div class="{{theme}}" style="background: var(--bg); color: var(--ink); font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; min-height: 1300px; box-sizing: border-box; padding: 32px 24px;">
+<div style="max-width: 1232px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap;">
+<span style="font-size: 28px; font-weight: 700; color: var(--amber);">A4</span>
+<span style="font-size: 18px;">Methods: the skill tree. Lean does not name methods; terms leave signatures, and we read them</span>
+</div>
+<div style="background: var(--panel); border: 1px solid var(--line); padding: 20px; overflow-x: auto; font-size: 13px; line-height: 1.45; white-space: pre;">
+<sc-for list="{{lines}}" as="line" hint-placeholder-count="70"><div><sc-for list="{{line.segs}}" as="s" hint-placeholder-count="1"><span class="{{s.c}}">{{s.t}}</span></sc-for></div></sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["night","paper"],"default":"night"},"$preview":{"width":1280,"height":1300}}'>
+function S(t, c) { return { t: t, c: c || '' }; }
+// the tree: [tier, name, game form, signature in Lean, prerequisites]
+var TREE = [
+  ['I', 'direct proof', 'walk the roads forward', 'applications of lemmas', ''],
+  ['I', 'cases', 'split the party; every branch must win', 'Or.elim, casesOn, Decidable.byCases', ''],
+  ['I', 'construction', 'forge the object (the ∃ move)', 'Exists.intro with a term', ''],
+  ['I', 'contradiction ◆', 'the mirror realm where ¬P holds; reach False', 'Classical.byContradiction, absurd', ''],
+  ['I', 'contrapositive', 'walk a road backwards in a mirror', 'mt, not_imp_not', 'contradiction'],
+  ['I', 'induction', 'the ladder: base rung, step, then all of it', 'Nat.rec, Nat.le_induction, T.rec', ''],
+  ['I', 'counterexample', 'the Refuter’s win; a ruin', 'a witness against ∀', 'construction'],
+  ['I', 'computation', 'the machine room (native code flagged)', 'decide, norm_num; Lean.ofReduceBool', ''],
+  ['II', 'pigeonhole', 'more pigeons than rooms', 'Fintype.exists_ne_map_eq_of_card_lt', 'cases'],
+  ['II', 'double counting / reflection', 'count one room two ways', 'Finset.sum_comm, Finset.sum_range_reflect', 'construction'],
+  ['II', 'extremal / least upper bound', 'take the smallest or the largest', 'Nat.find, csSup, IsLUB', 'construction'],
+  ['II', 'well-founded descent', 'a staircase that must end', 'WellFounded.fix, WellFounded.min', 'induction'],
+  ['II', 'ε-δ estimates', 'today’s encounters', 'limit and nhds lemmas', 'construction'],
+  ['II', 'compactness', 'gather finitely many guards', 'IsCompact lemmas', 'extremal / least upper bound'],
+  ['III', 'diagonalization', 'the row that differs from every row', 'Function.cantor_surjective, iff_not_self', 'contradiction'],
+  ['III', 'Zorn / transfinite ◆', 'a chain that climbs past every bound', 'zorn_le, ordinal induction', 'well-founded descent'],
+  ['III', 'Baire category', 'the generic point no countable army avoids', 'dense_iInter_of_isOpen', 'compactness'],
+  ['III', 'fixed points', 'the place every road returns to', 'OrderHom.lfp, Function.IsFixedPt', 'extremal / least upper bound'],
+  ['III', 'logical compactness', 'worlds from finite pieces', 'Theory.isSatisfiable_iff_isFinitelySatisfiable', 'compactness'],
+  ['III', 'ultraproducts', 'voting many worlds into one', 'FirstOrder.Language.Ultraproduct', 'logical compactness'],
+  ['F', 'forcing', 'build a generic extension of the world', 'not in Mathlib (Lean 3 Flypitch, cited)', 'ultraproducts']
+];
+var TIERS = { I: 'TIER I    the everyday moves', II: 'TIER II   the craft', III: 'TIER III  the deep moves', F: 'FRONTIER  fog: not formalised in Mathlib' };
+// world/methods.py over Lean exports of the pinned Mathlib (21.11): [theorem, own term, through cited lemmas]
+var FOUND = [
+  ['intermediate_value_Icc', 'direct', 'cases (isPreconnected_Icc)'],
+  ['isPreconnected_Icc_aux', 'contradiction, cases', 'construction, limits (weak)'],
+  ['Nat.exists_infinite_primes', 'construction (weak)', 'induction, cases, contradiction (weak)'],
+  ['irrational_sqrt_two', 'direct: cites Nat.Prime.irrational_sqrt', 'computation (Nat.prime_two)'],
+  ['Function.cantor_surjective', 'diagonalization (iff_not_self)', '—'],
+  ['Finset.sum_range_id_mul_two', 'reflection: Gauss’s pairing, not induction', '—'],
+  ['ZMod.wilsons_lemma', 'construction (weak)', 'choice, induction, cases'],
+  ['Cardinal.not_countable_real', 'direct', '—']
+];
+class Component extends DCLogic {
+  renderVals() {
+    var out = [], tier = null;
+    out.push([S('THE SKILL TREE', 'aw'), S('   you master a method by winning its encounters on known theorems; ← shows what it grows from; ◆ needs choice', 'd')]);
+    TREE.forEach(function (m) {
+      if (m[0] !== tier) {
+        tier = m[0];
+        out.push([S(' ')]);
+        out.push([S(TIERS[tier], tier === 'F' ? 'vw' : 'aw')]);
+      }
+      var fog = tier === 'F';
+      out.push([
+        S('  ' + (fog ? '░ ' : '◇ '), fog ? 'v' : 'a'),
+        S(m[1].padEnd(30), fog ? 'vw' : 'w'),
+        S(m[2].padEnd(46), fog ? 'v' : ''),
+        S(m[3].padEnd(46), 'd'),
+        S(m[4] ? '← ' + m[4] : '', 't')
+      ]);
+    });
+    out.push([S(' ')]);
+    out.push([S('WHAT LEAN TERMS ACTUALLY SHOW', 'aw'), S('   world/methods.py over Lean exports of the pinned Mathlib; strong signals in bold, weak marked', 'd')]);
+    out.push([S('  ' + 'theorem'.padEnd(32), 'd'), S('in its own term'.padEnd(44), 'd'), S('through the lemmas it cites', 'd')]);
+    FOUND.forEach(function (f) {
+      out.push([S('  ' + f[0].padEnd(32), 'w'), S(f[1].padEnd(44), f[1].indexOf('direct') === 0 ? 'd' : 'g'), S(f[2], 't')]);
+    });
+    out.push([S(' ')]);
+    out.push([S('WHAT THIS TEACHES', 'aw')]);
+    out.push([S('  1  ', 'a'), S('Signatures find real methods: Mathlib’s Gauss sum is the pairing trick; Cantor’s theorem is the P ↔ ¬P step.', '')]);
+    out.push([S('  2  ', 'a'), S('Many famous proofs are "direct" at the top: they cite one strong lemma. A method lives along the route, not in one term.', '')]);
+    out.push([S('  3  ', 'a'), S('So a route carries a set of methods, with one main method chosen by its author; the checker refuses a tag the term contradicts.', '')]);
+    out.push([S('  4  ', 'a'), S('A new proof of a known theorem: other places, or another main method. Drills: √2 by contradiction, primes by construction.', '')]);
+    out.push([S('  5  ', 'a'), S('Forcing is not in Mathlib: the tree’s frontier is real research, and lifting it is a raid-sized task.', '')]);
+    return { theme: this.props.theme ?? 'night', lines: out.map(function (segs) { return { segs: segs.filter(function (s) { return s.t.length; }) }; }) };
+  }
+}
+</script>
+</body>
+</html>

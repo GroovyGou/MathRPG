@@ -1,0 +1,70 @@
+{
+ "target": "PNat.pow_add_pow_ne_pow",
+ "target_rank": 249,
+ "summary": {
+  "realm": 34127,
+  "quests": 3,
+  "ready_quests": 1,
+  "assumed_places": 10,
+  "land": 34117,
+  "land_share": 0.999707
+ },
+ "quests": [
+  {
+   "name": "WeierstrassCurve.galoisRep",
+   "module": "FLT.EllipticCurve.Torsion",
+   "rank": 88,
+   "kind": "sorry",
+   "kinds": [
+    "sorry"
+   ],
+   "impact": 9,
+   "needs": [],
+   "ready": true
+  },
+  {
+   "name": "FreyPackage.mazur",
+   "module": "FLT.FreyCurve.Mazur",
+   "rank": 101,
+   "kind": "axiom:knownin1980s",
+   "kinds": [
+    "axiom:knownin1980s"
+   ],
+   "impact": 6,
+   "needs": [
+    "WeierstrassCurve.galoisRep"
+   ],
+   "ready": false
+  },
+  {
+   "name": "FLT.Bosses.B4_proof",
+   "module": "FLT.Proof",
+   "rank": 102,
+   "kind": "sorry",
+   "kinds": [
+    "sorry"
+   ],
+   "impact": 5,
+   "needs": [
+    "WeierstrassCurve.galoisRep"
+   ],
+   "ready": false
+  }
+ ],
+ "ready": [
+  "WeierstrassCurve.galoisRep"
+ ],
+ "critical_path": [
+  {
+   "name": "FLT.Bosses.B4_proof",
+   "module": "FLT.Proof",
+   "rank": 102
+  },
+  {
+   "name": "WeierstrassCurve.galoisRep",
+   "module": "FLT.EllipticCurve.Torsion",
+   "rank": 88
+  }
+ ],
+ "seconds": 38
+}

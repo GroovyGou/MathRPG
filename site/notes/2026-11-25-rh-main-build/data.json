@@ -1,0 +1,72 @@
+{
+ "id": "2026-11-25-rh-main-build",
+ "date": "2026-11-25",
+ "kind": "build",
+ "title": "The Riemann hypothesis formalisation builds, on the three standard axioms",
+ "title_tr": "Riemann hipotezi formalleştirmesi derleniyor, üç standart aksiyomla",
+ "summary": "{{results.jobs}} build jobs, {{results.errors}} errors; riemannHypothesis depends only on propext, Classical.choice and Quot.sound.",
+ "summary_tr": "{{results.jobs}} derleme işi, {{results.errors}} hata; riemannHypothesis yalnızca propext, Classical.choice ve Quot.sound aksiyomlarına dayanıyor.",
+ "subject": "riemannHypothesis (the Main module of leanprover-community/riemann-hypothesis)",
+ "pin": {
+  "repo": "https://github.com/leanprover-community/riemann-hypothesis",
+  "commit": "9477923066c923e6dbf7292da17019f8d08d0db8",
+  "lean": "v4.37.0-rc1",
+  "mathlib": "31ce06e"
+ },
+ "results": {
+  "jobs": 138503,
+  "errors": 0,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "cloud_machine": "RunPod CPU pod, 32 vCPU, 128 GB RAM",
+  "cloud_build": "2026-11-25 09:02 to 13:55 UTC, from source (Mathlib from its cache)",
+  "cloud_import_main_wall": "0:44.7",
+  "cloud_import_main_max_rss_kbytes": 17916596,
+  "local_machine": "a 16 GB WSL virtual machine, 8 cores, 13 GiB memory limit",
+  "local_build": "completed 2026-11-25 07:26 UTC with LEAN_NUM_THREADS=2, after six modules ran out of memory at full parallelism",
+  "local_import_main_wall": "1:09:27 (17 s of user CPU; the machine was paging)",
+  "olean_size_gb": 12
+ },
+ "files": [
+  {
+   "path": "pod/import-main.log",
+   "where": "not published",
+   "sha256": "6d82d87314e2bc49b1f7e406999135b325b5cf041f7d75e3c96ded5360001008",
+   "why": "our build record, kept with the maintainers' records"
+  }
+ ],
+ "scripts": [
+  "git clone --filter=blob:none https://github.com/leanprover-community/riemann-hypothesis.git rh && cd rh",
+  "git checkout --detach 9477923066c923e6dbf7292da17019f8d08d0db8",
+  "lake exe cache get",
+  "lake build Challenge Main",
+  "printf 'import Main\\n#print axioms riemannHypothesis\\n' > /tmp/ImportMain.lean",
+  "/usr/bin/time -v lake env lean /tmp/ImportMain.lean"
+ ],
+ "credit": [
+  {
+   "work": "Riemann hypothesis formalisation (leanprover-community/riemann-hypothesis)",
+   "authors": "Levent Alpöge, as stated in the repository's README; mirrored by the Lean community",
+   "licence": "none stated: all rights reserved by its author; shown with the author's permission (27 November 2026)",
+   "note": "We measured it on our own machines. With the author's permission (27 November 2026) we show our measurements, the names along the longest chain and maps of the development. The formalisation still has no free licence, so none of its files are reproduced here; if a licence is added, this changes."
+  },
+  {
+   "work": "Lean 4 and Mathlib",
+   "authors": "the Lean FRO, the Lean 4 contributors and the Mathlib contributors",
+   "licence": "Apache 2.0"
+  }
+ ],
+ "links": [
+  {
+   "text": "The repository",
+   "url": "https://github.com/leanprover-community/riemann-hypothesis"
+  },
+  {
+   "text": "The measured commit",
+   "url": "https://github.com/leanprover-community/riemann-hypothesis/tree/9477923066c923e6dbf7292da17019f8d08d0db8"
+  }
+ ]
+}

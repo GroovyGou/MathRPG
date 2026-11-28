@@ -1,0 +1,558 @@
+{
+ "format": "mathrpg-quests/1",
+ "world": "flt",
+ "target": "PNat.pow_add_pow_ne_pow",
+ "pin": {
+  "repository": "https://github.com/ImperialCollegeLondon/FLT",
+  "commit": "019805815d7d",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "checkout_head": null,
+  "pin_checked": false
+ },
+ "upstream_note": "This is open work of the FLT project, which coordinates it itself.",
+ "may_use_limit": 20,
+ "quests": [
+  {
+   "name": "WeierstrassCurve.galoisRep",
+   "module": "FLT.EllipticCurve.Torsion",
+   "kind": "sorry",
+   "rank": 88,
+   "ready": true,
+   "needs": [],
+   "file": "FLT/EllipticCurve/Torsion.lean",
+   "line_start": 121,
+   "line_end": 124,
+   "keyword": "def",
+   "statement_lean": "def WeierstrassCurve.galoisRep {K : Type u} [Field K] (E : WeierstrassCurve K) [E.IsElliptic]\n    [DecidableEq K] [DecidableEq (AlgebraicClosure K)] (n : ℕ) (hn : 0 < n) :\n  GaloisRep K (ZMod n) ((E.map (algebraMap K (AlgebraicClosure K))).nTorsion n) :=",
+   "statement_sha256": "c758c2abcf246cd42c4a5f9da2e3881e10bf674cfcbe58b7f004ffb7ed8f180e",
+   "statement_span": {
+    "line_start": 122,
+    "col_start": 0,
+    "line_end": 124,
+    "col_end": 82,
+    "byte_start": 5608,
+    "byte_end": 5864
+   },
+   "proof_lean": "sorry",
+   "proof_span": {
+    "line_start": 124,
+    "col_start": 83,
+    "line_end": 124,
+    "col_end": 88,
+    "byte_start": 5865,
+    "byte_end": 5870
+   },
+   "proof_has_sorry": true,
+   "readable": null,
+   "blueprint": null,
+   "may_use": [
+    {
+     "name": "GaloisRep",
+     "module": "FLT.Deformations.RepresentationTheory.GaloisRep",
+     "rank": 87,
+     "distance": 1
+    },
+    {
+     "name": "AlgebraicClosure",
+     "module": "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
+     "rank": 85,
+     "distance": 1
+    },
+    {
+     "name": "AlgebraicClosure.maxIdeal.isMaximal",
+     "module": "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
+     "rank": 85,
+     "distance": 1
+    },
+    {
+     "name": "AlgebraicClosure.maxIdeal",
+     "module": "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
+     "rank": 84,
+     "distance": 1
+    },
+    {
+     "name": "WeierstrassCurve.nTorsion",
+     "module": "FLT.EllipticCurve.Torsion",
+     "rank": 81,
+     "distance": 1
+    },
+    {
+     "name": "finrank_quotient_span_eq_natDegree_norm",
+     "module": "Mathlib.LinearAlgebra.FreeModule.Norm",
+     "rank": 80,
+     "distance": 1
+    },
+    {
+     "name": "WeierstrassCurve.Affine.CoordinateRing.natDegree_norm_ne_one",
+     "module": "Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point",
+     "rank": 78,
+     "distance": 1
+    },
+    {
+     "name": "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_mul_mk_XYIdeal'",
+     "module": "Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point",
+     "rank": 75,
+     "distance": 1
+    },
+    {
+     "name": "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'.congr_simp",
+     "module": "Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point",
+     "rank": 74,
+     "distance": 1
+    },
+    {
+     "name": "WeierstrassCurve.Affine.CoordinateRing.mk_XYIdeal'_neg_mul",
+     "module": "Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point",
+     "rank": 74,
+     "distance": 1
+    },
+    {
+     "name": "WeierstrassCurve.Affine.CoordinateRing.XYIdeal'",
+     "module": "Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point",
+     "rank": 73,
+     "distance": 1
+    },
+    {
+     "name": "WeierstrassCurve.Affine.CoordinateRing.map_injective",
+     "module": "Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point",
+     "rank": 72,
+     "distance": 1
+    },
+    {
+     "name": "Algebra.norm",
+     "module": "Mathlib.RingTheory.Norm.Defs",
+     "rank": 70,
+     "distance": 1
+    },
+    {
+     "name": "WeierstrassCurve.Affine.CoordinateRing.basis",
+     "module": "Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point",
+     "rank": 68,
+     "distance": 1
+    },
+    {
+     "name": "WeierstrassCurve.Affine.Point.add_of_Y_eq",
+     "module": "Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point",
+     "rank": 67,
+     "distance": 1
+    },
+    {
+     "name": "WeierstrassCurve.Affine.Point.add_some",
+     "module": "Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point",
+     "rank": 67,
+     "distance": 1
+    },
+    {
+     "name": "Module.finrank_self",
+     "module": "Mathlib.LinearAlgebra.Dimension.StrongRankCondition",
+     "rank": 66,
+     "distance": 1
+    },
+    {
+     "name": "WeierstrassCurve.Affine.CoordinateRing.quotientXYIdealEquiv",
+     "module": "Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point",
+     "rank": 66,
+     "distance": 1
+    },
+    {
+     "name": "WeierstrassCurve.Affine.Point.add",
+     "module": "Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point",
+     "rank": 66,
+     "distance": 1
+    },
+    {
+     "name": "WeierstrassCurve.Affine.nonsingular_add",
+     "module": "Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Formula",
+     "rank": 65,
+     "distance": 1
+    }
+   ],
+   "unlocks": {
+    "impact": 9,
+    "waiting_quests": [
+     "FLT.Bosses.B4_proof",
+     "FreyPackage.mazur"
+    ],
+    "critical_path_position": 1,
+    "next_on_critical_path": [
+     "FLT.Bosses.B4_proof"
+    ]
+   },
+   "project": {
+    "repository": "https://github.com/ImperialCollegeLondon/FLT",
+    "commit": "019805815d7d",
+    "file_url": "https://github.com/ImperialCollegeLondon/FLT/blob/019805815d7d/FLT/EllipticCurve/Torsion.lean#L121-L124",
+    "issues_url": "https://github.com/ImperialCollegeLondon/FLT/issues"
+   },
+   "upstream_note": "This is open work of the FLT project, which coordinates it itself."
+  },
+  {
+   "name": "FreyPackage.mazur",
+   "module": "FLT.FreyCurve.Mazur",
+   "kind": "axiom:knownin1980s",
+   "rank": 101,
+   "ready": false,
+   "needs": [
+    "WeierstrassCurve.galoisRep"
+   ],
+   "file": "FLT/FreyCurve/Mazur.lean",
+   "line_start": 27,
+   "line_end": 36,
+   "keyword": "theorem",
+   "statement_lean": "theorem FreyPackage.mazur (P : FreyPackage) :\n    let E :=",
+   "statement_sha256": "62159186b44d8e74cf5e75127e2347d80b410bcca85878a60efc6d366e7f9b14",
+   "statement_span": {
+    "line_start": 30,
+    "col_start": 0,
+    "line_end": 31,
+    "col_end": 12,
+    "byte_start": 787,
+    "byte_end": 845
+   },
+   "proof_lean": "P.freyCurve\n    let p := P.p\n    have : Fact p.Prime := ⟨P.pp⟩\n    GaloisRep.IsIrreducible (E.galoisRep p P.hppos) := by\n  -- this is in Serre's 1987 Duke paper.\n  knownin1980s",
+   "proof_span": {
+    "line_start": 31,
+    "col_start": 13,
+    "line_end": 36,
+    "col_end": 14,
+    "byte_start": 846,
+    "byte_end": 1026
+   },
+   "proof_has_sorry": false,
+   "readable": null,
+   "blueprint": {
+    "label": "Mazur_Frey",
+    "kind": "theorem",
+    "title": "Mazur",
+    "latex": "If $\\rho$ is the mod $p$ Galois representation associated to a Frey package $(a,b,c,p)$ then\n  $\\rho$ is irreducible.",
+    "proof_latex": "\\notready\n  This follows from a profound and long result of Mazur \\cite{mazur-torsion} from 1977,\n  namely the fact that the torsion subgroup of an elliptic curve over $\\Q$ can have size at most~16.\n  In fact there is still a little more work which needs to be done to deduce the theorem from\n  Mazur's result. A pre-1990 reference for the full proof of this claim is Proposition~6\n  in~\\S4.1 of~\\cite{serreconj}.",
+    "uses": [
+     "FreyCurve"
+    ],
+    "leanok": true,
+    "file": "chapter/ch02reductions.tex",
+    "also": []
+   },
+   "may_use": [
+    {
+     "name": "Real.metricSpace",
+     "module": "Mathlib.Topology.MetricSpace.Basic",
+     "rank": 100,
+     "distance": 1
+    },
+    {
+     "name": "GaloisRep.IsIrreducible",
+     "module": "FLT.Deformations.RepresentationTheory.GaloisRep",
+     "rank": 88,
+     "distance": 1
+    },
+    {
+     "name": "AlgebraicClosure",
+     "module": "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
+     "rank": 85,
+     "distance": 1
+    },
+    {
+     "name": "AlgebraicClosure.maxIdeal.isMaximal",
+     "module": "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
+     "rank": 85,
+     "distance": 1
+    },
+    {
+     "name": "AlgebraicClosure.maxIdeal",
+     "module": "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
+     "rank": 84,
+     "distance": 1
+    },
+    {
+     "name": "Int.isUniformEmbedding_coe_real",
+     "module": "Mathlib.Topology.Instances.Int",
+     "rank": 84,
+     "distance": 1
+    },
+    {
+     "name": "IsUniformEmbedding.comapMetricSpace",
+     "module": "Mathlib.Topology.MetricSpace.Basic",
+     "rank": 84,
+     "distance": 1
+    },
+    {
+     "name": "norm_eq_zero",
+     "module": "Mathlib.Analysis.Normed.Group.Basic",
+     "rank": 82,
+     "distance": 1
+    },
+    {
+     "name": "WeierstrassCurve.nTorsion",
+     "module": "FLT.EllipticCurve.Torsion",
+     "rank": 81,
+     "distance": 1
+    },
+    {
+     "name": "finrank_quotient_span_eq_natDegree_norm",
+     "module": "Mathlib.LinearAlgebra.FreeModule.Norm",
+     "rank": 80,
+     "distance": 1
+    },
+    {
+     "name": "NormedCommRing",
+     "module": "Mathlib.Analysis.Normed.Ring.Basic",
+     "rank": 79,
+     "distance": 1
+    },
+    {
+     "name": "NonUnitalNormedRing",
+     "module": "Mathlib.Analysis.Normed.Ring.Basic",
+     "rank": 78,
+     "distance": 1
+    },
+    {
+     "name": "NormedAddCommGroup",
+     "module": "Mathlib.Analysis.Normed.Group.Defs",
+     "rank": 78,
+     "distance": 1
+    },
+    {
+     "name": "NormedAddGroup",
+     "module": "Mathlib.Analysis.Normed.Group.Defs",
+     "rank": 78,
+     "distance": 1
+    },
+    {
+     "name": "NormedRing",
+     "module": "Mathlib.Analysis.Normed.Ring.Basic",
+     "rank": 78,
+     "distance": 1
+    },
+    {
+     "name": "WeierstrassCurve.Affine.CoordinateRing.natDegree_norm_ne_one",
+     "module": "Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point",
+     "rank": 78,
+     "distance": 1
+    },
+    {
+     "name": "MetricSpace",
+     "module": "Mathlib.Topology.MetricSpace.Defs",
+     "rank": 77,
+     "distance": 1
+    },
+    {
+     "name": "PseudoMetricSpace",
+     "module": "Mathlib.Topology.MetricSpace.Pseudo.Defs",
+     "rank": 76,
+     "distance": 1
+    },
+    {
+     "name": "Real.norm",
+     "module": "Mathlib.Analysis.Normed.Group.Real",
+     "rank": 76,
+     "distance": 1
+    },
+    {
+     "name": "Real.semiring",
+     "module": "Mathlib.Basic.Real.Basic",
+     "rank": 76,
+     "distance": 1
+    }
+   ],
+   "unlocks": {
+    "impact": 6,
+    "waiting_quests": [],
+    "critical_path_position": null,
+    "next_on_critical_path": []
+   },
+   "project": {
+    "repository": "https://github.com/ImperialCollegeLondon/FLT",
+    "commit": "019805815d7d",
+    "file_url": "https://github.com/ImperialCollegeLondon/FLT/blob/019805815d7d/FLT/FreyCurve/Mazur.lean#L27-L36",
+    "issues_url": "https://github.com/ImperialCollegeLondon/FLT/issues"
+   },
+   "upstream_note": "This is open work of the FLT project, which coordinates it itself."
+  },
+  {
+   "name": "FLT.Bosses.B4_proof",
+   "module": "FLT.Proof",
+   "kind": "sorry",
+   "rank": 102,
+   "ready": false,
+   "needs": [
+    "WeierstrassCurve.galoisRep"
+   ],
+   "file": "FLT/Proof.lean",
+   "line_start": 98,
+   "line_end": 99,
+   "keyword": "theorem",
+   "statement_lean": "theorem B4_proof : B4 :=",
+   "statement_sha256": "f2a8cd21f823dc5e5d70d84da0769d57d3d8423e75d04d52657953bc015b5adf",
+   "statement_span": {
+    "line_start": 98,
+    "col_start": 0,
+    "line_end": 98,
+    "col_end": 24,
+    "byte_start": 2883,
+    "byte_end": 2907
+   },
+   "proof_lean": "sorry",
+   "proof_span": {
+    "line_start": 99,
+    "col_start": 2,
+    "line_end": 99,
+    "col_end": 7,
+    "byte_start": 2910,
+    "byte_end": 2915
+   },
+   "proof_has_sorry": true,
+   "readable": null,
+   "blueprint": {
+    "label": "Wiles_Frey",
+    "kind": "theorem",
+    "title": "Wiles,Taylor--Wiles, Ribet,\\ldots",
+    "latex": "If $\\rho$ is the mod $p$ Galois representation associated to a Frey package $(a,b,c,p)$ then\n  $\\rho$ is reducible.",
+    "proof_latex": "This is the main content of Wiles' magnum opus.\n  We omit the argument for now, although later on in this project\n  we will have a lot to say about a proof of this.",
+    "uses": [
+     "FreyCurve"
+    ],
+    "leanok": true,
+    "file": "chapter/ch02reductions.tex",
+    "also": [
+     "Wiles_Frey_again"
+    ]
+   },
+   "may_use": [
+    {
+     "name": "Real.metricSpace",
+     "module": "Mathlib.Topology.MetricSpace.Basic",
+     "rank": 100,
+     "distance": 2
+    },
+    {
+     "name": "GaloisRep.IsIrreducible",
+     "module": "FLT.Deformations.RepresentationTheory.GaloisRep",
+     "rank": 88,
+     "distance": 2
+    },
+    {
+     "name": "GaloisRep",
+     "module": "FLT.Deformations.RepresentationTheory.GaloisRep",
+     "rank": 87,
+     "distance": 2
+    },
+    {
+     "name": "AlgebraicClosure",
+     "module": "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
+     "rank": 85,
+     "distance": 2
+    },
+    {
+     "name": "AlgebraicClosure.maxIdeal.isMaximal",
+     "module": "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
+     "rank": 85,
+     "distance": 2
+    },
+    {
+     "name": "AlgebraicClosure.maxIdeal",
+     "module": "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
+     "rank": 84,
+     "distance": 2
+    },
+    {
+     "name": "Int.isUniformEmbedding_coe_real",
+     "module": "Mathlib.Topology.Instances.Int",
+     "rank": 84,
+     "distance": 2
+    },
+    {
+     "name": "IsUniformEmbedding.comapMetricSpace",
+     "module": "Mathlib.Topology.MetricSpace.Basic",
+     "rank": 84,
+     "distance": 2
+    },
+    {
+     "name": "norm_eq_zero",
+     "module": "Mathlib.Analysis.Normed.Group.Basic",
+     "rank": 82,
+     "distance": 2
+    },
+    {
+     "name": "WeierstrassCurve.nTorsion",
+     "module": "FLT.EllipticCurve.Torsion",
+     "rank": 81,
+     "distance": 2
+    },
+    {
+     "name": "finrank_quotient_span_eq_natDegree_norm",
+     "module": "Mathlib.LinearAlgebra.FreeModule.Norm",
+     "rank": 80,
+     "distance": 2
+    },
+    {
+     "name": "NormedCommRing",
+     "module": "Mathlib.Analysis.Normed.Ring.Basic",
+     "rank": 79,
+     "distance": 2
+    },
+    {
+     "name": "NonUnitalNormedRing",
+     "module": "Mathlib.Analysis.Normed.Ring.Basic",
+     "rank": 78,
+     "distance": 2
+    },
+    {
+     "name": "NormedAddCommGroup",
+     "module": "Mathlib.Analysis.Normed.Group.Defs",
+     "rank": 78,
+     "distance": 2
+    },
+    {
+     "name": "NormedAddGroup",
+     "module": "Mathlib.Analysis.Normed.Group.Defs",
+     "rank": 78,
+     "distance": 2
+    },
+    {
+     "name": "NormedRing",
+     "module": "Mathlib.Analysis.Normed.Ring.Basic",
+     "rank": 78,
+     "distance": 2
+    },
+    {
+     "name": "WeierstrassCurve.Affine.CoordinateRing.natDegree_norm_ne_one",
+     "module": "Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point",
+     "rank": 78,
+     "distance": 2
+    },
+    {
+     "name": "MetricSpace",
+     "module": "Mathlib.Topology.MetricSpace.Defs",
+     "rank": 77,
+     "distance": 2
+    },
+    {
+     "name": "PseudoMetricSpace",
+     "module": "Mathlib.Topology.MetricSpace.Pseudo.Defs",
+     "rank": 76,
+     "distance": 2
+    },
+    {
+     "name": "Real.norm",
+     "module": "Mathlib.Analysis.Normed.Group.Real",
+     "rank": 76,
+     "distance": 2
+    }
+   ],
+   "unlocks": {
+    "impact": 5,
+    "waiting_quests": [],
+    "critical_path_position": 0,
+    "next_on_critical_path": []
+   },
+   "project": {
+    "repository": "https://github.com/ImperialCollegeLondon/FLT",
+    "commit": "019805815d7d",
+    "file_url": "https://github.com/ImperialCollegeLondon/FLT/blob/019805815d7d/FLT/Proof.lean#L98-L99",
+    "issues_url": "https://github.com/ImperialCollegeLondon/FLT/issues"
+   },
+   "upstream_note": "This is open work of the FLT project, which coordinates it itself."
+  }
+ ]
+}

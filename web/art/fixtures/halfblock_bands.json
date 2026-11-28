@@ -1,0 +1,38 @@
+{
+  "name": "halfblock_bands",
+  "module": "halfblock",
+  "description": "4x6 pixel grid packed into 2x6 half-block cells exercising empty, upper half, lower half, solid full block, and two-colour pairs.",
+  "input": {
+    "options": {
+      "emptyBg": "#15140F"
+    },
+    "pixels": [
+      ["#15140F", "#E8B85C", "#15140F", "#8FB3FF", "#E8B85C", "#6FD08C"],
+      ["#15140F", "#15140F", "#E8B85C", "#8FB3FF", "#8FB3FF", "#6FD08C"],
+      ["#8FB3FF", "#8FB3FF", "#15140F", "#E8B85C", "#15140F", "#15140F"],
+      ["#E8B85C", "#8FB3FF", "#6FD08C", "#15140F", "#15140F", "#E8B85C"]
+    ]
+  },
+  "expectedLines": [
+    " ▀▄█▀█",
+    "▀█▄▀ ▄"
+  ],
+  "expectedCells": [
+    [
+      { "ch": " ", "fg": null, "bg": "#15140F" },
+      { "ch": "▀", "fg": "#E8B85C", "bg": "#15140F" },
+      { "ch": "▄", "fg": "#E8B85C", "bg": "#15140F" },
+      { "ch": "█", "fg": "#8FB3FF", "bg": "#8FB3FF" },
+      { "ch": "▀", "fg": "#E8B85C", "bg": "#8FB3FF" },
+      { "ch": "█", "fg": "#6FD08C", "bg": "#6FD08C" }
+    ],
+    [
+      { "ch": "▀", "fg": "#8FB3FF", "bg": "#E8B85C" },
+      { "ch": "█", "fg": "#8FB3FF", "bg": "#8FB3FF" },
+      { "ch": "▄", "fg": "#6FD08C", "bg": "#15140F" },
+      { "ch": "▀", "fg": "#E8B85C", "bg": "#15140F" },
+      { "ch": " ", "fg": null, "bg": "#15140F" },
+      { "ch": "▄", "fg": "#E8B85C", "bg": "#15140F" }
+    ]
+  ]
+}

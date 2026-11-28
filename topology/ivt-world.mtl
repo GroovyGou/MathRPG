@@ -1,0 +1,24 @@
+newmtl top
+Kd 1.00 0.45 0.20
+
+newmtl chain
+Kd 0.91 0.72 0.36
+
+newmtl definition
+Kd 0.56 0.70 1.00
+
+newmtl result
+Kd 0.75 0.68 0.52
+
+newmtl road
+Kd 0.30 0.29 0.25
+
+newmtl chainroad
+Kd 0.91 0.72 0.36
+
+newmtl bedrock
+Kd 0.55 0.53 0.46
+
+newmtl axiom
+Kd 0.85 0.82 0.76
+

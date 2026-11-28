@@ -1,0 +1,58 @@
+{
+  "name": "foldin_frames",
+  "module": "foldin",
+  "description": "10x6 frame entering a central 4x2 realm over 4 steps: kept cells stay fixed while surrounding cells fade through the ramp toward blank and slide outward by at most one cell per frame.",
+  "input": {
+    "frameA": [
+      "          ",
+      "  # @@ #  ",
+      "  *╔══╗*  ",
+      "  *╚══╝*  ",
+      "  # ▓▓ #  ",
+      "          "
+    ],
+    "keepMask": [
+      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 1, 1, 1, 1, 0, 0, 0],
+      [0, 0, 0, 1, 1, 1, 1, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    ],
+    "steps": 4
+  },
+  "expected": [
+    [
+      "          ",
+      "  # @@ #  ",
+      "  *╔══╗*  ",
+      "  *╚══╝*  ",
+      "  # ▓▓ #  ",
+      "          "
+    ],
+    [
+      " +  **  + ",
+      "          ",
+      " = ╔══╗ = ",
+      " = ╚══╝ = ",
+      "          ",
+      " +  ▒▒  + "
+    ],
+    [
+      ":        :",
+      "          ",
+      ":  ╔══╗  :",
+      ":  ╚══╝  :",
+      "          ",
+      ":        :"
+    ],
+    [
+      "          ",
+      "          ",
+      "   ╔══╗   ",
+      "   ╚══╝   ",
+      "          ",
+      "          "
+    ]
+  ]
+}

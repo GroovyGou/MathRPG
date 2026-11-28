@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>V1 Grammar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+.night{--bg:#15140F;--panel:#1C1A15;--ink:#EBE6D8;--dim:#A39C89;--amber:#E8B85C;--blue:#8FB3FF;--green:#6FD08C;--red:#FF8A80;--violet:#C9A3FF;--stone:#8C8677;--line:#3A362C}
+.paper{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1D1B16;--dim:#5F5A4F;--amber:#8A5A00;--blue:#2457A6;--green:#1F7A3A;--red:#B3261E;--violet:#6B3FA0;--stone:#6E685B;--line:#D8D2C2}
+.a{color:var(--amber)}.b{color:var(--blue)}.g{color:var(--green)}.r{color:var(--red)}.v{color:var(--violet)}.s{color:var(--stone)}.d{color:var(--dim)}.w{font-weight:700}
+.aw{color:var(--amber);font-weight:700}.bw{color:var(--blue);font-weight:700}.rw{color:var(--red);font-weight:700}.vw{color:var(--violet);font-weight:700}.sw{color:var(--stone);font-weight:700}
+a{color:#8FB3FF}a:hover{color:#B9CFFF}
+</style>
+</helmet>
+<div class="{{theme}}" style="background: var(--bg); color: var(--ink); font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; min-height: 1100px; box-sizing: border-box; padding: 32px 24px;">
+<div style="max-width: 1232px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap;">
+<span style="font-size: 28px; font-weight: 700; color: var(--amber);">V1</span>
+<span style="font-size: 18px;">The grammar: each kind has its frame, each family its colour, and the word always comes with both</span>
+</div>
+<div style="background: var(--panel); border: 1px solid var(--line); padding: 20px; overflow-x: auto; font-size: 13px; line-height: 1.5; white-space: pre;">
+<sc-for list="{{lines}}" as="line" hint-placeholder-count="50"><div><sc-for list="{{line.segs}}" as="s" hint-placeholder-count="1"><span class="{{s.c}}">{{s.t}}</span></sc-for></div></sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["night","paper"],"default":"night"},"$preview":{"width":1280,"height":1100}}'>
+var FR = {
+  Definition: { f: 'b', tl: '┌', tr: '┐', bl: '└', br: '┘', h: '─', v: '│' },
+  Proposition: { f: 'a', tl: '╭', tr: '╮', bl: '╰', br: '╯', h: '─', v: '│' },
+  Lemma: { f: 'a', tl: '┌', tr: '┐', bl: '└', br: '┘', h: '┄', v: '┆' },
+  Theorem: { f: 'a', tl: '╔', tr: '╗', bl: '╚', br: '╝', h: '═', v: '║' },
+  Corollary: { f: 'a', tl: '╟', tr: '┐', bl: '└', br: '┘', h: '─', v: '│' },
+  Example: { f: 'b', tl: '┌', tr: '┐', bl: '└', br: '┘', h: '·', v: '·' },
+  Counterexample: { f: 'r', tl: '┌', tr: '┐', bl: '└', br: '┘', h: '─', v: '│', broken: true },
+  Conjecture: { f: 'v', tl: '┌', tr: '┐', bl: '└', br: '┘', h: '╌', v: '╎', fog: true }
+};
+var METER = { kernel: '▁', audited: '▃', understood: '▅', canonical: '█' };
+function S(t, c) { return { t: t, c: c || '' }; }
+function width(row) { return row.reduce(function (n, s) { return n + s.t.length; }, 0); }
+function pad(row, w) { var n = width(row); return n < w ? row.concat([S(' '.repeat(w - n))]) : row; }
+// one environment card, exactly W characters wide
+function card(kind, num, title, lean, body, W, opts) {
+  opts = opts || {};
+  var F = FR[kind], rows = [];
+  var head = kind + ' ' + num + (title ? ' (' + title + ')' : '');
+  var tail = lean ? ' ' + lean + ' ' : '';
+  var fill = W - 4 - head.length - tail.length;
+  var top = [S(F.tl + F.h + ' ', F.f), S(head, F.f + 'w'), S(' ' + F.h.repeat(Math.max(fill, 1)), F.f), S(tail), S(F.h + F.tr, F.f)];
+  if (F.broken) { top[2] = S(' ' + F.h.repeat(Math.max(fill - 4, 1)) + ' ╳ ', F.f); top.splice(3, 0, S('')); }
+  rows.push(top);
+  body.forEach(function (text, i) {
+    var mark = i === 0 ? ((opts.classical ? '◆ ' : '  ') + (opts.review ? METER[opts.review] + ' ' + opts.review : '')) : '';
+    var inner = W - 4 - mark.length;
+    var t = text.length > inner ? text.slice(0, inner - 1) + '…' : text;
+    var gapChar = F.fog ? '░' : ' ';
+    rows.push([S(F.v + ' ', F.f), S(t), S(gapChar.repeat(inner - t.length), F.fog ? 'v' : ''), S(mark.slice(0, 2), 'w'), S(mark.slice(2), 'g'), S(' ' + F.v, F.f)]);
+  });
+  rows.push([S(F.bl + F.h.repeat(W - 2) + F.br, F.f)]);
+  return rows;
+}
+function proof(lines, W, review) {
+  var rows = [];
+  lines.forEach(function (text, i) {
+    var last = i === lines.length - 1;
+    var t = (i === 0 ? '' : '') + text;
+    var end = last ? '∎' : '';
+    rows.push([S(' │ ', 'd'), S(t.slice(0, 6) === 'Proof.' ? 'Proof.' : '', 'w'), S(t.slice(0, 6) === 'Proof.' ? t.slice(6) : t), S(' '.repeat(Math.max(W - 4 - t.length - end.length, 0))), S(end, 'w')]);
+  });
+  rows.push([S(' └' + '─'.repeat(W - 3), 'd')]);
+  return rows;
+}
+function axioms(names, W) {
+  var label = names.map(function (n) { return ' Axiom ' + n + ' '; }).join('▓▓');
+  var side = Math.max(Math.floor((W - label.length) / 2), 2);
+  return [
+    [S('▓'.repeat(W), 's')],
+    [S('▓'.repeat(side), 's'), S(label, 'sw'), S('▓'.repeat(Math.max(W - side - label.length, 0)), 's')],
+    [S('▓'.repeat(W), 's')]
+  ];
+}
+function cols(left, right, w) {
+  var n = Math.max(left.length, right.length), out = [];
+  for (var i = 0; i < n; i++) out.push(pad(left[i] || [], w).concat([S('    ')], right[i] || []));
+  return out;
+}
+function text(line, cls) { return [S(line, cls || '')]; }
+function blank() { return [S(' ')]; }
+
+class Component extends DCLogic {
+  renderVals() {
+    var W = 58, out = [];
+    out.push(text('ENVIRONMENTS        frame = kind  .  colour = family  .  the kind word is always written', 'aw'));
+    out.push(text('Real places from the IVT world (982 places); numbers are rank.item, true ranks computed in Lean over all of Mathlib.', 'd'));
+    out.push(blank());
+    out = out.concat(cols(
+      card('Definition', '17.1', '', 'ContinuousOn', ['f has no jumps on the set s', 'type  (X → Y) → Set X → Prop'], W, { review: 'kernel' }),
+      card('Lemma', '38.1', '', 'isPreconnected_Icc', ['IsPreconnected (Set.Icc a b)', 'an interval is connected'], W, { review: 'kernel', classical: true }), W));
+    out.push(blank());
+    out = out.concat(cols(
+      card('Proposition', '18.14', '', 'isPreconnected_closed_iff', ['connectedness, said with closed sets', 'used once, by Lemma 38.1'], W, { review: 'kernel', classical: true }),
+      card('Theorem', '39.1', 'Intermediate value', 'intermediate_value_Icc', ['Set.Icc (f a) (f b) ⊆ f \'\' Set.Icc a b', 'for a ≤ b and f continuous on [a, b]'], W, { review: 'kernel', classical: true }), W));
+    out = out.concat(cols(
+      [blank()].concat(card('Example', '', 'the Squaring Gate', 'square_continuous_at_two', ['x² is continuous at 2: an ε-δ encounter', 'certified Prover strategy δ = min(1, ε/5)'], W, { review: 'kernel' })),
+      proof(['Proof. By Lemma 38.1 the interval [a, b] is connected.', 'By Lemma 36.2 a continuous image of a connected set', 'keeps every value in between; Lemmas 3.50 and 3.52', 'put a and b in [a, b].'], W), W));
+    out.push(blank());
+    out = out.concat(cols(
+      card('Counterexample', '', 'the Step at Zero', 'step_not_tendsto_one', ['the step does not tend to 1 at 0', 'Refuter: ε = 1/2, then x = −δ/2'], W, { review: 'kernel' }),
+      card('Conjecture', '', 'Riemann', 'RiemannHypothesis', ['Mathlib states it; Mathlib does not prove it', 'fog: a claim, not ground'], W, {}), W));
+    out.push(blank());
+    out = out.concat(axioms(['propext', 'Quot.sound', 'Classical.choice ◆'], 2 * W + 4));
+    out.push(text('the ground under every world: the axioms its theorems stand on', 'd'));
+    out.push(blank());
+    out.push(text('CHANNELS            what each visual property may say, and nothing else', 'aw'));
+    [
+      ['frame line', 'environment kind', 'single . rounded . dotted . double . hanging . rule+∎ . dots . broken ╳ . dashed+fog . bedrock'],
+      ['colour', 'family', 'blue definitions . amber results . ink proofs . violet open . red false . stone axioms'],
+      ['height', 'rank in the dependency order', 'longest chain down to the ground; a road never goes up'],
+      ['width', 'how much stands on it', 'three sizes, from the number of places that use it'],
+      ['meter', 'review state', '▁ kernel   ▃ statement-audited   ▅ understood   █ canonical'],
+      ['◆', 'classical reasoning used', 'choice or excluded middle somewhere below (§4.4)'],
+      ['░ ▒ ▓ █', 'geometry only', 'light from the upper left; never a fact'],
+      ['hash', 'layout tie-breaks only', 'the same world draws the same on every machine']
+    ].forEach(function (r) {
+      out.push([S('  ' + r[0].padEnd(12), 'w'), S(r[1].padEnd(32), 'a'), S(r[2])]);
+    });
+    return { theme: this.props.theme ?? 'night', lines: out.map(function (segs) { return { segs: segs.filter(function (s) { return s.t.length; }) }; }) };
+  }
+}
+</script>
+</body>
+</html>

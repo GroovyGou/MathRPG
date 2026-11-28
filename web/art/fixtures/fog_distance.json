@@ -1,0 +1,52 @@
+{
+  "name": "fog_distance",
+  "module": "fog",
+  "description": "12x8 grid with three places at distances 0 (A, formalised), 1 (B, light fog), and 3 (C, heavy fog with 2-cell falloff), plus seeded SplitMix64 edge jitter that preserves every cell's density class.",
+  "input": {
+    "grid": [
+      [null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, "A",  null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null, "C",  null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, "B",  null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, null]
+    ],
+    "distances": {
+      "A": 0,
+      "B": 1,
+      "C": 3
+    },
+    "options": {
+      "jitter": false
+    }
+  },
+  "expected": [
+    "            ",
+    "      ░░░░░ ",
+    "  A   ░▒▒▒░ ",
+    "      ░▒▓▒░ ",
+    "      ░▒▒▒░ ",
+    "  ░   ░░░░░ ",
+    "            ",
+    "            "
+  ],
+  "jittered": {
+    "options": {
+      "seed": "0",
+      "jitter": true
+    },
+    "otherSeed": "1",
+    "expected": [
+      "            ",
+      "     ·░░░░░ ",
+      "  A   ░▒▒▒░ ",
+      "     ·░▒▓▒░ ",
+      "     ·░▒▒▒░·",
+      " ·░  ·░░░░░ ",
+      "  ·      ·  ",
+      "            "
+    ]
+  }
+}

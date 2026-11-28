@@ -1,0 +1,187 @@
+{
+ "credits": {
+  "sha256:45c265e6ec2e9973a39ad0b9a9d0ec4b9fce95324eaafbd29360ce03842aee1e": {
+   "credit": "first",
+   "first_check": "sha256:6f3dd17ecce277603da5e8ac19f974e07b8ca0acba007f232b02e97bf1703285",
+   "reason": "first credited proof; closes the quest"
+  },
+  "sha256:594ecc639e184c39f29c593beb06a6fcb1798bc8f419d417f6f2b828baafeaae": {
+   "credit": "writeup",
+   "reason": "of a credited proof"
+  },
+  "sha256:6aa085ce7aee97472897b8c70d3a671ec21bf5ff120de01ca4572c188d458941": {
+   "credit": "none",
+   "first_check": "sha256:bd0d257f3319c902e5f02d1aef91590b3757f75c9d7854f25d9142135e475d3e",
+   "reason": "same route: distance 0 < 200000 ppm"
+  },
+  "sha256:7fcb759b632ff132da5e17e9e6fe803c3dfecb1a258f63167d6d7a66709d7df1": {
+   "credit": "none",
+   "first_check": "sha256:34919d572c945dd18d430c73905f94bbf3b29904549aa36d38c5f4db5f0e9d1b",
+   "reason": "no live declaration before the first witnessed check"
+  },
+  "sha256:8e7a12214b2e84cd0cf6a6b5f5143e7b9639be8ff79dcb4ae359d6a30d0a2047": {
+   "credit": "none",
+   "first_check": "sha256:e1cf957d43e3545d4cea4b86dcaeedfde2dd76d2152d7e84fc204c8bf726ade8",
+   "reason": "no live declaration before the first witnessed check"
+  },
+  "sha256:ae0c50067728c0288075a53f2cb4e48486e6a2b44f5504f77a6aa6353b325817": {
+   "credit": "none",
+   "reason": "rejected by a committee"
+  },
+  "sha256:b1c198ac56ffae20f3607a062a83993f1bc872f94af8713d3825de21b901164f": {
+   "credit": "route",
+   "first_check": "sha256:231537f499978724e15dcc3da0767f48c0caf63f4171df5abed6b6193013e1e7",
+   "reason": "new route: distance 727272 >= 200000 ppm"
+  }
+ },
+ "evt": {
+  "as_of": "2026-03-22T00:00:00Z",
+  "closed": false,
+  "closed_by": null,
+  "declarers": [
+   {
+    "actor": "sha256:02affcdfe3749ac55c6516a7f7161d561d58676326b42390db2a05b130288f59",
+    "declarations": 1,
+    "lapsed": false,
+    "last_activity": "2026-03-17T00:00:00Z",
+    "last_attempt": "2026-03-17T00:00:00Z",
+    "name": "Ada and Bob",
+    "party": true,
+    "since": "2026-03-16T00:05:00Z"
+   }
+  ],
+  "quest": "evt",
+  "results": [
+   {
+    "actor": "sha256:02affcdfe3749ac55c6516a7f7161d561d58676326b42390db2a05b130288f59",
+    "at": "2026-03-17T00:05:00Z",
+    "by": "ed25519:3b9bb0386281cf7ac397885f84bbda087ce9dfd010237729023b43dee340696d",
+    "category": "human",
+    "credit": "none",
+    "entry": "sha256:ae0c50067728c0288075a53f2cb4e48486e6a2b44f5504f77a6aa6353b325817",
+    "kind": "proof",
+    "reason": "rejected by a committee"
+   }
+  ],
+  "routes": []
+ },
+ "ivt": {
+  "as_of": "2026-03-22T00:00:00Z",
+  "closed": true,
+  "closed_by": "sha256:45c265e6ec2e9973a39ad0b9a9d0ec4b9fce95324eaafbd29360ce03842aee1e",
+  "declarers": [
+   {
+    "actor": "ed25519:9ea4d6617cba63280945218e5b366ada5b0418a914da42e39f44c2891a05ce62",
+    "declarations": 1,
+    "lapsed": true,
+    "last_activity": "2026-01-04T00:00:00Z",
+    "last_attempt": "2026-01-04T00:00:00Z",
+    "name": "Ada",
+    "party": false,
+    "since": "2026-01-01T00:10:00Z"
+   },
+   {
+    "actor": "ed25519:3b9bb0386281cf7ac397885f84bbda087ce9dfd010237729023b43dee340696d",
+    "declarations": 1,
+    "lapsed": true,
+    "last_activity": "2026-01-03T00:00:00Z",
+    "last_attempt": "2026-01-02T00:00:00Z",
+    "name": "Bob",
+    "party": false,
+    "since": "2026-01-03T00:00:00Z"
+   },
+   {
+    "actor": "ed25519:fea3d6e9d14b67e2ca0d4a56caa6602859a5787cb7ddd08813042fb0cc574ae2",
+    "declarations": 1,
+    "lapsed": true,
+    "last_activity": "2026-01-07T00:00:00Z",
+    "last_attempt": "2026-01-07T00:00:00Z",
+    "name": "Cy",
+    "party": false,
+    "since": "2026-01-06T00:00:00Z"
+   },
+   {
+    "actor": "ed25519:fbf5645d52aab51401b5236cfa71a4da1c9820b90b6eb81487cdfa419a987495",
+    "declarations": 2,
+    "lapsed": false,
+    "last_activity": "2026-03-14T00:00:00Z",
+    "last_attempt": "2026-03-14T00:00:00Z",
+    "name": "Dee",
+    "party": false,
+    "since": "2026-03-13T00:00:00Z"
+   }
+  ],
+  "quest": "ivt",
+  "results": [
+   {
+    "actor": "ed25519:9ea4d6617cba63280945218e5b366ada5b0418a914da42e39f44c2891a05ce62",
+    "at": "2026-01-04T00:05:00Z",
+    "by": "ed25519:9ea4d6617cba63280945218e5b366ada5b0418a914da42e39f44c2891a05ce62",
+    "category": "human",
+    "credit": "first",
+    "entry": "sha256:45c265e6ec2e9973a39ad0b9a9d0ec4b9fce95324eaafbd29360ce03842aee1e",
+    "first_check": "sha256:6f3dd17ecce277603da5e8ac19f974e07b8ca0acba007f232b02e97bf1703285",
+    "kind": "proof",
+    "reason": "first credited proof; closes the quest"
+   },
+   {
+    "actor": "ed25519:3b9bb0386281cf7ac397885f84bbda087ce9dfd010237729023b43dee340696d",
+    "at": "2026-01-05T00:00:00Z",
+    "by": "ed25519:3b9bb0386281cf7ac397885f84bbda087ce9dfd010237729023b43dee340696d",
+    "category": "human",
+    "credit": "none",
+    "entry": "sha256:7fcb759b632ff132da5e17e9e6fe803c3dfecb1a258f63167d6d7a66709d7df1",
+    "first_check": "sha256:34919d572c945dd18d430c73905f94bbf3b29904549aa36d38c5f4db5f0e9d1b",
+    "kind": "proof",
+    "reason": "no live declaration before the first witnessed check"
+   },
+   {
+    "actor": "ed25519:fea3d6e9d14b67e2ca0d4a56caa6602859a5787cb7ddd08813042fb0cc574ae2",
+    "at": "2026-01-07T00:05:00Z",
+    "by": "ed25519:fea3d6e9d14b67e2ca0d4a56caa6602859a5787cb7ddd08813042fb0cc574ae2",
+    "category": "human",
+    "credit": "route",
+    "entry": "sha256:b1c198ac56ffae20f3607a062a83993f1bc872f94af8713d3825de21b901164f",
+    "first_check": "sha256:231537f499978724e15dcc3da0767f48c0caf63f4171df5abed6b6193013e1e7",
+    "kind": "proof",
+    "reason": "new route: distance 727272 >= 200000 ppm"
+   },
+   {
+    "actor": "ed25519:fbf5645d52aab51401b5236cfa71a4da1c9820b90b6eb81487cdfa419a987495",
+    "at": "2026-03-12T00:05:00Z",
+    "by": "ed25519:fbf5645d52aab51401b5236cfa71a4da1c9820b90b6eb81487cdfa419a987495",
+    "category": "human",
+    "credit": "none",
+    "entry": "sha256:8e7a12214b2e84cd0cf6a6b5f5143e7b9639be8ff79dcb4ae359d6a30d0a2047",
+    "first_check": "sha256:e1cf957d43e3545d4cea4b86dcaeedfde2dd76d2152d7e84fc204c8bf726ade8",
+    "kind": "proof",
+    "reason": "no live declaration before the first witnessed check"
+   },
+   {
+    "actor": "ed25519:fbf5645d52aab51401b5236cfa71a4da1c9820b90b6eb81487cdfa419a987495",
+    "at": "2026-03-14T00:05:00Z",
+    "by": "ed25519:fbf5645d52aab51401b5236cfa71a4da1c9820b90b6eb81487cdfa419a987495",
+    "category": "human",
+    "credit": "none",
+    "entry": "sha256:6aa085ce7aee97472897b8c70d3a671ec21bf5ff120de01ca4572c188d458941",
+    "first_check": "sha256:bd0d257f3319c902e5f02d1aef91590b3757f75c9d7854f25d9142135e475d3e",
+    "kind": "proof",
+    "reason": "same route: distance 0 < 200000 ppm"
+   },
+   {
+    "actor": "ed25519:3b9bb0386281cf7ac397885f84bbda087ce9dfd010237729023b43dee340696d",
+    "at": "2026-03-15T00:00:00Z",
+    "by": "ed25519:3b9bb0386281cf7ac397885f84bbda087ce9dfd010237729023b43dee340696d",
+    "category": "human",
+    "credit": "writeup",
+    "entry": "sha256:594ecc639e184c39f29c593beb06a6fcb1798bc8f419d417f6f2b828baafeaae",
+    "kind": "writeup",
+    "reason": "of a credited proof"
+   }
+  ],
+  "routes": [
+   "sha256:45c265e6ec2e9973a39ad0b9a9d0ec4b9fce95324eaafbd29360ce03842aee1e",
+   "sha256:b1c198ac56ffae20f3607a062a83993f1bc872f94af8713d3825de21b901164f"
+  ]
+ }
+}

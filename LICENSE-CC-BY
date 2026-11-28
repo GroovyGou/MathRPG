@@ -1,0 +1,33 @@
+MathRPG: Army of Truth - Platonist Playground
+Text, pictures, maps and the manifesto: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright 2026 The MathRPG: Army of Truth contributors
+
+DRAFT: this project is experimental and not released. This file states the terms we intend; we want to settle them
+with the Lean community first (docs/proposal-lean-community.md). Until then, please ask before reusing anything.
+
+What this licence covers
+------------------------
+The following parts of this repository are licensed under CC BY 4.0, not under the Apache License 2.0:
+- prose documents: README.md, design/, docs/, dominions/README.md, video/README.md;
+- the demo site's texts: site/content/ (pages, the manifesto) and site/notes/*/note*.md;
+- pictures and maps we drew: *.svg, *.png and *.obj/*.mtl files under topology/, video/stills/ and site/notes/,
+  and the chain pictures and map pictures that the tools produce from data in this repository.
+
+Everything else (source code, scripts, tests, Lean files, web pages' code and the data formats) is licensed under the
+Apache License 2.0 (LICENSE). Data derived from Mathlib or from other projects keeps the terms stated in NOTICE and
+THIRD_PARTY.md; for example, Mathlib's docstrings are Apache 2.0 and belong to Mathlib's authors.
+
+How to give credit
+------------------
+"MathRPG: Army of Truth contributors, <title of the work>, CC BY 4.0", with a link to the repository or the demo site,
+and a note if you changed it.
+
+The legal code
+--------------
+https://creativecommons.org/licenses/by/4.0/legalcode
+(Human-readable summary: https://creativecommons.org/licenses/by/4.0/)
+
+No warranty: as CC BY 4.0 section 5 says, the licensed material is offered as-is and as-available, without
+representations or warranties of any kind, and the licensor is not liable for losses arising from its use, to the
+extent the law allows.

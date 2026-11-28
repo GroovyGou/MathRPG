@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>V4 Encounter in a card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+.night{--bg:#15140F;--panel:#1C1A15;--ink:#EBE6D8;--dim:#A39C89;--amber:#E8B85C;--blue:#8FB3FF;--green:#6FD08C;--red:#FF8A80;--violet:#C9A3FF;--stone:#8C8677;--line:#3A362C}
+.paper{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1D1B16;--dim:#5F5A4F;--amber:#8A5A00;--blue:#2457A6;--green:#1F7A3A;--red:#B3261E;--violet:#6B3FA0;--stone:#6E685B;--line:#D8D2C2}
+.a{color:var(--amber)}.b{color:var(--blue)}.g{color:var(--green)}.r{color:var(--red)}.v{color:var(--violet)}.d{color:var(--dim)}.w{font-weight:700}
+.aw{color:var(--amber);font-weight:700}.bw{color:var(--blue);font-weight:700}.rw{color:var(--red);font-weight:700}.gw{color:var(--green);font-weight:700}
+a{color:#8FB3FF}a:hover{color:#B9CFFF}
+</style>
+</helmet>
+<div class="{{theme}}" style="background: var(--bg); color: var(--ink); font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; min-height: 1100px; box-sizing: border-box; padding: 32px 24px;">
+<div style="max-width: 1232px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap;">
+<span style="font-size: 28px; font-weight: 700; color: var(--amber);">V4</span>
+<span style="font-size: 18px;">Encounter inside the card: the statement's quantifiers are the board, and the proof environment fills only when the kernel signs</span>
+</div>
+<div style="background: var(--panel); border: 1px solid var(--line); padding: 20px; overflow-x: auto; font-size: 13px; line-height: 1.45; white-space: pre;">
+<sc-for list="{{lines}}" as="line" hint-placeholder-count="60"><div><sc-for list="{{line.segs}}" as="s" hint-placeholder-count="1"><span class="{{s.c}}">{{s.t}}</span></sc-for></div></sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["night","paper"],"default":"night"},"$preview":{"width":1280,"height":1100}}'>
+function S(t, c) { return { t: t, c: c || '' }; }
+var W = 116;
+function frameTop(head, lean) {
+  var fill = W - 4 - head.length - lean.length - 2;
+  return [S('╭─ ', 'a'), S(head, 'aw'), S(' ' + '─'.repeat(fill), 'a'), S(' ' + lean + ' '), S('─╮', 'a')];
+}
+function row(segs) {
+  var n = segs.reduce(function (k, s) { return k + s.t.length; }, 0);
+  return [S('│ ', 'a')].concat(segs, [S(' '.repeat(Math.max(W - 4 - n, 0))), S(' │', 'a')]);
+}
+function bottom() { return [S('╰' + '─'.repeat(W - 2) + '╯', 'a')]; }
+// the picture for the current play: ε band around L = 4, δ window around x0 = 2, curve x²
+function plot(eps, delta, x) {
+  var Wp = 49, Hp = 9, half = 2 * delta, yHalf = 2 * eps, L = 4, x0 = 2, out = [];
+  var rowOf = function (y) { return Math.round(((L + yHalf - y) / (2 * yHalf)) * (Hp - 1)); };
+  var colOf = function (v) { return Math.round(((v - (x0 - half)) / (2 * half)) * (Wp - 1)); };
+  var g = [], k = [];
+  for (var r = 0; r < Hp; r++) { g.push(Array(Wp).fill(' ')); k.push(Array(Wp).fill('')); }
+  [rowOf(L + eps), rowOf(L - eps)].forEach(function (r) { for (var c = 0; c < Wp; c++) { g[r][c] = '╌'; k[r][c] = 'd'; } });
+  var wl = colOf(x0 - delta), wr = colOf(x0 + delta);
+  for (var r2 = 0; r2 < Hp; r2++) { g[r2][wl] = '┊'; g[r2][wr] = '┊'; k[r2][wl] = k[r2][wr] = 'd'; }
+  for (var c2 = 0; c2 < Wp; c2++) {
+    var xv = x0 - half + (c2 * 2 * half) / (Wp - 1), yv = xv * xv, rr = rowOf(yv);
+    if (rr < 0 || rr >= Hp) continue;
+    var inWin = Math.abs(xv - x0) < delta, inBand = Math.abs(yv - L) < eps;
+    g[rr][c2] = inWin ? (inBand ? '●' : '▲') : '·'; k[rr][c2] = inWin ? (inBand ? 'g' : 'r') : 'd';
+  }
+  var xc = colOf(x), xr = rowOf(x * x);
+  if (xr >= 0 && xr < Hp) { g[xr][xc] = '◉'; k[xr][xc] = 'aw'; }
+  var labels = {}; labels[rowOf(L + eps)] = 'L+ε '; labels[rowOf(L)] = 'L   '; labels[rowOf(L - eps)] = 'L−ε ';
+  for (var r3 = 0; r3 < Hp; r3++) {
+    var segs = [S(labels[r3] || '    ', 'd')], cur = null;
+    for (var c3 = 0; c3 < Wp; c3++) { if (cur && cur.c === k[r3][c3]) cur.t += g[r3][c3]; else { cur = S(g[r3][c3], k[r3][c3]); segs.push(cur); } }
+    out.push(segs);
+  }
+  var axis = Array(Wp).fill('─'); axis[wl] = '┴'; axis[wr] = '┴'; axis[colOf(x0)] = '┼';
+  out.push([S('    '), S(axis.join(''), 'd')]);
+  var lab = Array(Wp + 4).fill(' '), put = function (c, s) { for (var i = 0; i < s.length; i++) lab[c + i] = s[i]; };
+  put(wl - 2, 'x0−δ'); put(colOf(x0) - 1, 'x0'); put(wr - 2, 'x0+δ');
+  out.push([S('    '), S(lab.join(''), 'd')]);
+  return out;
+}
+function side(left, right, lw) {
+  var n = Math.max(left.length, right.length), out = [];
+  for (var i = 0; i < n; i++) {
+    var l = left[i] || [], len = l.reduce(function (k, s) { return k + s.t.length; }, 0);
+    out.push(l.concat([S(' '.repeat(Math.max(lw - len, 0)))], right[i] || []));
+  }
+  return out;
+}
+
+class Component extends DCLogic {
+  renderVals() {
+    var out = [];
+    out.push([S('STATE A', 'aw'), S('   play 2 of 3, decided; no proof yet', 'd')]);
+    out.push(frameTop('Proposition (the Squaring Gate)', 'MathRPG.EpsDelta.square_continuous_at_two'));
+    out.push(row([S('x² is continuous at 2. The quantifiers are the board: each one is a move.', 'd')]));
+    out.push(row([]));
+    out.push(row([S('   ∀ ε > 0', 'w'), S('        ,   '), S('∃ δ > 0', 'w'), S('        ,   '), S('∀ x', 'w'), S('            ,   '), S('|x − 2| < δ  →  |x² − 4| < ε', 'w')]));
+    out.push(row([S('   Refuter          ', 'd'), S('    Prover          ', 'd'), S('    Refuter         ', 'd'), S('    the atom: decided by exact rational arithmetic', 'd')]));
+    out.push(row([S('   ε = 1/10         ', 'a'), S('    δ = 1/50  (you) ', 'a'), S('    x = 2.0199      ', 'a'), S('    |x² − 4| = 0.07999601  <  0.1   ', ''), S('✓ play won', 'gw')]));
+    out.push(row([]));
+    var pic = plot(0.1, 0.02, 2.0199).map(function (r) { return [S('   ')].concat(r); });
+    var notes = [
+      [S('picture, not proof', 'w')],
+      [S('drawn with floating point;', 'd')],
+      [S('the verdict on the left is exact.', 'd')],
+      [S(' ')],
+      [S('● ', 'g'), S('inside the window and the band', 'd')],
+      [S('▲ ', 'r'), S('inside the window, outside the band', 'd')],
+      [S('◉ ', 'aw'), S('the Refuter’s x', 'd')],
+      [S('┊ ', 'd'), S('the δ window   ', 'd'), S('╌ ', 'd'), S('the ε band', 'd')]
+    ];
+    side(pic, notes, 60).forEach(function (r) { out.push(row(r)); });
+    out.push(row([]));
+    out.push(row([S(' │ ', 'd'), S('Proof.', 'w'), S('  empty. Winning plays is evidence, not a proof. Write a strategy below.', 'd')]));
+    out.push(row([S(' │ ', 'd'), S('your strategy  δ(ε) = ', 'd'), S('[ ε/5 ]', 'aw'), S('   ○ play  ● strategy  ○ Lean statement  ○ kernel  ○ certificate', 'd')]));
+    out.push(row([S(' │ ', 'd'), S('the Refuter answers before Lean: ε = 100, δ = 20, x = 21.9 gives |x² − 4| = 475.61 ≥ 100.  ', ''), S('refused', 'rw')]));
+    out.push(bottom());
+    out.push([S(' ')]);
+    out.push([S('STATE B', 'aw'), S('   strategy changed and sent; the checker signed it', 'd')]);
+    out.push(frameTop('Proposition (the Squaring Gate)', 'MathRPG.EpsDelta.square_continuous_at_two'));
+    out.push(row([S('∀ ε > 0, ∃ δ > 0, ∀ x, |x − 2| < δ → |x² − 4| < ε', 'w'), S('                                     ◆ ', 'w'), S('▁ kernel', 'g')]));
+    out.push(row([S(' │ ', 'd'), S('Proof.', 'w'), S(' Take δ = min(1, ε/5). From |x − 2| < 1 we get |x + 2| < 5, and then')]));
+    out.push(row([S(' │ ', 'd'), S('       |x² − 4| = |x − 2| · |x + 2| < (ε/5) · 5 = ε.')]));
+    out.push(row([S(' │ ', 'd'), S('       certificate: MathRPG.EpsDelta.squareDelta_wins', 'd'), S(' . signed . logged', 'd'), S('                                         ∎', 'w')]));
+    out.push(row([S(' │ ', 'd'), S('● play  ● strategy  ● Lean statement  ● kernel  ● certificate', 'g'), S('      ability earned: ', 'd'), S('the x² Gate', 'aw')]));
+    out.push(bottom());
+    out.push([S(' ')]);
+    out.push([S('The proof text in State B is the argument of squareDelta_wins in MathRPGLean/EpsDelta.lean, in words.', 'd')]);
+    return { theme: this.props.theme ?? 'night', lines: out.map(function (segs) { return { segs: segs.filter(function (s) { return s.t.length; }) }; }) };
+  }
+}
+</script>
+</body>
+</html>

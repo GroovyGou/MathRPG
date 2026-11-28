@@ -1,0 +1,32 @@
+# Dominion: the Lean formalisation of Fermat's Last Theorem (Imperial College London).
+# Measured only: built and read inside the agent VM by world/dominion.py; nothing of it runs on Windows.
+# The values below are data. world/dominion.py validates every one of them and never puts them into a shell.
+
+name = "flt"
+title = "FLT: the Lean formalisation of Fermat's Last Theorem"
+repository = "https://github.com/ImperialCollegeLondon/FLT"
+# The commit measured by hand in a local FLT checkout on 18.11.2026 (rank/flt.json). Only the short form
+# is on record; a full 40-character SHA (from `git rev-parse HEAD` in vendor/FLT) lets the build clone at depth 1.
+commit = "019805815d7d"
+toolchain = "leanprover/lean4:v4.35.0"
+licence = "Apache-2.0"
+# The row of THIRD_PARTY.md that approves measuring this project (its first column).
+third_party = "FLT (Imperial College London, the Lean formalisation of Fermat's Last Theorem)"
+
+# Loaded after `import Mathlib` in the generated runner.
+imports = ["FLT", "FermatsLastTheorem"]
+# Ranked with their chains in the summary JSON (the same names as FLTRank.lean).
+landmarks = ["PNat.pow_add_pow_ne_pow", "legendreSym.quadratic_reciprocity", "intermediate_value_Icc"]
+# Top-level module roots whose second components are the dominion's districts (default: the imports' roots).
+roots = ["FLT", "FermatsLastTheorem"]
+
+[estimate]
+download_gb = 6      # the Mathlib cache and FLT's dependencies
+disk_gb = 9          # cache, sources and FLT's own build
+minutes = 45         # cache, `lake build` of FLT, the three exports (about 6 min of them)
+
+# What a re-measure must reproduce (rank/flt.json; #place_modules of the hand-built tree; rank/reciprocity-flt.json).
+[expected]
+places = 291500
+flagged = 49
+assumed = 113

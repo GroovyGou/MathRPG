@@ -1,0 +1,345 @@
+344  riemannHypothesis
+343  LFunction_ne_zero_of_half_lt_re
+342  UpperTheory.FinalTheorems.everyCharacter
+341  UpperTheory.FinalTheorems.everyCharacter_of_row
+340  UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin
+339  UpperTheory.LiteratureTheorems.published_results_eigen
+338  UpperTheory.LiteratureTheorems.literature_nonexistence
+337  UpperTheory.LiteratureTheorems.literature_cohomology
+336  UpperTheory.LiteratureTheorems.greenberg_wiles_of_literature
+335  UpperTheory.LiteratureTheorems.global_euler_char_of_literature
+334  PositivityTheory.Lit1.GEN.globalEulerChar_full
+333  PositivityTheory.Lit1.GEN.globalEulerChar_of_lemmaX
+332  PositivityTheory.Lit1.GEN.ratioOne_of_lemmaX
+331  PositivityTheory.Lit1.GEN.W_assemble.ratioOneKilled_of_lemmaX
+330  PositivityTheory.Lit1.GEN.W_assemble.ratio_eq_one_of_coprime_cyclic'
+329  PositivityTheory.Lit1.GEN.W_killed_b.ratio_coind_cyclic
+328  PositivityTheory.Lit1.GEN.W_killed_b.ratio_coind_stage_pow
+327  PositivityTheory.Lit1.GEN.W_killed_b.isMultiplicativeOn_ratio_coind
+326  PositivityTheory.Lit1.GEN.W_killed_b.ratio_shortExact_prime_card
+325  PositivityTheory.Lit1.GEN.W_multl.ratio_shortExact_l
+324  GroundTheory.ProfCoh.bijective_gsRealRes
+323  GroundTheory.ProfCoh.injective_gsRealRes_three
+322  GroundTheory.ProfCoh.gsTatePoitouTateHypotheses
+321  GroundTheory.ProfCoh.gsEvenTatePoitouTateHypotheses
+320  GroundTheory.ProfCoh.bijective_tateCompactDualityMap_gs_of_even
+319  GroundTheory.ProfCoh.exists_tateCompactDualityHypotheses_gs_of_even
+318  GroundTheory.ProfCoh.bijective_tateCompactDualityMap_coind_gs_of_even
+317  GroundTheory.ProfCoh.gsTauBijective_of_le
+316  GroundTheory.ProfCoh.gsTauBijective_gsOpenSubgroup
+315  GroundTheory.ProfCoh.gsLevelBijective_gsCompactInv
+314  GroundTheory.ProfCoh.bijective_gsCompactInv_of_duality
+313  GroundTheory.ProfCoh.bijective_gs_compactZmodDualityMap_of_duality
+312  GroundTheory.ProfCoh.poitouTate_duality_gs
+311  GroundTheory.ProfCoh.gsBaseCase
+310  GroundTheory.ProfCoh.exists_compactDualityHypotheses_gs
+309  GroundTheory.ProfCoh.gsPairingInput
+308  GroundTheory.ProfCoh.gsCompactInv_ker_left
+307  GroundTheory.ProfCoh.gsCompactInv_gsCupClass
+306  GroundTheory.ProfCoh.zmodToQZ_gsCompactInv_gsCupClass
+305  GroundTheory.ProfCoh.sum_localInvU_eq_neg_divChar
+304  GroundTheory.ProfCoh.placeInv_gsLocalRes_of_bock
+303  GroundTheory.ProfCoh.brauerInvZ_galCupClass_decompHomS
+302  GroundTheory.ProfCoh.charEquiv_finiteEmbedding
+301  GroundTheory.ProfCoh.charEquiv_mk_eq
+300  GroundTheory.ProfCoh.precompPos_charEquiv
+299  GroundTheory.ProfCoh.charEquiv
+298  GroundTheory.ProfCoh.charEquivPos
+297  GroundTheory.ProfCoh.charToSIdelePosHom_bijective
+296  GroundTheory.ProfCoh.charToSIdelePosHom_injective
+295  GroundTheory.ProfCoh.charToSIdelePosHom
+294  GroundTheory.ProfCoh.charToSIdelePos_mk_eq
+293  GroundTheory.ProfCoh.charToSIdelePos_mk
+292  GroundTheory.ProfCoh.charToSIdelePos
+291  GroundTheory.ProfCoh.sIdeleSubgroupPos_le_ker
+290  GroundTheory.Global.restrictAb_artinMap
+289  GroundTheory.Global.artinMap
+288  GroundTheory.Global.exists_restrictAb_eq_reciprocityMap
+287  GroundTheory.Global.restrictAb_eq_reciprocityMap_of_le
+286  GroundTheory.Global.reciprocityMap_apply_of_le
+285  GroundTheory.Global.reciprocityMap_mk
+284  GroundTheory.Global.reciprocityMap
+283  GroundTheory.Global.diagonal_range_le_ker_ideleSymbol
+282  GroundTheory.Global.ideleSymbol_diagonal
+281  GroundTheory.Global.ideleSymbol_diagonal_and_ker_le
+280  GroundTheory.Global.IdeleClassLimit.ker_ideleSymbol
+279  GroundTheory.Global.IdeleClassLimit.ker_classSymbol
+278  GroundTheory.Global.IdeleClassLimit.abstractSymbol_eq_classSymbol
+277  GroundTheory.Global.IdeleClassLimit.classSymbol
+276  GroundTheory.Global.IdeleClassLimit.range_diagonal_le_ker_ideleSymbol
+275  GroundTheory.Global.IdeleClassLimit.ideleSymbol_diagonal
+274  GroundTheory.Global.IdeleClassLimit.abstractSymbol_mk
+273  GroundTheory.Global.IdeleClassLimit.abstractSymbol_mk_infiniteEmbedding
+272  GroundTheory.Global.IdeleClassLimit.abstractSymbol_mk_infiniteEmbedding_of_isReal
+271  GroundTheory.Global.IdeleClassLimit.abstractSymbol_mk_infiniteEmbedding_comap
+270  GroundTheory.Global.IdeleClassLimit.abstractSymbol_mk_of_natCard_le_two
+269  GroundTheory.Global.IdeleClassLimit.ideleSymbol_eq_one_of_abstractSymbol_eq_one
+268  GroundTheory.Global.IdeleClassLimit.exists_eq_ideleClassNorm_of_abstractSymbol_eq_one
+267  GroundTheory.Global.IdeleClassLimit.abstractSymbol_apply
+266  GroundTheory.Global.IdeleClassLimit.abstractSymbol
+265  GroundTheory.Global.IdeleClassLimit.reciprocityEquiv
+264  GroundTheory.Global.IdeleClassLimit.classFieldTheory
+263  GroundTheory.Global.IdeleClassLimit.range_val_comp_norm
+262  GroundTheory.Global.IdeleClassLimit.range_val
+261  GroundTheory.Global.IdeleClassLimit.val_surjective
+260  GroundTheory.Global.IdeleClassLimit.range_cycDegree_comp_cycSymbol_rationals
+259  GroundTheory.Global.CyclotomicSymbol.map_cycDegree_range_cycSymbol
+258  GroundTheory.Global.CyclotomicSymbol.range_cycSymbol
+257  GroundTheory.Global.CyclotomicSymbol.exists_cycSymbol_eq
+256  GroundTheory.Global.CyclotomicSymbol.exists_ideleSymbol_eq_restrictNormal
+255  GroundTheory.Global.ideleSymbol_surjective
+254  GroundTheory.Global.finrank_eq_one_of_ideleSymbol_eq_one
+253  GroundTheory.Global.firstInequality
+252  GroundTheory.Global.finrank_le_index_range_ideleClassNorm
+251  GroundTheory.Global.index_range_ideleClassNorm
+250  GroundTheory.Global.natCard_cycTateZero_ideleClassGroup
+249  GroundTheory.Global.ideleClassToCycTateZero_surjective
+248  GroundTheory.Global.ideleClassToCycTateZero_apply
+247  GroundTheory.Global.ideleClassToCycTateZero
+246  GroundTheory.Global.smul_ideleClassMap
+245  GroundTheory.Global.smul_mk
+244  GroundTheory.Global.ideleClassAut
+243  GroundTheory.Global.ideleClassEquiv_refl
+242  GroundTheory.Global.ideleClassEquiv_mk
+241  GroundTheory.Global.ideleClassEquiv
+240  GroundTheory.Global.map_range_diagonal
+239  GroundTheory.Global.ideleEquiv_diagonal
+238  GroundTheory.Global.ideleEquiv
+237  GroundTheory.Global.AdeleBaseChange.continuous_adeleRingEquiv
+236  GroundTheory.Global.AdeleBaseChange.isModuleTopology_adeleRing
+235  GroundTheory.Global.AdeleBaseChange.adeleTensorHomeomorph
+234  GroundTheory.Global.AdeleBaseChange.adeleTensorEquiv_symm_apply
+233  GroundTheory.Global.AdeleBaseChange.adeleTensorEquiv_sum_coord
+232  GroundTheory.Global.AdeleBaseChange.adeleTensorEquiv_tmul
+231  GroundTheory.Global.InfinitePlace.tensorInfiniteAdeleRingEquiv_tmul'
+230  GroundTheory.Global.InfinitePlace.tensorInfiniteAdeleRingEquiv_tmul
+229  GroundTheory.Global.InfinitePlace.tensorInfiniteAdeleRingEquiv
+228  GroundTheory.Global.InfinitePlace.tensorPiEquivLeft
+227  GroundTheory.Global.InfinitePlace.tensorPiEquiv
+226  GroundTheory.Global.InfinitePlace.tensorPiHom_bijective
+225  GroundTheory.Global.InfinitePlace.finrank_piPlacesOver
+224  GroundTheory.Global.InfinitePlace.sum_finrank_completion
+223  NumberField.InfinitePlace.sum_inertiaDeg_eq_finrank
+222  NumberField.InfinitePlace.unramifiedPlacesOver_ncard_add_eq_finrank
+221  Complex.isAlgClosed
+220  Complex.exists_root
+219  Differentiable.apply_eq_of_tendsto_cocompact
+218  Differentiable.exists_eq_const_of_bounded
+217  Differentiable.exists_const_forall_eq_of_bounded
+216  Differentiable.apply_eq_apply_of_bounded
+215  Complex.liouville_theorem_aux
+214  Complex.norm_deriv_le_of_forall_mem_sphere_norm_le
+213  Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le
+212  DiffContOnCl.circleIntegral_one_div_sub_center_pow_smul
+211  Complex.circleIntegral_one_div_sub_center_pow_smul_of_differentiable_on_off_countable
+210  Complex.circleIntegral_one_div_sub_pow_smul_of_differentiable_on_off_countable
+209  Complex.circleIntegral_sub_inv_smul_of_differentiable_on_off_countable
+208  Complex.two_pi_I_inv_smul_circleIntegral_sub_inv_smul_of_differentiable_on_off_countable
+207  Complex.circleIntegral_sub_inv_smul_of_differentiable_on_off_countable_aux
+206  circleIntegral.integral_sub_inv_of_mem_ball
+205  circleIntegral.integral_sub_zpow_of_ne
+204  circleIntegral.integral_sub_zpow_of_undef
+203  circleIntegrable_sub_zpow_iff
+202  not_intervalIntegrable_of_sub_inv_isBigO_punctured
+201  not_intervalIntegrable_of_tendsto_norm_atTop_of_deriv_isBigO_punctured
+200  not_intervalIntegrable_of_tendsto_norm_atTop_of_deriv_isBigO_within_sdiff_singleton
+199  not_intervalIntegrable_of_tendsto_norm_atTop_of_deriv_isBigO_filter
+198  not_integrableOn_of_tendsto_norm_atTop_of_deriv_isBigO_filter
+197  not_integrableOn_of_tendsto_norm_atTop_of_deriv_isBigO_filter_aux
+196  intervalIntegral.integral_deriv_eq_sub
+195  intervalIntegral.integral_eq_sub_of_hasDerivAt
+194  intervalIntegral.integral_eq_sub_of_hasDeriv_right
+193  intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le
+192  intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le_real
+191  intervalIntegral.integral_le_sub_of_hasDeriv_right_of_le
+190  intervalIntegral.sub_le_integral_of_hasDeriv_right_of_le
+189  intervalIntegral.continuousOn_primitive_interval_left
+188  intervalIntegral.continuousOn_primitive_interval
+187  intervalIntegral.continuousOn_primitive_interval'
+186  intervalIntegral.continuousWithinAt_primitive
+185  intervalIntegral.integral_indicator
+184  MeasureTheory.integral_indicator
+183  MeasureTheory.integral_indicator₀
+182  MeasureTheory.integral_add_compl₀
+181  MeasureTheory.setIntegral_union₀
+180  MeasureTheory.integral_add_measure
+179  MeasureTheory.setToFun_add_left''
+178  MeasureTheory.setToFun_congr_measure_of_add_left
+177  MeasureTheory.setToFun_congr_measure_of_integrable
+176  MeasureTheory.setToFun_indicator_const
+175  MeasureTheory.L1.setToL1_indicatorConstLp
+174  MeasureTheory.L1.setToL1_simpleFunc_indicatorConst
+173  MeasureTheory.L1.setToL1_eq_setToL1SCLM
+172  MeasureTheory.L1.setToL1'_eq_setToL1SCLM
+171  MeasureTheory.L1.setToL1'
+170  MeasureTheory.L1.SimpleFunc.setToL1SCLM'
+169  MeasureTheory.L1.SimpleFunc.norm_setToL1S_le
+168  MeasureTheory.L1.SimpleFunc.norm_eq_sum_mul
+167  MeasureTheory.Lp.simpleFunc.norm_toSimpleFunc
+166  MeasureTheory.Lp.simpleFunc.norm_toLp
+165  MeasureTheory.Lp.edist_dist
+164  MeasureTheory.Lp.dist_def
+163  MeasureTheory.Lp.dist_eq_eLpNorm_neg_add
+162  MeasureTheory.Lp.coeFn_add
+161  MeasureTheory.Lp
+160  MeasureTheory.eLpNorm_add_lt_top
+159  MeasureTheory.eLpNorm_add_le'
+158  MeasureTheory.eLpNorm_add_le
+157  MeasureTheory.eLpNorm'_add_le
+156  ENNReal.lintegral_Lp_add_le
+155  ENNReal.lintegral_rpow_add_lt_top_of_lintegral_rpow_lt_top
+154  ENNReal.rpow_add_le_mul_rpow_add_rpow
+153  ENNReal.rpow_arith_mean_le_arith_mean2_rpow
+152  ENNReal.rpow_arith_mean_le_arith_mean_rpow
+151  NNReal.rpow_arith_mean_le_arith_mean_rpow
+150  Real.rpow_arith_mean_le_arith_mean_rpow
+149  convexOn_rpow
+148  strictConvexOn_rpow
+147  Real.div_rpow
+146  Real.inv_rpow
+145  Real.rpow_neg_eq_inv_rpow
+144  Complex.inv_cpow_eq_ite
+143  Complex.log_inv_eq_ite
+142  Complex.log_conj_eq_ite
+141  Complex.arg_conj
+140  Complex.arg_eq_pi_iff
+139  Complex.arg_ofReal_mul
+138  Complex.arg_mem_Ioc
+137  Complex.norm_mul_cos_add_sin_mul_I
+136  Complex.norm_mul_exp_arg_mul_I
+135  Complex.cos_arg
+134  Real.cos_arcsin
+133  Real.arcsin_of_le_neg_one
+132  Real.arcsin_neg_one
+131  Real.arcsin_eq_of_sin_eq
+130  Real.arcsin_mem_Icc
+129  Real.arcsin
+128  Real.sinOrderIso
+127  Real.bijOn_sin
+126  Real.injOn_sin
+125  Real.strictMonoOn_sin
+124  Real.sin_lt_sin_of_lt_of_le_pi_div_two
+123  Real.cos_pos_of_mem_Ioo
+122  Real.sin_add_pi_div_two
+121  Real.sin_pi_div_two
+120  Real.sin_pos_of_pos_of_lt_pi
+119  Real.sin_pi_sub
+118  Real.sin_antiperiodic
+117  Real.cos_pi
+116  Real.cos_pi_div_two
+115  Real.pi
+114  Real.exists_cos_eq_zero
+113  Real.continuousOn_cos
+112  Real.continuous_cos
+111  Complex.continuous_cos
+110  NormedDivisionRing.to_isTopologicalDivisionRing
+109  SeminormedAddCommGroup.to_isUniformAddGroup
+108  LipschitzWith.sub
+107  LipschitzWith.add
+106  LipschitzOnWith.add
+105  edist_add_add_le
+104  nndist_add_add_le
+103  dist_add_add_le
+102  NormedAddGroup.to_isIsometricVAdd_right
+101  dist_add_right
+100  dist_vadd
+ 99  Isometry.dist_eq
+ 98  isometry_iff_dist_eq
+ 97  isometry_iff_nndist_eq
+ 96  Isometry
+ 95  Metric.isOpen_eball
+ 94  EMetric.isOpen_iff
+ 93  EMetric.mem_nhds_iff
+ 92  Metric.nhds_basis_eball
+ 91  uniformity_basis_edist
+ 90  uniformSpace_edist
+ 89  uniformSpaceOfEDist
+ 88  ENNReal.add_halves
+ 87  ENNReal.inv_two_add_inv_two
+ 86  ENNReal.div_self
+ 85  ENNReal.mul_inv_cancel
+ 84  ENNReal.coe_inv
+ 83  ENNReal.coe_inv_le
+ 82  Real.isGLB_sInf
+ 81  Real.isLUB_sSup
+ 80  Real.exists_isLUB
+ 79  Real.mk_le_of_forall_le
+ 78  Real.ofCauchy_div
+ 77  Real.semiring
+ 76  Real.commRing
+ 75  CauSeq.Completion.Cauchy.field
+ 74  CauSeq.Completion.Cauchy.divisionRing
+ 73  CauSeq.Completion.mul_inv_cancel
+ 72  CauSeq.Completion.inv_mk
+ 71  CauSeq.Completion.Cauchy.ring
+ 70  CauSeq.Completion.mk_pow
+ 69  CauSeq.pow_equiv_pow
+ 68  CauSeq.mul_equiv_mul
+ 67  CauSeq.equiv
+ 66  CauSeq.neg_limZero
+ 65  CauSeq.ring
+ 64  CauSeq.addGroupWithOne
+ 63  CauSeq.addGroup
+ 62  CauSeq.ofEq
+ 61  CauSeq.cauchy
+ 60  CauSeq
+ 59  IsCauSeq
+ 58  Field
+ 57  NNRatCast
+ 56  NNRat
+ 55  NNRat.num_div_den
+ 54  NNRat.coe_div
+ 53  Rat.div_nonneg
+ 52  Rat.semiring
+ 51  Rat.commSemiring
+ 50  Rat.commRing
+ 49  Rat.addCommGroup
+ 48  Rat.neg_mul
+ 47  Rat.add_right_cancel
+ 46  Rat.add_assoc
+ 45  Rat.divInt_add_divInt
+ 44  Rat.mkRat_add_mkRat
+ 43  Rat.normalize_add_normalize
+ 42  Rat.add_def
+ 41  Rat.maybeNormalize_eq_normalize
+ 40  Rat.normalize_mul_right
+ 39  Rat.normalize_mul_left
+ 38  Rat.normalize_eq
+ 37  Rat.normalize
+ 36  Rat.normalize.reduced
+ 35  Int.natAbs_ediv_of_dvd
+ 34  Int.natAbs_ediv
+ 33  Int.neg_ediv
+ 32  Int.decidableDvd
+ 31  Int.dvd_iff_emod_eq_zero
+ 30  Int.emod_eq_zero_of_dvd
+ 29  Int.mul_emod_right
+ 28  Int.mul_emod_left
+ 27  Int.add_mul_emod_self_right
+ 26  Int.add_mul_ediv_right
+ 25  Int.lt_trichotomy
+ 24  Int.not_le
+ 23  Int.lt_of_not_ge
+ 22  Int.lt_iff_le_and_not_ge
+ 21  Int.lt_iff_le_and_ne
+ 20  Int.ne_of_lt
+ 19  Int.lt_irrefl
+ 18  Int.lt.dest
+ 17  Int.add_left_comm
+ 16  Int.add_assoc
+ 15  Int.subNatNat_add_negSucc
+ 14  Int.subNatNat_sub
+ 13  Int.subNatNat_add_add
+ 12  Int.subNatNat_elim
+ 11  Nat.lt_of_sub_eq_succ
+ 10  Nat.lt_of_sub_pos
+  9  Nat.lt_of_sub_ne_zero
+  8  Nat.not_le
+  7  Nat.not_le_of_gt
+  6  Nat.le_antisymm
+  5  Nat.lt_irrefl
+  4  Nat.not_succ_le_self
+  3  Nat.le_of_succ_le_succ
+  2  Nat.pred_le_pred
+  1  Nat.le_succ
+  0  Nat.le

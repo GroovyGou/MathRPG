@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>P Places</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+.night{--bg:#15140F;--panel:#1C1A15;--ink:#EBE6D8;--dim:#A39C89;--amber:#E8B85C;--blue:#8FB3FF;--green:#6FD08C;--red:#FF8A80;--line:#3A362C}
+.paper{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1D1B16;--dim:#5F5A4F;--amber:#8A5A00;--blue:#2457A6;--green:#1F7A3A;--red:#B3261E;--line:#D8D2C2}
+.a{color:var(--amber);font-weight:700}.b{color:var(--blue);font-weight:700}.g{color:var(--green)}.r{color:var(--red)}.d{color:var(--dim)}
+a{color:#8FB3FF}a:hover{color:#B9CFFF}
+</style>
+</helmet>
+<div class="{{theme}}" style="background: var(--bg); color: var(--ink); font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; min-height: 900px; box-sizing: border-box; padding: 32px 24px;">
+<div style="max-width: 1232px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap;">
+<span style="font-size: 28px; font-weight: 700; color: var(--amber);">P</span>
+<span style="font-size: 18px;">Places: one figure per sort; details drawn from the content hash, so a theorem always looks the same</span>
+</div>
+<div style="background: var(--panel); border: 1px solid var(--line); padding: 20px; overflow-x: auto; font-size: 13px; line-height: 1.5; white-space: pre;">
+<sc-for list="{{lines}}" as="line" hint-placeholder-count="30"><div><sc-for list="{{line.segs}}" as="s" hint-placeholder-count="1"><span class="{{s.c}}">{{s.t}}</span></sc-for></div></sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["night","paper"],"default":"night"},"$preview":{"width":1280,"height":900}}'>
+var ART = String.raw`
+ SORTS
+
+     TOWER  theorem          WORKSHOP  definition       BEDROCK  axiom           FOG  claim (sorry)      RUIN  defeated variant
+         |>                       _||____                                          .  .  .  .              _     _
+        /\                       /  ~~   \             ##################         .   ?    .   .          | |___| |__
+       /##\                     /_________\            ##  propext     ##           .  claim  .          |  ___   / /
+      /####\                    | [=] | | |            ##################         .   .  .   .           |_|   |_/_/
+      |o  o|                    |_____|_|_|            ~~~~~~~~~~~~~~~~~~                                 the Step at Zero
+      | [] |
+    __|____|__
+
+ THE SAME SORT, THREE HASHES  (seed = content hash; the shape varies, the meaning never does)
+
+      7810123956011613              013d0072ee81a46f              9cb7eba9e0ceef78
+      intermediate_value_Icc        isPreconnected_Icc            Set.right_mem_Icc
+
+            |>>                           *                            |
+           /\                            /\                           /\
+          /  \                          /##\                         /--\
+         /----\                        /####\                        |oo|
+        /|o  o|\                       |::::|                        |  |
+         | [] |                        | [] |                       _|[]|_
+       __|____|__                     _|____|_
+
+      summit tower, flag doubled         ridge tower, star                  small tower: a short lemma
+      because 30 roads meet here        for an idea road                    (size grows with roads on)
+
+ WHAT A FIGURE MAY SHOW  (presentation only; the inspector always holds the exact Lean facts)
+   size      number of roads on             flag       summit or idea road          windows    hash digits, as decoration
+   colour    review state: kernel . audited . understood . canonical                ruin       a defeated variant
+`;
+var RULES = [[/TOWER|WORKSHOP|BEDROCK|FOG|RUIN/g, 'a'], [/SORTS|THE SAME SORT, THREE HASHES|WHAT A FIGURE MAY SHOW/g, 'a'], [/[0-9a-f]{16}/g, 'd'], [/\?/g, 'a'], [/kernel/g, 'g'], [/#{5,}|~{5,}/g, 'd'], [/\*/g, 'b']];
+function paint(line) {
+  var segs = [], i = 0;
+  while (i < line.length) {
+    var best = null;
+    for (var k = 0; k < RULES.length; k++) {
+      var re = RULES[k][0]; re.lastIndex = i; var m = re.exec(line);
+      if (m && m[0].length && (!best || m.index < best.i)) best = { i: m.index, n: m[0].length, c: RULES[k][1] };
+    }
+    if (!best) { segs.push({ t: line.slice(i), c: '' }); break; }
+    if (best.i > i) segs.push({ t: line.slice(i, best.i), c: '' });
+    segs.push({ t: line.slice(best.i, best.i + best.n), c: best.c });
+    i = best.i + best.n;
+  }
+  return segs.length ? segs : [{ t: ' ', c: '' }];
+}
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      theme: this.props.theme ?? 'night',
+      lines: ART.replace(/^\n/, '').split('\n').map(function (l) { return { segs: paint(l) }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

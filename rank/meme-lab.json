@@ -1,0 +1,2393 @@
+{
+ "format": "mathrpg-meme-lab/1",
+ "data": {
+  "rule": "rule v2 (28.11.2026)",
+  "data_places_listed": 2851,
+  "data_places_in_table": 2851,
+  "places": 295010,
+  "edges": 34449362
+ },
+ "inputs": [
+  "rank/mathlib.tsv",
+  "rank/mathlib-edges.tsv",
+  "rank/mathlib-axioms.tsv.gz",
+  "rank/mathlib-kinds.tsv",
+  "topology/world-heights.json"
+ ],
+ "thresholds": {
+  "literal": 0.9,
+  "direction": 0.5
+ },
+ "worlds": 213,
+ "memes": [
+  {
+   "id": "M1",
+   "text": "Everything depends on the axiom of choice.",
+   "kind": "axiom share",
+   "translations": [
+    "the share of places whose axioms include Classical.choice",
+    "the same share with propext, or all three standard axioms, counted as non-constructive"
+   ],
+   "reference": "choice, all places",
+   "thresholds": {
+    "literal": 0.9,
+    "direction": 0.5
+   },
+   "frames": {
+    "choice, all places": 0.7502,
+    "choice, theorems": 0.769,
+    "choice or propext, all places": 0.9013,
+    "choice or propext, theorems": 0.9224,
+    "any of the three, all places": 0.9169,
+    "any of the three, theorems": 0.9378
+   },
+   "worlds_median": {
+    "choice, all places": 0.3612,
+    "choice, theorems": 0.39949999999999997,
+    "choice or propext, all places": 0.6349,
+    "choice or propext, theorems": 0.70185,
+    "any of the three, all places": 0.6558,
+    "any of the three, theorems": 0.7183
+   },
+   "summary": {
+    "Mathlib": {
+     "at": {
+      "contexts": 1,
+      "invariance": 0.0,
+      "universality": 0.0
+     },
+     "minus": {
+      "contexts": 1,
+      "invariance": 0.0,
+      "universality": 0.0
+     },
+     "plus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     }
+    },
+    "worlds": {
+     "at": {
+      "contexts": 213,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "minus": {
+      "contexts": 213,
+      "invariance": 0.8169,
+      "universality": 0.0
+     },
+     "plus": {
+      "contexts": 213,
+      "invariance": 1.0,
+      "universality": 0.0
+     }
+    },
+    "direction": {
+     "at": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 1.0
+     },
+     "minus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 1.0
+     },
+     "plus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 1.0
+     }
+    },
+    "direction worlds": {
+     "at": {
+      "contexts": 213,
+      "invariance": 0.3099,
+      "universality": 0.2019
+     },
+     "minus": {
+      "contexts": 213,
+      "invariance": 0.385,
+      "universality": 0.3474
+     },
+     "plus": {
+      "contexts": 213,
+      "invariance": 0.338,
+      "universality": 0.1315
+     }
+    }
+   },
+   "label": "frame",
+   "axioms_listed": 295010
+  },
+  {
+   "id": "M2",
+   "text": "Every proof is secretly Zorn's lemma.",
+   "kind": "closure share",
+   "translations": [
+    "the share of places whose closure holds exists_maximal_of_chains_bounded (the authors' primary statement of Zorn's lemma)",
+    "the share whose closure holds any of Mathlib's zorn_* lemmas or that statement"
+   ],
+   "reference": "primary statement, all places",
+   "thresholds": {
+    "literal": 0.9,
+    "direction": 0.5
+   },
+   "seeds": {
+    "primary statement": [
+     "exists_maximal_of_chains_bounded"
+    ],
+    "any zorn lemma": [
+     "exists_maximal_of_chains_bounded",
+     "zorn_ge",
+     "zorn_ge_nonempty",
+     "zorn_ge_nonempty_Iic₀",
+     "zorn_ge_nonempty₀",
+     "zorn_ge₀",
+     "zorn_le",
+     "zorn_le_nonempty",
+     "zorn_le_nonempty_Ici₀",
+     "zorn_le_nonempty₀",
+     "zorn_le₀",
+     "zorn_subset",
+     "zorn_subset_nonempty",
+     "zorn_superset",
+     "zorn_superset_nonempty"
+    ]
+   },
+   "seed_ranks": {
+    "exists_maximal_of_chains_bounded": 22,
+    "zorn_ge": 23,
+    "zorn_ge_nonempty": 24,
+    "zorn_ge_nonempty_Iic₀": 26,
+    "zorn_ge_nonempty₀": 25,
+    "zorn_ge₀": 24,
+    "zorn_le": 23,
+    "zorn_le_nonempty": 24,
+    "zorn_le_nonempty_Ici₀": 26,
+    "zorn_le_nonempty₀": 25,
+    "zorn_le₀": 24,
+    "zorn_subset": 25,
+    "zorn_subset_nonempty": 26,
+    "zorn_superset": 25,
+    "zorn_superset_nonempty": 26
+   },
+   "frames": {
+    "primary statement, all places": 0.1388,
+    "primary statement, theorems": 0.1514,
+    "any zorn lemma, all places": 0.1388,
+    "any zorn lemma, theorems": 0.1514
+   },
+   "worlds_median": {
+    "primary statement, all places": 0.0025,
+    "primary statement, theorems": 0.003,
+    "any zorn lemma, all places": 0.0025,
+    "any zorn lemma, theorems": 0.003
+   },
+   "summary": {
+    "Mathlib": {
+     "at": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "minus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "plus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     }
+    },
+    "worlds": {
+     "at": {
+      "contexts": 213,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "minus": {
+      "contexts": 213,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "plus": {
+      "contexts": 213,
+      "invariance": 1.0,
+      "universality": 0.0
+     }
+    },
+    "direction": {
+     "at": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "minus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "plus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     }
+    },
+    "direction worlds": {
+     "at": {
+      "contexts": 213,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "minus": {
+      "contexts": 213,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "plus": {
+      "contexts": 213,
+      "invariance": 1.0,
+      "universality": 0.0
+     }
+    }
+   },
+   "label": "refuted"
+  },
+  {
+   "id": "M3",
+   "text": "Everything is secretly a ring.",
+   "kind": "closure share",
+   "translations": [
+    "the share of places whose closure holds the class Ring",
+    "the same with Semiring or CommRing"
+   ],
+   "reference": "Ring, all places",
+   "thresholds": {
+    "literal": 0.9,
+    "direction": 0.5
+   },
+   "seeds": {
+    "Ring": [
+     "Ring"
+    ],
+    "Semiring": [
+     "Semiring"
+    ],
+    "CommRing": [
+     "CommRing"
+    ]
+   },
+   "seed_ranks": {
+    "Ring": 4,
+    "Semiring": 3,
+    "CommRing": 5
+   },
+   "frames": {
+    "Ring, all places": 0.3537,
+    "Ring, theorems": 0.3712,
+    "Semiring, all places": 0.456,
+    "Semiring, theorems": 0.4769,
+    "CommRing, all places": 0.3358,
+    "CommRing, theorems": 0.3534
+   },
+   "worlds_median": {
+    "Ring, all places": 0.0842,
+    "Ring, theorems": 0.0891,
+    "Semiring, all places": 0.12,
+    "Semiring, theorems": 0.12225,
+    "CommRing, all places": 0.0748,
+    "CommRing, theorems": 0.07725
+   },
+   "summary": {
+    "Mathlib": {
+     "at": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "minus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "plus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     }
+    },
+    "worlds": {
+     "at": {
+      "contexts": 213,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "minus": {
+      "contexts": 213,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "plus": {
+      "contexts": 213,
+      "invariance": 1.0,
+      "universality": 0.0
+     }
+    },
+    "direction": {
+     "at": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "minus": {
+      "contexts": 1,
+      "invariance": 0.0,
+      "universality": 0.0
+     },
+     "plus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     }
+    },
+    "direction worlds": {
+     "at": {
+      "contexts": 213,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "minus": {
+      "contexts": 213,
+      "invariance": 0.9624,
+      "universality": 0.0
+     },
+     "plus": {
+      "contexts": 213,
+      "invariance": 1.0,
+      "universality": 0.0
+     }
+    }
+   },
+   "label": "refuted"
+  },
+  {
+   "id": "M4",
+   "text": "It's all just sets underneath.",
+   "kind": "closure share",
+   "translations": [
+    "the share of places whose closure holds Set (in Lean, Set α is a function α → Prop: a type, not the foundation)",
+    "the same with Set or Finset"
+   ],
+   "reference": "Set, all places",
+   "note": "Lean's foundation is types and functions, not sets: Set is a place of rank 0 built on that ground. The meme is a story told in the set-theory frame; the numbers say how much of Mathlib passes through the place called Set",
+   "thresholds": {
+    "literal": 0.9,
+    "direction": 0.5
+   },
+   "seeds": {
+    "Set": [
+     "Set"
+    ],
+    "Set or Finset": [
+     "Finset",
+     "Set"
+    ]
+   },
+   "seed_ranks": {
+    "Set": 0,
+    "Finset": 7
+   },
+   "frames": {
+    "Set, all places": 0.6616,
+    "Set, theorems": 0.6914,
+    "Set or Finset, all places": 0.6641,
+    "Set or Finset, theorems": 0.6938
+   },
+   "worlds_median": {
+    "Set, all places": 0.4046,
+    "Set, theorems": 0.4276,
+    "Set or Finset, all places": 0.4088,
+    "Set or Finset, theorems": 0.43195
+   },
+   "summary": {
+    "Mathlib": {
+     "at": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "minus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "plus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     }
+    },
+    "worlds": {
+     "at": {
+      "contexts": 213,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "minus": {
+      "contexts": 213,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "plus": {
+      "contexts": 213,
+      "invariance": 1.0,
+      "universality": 0.0
+     }
+    },
+    "direction": {
+     "at": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 1.0
+     },
+     "minus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 1.0
+     },
+     "plus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 1.0
+     }
+    },
+    "direction worlds": {
+     "at": {
+      "contexts": 213,
+      "invariance": 0.9437,
+      "universality": 0.2582
+     },
+     "minus": {
+      "contexts": 213,
+      "invariance": 0.9202,
+      "universality": 0.5258
+     },
+     "plus": {
+      "contexts": 213,
+      "invariance": 0.9765,
+      "universality": 0.1643
+     }
+    }
+   },
+   "label": "exaggerated but the direction is right"
+  },
+  {
+   "id": "M5",
+   "text": "Proving 1 + 1 = 2 takes hundreds of pages.",
+   "kind": "depth",
+   "place": "one_add_one_eq_two",
+   "compare": {
+    "place": "two_add_two_eq_four",
+    "rank": 13,
+    "closure": 64
+   },
+   "translations": [
+    "source length: the lines of its proof in Mathlib's source (\"hundreds of pages\" = at least 200 pages of 40 lines; \"long\" = at least 200 lines)",
+    "dependency depth: the share of Mathlib's places with a lower rank than one_add_one_eq_two (\"hundreds of pages\" = among the deepest 10%) and the number of places in its closure (\"hundreds\" = at least 200)",
+    "the proof term Lean builds: its nodes as a tree and as distinct subterms (a node counted as a line: \"hundreds of pages\" = 8,000, \"hundreds\" = 200)",
+    "everything it uses down to Lean's core, plumbing included: the constants (the same thresholds)"
+   ],
+   "reference": "depth, all places",
+   "sizes": "world/data/proof-sizes.json",
+   "nat": "nat_one_add_one",
+   "page_lines": 40,
+   "pages": 200,
+   "tactic_lines": 3,
+   "note": "constants are not pages: a page is text a person reads, a constant is a name Lean's kernel checks. The famous long road to 1 + 1 = 2 is Whitehead and Russell's Principia Mathematica, a different system built from logic; we make no claim about that book. Mathlib's statement holds in any additive monoid with a one (AddMonoidWithOne R); for the natural numbers alone, rfl checks it by computation",
+   "thresholds": {
+    "literal": 0.9,
+    "direction": 0.5
+   },
+   "rank": 10,
+   "closure": 61,
+   "median_rank": 25.0,
+   "highest_rank": 263,
+   "frames": {
+    "depth, all places": 0.1918,
+    "depth, theorems": 0.1713,
+    "foundations": 0.0
+   },
+   "summary": {
+    "Mathlib": {
+     "at": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "minus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "plus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     }
+    },
+    "direction": {
+     "at": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "minus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "plus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     }
+    }
+   },
+   "translations_agree": true,
+   "label": "depends on the translation",
+   "readings": [
+    {
+     "id": "source length",
+     "values": {
+      "source lines": 4
+     },
+     "frames": {
+      "source lines": 0.0
+     },
+     "direction_frames": {
+      "source lines": 0.0
+     },
+     "reference": "source lines",
+     "summary": {
+      "literal": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      },
+      "direction": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      }
+     },
+     "label": "refuted"
+    },
+    {
+     "id": "dependency depth",
+     "values": {
+      "rank": 10,
+      "closure": 61
+     },
+     "frames": {
+      "depth, all places": 0.1918,
+      "depth, theorems": 0.1713,
+      "foundations": 0.0
+     },
+     "reference": "depth, all places",
+     "summary": {
+      "Mathlib": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      },
+      "direction": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      }
+     },
+     "label": "refuted"
+    },
+    {
+     "id": "proof term",
+     "values": {
+      "tree nodes, any AddMonoidWithOne": 1555,
+      "distinct subterms, any AddMonoidWithOne": 199,
+      "tree nodes, ℕ by rfl": 37,
+      "distinct subterms, ℕ by rfl": 22
+     },
+     "frames": {
+      "tree nodes, any AddMonoidWithOne": 0.0,
+      "distinct subterms, any AddMonoidWithOne": 0.0,
+      "tree nodes, ℕ by rfl": 0.0,
+      "distinct subterms, ℕ by rfl": 0.0
+     },
+     "direction_frames": {
+      "tree nodes, any AddMonoidWithOne": 1.0,
+      "distinct subterms, any AddMonoidWithOne": 0.0,
+      "tree nodes, ℕ by rfl": 0.0,
+      "distinct subterms, ℕ by rfl": 0.0
+     },
+     "reference": "tree nodes, any AddMonoidWithOne",
+     "summary": {
+      "literal": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      },
+      "direction": {
+       "at": {
+        "contexts": 1,
+        "invariance": 0.0,
+        "universality": 1.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 0.0,
+        "universality": 1.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 0.0,
+        "universality": 1.0
+       }
+      }
+     },
+     "label": "exaggerated but the direction is right"
+    },
+    {
+     "id": "down to Lean's core",
+     "values": {
+      "constants, any AddMonoidWithOne": 494,
+      "constants, ℕ by rfl": 32
+     },
+     "frames": {
+      "constants, any AddMonoidWithOne": 0.0,
+      "constants, ℕ by rfl": 0.0
+     },
+     "direction_frames": {
+      "constants, any AddMonoidWithOne": 1.0,
+      "constants, ℕ by rfl": 0.0
+     },
+     "reference": "constants, any AddMonoidWithOne",
+     "summary": {
+      "literal": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      },
+      "direction": {
+       "at": {
+        "contexts": 1,
+        "invariance": 0.0,
+        "universality": 1.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 0.0,
+        "universality": 1.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 0.0,
+        "universality": 1.0
+       }
+      }
+     },
+     "label": "exaggerated but the direction is right"
+    }
+   ],
+   "proof_sizes": {
+    "source": "world/data/proof-sizes.json",
+    "one_add_one_eq_two": {
+     "statement": "1 + 1 = (2 : R) for any AddMonoidWithOne R",
+     "file": "Mathlib/Data/Nat/Cast/Defs.lean",
+     "source_lines": 4,
+     "term_tree_nodes": 1555,
+     "term_dag_nodes": 199,
+     "transitive_constants": 494,
+     "transitive_dag_nodes": 17587
+    },
+    "nat_one_add_one": {
+     "statement": "(1 + 1 : ℕ) = 2, proved by rfl (defined in ProofSizes.lean, not in Mathlib)",
+     "source_lines": 1,
+     "term_tree_nodes": 37,
+     "term_dag_nodes": 22,
+     "transitive_constants": 32,
+     "transitive_dag_nodes": 424
+    }
+   },
+   "readings_agree": false
+  },
+  {
+   "id": "M6",
+   "text": "π = 3.",
+   "kind": "equation",
+   "translations": [
+    "the equation π = 3: refuted by any proved strict lower bound above 3",
+    "the loose translation \"π is 3 to one digit\": a proved 3 < π < 3.15"
+   ],
+   "reference": "Real.pi_gt_three",
+   "thresholds": {
+    "literal": 0.9,
+    "direction": 0.5
+   },
+   "places": {
+    "Real.pi_gt_three": {
+     "rank": 131,
+     "closure": 6300
+    },
+    "Real.pi_gt_d2": {
+     "rank": 131,
+     "closure": 6305
+    },
+    "Real.pi_gt_d4": {
+     "rank": 131,
+     "closure": 6305
+    },
+    "Real.pi_gt_d6": {
+     "rank": 131,
+     "closure": 6305
+    },
+    "Real.pi_gt_d20": {
+     "rank": 131,
+     "closure": 6305
+    },
+    "Real.pi_lt_d2": {
+     "rank": 152,
+     "closure": 12090
+    }
+   },
+   "frames": {
+    "Real.pi_gt_three": 0.0,
+    "Real.pi_gt_d2": 0.0,
+    "Real.pi_gt_d4": 0.0,
+    "Real.pi_gt_d6": 0.0,
+    "Real.pi_gt_d20": 0.0
+   },
+   "summary": {
+    "Mathlib": {
+     "at": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "minus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "plus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     }
+    }
+   },
+   "loose_holds": true,
+   "label": "refuted"
+  },
+  {
+   "id": "M7",
+   "text": "The proof is trivial and left to the reader.",
+   "kind": "not measurable",
+   "why": "it is about effort and readers; the dependency data records which places a proof stands on, not how hard a step feels or who was asked to fill it in (Lean accepts no step left to the reader)",
+   "thresholds": {
+    "literal": 0.9,
+    "direction": 0.5
+   },
+   "label": "not measurable"
+  }
+ ],
+ "harder_inputs": [
+  "rank/mathlib-modules.tsv (the module of each place; area = its second component)"
+ ],
+ "harder": [
+  {
+   "id": "H1",
+   "text": "Number theory is secretly analysis.",
+   "kind": "closure share",
+   "claim": "almost every place of number theory stands on analysis",
+   "reference": "real numbers: Real, all places",
+   "thresholds": {
+    "literal": 0.9,
+    "direction": 0.5
+   },
+   "translations": [
+    {
+     "id": "real numbers",
+     "text": "the share of Mathlib.NumberTheory places whose closure holds the real numbers (Real), or the complex numbers (Complex)",
+     "reference": "Real, all places",
+     "frames": {
+      "Real, all places": 0.5866,
+      "Real, theorems": 0.5914,
+      "Complex, all places": 0.4504,
+      "Complex, theorems": 0.4523
+     },
+     "summary": {
+      "literal": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      },
+      "direction": {
+       "at": {
+        "contexts": 1,
+        "invariance": 0.0,
+        "universality": 1.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      }
+     },
+     "label": "exaggerated but the direction is right"
+    },
+    {
+     "id": "analysis proper",
+     "text": "the share whose closure holds a place of Mathlib.Analysis, or the complex exponential Complex.exp",
+     "reference": "an Analysis place, all places",
+     "frames": {
+      "an Analysis place, all places": 0.5241,
+      "an Analysis place, theorems": 0.5296,
+      "Complex.exp, all places": 0.334,
+      "Complex.exp, theorems": 0.3455
+     },
+     "summary": {
+      "literal": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      },
+      "direction": {
+       "at": {
+        "contexts": 1,
+        "invariance": 0.0,
+        "universality": 1.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 0.0,
+        "universality": 1.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      }
+     },
+     "label": "exaggerated but the direction is right"
+    }
+   ],
+   "frames": {
+    "real numbers: Real, all places": 0.5866,
+    "real numbers: Real, theorems": 0.5914,
+    "real numbers: Complex, all places": 0.4504,
+    "real numbers: Complex, theorems": 0.4523,
+    "analysis proper: an Analysis place, all places": 0.5241,
+    "analysis proper: an Analysis place, theorems": 0.5296,
+    "analysis proper: Complex.exp, all places": 0.334,
+    "analysis proper: Complex.exp, theorems": 0.3455
+   },
+   "summary": {
+    "Mathlib": {
+     "at": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "minus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "plus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     }
+    }
+   },
+   "translations_agree": true,
+   "label": "exaggerated but the direction is right",
+   "places": 6901
+  },
+  {
+   "id": "H2",
+   "text": "Analysis needs far more foundation than algebra.",
+   "kind": "comparison",
+   "claim": "a place of analysis stands on far more than a place of algebra",
+   "reference": "chance: rank, by module, all places",
+   "thresholds": {
+    "literal": 0.9,
+    "direction": 0.5
+   },
+   "translations": [
+    {
+     "id": "chance",
+     "text": "the chance that a random analysis place stands on more than a random algebra place (ties half); \"far more\" = at least 90%, \"more\" = above 50%",
+     "reference": "rank, by module, all places",
+     "frames": {
+      "rank, by module, all places": 0.9588,
+      "closure seed 1, by module, all places": 0.9461,
+      "closure seed 2, by module, all places": 0.934,
+      "rank, by module, theorems": 0.9633,
+      "closure seed 1, by module, theorems": 0.9617,
+      "closure seed 2, by module, theorems": 0.9599,
+      "rank, broad, all places": 0.9309,
+      "closure seed 1, broad, all places": 0.9132,
+      "closure seed 2, broad, all places": 0.9045,
+      "rank, broad, theorems": 0.9369,
+      "closure seed 1, broad, theorems": 0.9083,
+      "closure seed 2, broad, theorems": 0.9269
+     },
+     "sides": {
+      "rank, by module, all places": [
+       27793,
+       50180
+      ],
+      "closure seed 1, by module, all places": [
+       400,
+       400
+      ],
+      "closure seed 2, by module, all places": [
+       400,
+       400
+      ],
+      "rank, by module, theorems": [
+       25611,
+       42331
+      ],
+      "closure seed 1, by module, theorems": [
+       400,
+       400
+      ],
+      "closure seed 2, by module, theorems": [
+       400,
+       400
+      ],
+      "rank, broad, all places": [
+       39934,
+       91938
+      ],
+      "closure seed 1, broad, all places": [
+       400,
+       400
+      ],
+      "closure seed 2, broad, all places": [
+       400,
+       400
+      ],
+      "rank, broad, theorems": [
+       36955,
+       78134
+      ],
+      "closure seed 1, broad, theorems": [
+       400,
+       400
+      ],
+      "closure seed 2, broad, theorems": [
+       400,
+       400
+      ]
+     },
+     "summary": {
+      "literal": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      },
+      "direction": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       }
+      }
+     },
+     "label": "invariant"
+    },
+    {
+     "id": "medians",
+     "text": "the median analysis place against the median algebra place; \"far more\" = at least twice as much, \"more\" = more",
+     "reference": "rank, by module, all places",
+     "frames": {
+      "rank, by module, all places": 1.0,
+      "closure seed 1, by module, all places": 1.0,
+      "closure seed 2, by module, all places": 1.0,
+      "rank, by module, theorems": 1.0,
+      "closure seed 1, by module, theorems": 1.0,
+      "closure seed 2, by module, theorems": 1.0,
+      "rank, broad, all places": 1.0,
+      "closure seed 1, broad, all places": 1.0,
+      "closure seed 2, broad, all places": 1.0,
+      "rank, broad, theorems": 1.0,
+      "closure seed 1, broad, theorems": 1.0,
+      "closure seed 2, broad, theorems": 1.0
+     },
+     "direction_frames": {
+      "rank, by module, all places": 1.0,
+      "closure seed 1, by module, all places": 1.0,
+      "closure seed 2, by module, all places": 1.0,
+      "rank, by module, theorems": 1.0,
+      "closure seed 1, by module, theorems": 1.0,
+      "closure seed 2, by module, theorems": 1.0,
+      "rank, broad, all places": 1.0,
+      "closure seed 1, broad, all places": 1.0,
+      "closure seed 2, broad, all places": 1.0,
+      "rank, broad, theorems": 1.0,
+      "closure seed 1, broad, theorems": 1.0,
+      "closure seed 2, broad, theorems": 1.0
+     },
+     "medians": {
+      "rank, by module, all places": [
+       116,
+       14.0
+      ],
+      "closure seed 1, by module, all places": [
+       5508.5,
+       138.5
+      ],
+      "closure seed 2, by module, all places": [
+       5049.5,
+       173.5
+      ],
+      "rank, by module, theorems": [
+       116,
+       15
+      ],
+      "closure seed 1, by module, theorems": [
+       5768.5,
+       162.5
+      ],
+      "closure seed 2, by module, theorems": [
+       5574.5,
+       134.0
+      ],
+      "rank, broad, all places": [
+       118.0,
+       23.0
+      ],
+      "closure seed 1, broad, all places": [
+       6079.0,
+       293.0
+      ],
+      "closure seed 2, broad, all places": [
+       6239.5,
+       357.0
+      ],
+      "rank, broad, theorems": [
+       119,
+       24.0
+      ],
+      "closure seed 1, broad, theorems": [
+       6463.5,
+       500.0
+      ],
+      "closure seed 2, broad, theorems": [
+       6472.0,
+       382.0
+      ]
+     },
+     "ratios": {
+      "rank, by module, all places": 8.29,
+      "closure seed 1, by module, all places": 39.77,
+      "closure seed 2, by module, all places": 29.1,
+      "rank, by module, theorems": 7.73,
+      "closure seed 1, by module, theorems": 35.5,
+      "closure seed 2, by module, theorems": 41.6,
+      "rank, broad, all places": 5.13,
+      "closure seed 1, broad, all places": 20.75,
+      "closure seed 2, broad, all places": 17.48,
+      "rank, broad, theorems": 4.96,
+      "closure seed 1, broad, theorems": 12.93,
+      "closure seed 2, broad, theorems": 16.94
+     },
+     "summary": {
+      "literal": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       }
+      },
+      "direction": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       }
+      }
+     },
+     "label": "invariant"
+    }
+   ],
+   "frames": {
+    "chance: rank, by module, all places": 0.9588,
+    "chance: closure seed 1, by module, all places": 0.9461,
+    "chance: closure seed 2, by module, all places": 0.934,
+    "chance: rank, by module, theorems": 0.9633,
+    "chance: closure seed 1, by module, theorems": 0.9617,
+    "chance: closure seed 2, by module, theorems": 0.9599,
+    "chance: rank, broad, all places": 0.9309,
+    "chance: closure seed 1, broad, all places": 0.9132,
+    "chance: closure seed 2, broad, all places": 0.9045,
+    "chance: rank, broad, theorems": 0.9369,
+    "chance: closure seed 1, broad, theorems": 0.9083,
+    "chance: closure seed 2, broad, theorems": 0.9269,
+    "medians: rank, by module, all places": 1.0,
+    "medians: closure seed 1, by module, all places": 1.0,
+    "medians: closure seed 2, by module, all places": 1.0,
+    "medians: rank, by module, theorems": 1.0,
+    "medians: closure seed 1, by module, theorems": 1.0,
+    "medians: closure seed 2, by module, theorems": 1.0,
+    "medians: rank, broad, all places": 1.0,
+    "medians: closure seed 1, broad, all places": 1.0,
+    "medians: closure seed 2, broad, all places": 1.0,
+    "medians: rank, broad, theorems": 1.0,
+    "medians: closure seed 1, broad, theorems": 1.0,
+    "medians: closure seed 2, broad, theorems": 1.0
+   },
+   "summary": {
+    "Mathlib": {
+     "at": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 1.0
+     },
+     "minus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 1.0
+     },
+     "plus": {
+      "contexts": 1,
+      "invariance": 0.0,
+      "universality": 0.0
+     }
+    }
+   },
+   "translations_agree": true,
+   "label": "invariant",
+   "sides": {
+    "by module": [
+     "Mathlib.Analysis",
+     "Mathlib.Algebra"
+    ],
+    "broad": [
+     "Analysis, MeasureTheory",
+     "Algebra, RingTheory, LinearAlgebra, GroupTheory, FieldTheory"
+    ]
+   }
+  },
+  {
+   "id": "H3",
+   "text": "Every deep theorem passes through the real numbers.",
+   "kind": "conditional share",
+   "claim": "if a result is among the deepest, its closure holds the real numbers",
+   "reference": "deepest of Mathlib: deepest 5%, theorems",
+   "thresholds": {
+    "literal": 0.9,
+    "direction": 0.5
+   },
+   "translations": [
+    {
+     "id": "deepest of Mathlib",
+     "text": "the share of Mathlib's deepest 1%, 5% or 10% (by rank) whose closure holds Real",
+     "reference": "deepest 5%, theorems",
+     "frames": {
+      "deepest 1%, all places": 1.0,
+      "deepest 1%, theorems": 1.0,
+      "deepest 5%, all places": 0.9995,
+      "deepest 5%, theorems": 0.9999,
+      "deepest 10%, all places": 0.9802,
+      "deepest 10%, theorems": 0.9875
+     },
+     "summary": {
+      "literal": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 0.0,
+        "universality": 0.0
+       }
+      },
+      "direction": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       }
+      }
+     },
+     "label": "invariant"
+    },
+    {
+     "id": "deepest of its area",
+     "text": "the same share for the deepest 1%, 5% or 10% of each area of mathematics, pooled (deep for its own subject)",
+     "reference": "deepest 5%, theorems",
+     "frames": {
+      "deepest 1%, all places": 0.5547,
+      "deepest 1%, theorems": 0.575,
+      "deepest 5%, all places": 0.4094,
+      "deepest 5%, theorems": 0.424,
+      "deepest 10%, all places": 0.3566,
+      "deepest 10%, theorems": 0.3689
+     },
+     "per_area_deepest_5pct_theorems": {
+      "Algebra": 0.1145,
+      "AlgebraicGeometry": 0.0,
+      "AlgebraicTopology": 0.6797,
+      "Analysis": 1.0,
+      "Basic": 1.0,
+      "CategoryTheory": 0.0,
+      "Combinatorics": 0.5497,
+      "Computability": 1.0,
+      "Data": 0.3606,
+      "Dynamics": 1.0,
+      "FieldTheory": 0.0,
+      "Geometry": 1.0,
+      "GroupTheory": 0.0321,
+      "LinearAlgebra": 0.2095,
+      "Logic": 0.0,
+      "MeasureTheory": 1.0,
+      "ModelTheory": 0.0,
+      "NumberTheory": 1.0,
+      "Order": 0.0474,
+      "Probability": 1.0,
+      "RepresentationTheory": 0.0,
+      "RingTheory": 0.2566,
+      "SetTheory": 0.0,
+      "Topology": 1.0
+     },
+     "summary": {
+      "literal": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      },
+      "direction": {
+       "at": {
+        "contexts": 1,
+        "invariance": 0.0,
+        "universality": 0.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 0.0,
+        "universality": 1.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      }
+     },
+     "label": "refuted"
+    }
+   ],
+   "frames": {
+    "deepest of Mathlib: deepest 1%, all places": 1.0,
+    "deepest of Mathlib: deepest 1%, theorems": 1.0,
+    "deepest of Mathlib: deepest 5%, all places": 0.9995,
+    "deepest of Mathlib: deepest 5%, theorems": 0.9999,
+    "deepest of Mathlib: deepest 10%, all places": 0.9802,
+    "deepest of Mathlib: deepest 10%, theorems": 0.9875,
+    "deepest of its area: deepest 1%, all places": 0.5547,
+    "deepest of its area: deepest 1%, theorems": 0.575,
+    "deepest of its area: deepest 5%, all places": 0.4094,
+    "deepest of its area: deepest 5%, theorems": 0.424,
+    "deepest of its area: deepest 10%, all places": 0.3566,
+    "deepest of its area: deepest 10%, theorems": 0.3689
+   },
+   "summary": {
+    "Mathlib": {
+     "at": {
+      "contexts": 1,
+      "invariance": 0.0,
+      "universality": 1.0
+     },
+     "minus": {
+      "contexts": 1,
+      "invariance": 0.0,
+      "universality": 1.0
+     },
+     "plus": {
+      "contexts": 1,
+      "invariance": 0.0,
+      "universality": 0.0
+     }
+    }
+   },
+   "translations_agree": false,
+   "label": "depends on the translation",
+   "counted": {
+    "deepest 1%, all places": [
+     2990,
+     3007
+    ],
+    "deepest 1%, theorems": [
+     2501,
+     2572
+    ],
+    "deepest 5%, all places": [
+     15200,
+     14653
+    ],
+    "deepest 5%, theorems": [
+     12805,
+     12654
+    ],
+    "deepest 10%, all places": [
+     29660,
+     29231
+    ],
+    "deepest 10%, theorems": [
+     25435,
+     25113
+    ]
+   },
+   "areas": [
+    "Algebra",
+    "AlgebraicGeometry",
+    "AlgebraicTopology",
+    "Analysis",
+    "Basic",
+    "CategoryTheory",
+    "Combinatorics",
+    "Computability",
+    "Data",
+    "Dynamics",
+    "FieldTheory",
+    "Geometry",
+    "GroupTheory",
+    "LinearAlgebra",
+    "Logic",
+    "MeasureTheory",
+    "ModelTheory",
+    "NumberTheory",
+    "Order",
+    "Probability",
+    "RepresentationTheory",
+    "RingTheory",
+    "SetTheory",
+    "Topology"
+   ],
+   "real_rank": 69,
+   "all_places_on_real": 0.1952
+  },
+  {
+   "id": "H4",
+   "text": "Famous theorems are deeper than ordinary ones.",
+   "kind": "comparison",
+   "claim": "a famous theorem (a top of the 1000+ theorems catalogue) is deeper than an ordinary place like it",
+   "reference": "rank: same kind and area, whole pool",
+   "thresholds": {
+    "literal": 0.9,
+    "direction": 0.5
+   },
+   "translations": [
+    {
+     "id": "rank",
+     "text": "the share of the catalogue world tops with a higher rank than a random place of the same kind and area (or the same kind only; ties half)",
+     "reference": "same kind and area, whole pool",
+     "frames": {
+      "same kind and area, whole pool": 0.7097,
+      "same kind and area, seed 1": 0.7042,
+      "same kind and area, seed 2": 0.7066,
+      "same kind and area, seed 3": 0.7488,
+      "same kind, whole pool": 0.7931,
+      "same kind, seed 1": 0.7911,
+      "same kind, seed 2": 0.7911,
+      "same kind, seed 3": 0.7817
+     },
+     "summary": {
+      "literal": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      },
+      "direction": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       }
+      }
+     },
+     "label": "exaggerated but the direction is right"
+    },
+    {
+     "id": "foundations",
+     "text": "the same with the number of places in the closure instead of the rank",
+     "reference": "same kind and area, seed 1",
+     "frames": {
+      "same kind and area, seed 1": 0.7324,
+      "same kind and area, seed 2": 0.7606,
+      "same kind and area, seed 3": 0.7371,
+      "same kind, seed 1": 0.8122,
+      "same kind, seed 2": 0.8216,
+      "same kind, seed 3": 0.8075
+     },
+     "summary": {
+      "literal": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 0.0,
+        "universality": 0.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      },
+      "direction": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       }
+      }
+     },
+     "label": "exaggerated but the direction is right"
+    }
+   ],
+   "frames": {
+    "rank: same kind and area, whole pool": 0.7097,
+    "rank: same kind and area, seed 1": 0.7042,
+    "rank: same kind and area, seed 2": 0.7066,
+    "rank: same kind and area, seed 3": 0.7488,
+    "rank: same kind, whole pool": 0.7931,
+    "rank: same kind, seed 1": 0.7911,
+    "rank: same kind, seed 2": 0.7911,
+    "rank: same kind, seed 3": 0.7817,
+    "foundations: same kind and area, seed 1": 0.7324,
+    "foundations: same kind and area, seed 2": 0.7606,
+    "foundations: same kind and area, seed 3": 0.7371,
+    "foundations: same kind, seed 1": 0.8122,
+    "foundations: same kind, seed 2": 0.8216,
+    "foundations: same kind, seed 3": 0.8075
+   },
+   "summary": {
+    "Mathlib": {
+     "at": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "minus": {
+      "contexts": 1,
+      "invariance": 0.0,
+      "universality": 0.0
+     },
+     "plus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     }
+    }
+   },
+   "translations_agree": true,
+   "label": "exaggerated but the direction is right",
+   "tops": 213,
+   "median_rank_tops": 103,
+   "median_rank_theorems": 28,
+   "median_closure_tops": 6358
+  },
+  {
+   "id": "H5",
+   "text": "Topology is everywhere.",
+   "kind": "closure share",
+   "claim": "almost everything in mathematics stands on topology",
+   "reference": "places: TopologicalSpace, all places",
+   "thresholds": {
+    "literal": 0.9,
+    "direction": 0.5
+   },
+   "translations": [
+    {
+     "id": "places",
+     "text": "the share of Mathlib's places whose closure holds TopologicalSpace, or any place of Mathlib.Topology",
+     "reference": "TopologicalSpace, all places",
+     "frames": {
+      "TopologicalSpace, all places": 0.2668,
+      "TopologicalSpace, theorems": 0.2844,
+      "a Topology place, all places": 0.2727,
+      "a Topology place, theorems": 0.2897
+     },
+     "inside_worlds_median": {
+      "TopologicalSpace, all places": 0.0959,
+      "a Topology place, all places": 0.0976
+     },
+     "summary": {
+      "literal": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      },
+      "direction": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      }
+     },
+     "label": "refuted"
+    },
+    {
+     "id": "famous results",
+     "text": "the same share among the tops of the catalogue worlds (the 1000+ theorems project)",
+     "reference": "TopologicalSpace, all tops",
+     "frames": {
+      "TopologicalSpace, all tops": 0.5869,
+      "TopologicalSpace, theorem tops": 0.6114,
+      "a Topology place, all tops": 0.5869,
+      "a Topology place, theorem tops": 0.6114
+     },
+     "summary": {
+      "literal": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      },
+      "direction": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 0.0,
+        "universality": 0.0
+       }
+      }
+     },
+     "label": "exaggerated but the direction is right"
+    }
+   ],
+   "frames": {
+    "places: TopologicalSpace, all places": 0.2668,
+    "places: TopologicalSpace, theorems": 0.2844,
+    "places: a Topology place, all places": 0.2727,
+    "places: a Topology place, theorems": 0.2897,
+    "famous results: TopologicalSpace, all tops": 0.5869,
+    "famous results: TopologicalSpace, theorem tops": 0.6114,
+    "famous results: a Topology place, all tops": 0.5869,
+    "famous results: a Topology place, theorem tops": 0.6114
+   },
+   "summary": {
+    "Mathlib": {
+     "at": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "minus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     },
+     "plus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     }
+    }
+   },
+   "translations_agree": false,
+   "label": "depends on the translation"
+  },
+  {
+   "id": "H6",
+   "text": "Category theory is abstract nonsense that the rest of mathematics never uses.",
+   "kind": "closure share",
+   "claim": "outside category theory, almost nothing stands on it",
+   "reference": "places: Category, outside CategoryTheory, all places",
+   "note": "\"abstract nonsense\" is a nickname, not a measurement; only \"never uses\" is measured. \"The rest\" is either everything outside Mathlib.CategoryTheory or also outside the areas written in its language (AlgebraicGeometry, AlgebraicTopology, Condensed)",
+   "thresholds": {
+    "literal": 0.9,
+    "direction": 0.5
+   },
+   "translations": [
+    {
+     "id": "places",
+     "text": "the share of places outside category theory whose closure is free of CategoryTheory.Category (or of every place of Mathlib.CategoryTheory)",
+     "reference": "Category, outside CategoryTheory, all places",
+     "frames": {
+      "Category, outside CategoryTheory, all places": 0.914,
+      "Category, outside CategoryTheory, theorems": 0.9268,
+      "any CategoryTheory place, outside CategoryTheory, all places": 0.9134,
+      "any CategoryTheory place, outside CategoryTheory, theorems": 0.9265,
+      "Category, outside its areas, all places": 0.9426,
+      "Category, outside its areas, theorems": 0.9519,
+      "any CategoryTheory place, outside its areas, all places": 0.942,
+      "any CategoryTheory place, outside its areas, theorems": 0.9517
+     },
+     "summary": {
+      "literal": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      },
+      "direction": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       }
+      }
+     },
+     "label": "invariant"
+    },
+    {
+     "id": "famous results",
+     "text": "the same share among the catalogue world tops",
+     "reference": "Category, outside CategoryTheory",
+     "frames": {
+      "Category, outside CategoryTheory": 0.9714,
+      "any CategoryTheory place, outside CategoryTheory": 0.9619,
+      "Category, outside its areas": 0.9714,
+      "any CategoryTheory place, outside its areas": 0.9619
+     },
+     "summary": {
+      "literal": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      },
+      "direction": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       }
+      }
+     },
+     "label": "invariant"
+    },
+    {
+     "id": "if used, a lot",
+     "text": "the conditional translation: of the places outside category theory that do stand on CategoryTheory.Category, the share whose closure holds at least 30, 100 or 300 category theory places",
+     "reference": "at least 100 places, seed 1",
+     "frames": {
+      "at least 30 places, seed 1": 0.68,
+      "at least 100 places, seed 1": 0.48,
+      "at least 300 places, seed 1": 0.325
+     },
+     "median_ct_places": 81.0,
+     "sampled": 400,
+     "users": 22090,
+     "summary": {
+      "literal": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      },
+      "direction": {
+       "at": {
+        "contexts": 1,
+        "invariance": 0.0,
+        "universality": 0.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 0.0,
+        "universality": 1.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 0.0,
+        "universality": 0.0
+       }
+      }
+     },
+     "label": "refuted"
+    }
+   ],
+   "frames": {
+    "places: Category, outside CategoryTheory, all places": 0.914,
+    "places: Category, outside CategoryTheory, theorems": 0.9268,
+    "places: any CategoryTheory place, outside CategoryTheory, all places": 0.9134,
+    "places: any CategoryTheory place, outside CategoryTheory, theorems": 0.9265,
+    "places: Category, outside its areas, all places": 0.9426,
+    "places: Category, outside its areas, theorems": 0.9519,
+    "places: any CategoryTheory place, outside its areas, all places": 0.942,
+    "places: any CategoryTheory place, outside its areas, theorems": 0.9517,
+    "famous results: Category, outside CategoryTheory": 0.9714,
+    "famous results: any CategoryTheory place, outside CategoryTheory": 0.9619,
+    "famous results: Category, outside its areas": 0.9714,
+    "famous results: any CategoryTheory place, outside its areas": 0.9619,
+    "if used, a lot: at least 30 places, seed 1": 0.68,
+    "if used, a lot: at least 100 places, seed 1": 0.48,
+    "if used, a lot: at least 300 places, seed 1": 0.325
+   },
+   "summary": {
+    "Mathlib": {
+     "at": {
+      "contexts": 1,
+      "invariance": 0.0,
+      "universality": 1.0
+     },
+     "minus": {
+      "contexts": 1,
+      "invariance": 0.0,
+      "universality": 1.0
+     },
+     "plus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     }
+    }
+   },
+   "translations_agree": false,
+   "label": "depends on the translation",
+   "users_by_area": {
+    "Algebra": 9418,
+    "AlgebraicTopology": 4008,
+    "AlgebraicGeometry": 3575,
+    "Topology": 1639,
+    "RepresentationTheory": 1325,
+    "Geometry": 600,
+    "Order": 546,
+    "Condensed": 308
+   }
+  },
+  {
+   "id": "H7",
+   "text": "If a theorem uses choice, it is deep.",
+   "kind": "conditional share",
+   "claim": "resting on the axiom of choice makes a theorem deep",
+   "reference": "strict conditional: choice, deeper than the median",
+   "thresholds": {
+    "literal": 0.9,
+    "direction": 0.5
+   },
+   "translations": [
+    {
+     "id": "strict conditional",
+     "text": "the share of theorems resting on Classical.choice (or with propext, or any of the three standard axioms) that are deeper than the median theorem (or among the deepest quarter)",
+     "reference": "choice, deeper than the median",
+     "frames": {
+      "choice, deeper than the median": 0.631,
+      "choice, among the deepest quarter": 0.325,
+      "choice or propext, deeper than the median": 0.5351,
+      "choice or propext, among the deepest quarter": 0.2709,
+      "any of the three, deeper than the median": 0.5263,
+      "any of the three, among the deepest quarter": 0.2665
+     },
+     "summary": {
+      "literal": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      },
+      "direction": {
+       "at": {
+        "contexts": 1,
+        "invariance": 0.0,
+        "universality": 1.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 0.0,
+        "universality": 1.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 0.0,
+        "universality": 1.0
+       }
+      }
+     },
+     "label": "exaggerated but the direction is right"
+    },
+    {
+     "id": "tendency",
+     "text": "the chance that a theorem resting on the axiom is deeper than one that does not (ties half)",
+     "reference": "choice, theorems",
+     "frames": {
+      "choice, theorems": 0.9264,
+      "choice, all places": 0.928,
+      "choice or propext, theorems": 0.9621,
+      "choice or propext, all places": 0.9648,
+      "any of the three, theorems": 0.9635,
+      "any of the three, all places": 0.966
+     },
+     "summary": {
+      "literal": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 0.0
+       }
+      },
+      "direction": {
+       "at": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "minus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       },
+       "plus": {
+        "contexts": 1,
+        "invariance": 1.0,
+        "universality": 1.0
+       }
+      }
+     },
+     "label": "invariant"
+    }
+   ],
+   "frames": {
+    "strict conditional: choice, deeper than the median": 0.631,
+    "strict conditional: choice, among the deepest quarter": 0.325,
+    "strict conditional: choice or propext, deeper than the median": 0.5351,
+    "strict conditional: choice or propext, among the deepest quarter": 0.2709,
+    "strict conditional: any of the three, deeper than the median": 0.5263,
+    "strict conditional: any of the three, among the deepest quarter": 0.2665,
+    "tendency: choice, theorems": 0.9264,
+    "tendency: choice, all places": 0.928,
+    "tendency: choice or propext, theorems": 0.9621,
+    "tendency: choice or propext, all places": 0.9648,
+    "tendency: any of the three, theorems": 0.9635,
+    "tendency: any of the three, all places": 0.966
+   },
+   "summary": {
+    "Mathlib": {
+     "at": {
+      "contexts": 1,
+      "invariance": 0.0,
+      "universality": 0.0
+     },
+     "minus": {
+      "contexts": 1,
+      "invariance": 0.0,
+      "universality": 0.0
+     },
+     "plus": {
+      "contexts": 1,
+      "invariance": 1.0,
+      "universality": 0.0
+     }
+    }
+   },
+   "translations_agree": false,
+   "label": "depends on the translation",
+   "cuts": {
+    "deeper than the median": 28,
+    "among the deepest quarter": 73
+   },
+   "converse": {
+    "choice, deeper than the median": 0.983,
+    "choice, among the deepest quarter": 1.0,
+    "choice or propext, deeper than the median": 1.0,
+    "choice or propext, among the deepest quarter": 1.0,
+    "any of the three, deeper than the median": 1.0,
+    "any of the three, among the deepest quarter": 1.0
+   },
+   "theorems": 249379,
+   "on_choice": 191760
+  }
+ ],
+ "harder_contradiction": {
+  "readings": [
+   "median rank (H2)",
+   "median foundations (H2)",
+   "share on Real (H3)",
+   "share on choice (H7)"
+  ],
+  "worlds": 24,
+  "pairs": 276,
+  "disagreeing_pairs": 105,
+  "disagreeing_share": 0.3804,
+  "majority_3_cycles": 0,
+  "triples": 2024,
+  "spearman": {
+   "median rank (H2)~median foundations (H2)": 0.9767143976069738,
+   "median rank (H2)~share on Real (H3)": 0.5846617757697582,
+   "median rank (H2)~share on choice (H7)": 0.8474433743942861,
+   "median foundations (H2)~share on Real (H3)": 0.521811613162684,
+   "median foundations (H2)~share on choice (H7)": 0.82,
+   "share on Real (H3)~share on choice (H7)": 0.44908220276385485
+  },
+  "areas": [
+   "Algebra",
+   "AlgebraicGeometry",
+   "AlgebraicTopology",
+   "Analysis",
+   "Basic",
+   "CategoryTheory",
+   "Combinatorics",
+   "Computability",
+   "Data",
+   "Dynamics",
+   "FieldTheory",
+   "Geometry",
+   "GroupTheory",
+   "LinearAlgebra",
+   "Logic",
+   "MeasureTheory",
+   "ModelTheory",
+   "NumberTheory",
+   "Order",
+   "Probability",
+   "RepresentationTheory",
+   "RingTheory",
+   "SetTheory",
+   "Topology"
+  ],
+  "values": {
+   "median rank (H2)": {
+    "Algebra": 14.0,
+    "AlgebraicGeometry": 75.0,
+    "AlgebraicTopology": 31,
+    "Analysis": 116,
+    "Basic": 72.0,
+    "CategoryTheory": 17.0,
+    "Combinatorics": 20.0,
+    "Computability": 20.0,
+    "Data": 14,
+    "Dynamics": 38.0,
+    "FieldTheory": 77,
+    "Geometry": 130.0,
+    "GroupTheory": 19,
+    "LinearAlgebra": 34.0,
+    "Logic": 5,
+    "MeasureTheory": 129,
+    "ModelTheory": 14,
+    "NumberTheory": 105,
+    "Order": 10,
+    "Probability": 147,
+    "RepresentationTheory": 54,
+    "RingTheory": 55.0,
+    "SetTheory": 33.0,
+    "Topology": 32.0
+   },
+   "median foundations (H2)": {
+    "Algebra": 174.0,
+    "AlgebraicGeometry": 5848.5,
+    "AlgebraicTopology": 656.5,
+    "Analysis": 5534.0,
+    "Basic": 1714.0,
+    "CategoryTheory": 76.5,
+    "Combinatorics": 324.0,
+    "Computability": 166.0,
+    "Data": 79.5,
+    "Dynamics": 1099.5,
+    "FieldTheory": 3806.0,
+    "Geometry": 7398.5,
+    "GroupTheory": 324.5,
+    "LinearAlgebra": 784.0,
+    "Logic": 18.5,
+    "MeasureTheory": 6959.0,
+    "ModelTheory": 95.0,
+    "NumberTheory": 5711.0,
+    "Order": 61.5,
+    "Probability": 8984.5,
+    "RepresentationTheory": 1441.5,
+    "RingTheory": 1341.5,
+    "SetTheory": 1105.0,
+    "Topology": 645.0
+   },
+   "share on Real (H3)": {
+    "Algebra": 0.0056,
+    "AlgebraicGeometry": 0.0008,
+    "AlgebraicTopology": 0.0387,
+    "Analysis": 0.9124,
+    "Basic": 0.5495,
+    "CategoryTheory": 0.0,
+    "Combinatorics": 0.0291,
+    "Computability": 0.0724,
+    "Data": 0.0178,
+    "Dynamics": 0.4442,
+    "FieldTheory": 0.0,
+    "Geometry": 0.7643,
+    "GroupTheory": 0.0014,
+    "LinearAlgebra": 0.011,
+    "Logic": 0.0,
+    "MeasureTheory": 0.8411,
+    "ModelTheory": 0.0,
+    "NumberTheory": 0.5866,
+    "Order": 0.0026,
+    "Probability": 0.9079,
+    "RepresentationTheory": 0.0,
+    "RingTheory": 0.0177,
+    "SetTheory": 0.0,
+    "Topology": 0.2263
+   },
+   "share on choice (H7)": {
+    "Algebra": 0.5799,
+    "AlgebraicGeometry": 0.9334,
+    "AlgebraicTopology": 0.9365,
+    "Analysis": 0.9696,
+    "Basic": 0.7088,
+    "CategoryTheory": 0.853,
+    "Combinatorics": 0.7163,
+    "Computability": 0.5736,
+    "Data": 0.5682,
+    "Dynamics": 0.872,
+    "FieldTheory": 0.993,
+    "Geometry": 0.9777,
+    "GroupTheory": 0.7328,
+    "LinearAlgebra": 0.7552,
+    "Logic": 0.3595,
+    "MeasureTheory": 0.9641,
+    "ModelTheory": 0.4526,
+    "NumberTheory": 0.9123,
+    "Order": 0.526,
+    "Probability": 0.9814,
+    "RepresentationTheory": 0.7902,
+    "RingTheory": 0.8555,
+    "SetTheory": 0.8343,
+    "Topology": 0.9118
+   }
+  },
+  "question": "which of two areas of mathematics is deeper?"
+ },
+ "seconds": 107
+}

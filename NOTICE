@@ -1,0 +1,46 @@
+MathRPG: Army of Truth - Platonist Playground
+Copyright 2026 The MathRPG: Army of Truth contributors
+
+Experimental, not released. The licences below are drafts that we want to settle with the Lean community
+(docs/proposal-lean-community.md); until then, please ask before reusing anything.
+
+Intended licences: the Apache License, Version 2.0 (LICENSE) for code; CC BY 4.0 (LICENSE-CC-BY) for text,
+pictures, maps and the manifesto.
+
+It builds on, measures or shows the work of others. THIRD_PARTY.md lists every row with its licence and how we use it.
+
+Lean 4
+  Copyright Microsoft Corporation, the Lean FRO and the Lean 4 contributors. Apache License 2.0.
+  https://github.com/leanprover/lean4
+  Our Lean files run on it; its kernel checks every proof. The `leanchecker` tool ships with it.
+
+Mathlib (mathlib4)
+  Copyright the Mathlib contributors (see the Mathlib repository). Apache License 2.0.
+  https://github.com/leanprover-community/mathlib4
+  Every world is bound to Mathlib at a pinned commit (lake-manifest.json). Ranks, cones, edges, layouts and maps are
+  derived from its environment. Place cards quote Mathlib's docstrings and statements verbatim, marked as Mathlib's,
+  with links to its documentation; those texts remain Mathlib's, under Apache 2.0. The theorem catalogue follows
+  Mathlib's docs/1000.yaml (the 1000+ theorems list), whose entry ids are Wikidata ids.
+
+Lean packages pulled by lake with Mathlib (batteries, aesop, Qq, proofwidgets, plausible, importGraph,
+LeanSearchClient, Cli)
+  Apache License 2.0, by their respective authors. Fetched by lake at build time; not copied into this repository.
+
+FLT: the Lean formalisation of Fermat's Last Theorem (Imperial College London and contributors)
+  Apache License 2.0. https://github.com/ImperialCollegeLondon/FLT
+  Measured only, at commit 019805815d7da565ed1e9f427b6fbd0cbc9d00d3: the rank records, raid board and FLT maps in
+  rank/ and topology/ are numbers and declaration names derived from its environment. No FLT source is copied here.
+
+arXiv metadata
+  Titles, authors, abstracts and identifiers in world/data/arxiv-metadata.json come from the arXiv API, whose metadata
+  arXiv offers under CC0 1.0. https://info.arxiv.org/help/api/tou.html  Thank you to arXiv for use of its open access
+  interoperability.
+
+Riemann hypothesis formalisation (leanprover-community/riemann-hypothesis; Levent Alpöge and contributors)
+  No licence stated: all rights reserved by its authors. None of its files are included here or on the demo site.
+  With the author's permission (27 November 2026) the demo site shows our own measurements of it (counts, ranks,
+  axioms, timings), the declaration names along its longest chain and maps of it, with credit and links. If a licence
+  is added, this notice changes. The cloud kit makes the user's own machine fetch it from GitHub.
+
+Tools used on the maintainers' machines and not shipped (Manim Community, FFmpeg, Pango, Cairo, TeX Live, latexmk,
+dvisvgm) are listed with their licences in THIRD_PARTY.md.

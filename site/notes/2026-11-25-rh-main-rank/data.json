@@ -1,0 +1,79 @@
+{
+ "id": "2026-11-25-rh-main-rank",
+ "date": "2026-11-25",
+ "kind": "rank-record",
+ "title": "riemannHypothesis stands at rank 344",
+ "title_tr": "riemannHypothesis 344. rankta duruyor",
+ "summary": "Rank {{results.rank}} in an environment of {{results.places}} places; the highest rank there is {{results.max_rank}}.",
+ "summary_tr": "{{results.places}} yerlik bir ortamda rank {{results.rank}}; oradaki en yüksek rank {{results.max_rank}}.",
+ "subject": "riemannHypothesis",
+ "record": {
+  "declaration": "riemannHypothesis",
+  "rank": 344
+ },
+ "pin": {
+  "repo": "https://github.com/leanprover-community/riemann-hypothesis",
+  "commit": "9477923066c923e6dbf7292da17019f8d08d0db8",
+  "lean": "v4.37.0-rc1",
+  "mathlib": "31ce06e"
+ },
+ "results": {
+  "rank": 344,
+  "chain_length": 345,
+  "max_rank": 345,
+  "constants": 2248690,
+  "places": 1010172,
+  "members": 118191,
+  "plumbing": 987453,
+  "ground": 132874,
+  "rank_pass_seconds": 2252,
+  "mathlib_landmarks": {
+   "Complex.exists_root": 220,
+   "legendreSym.quadratic_reciprocity": 84,
+   "intermediate_value_Icc": 39
+  },
+  "rank_rule": "rule v1 (before 28.11.2026)"
+ },
+ "files": [
+  {
+   "path": "pod/rh-main.json",
+   "where": "not published",
+   "sha256": "33b6ac8d541b5ec5f682662ec97abcf4271c19d82ba4cf9a9b558abd84e2ef85",
+   "why": "the full output of the rank pass; kept with the maintainers' records"
+  },
+  {
+   "path": "rh-main-chain.txt",
+   "where": "note",
+   "sha256": "22fac32b12011168ab08894122c84d34130c86d86d9f450ccd4c867678564f62"
+  }
+ ],
+ "scripts": [
+  "# in the built checkout of the build note (same pin):",
+  "lake env lean RHRank.lean",
+  "# RHRank.lean is FLTRank.lean with `import Main` and, at its end:",
+  "#   #math_rank \"rank/rh-main.tsv\" \"rank/rh-main.json\" riemannHypothesis Complex.exists_root intermediate_value_Icc legendreSym.quadratic_reciprocity"
+ ],
+ "credit": [
+  {
+   "work": "Riemann hypothesis formalisation (leanprover-community/riemann-hypothesis)",
+   "authors": "Levent Alpöge, as stated in the repository's README; mirrored by the Lean community",
+   "licence": "none stated: all rights reserved by its author; shown with the author's permission (27 November 2026)",
+   "note": "We measured it on our own machines. With the author's permission (27 November 2026) we show our measurements, the names along the longest chain and maps of the development. The formalisation still has no free licence, so none of its files are reproduced here; if a licence is added, this changes."
+  },
+  {
+   "work": "Lean 4 and Mathlib",
+   "authors": "the Lean FRO, the Lean 4 contributors and the Mathlib contributors",
+   "licence": "Apache 2.0"
+  }
+ ],
+ "links": [
+  {
+   "text": "The repository",
+   "url": "https://github.com/leanprover-community/riemann-hypothesis"
+  },
+  {
+   "text": "The measured commit",
+   "url": "https://github.com/leanprover-community/riemann-hypothesis/tree/9477923066c923e6dbf7292da17019f8d08d0db8"
+  }
+ ]
+}

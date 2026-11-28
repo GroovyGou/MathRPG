@@ -1,0 +1,94 @@
+{
+ "id": "2026-11-27-rh-main-map",
+ "date": "2026-11-27",
+ "kind": "map",
+ "title": "The whole map under the Riemann hypothesis: a million places",
+ "title_tr": "Riemann hipotezinin altındaki haritanın tamamı: bir milyon yer",
+ "summary": "Every place of the main pin, {{results.places}} of them, laid out by rank and by the Jaccard metric; the longest chain ({{results.chain_rank}}) winds once around a ring.",
+ "summary_tr": "Main sürümünün {{results.places}} yerinin hepsi, rank ve Jaccard metriğiyle yerleştirildi; en uzun zincir ({{results.chain_rank}}) bir halkanın etrafında bir kez dolanıyor.",
+ "subject": "every place of riemannHypothesis's environment (main pin 9477923 of leanprover-community/riemann-hypothesis)",
+ "pin": {
+  "repo": "https://github.com/leanprover-community/riemann-hypothesis",
+  "commit": "9477923066c923e6dbf7292da17019f8d08d0db8",
+  "lean": "v4.37.0-rc1",
+  "mathlib": "31ce06e"
+ },
+ "results": {
+  "places": 1010172,
+  "edges": 375308982,
+  "cycle_edges_skipped": 3099,
+  "chain_rank": 344,
+  "minhash_k": 256,
+  "pivots": 50,
+  "pivot_seed": 38,
+  "spearman_all_pairs_d_below_1": 0.76,
+  "spearman_rank_50_up_d_below_1": 0.86,
+  "spearman_rank_150_up_d_below_1": 0.92,
+  "share_pairs_at_d_1": 0.44,
+  "signature_minutes": 19,
+  "mds_seconds": 21,
+  "masullo_map_places": 50177,
+  "summit_floor": 260,
+  "summit_places": 14575,
+  "summit_roads": 56540,
+  "summit_chain_places": 345,
+  "gateways_reciprocity": 504,
+  "gateways_ivt": 3,
+  "top_gateway": "NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT",
+  "top_gateway_rank": 263,
+  "rank_rule": "rule v1 (before 28.11.2026)"
+ },
+ "files": [
+  {
+   "path": "rh-main-front.png",
+   "where": "note",
+   "sha256": "353c23ef815c2db8a0a7838e14d0b5586994fbf00f28e073686b5fef405d031d",
+   "caption": "Front view of all 1,010,172 places: height is rank, left to right is the Jaccard layout. Blue: names that are also Mathlib's; orange: the rest; red: the longest chain (344).",
+   "caption_tr": "1.010.172 yerin hepsi önden: yükseklik rank, soldan sağa Jaccard yerleşimi. Mavi: Mathlib'de de olan adlar; turuncu: geri kalanı; kırmızı: en uzun zincir (344)."
+  },
+  {
+   "path": "rh-main-top.png",
+   "where": "note",
+   "sha256": "adc15cb7ce30e833179e1a6ea5853265c9531269b29b34df3a68d318322b647c",
+   "caption": "The same places from above: a ring. The chain starts at the blue Mathlib tip, lower left, and winds around the ring as it rises.",
+   "caption_tr": "Aynı yerler yukarıdan: bir halka. Zincir sol alttaki mavi Mathlib ucundan başlıyor ve yükseldikçe halkanın etrafında dolanıyor."
+  },
+  {
+   "path": "rh-build-20261125/map/rh-main-layout.tsv.gz",
+   "where": "not published",
+   "sha256": "e436a2d8c7e4011ab05939a64eee6a577e97f59048b369f2e5a0c76062cc7962",
+   "why": "15 MB of coordinates (name, rank, x, z); rebuilt with the commands below"
+  }
+ ],
+ "scripts": [
+  "lake env lean RHRank.lean   # #math_rank and #place_edges on the main pin (RunPod, 25.11)",
+  "py -3 world/metric_layout_np.py rh-main-ranks.tsv.gz rh-main-edges.tsv.gz --out rh-main --save-sig",
+  "py -3 world/metric_layout_np.py rh-main-ranks.tsv.gz - --out rh-main --from-sig --pivot-mode random",
+  "py -3 world/summit_world.py rh-summit-260.tsv.gz rh-summit-260-edges.tsv.gz riemannHypothesis --layout rh-main-layout.tsv.gz --floor 260 --title \"The summit of the Riemann hypothesis\" --chain chain.tsv --note \"<the ring note, from the band angles above>\" --out topology/rh-world-3d.json",
+  "py -3 world/gateways.py --out rh-atlas.json --env rh rh-main-edges.tsv.gz rh-main.tsv.gz lake-manifest.json lean-toolchain --world rh rh topology/rh-world-3d.json --world reciprocity rh topology/reciprocity-world-3d.html"
+ ],
+ "credit": [
+  {
+   "work": "Riemann hypothesis formalisation (leanprover-community/riemann-hypothesis)",
+   "authors": "Levent Alpöge, as stated in the repository's README; mirrored by the Lean community",
+   "licence": "none stated: all rights reserved by its author; shown with the author's permission (27 November 2026)",
+   "note": "We measured it on our own machines. With the author's permission (27 November 2026) we show our measurements, the names along the longest chain and maps of the development. The formalisation still has no free licence, so none of its files are reproduced here; if a licence is added, this changes."
+  },
+  {
+   "work": "Lean 4 and Mathlib",
+   "authors": "the Lean FRO, the Lean 4 contributors and the Mathlib contributors",
+   "licence": "Apache 2.0"
+  },
+  {
+   "work": "NumPy",
+   "authors": "the NumPy developers",
+   "licence": "BSD 3-Clause"
+  }
+ ],
+ "links": [
+  {
+   "text": "The formalisation",
+   "url": "https://github.com/leanprover-community/riemann-hypothesis"
+  }
+ ]
+}

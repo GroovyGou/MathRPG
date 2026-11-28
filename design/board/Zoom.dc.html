@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A3 Zoom and layers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+.night{--bg:#15140F;--panel:#1C1A15;--ink:#EBE6D8;--dim:#A39C89;--chrome:#6F6A5E;--amber:#E8B85C;--blue:#8FB3FF;--green:#6FD08C;--red:#FF8A80;--violet:#C9A3FF;--teal:#6FD3C8;--stone:#8C8677;--art1:#5E7A6A;--art2:#7A6A55;--art3:#4F6A86;--line:#3A362C}
+.paper{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1D1B16;--dim:#5F5A4F;--chrome:#8A8478;--amber:#8A5A00;--blue:#2457A6;--green:#1F7A3A;--red:#B3261E;--violet:#6B3FA0;--teal:#11746C;--stone:#6E685B;--art1:#7E9A88;--art2:#A08C70;--art3:#7896B4;--line:#D8D2C2}
+.a{color:var(--amber)}.b{color:var(--blue)}.g{color:var(--green)}.r{color:var(--red)}.v{color:var(--violet)}.t{color:var(--teal)}.s{color:var(--stone)}.d{color:var(--dim)}.c{color:var(--chrome)}.w{font-weight:700}
+.x1{color:var(--art1)}.x2{color:var(--art2)}.x3{color:var(--art3)}
+.aw{color:var(--amber);font-weight:700}.bw{color:var(--blue);font-weight:700}.vw{color:var(--violet);font-weight:700}.tw{color:var(--teal);font-weight:700}.gw{color:var(--green);font-weight:700}
+a{color:#8FB3FF}a:hover{color:#B9CFFF}
+</style>
+</helmet>
+<div class="{{theme}}" style="background: var(--bg); color: var(--ink); font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; min-height: 1200px; box-sizing: border-box; padding: 32px 24px;">
+<div style="max-width: 1232px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap;">
+<span style="font-size: 28px; font-weight: 700; color: var(--amber);">A3</span>
+<span style="font-size: 18px;">Zoom and layers: five scales down to one theorem, and one scene split into math, UI and art</span>
+</div>
+<div style="background: var(--panel); border: 1px solid var(--line); padding: 20px; overflow-x: auto; font-size: 13px; line-height: 1.35; white-space: pre;">
+<sc-for list="{{lines}}" as="line" hint-placeholder-count="60"><div><sc-for list="{{line.segs}}" as="s" hint-placeholder-count="1"><span class="{{s.c}}">{{s.t}}</span></sc-for></div></sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["night","paper"],"default":"night"},"$preview":{"width":1280,"height":1200}}'>
+function S(t, c) { return { t: t, c: c || '' }; }
+// topics of "Single Variable Real Analysis" in Mathlib docs/undergrad.yaml: [name, in Mathlib, fog, depth min, max]
+var TOPICS = [
+  ['Real numbers', 3, 0, 42, 42], ['Sequences of real numbers', 4, 0, 28, 73], ['Topology of ℝ', 5, 0, 70, 110],
+  ['Numerical series', 3, 5, 108, 163], ['Real functions on a subset of ℝ', 6, 0, 15, 132], ['Differentiability', 9, 1, 119, 132],
+  ['Taylor-like theorems', 0, 2, null, null], ['Elementary functions', 8, 0, 61, 146], ['Integration', 4, 4, 136, 161],
+  ['Sequences and series of functions', 7, 1, 74, 162], ['Convexity', 3, 2, 67, 131]
+];
+function bar(lo, hi) {
+  var cells = Array(48).fill('·');
+  if (lo === null) return [S(cells.join(''), 'd')];
+  var a = Math.floor(lo / 4), b = Math.floor(hi / 4);
+  for (var i = a; i <= b && i < 48; i++) cells[i] = '━';
+  return [S(cells.slice(0, a).join(''), 'd'), S(cells.slice(a, b + 1).join(''), 's'), S(cells.slice(b + 1).join(''), 'd')];
+}
+class Component extends DCLogic {
+  renderVals() {
+    var out = [];
+    out.push([S('FIVE SCALES', 'aw'), S('   each one is a quotient of the next; the vertical axis is always depth', 'd')]);
+    out.push([S(' ')]);
+    [
+      ['Z0', 'Program', 'the arithmetisation of analysis', 'continent, mostly informal', 'vw'],
+      ['Z1', 'Area', 'Single variable real analysis', 'depth 15..163 . 75 entries . fog 15', 'w'],
+      ['Z2', 'Topic', 'Real-valued functions defined on a subset of ℝ', 'depth 15..132 . 6 entries, all in Mathlib', 'w'],
+      ['Z3', 'Landmark', '★ 79 The Intermediate Value Theorem', 'depth 70 . 100-list . intermediate_value_Icc', 'aw'],
+      ['Z4', 'Cone', 'intermediate_value_Icc and the places under it', '113 places . the v2 relief and paper view', 'w']
+    ].forEach(function (z, i) {
+      out.push([S('  ' + '   '.repeat(i), 'c'), S(i ? '└▸ ' : '▸ ', 'c'), S(z[0] + ' ', 'aw'), S(z[1].padEnd(10), 'd'), S(z[2].padEnd(52 - 3 * i), z[4]), S(z[3], 'd')]);
+    });
+    out.push([S(' ')]);
+    out.push([S('Z2 INSIDE THE AREA', 'aw'), S('   the 11 topics of real analysis, each a depth range 0 … 188 (one mark = 4)', 'd')]);
+    TOPICS.forEach(function (t) {
+      var here = t[0] === 'Real functions on a subset of ℝ';
+      out.push([S(here ? '  @ ' : '    ', 'aw'), S(t[0].padEnd(36), here ? 'aw' : '')].concat(bar(t[3], t[4]), [S('  ' + String(t[1]).padStart(2) + ' in Mathlib  ', 'd'), S(t[2] ? '░ ' + t[2] + ' fog' : '', 'v')]));
+    });
+    out.push([S('    Taylor-like theorems: no entry matched a file; its two named entries are fog', 'd')]);
+    out.push([S(' ')]);
+    out.push([S('ONE SCENE, THREE LAYERS', 'aw'), S('   the Crossing of the Interval at Z3; switch any layer off and the mathematics stays', 'd')]);
+    out.push([S(' ')]);
+    var C = 'c', A1 = 'x1', A2 = 'x2', A3 = 'x3';
+    var scene = [
+      [[' ui ', C], [' Z3 ▸ real analysis ▸ functions on ℝ ▸ ★79 ', C], ['                          ', ''], ['visited 7/113 . ▁ kernel', C]],
+      [['    ', ''], ['  .        +            .                .        +            .          .        +       ', A3]],
+      [['    ', ''], ['                      ', ''], ['╔═ Theorem (Intermediate value) ═ intermediate_value_Icc ═╗', 'a']],
+      [['    ', ''], ['                      ', ''], ['║  Set.Icc (f a) (f b) ⊆ f \'\' Set.Icc a b        ◆ ▁ kernel ║', 'a']],
+      [['    ', ''], ['                      ', ''], ['╚══════════════════════════╤══════════════════════════════╝', 'a']],
+      [['    ', ''], ['  a                                                 │                                    b', 'w']],
+      [['    ', ''], ['▒▒▒▒▒▒▒▒▒▒▒▒▒╗', A2], ['  ┄4.6┄┄┄┄9.1┄┄┄┄┄┄┄┄┄┄7.1┄┄┄┄┄┄┄┄┄4.7┄  ', 'a'], ['                       ╔▒▒▒▒▒▒▒▒▒▒▒▒▒▒', A2]],
+      [['    ', ''], ['▒▒▒▒▒▒▒▒▒▒▒▒▒╬', A2], ['══╤════╤════╤════╤════╤════╤════╤════╤════╤════╤════╤════╤════╤═══', A2], ['╬▒▒▒▒▒▒▒▒▒▒▒▒▒▒', A2]],
+      [['    ', ''], ['▒▒▒▒▒▒▒▒▒▒▒▒▒║', A2], ['  ≈≈≈≈   ≈≈≈≈≈≈    ≈≈≈≈≈   ≈≈≈≈≈≈≈≈    ≈≈≈≈≈    ≈≈≈≈≈≈   ≈≈≈≈   ', A3], ['║▒▒▒▒▒▒▒▒▒▒▒▒▒▒', A2]],
+      [['    ', ''], ['▒▒▒▒▒▒▒▒▒▒▒▒▒║', A2], ['≈≈≈≈≈≈   ≈≈≈≈   ≈≈≈≈≈≈≈≈   ≈≈≈≈≈   ≈≈≈≈≈≈≈   ≈≈≈≈≈≈≈≈   ≈≈≈≈≈≈≈', A3], ['║▒▒▒▒▒▒▒▒▒▒▒▒▒▒', A2]],
+      [['    ', ''], ['░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░', A1]],
+      [[' ui ', C], [' @ you  .  ↑ climb to what uses it  .  ↓ walk a road  .  p paper view  .  e encounter  .  a toggle art', C]]
+    ];
+    scene.forEach(function (r) { out.push(r.map(function (p) { return S(p[0], p[1]); })); });
+    out.push([S(' ')]);
+    out.push([S('  MATH  ', 'aw'), S('the card, the numbered planks 4.6 . 9.1 . 7.1 . 4.7 (the idea roads), a and b: anchored, grammar colours, one click to the inspector', 'd')]);
+    out.push([S('  UI    ', 'c'), S('the breadcrumb, the counters, the key line: dim chrome, never an environment frame, never over a statement', 'd')]);
+    out.push([S('  ART   ', 'x2'), S('banks, bridge timbers, river, sky: from the binding’s scenery line; art colours only; asserts nothing (L4)', 'd')]);
+    return { theme: this.props.theme ?? 'night', lines: out.map(function (segs) { return { segs: segs.filter(function (s) { return s.t.length; }) }; }) };
+  }
+}
+</script>
+</body>
+</html>

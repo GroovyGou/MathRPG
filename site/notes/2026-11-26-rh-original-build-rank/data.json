@@ -1,0 +1,94 @@
+{
+ "id": "2026-11-26-rh-original-build-rank",
+ "date": "2026-11-26",
+ "kind": "rank-record",
+ "title": "The submission as published builds too, and stands at rank 346",
+ "title_tr": "Yayımlandığı haliyle gönderi de derleniyor ve 346. rankta duruyor",
+ "summary": "{{results.modules}} modules, {{results.errors}} errors, the three standard axioms; riemannHypothesis at rank {{results.rank}}, two above the cleaned main pin.",
+ "summary_tr": "{{results.modules}} modül, {{results.errors}} hata, üç standart aksiyom; riemannHypothesis {{results.rank}}. rankta, temizlenmiş main sürümünden iki fazla.",
+ "subject": "riemannHypothesis (the unmodified submission, commit 40e56ba of leanprover-community/riemann-hypothesis)",
+ "record": {
+  "declaration": "riemannHypothesis",
+  "rank": 346
+ },
+ "pin": {
+  "repo": "https://github.com/leanprover-community/riemann-hypothesis",
+  "commit": "40e56bab",
+  "lean": "v4.33.1",
+  "mathlib": "0df444a"
+ },
+ "results": {
+  "rank": 346,
+  "rank_main_pin": 344,
+  "modules": 175187,
+  "jobs": 183893,
+  "errors": 0,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "theorem_module_imports": 175179,
+  "constants": 2701280,
+  "places": 1275846,
+  "members": 145319,
+  "plumbing": 1149036,
+  "ground": 131079,
+  "max_rank": 346,
+  "build_wall": "27:21:39",
+  "build_max_rss_gb": 58.7,
+  "rank_pass_seconds": 2665,
+  "rank_max_rss_gb": 102.4,
+  "machine": "RunPod CPU pod, 32 vCPU, 128 GB RAM, LEAN_NUM_THREADS=28",
+  "mathlib_landmarks": {
+   "Complex.exists_root": 220,
+   "legendreSym.quadratic_reciprocity": 89,
+   "intermediate_value_Icc": 39
+  },
+  "rank_rule": "rule v1 (before 28.11.2026)"
+ },
+ "files": [
+  {
+   "path": "pod-orig/rh-orig.json",
+   "where": "not published",
+   "sha256": "1e030a8e9638bd718a17ed4de5b4c91769c07cb0af4caf4b919985751eec248d",
+   "why": "the full output of the rank pass; kept with the maintainers' records"
+  },
+  {
+   "path": "pod-orig/orig-logs.tgz",
+   "where": "not published",
+   "sha256": "aca92b63fa032d7679b52fe90aa9da2709deadf937730bf7dfea4ccc4d0a1caf",
+   "why": "our build and import logs, kept with the maintainers' records"
+  }
+ ],
+ "scripts": [
+  "git checkout 40e56bab  # in a clone of leanprover-community/riemann-hypothesis; packages at the manifest's revisions",
+  "lake exe cache get",
+  "LAKE_ARTIFACT_CACHE=false LEAN_NUM_THREADS=28 lake build Main",
+  "printf 'import Main\\n#print axioms riemannHypothesis\\n' > /tmp/A.lean && lake env lean /tmp/A.lean",
+  "lake env lean RHRankOrig.lean   # RHRank.lean with the output names changed"
+ ],
+ "credit": [
+  {
+   "work": "Riemann hypothesis formalisation (leanprover-community/riemann-hypothesis), commit 40e56bab: the submission as published",
+   "authors": "Levent Alpöge, as stated in the repository's README; mirrored by the Lean community",
+   "licence": "none stated: all rights reserved by its author; shown with the author's permission (27 November 2026)",
+   "note": "We measured it on our own machines. With the author's permission (27 November 2026) we show our measurements, the names along the longest chain and maps of the development. The formalisation still has no free licence, so none of its files are reproduced here; if a licence is added, this changes."
+  },
+  {
+   "work": "Lean 4 and Mathlib",
+   "authors": "the Lean FRO, the Lean 4 contributors and the Mathlib contributors",
+   "licence": "Apache 2.0"
+  }
+ ],
+ "links": [
+  {
+   "text": "The repository",
+   "url": "https://github.com/leanprover-community/riemann-hypothesis"
+  },
+  {
+   "text": "The measured commit",
+   "url": "https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab"
+  }
+ ]
+}

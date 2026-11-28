@@ -1,0 +1,83 @@
+{
+ "id": "2026-11-27-rank-and-the-human",
+ "date": "2026-11-27",
+ "kind": "essay",
+ "title": "What rank tells about very large proofs, and what stays with people",
+ "title_tr": "Rank çok büyük ispatlar hakkında ne söylüyor, ne insanda kalıyor",
+ "summary": "The Riemann hypothesis formalisation stands on {{results.rh_own_places}} places of its own, more than twice all of Mathlib, and {{results.rh_own_above_mathlib}} of them stand higher than anything in Mathlib. Rank makes such size visible; whether the statement says the right thing is still for people to judge.",
+ "summary_tr": "Riemann hipotezi formalleştirmesi kendine ait {{results.rh_own_places}} yerin üzerinde duruyor; bu, Mathlib'in tamamının iki katından fazla ve {{results.rh_own_above_mathlib}} tanesi Mathlib'deki her şeyden yukarıda. Rank bu büyüklüğü görünür kılıyor; önermenin doğru şeyi söyleyip söylemediğine ise hâlâ insanlar karar veriyor.",
+ "subject": "rank as a measure of the size of large formal developments, with this site's measurements",
+ "pin": {
+  "repo": "https://github.com/leanprover-community/riemann-hypothesis",
+  "commit": "9477923066c923e6dbf7292da17019f8d08d0db8",
+  "lean": "v4.37.0-rc1",
+  "mathlib": "31ce06e"
+ },
+ "results": {
+  "mathlib_places": 295010,
+  "mathlib_max_rank": 263,
+  "mathlib_max_place": "NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT",
+  "fta_rank": 220,
+  "rh_rank": 344,
+  "rh_original_rank": 346,
+  "rh_closure_places": 780705,
+  "rh_mathlib_places": 105472,
+  "rh_own_places": 675233,
+  "rh_own_above_mathlib": 11386,
+  "rh_own_median_rank": 112,
+  "rh_mathlib_median_rank": 29,
+  "rh_above_mathlib_top": 81,
+  "flt_rank": 249,
+  "flt_places": 34127,
+  "flt_open_places": 3,
+  "masullo_rank_lower_bound": 283,
+  "masullo_places": 50171,
+  "masullo_own_places": 731,
+  "rh_original_modules": 175187,
+  "rh_original_build": "27 h 22 min",
+  "rh_original_build_peak_gb": 58.7,
+  "rh_original_rank_peak_gb": 102.4,
+  "rh_main_build": "4 h 53 min",
+  "rh_main_olean_gb": 12,
+  "rh_main_setup_disk_gb": 135,
+  "rh_main_import_cloud": "45 s",
+  "rh_main_import_16gb": "1 h 9 min",
+  "cloud_machine": "32 cores, 128 GB of memory",
+  "rank_rule_mathlib": "rule v2 (from 28.11.2026)",
+  "rank_rule": "rule v1 (before 28.11.2026)"
+ },
+ "files": [],
+ "scripts": [
+  "# every number here comes from the notes of 21, 25, 26 and 27 November, where the commands are",
+  "# Mathlib's own counts: rank/mathlib.tsv in the repository (the game's Mathlib pin, fc4f59e; rank rule v2 of 28.11.2026)"
+ ],
+ "credit": [
+  {
+   "work": "Riemann hypothesis formalisation (leanprover-community/riemann-hypothesis)",
+   "authors": "Levent Alpöge, as stated in the repository's README; cleaned up by the Lean community",
+   "licence": "none stated: all rights reserved by its author; shown with the author's permission (27 November 2026)",
+   "note": "Only our measurements of it appear here."
+  },
+  {
+   "work": "Fermat's Last Theorem project",
+   "authors": "Kevin Buzzard, Imperial College London and the project's contributors",
+   "licence": "Apache 2.0"
+  },
+  {
+   "work": "riemann-masullo",
+   "authors": "Ryan McCorvie and the project's contributors",
+   "licence": "Apache 2.0"
+  },
+  {
+   "work": "Lean 4 and Mathlib",
+   "authors": "the Lean FRO, the Lean 4 contributors and the Mathlib contributors",
+   "licence": "Apache 2.0"
+  }
+ ],
+ "links": [
+  {
+   "text": "The Riemann hypothesis formalisation and its Comparator check",
+   "url": "https://github.com/leanprover-community/riemann-hypothesis"
+  }
+ ]
+}

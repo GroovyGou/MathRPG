@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A1 The ladder</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+.night{--bg:#15140F;--panel:#1C1A15;--ink:#EBE6D8;--dim:#A39C89;--amber:#E8B85C;--blue:#8FB3FF;--green:#6FD08C;--red:#FF8A80;--violet:#C9A3FF;--teal:#6FD3C8;--stone:#8C8677;--line:#3A362C}
+.paper{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1D1B16;--dim:#5F5A4F;--amber:#8A5A00;--blue:#2457A6;--green:#1F7A3A;--red:#B3261E;--violet:#6B3FA0;--teal:#11746C;--stone:#6E685B;--line:#D8D2C2}
+.a{color:var(--amber)}.b{color:var(--blue)}.g{color:var(--green)}.r{color:var(--red)}.v{color:var(--violet)}.t{color:var(--teal)}.s{color:var(--stone)}.d{color:var(--dim)}.w{font-weight:700}
+.aw{color:var(--amber);font-weight:700}.bw{color:var(--blue);font-weight:700}.rw{color:var(--red);font-weight:700}.vw{color:var(--violet);font-weight:700}.tw{color:var(--teal);font-weight:700}.sw{color:var(--stone);font-weight:700}.gw{color:var(--green);font-weight:700}
+a{color:#8FB3FF}a:hover{color:#B9CFFF}
+</style>
+</helmet>
+<div class="{{theme}}" style="background: var(--bg); color: var(--ink); font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; min-height: 1200px; box-sizing: border-box; padding: 32px 24px;">
+<div style="max-width: 1232px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap;">
+<span style="font-size: 28px; font-weight: 700; color: var(--amber);">A1</span>
+<span style="font-size: 18px;">The ladder: seven levels of the world, each with its frame, shown on one theorem from top to bedrock</span>
+</div>
+<div style="background: var(--panel); border: 1px solid var(--line); padding: 20px; overflow-x: auto; font-size: 13px; line-height: 1.45; white-space: pre;">
+<sc-for list="{{lines}}" as="line" hint-placeholder-count="60"><div><sc-for list="{{line.segs}}" as="s" hint-placeholder-count="1"><span class="{{s.c}}">{{s.t}}</span></sc-for></div></sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["night","paper"],"default":"night"},"$preview":{"width":1280,"height":1200}}'>
+var FR = {
+  Program: { f: 'v', tl: '┌', tr: '┐', bl: '└', br: '┘', h: '╌', v: '╎' },
+  Theory: { f: 't', tl: '┏', tr: '┓', bl: '┗', br: '┛', h: '━', v: '┃' },
+  Model: { f: 't', tl: '╓', tr: '╖', bl: '╙', br: '╜', h: '─', v: '║' },
+  Theorem: { f: 'a', tl: '╔', tr: '╗', bl: '╚', br: '╝', h: '═', v: '║' },
+  Lemma: { f: 'a', tl: '┌', tr: '┐', bl: '└', br: '┘', h: '┄', v: '┆' },
+  Definition: { f: 'b', tl: '┌', tr: '┐', bl: '└', br: '┘', h: '─', v: '│' },
+  Counterexample: { f: 'r', tl: '┌', tr: '┐', bl: '└', br: '┘', h: '─', v: '│', broken: true },
+  Construction: { f: 'b', tl: '╒', tr: '╕', bl: '╘', br: '╛', h: '═', v: '│' },
+  Field: { f: 's', tl: '┌', tr: '┐', bl: '└', br: '┘', h: '┈', v: '┊' },
+  Foundation: { f: 's', tl: '╔', tr: '╗', bl: '╚', br: '╝', h: '▀', v: '█' }
+};
+function S(t, c) { return { t: t, c: c || '' }; }
+function len(row) { return row.reduce(function (n, s) { return n + s.t.length; }, 0); }
+function card(kind, label, lean, body, W, mark) {
+  var F = FR[kind], rows = [];
+  var head = kind + (label ? ' (' + label + ')' : '');
+  var tail = lean ? ' ' + lean + ' ' : '';
+  var fill = Math.max(W - 4 - head.length - tail.length, 1);
+  var mid = F.broken ? ' ' + F.h.repeat(Math.max(fill - 4, 1)) + ' ╳ ' : ' ' + F.h.repeat(fill);
+  rows.push([S(F.tl + F.h + ' ', F.f), S(head, F.f + 'w'), S(mid, F.f), S(tail), S(F.h + F.tr, F.f)]);
+  body.forEach(function (line, i) {
+    var t = typeof line === 'object' ? line[0] : line, c = typeof line === 'object' ? line[1] : '';
+    var m = i === 0 && mark ? mark : null, ml = m ? m[0].length : 0;
+    var inner = W - 4 - ml;
+    if (t.length > inner) t = t.slice(0, inner - 1) + '…';
+    var row = [S(F.v + ' ', F.f), S(t, c), S(' '.repeat(inner - t.length))];
+    if (m) row.push(S(m[0], m[1]));
+    row.push(S(' ' + F.v, F.f));
+    rows.push(row);
+  });
+  rows.push([S(F.bl + F.h.repeat(W - 2) + F.br, F.f)]);
+  return rows;
+}
+function rung(level, title, rows, note) {
+  var out = [];
+  rows.forEach(function (r, i) {
+    var left = i === 0 ? [S(level.padEnd(4), 'aw'), S(title.padEnd(15), 'w')] : i === 1 && note ? [S('    '), S(note.padEnd(15), 'd')] : [S(' '.repeat(19))];
+    out.push(left.concat([S(i === 0 ? '┤ ' : '│ ', 'd')], r));
+  });
+  return out;
+}
+function gap(text) { return [[S(' '.repeat(19)), S('│ ', 'd'), S(text || '', 'd')]]; }
+var K = ['▁ kernel', 'g'];
+class Component extends DCLogic {
+  renderVals() {
+    var W = 98, out = [];
+    out.push([S('LEVELS', 'aw'), S(' are kinds and abstraction, not depth: rank is measured separately (an axis). ', 'd'), S('AXES', 'aw'), S(' cross every level:', 'd')]);
+    out.push([S('  status ', 'w'), S('proven . claimed (sorry) . fog . refuted     ', 'd'), S('method ', 'w'), S('contradiction, induction, … (A4)     ', 'd'), S('review ', 'w'), S('▁▃▅█     ', 'g'), S('rank ', 'w'), S('height', 'd')]);
+    out.push([S(' ')]);
+    out = out.concat(rung('L8', 'Programs', card('Program', 'the arithmetisation of analysis', '', [
+      'build the continuum from ℚ, then prove the facts of the calculus from that construction',
+      ['mostly informal and historical: Cauchy, Weierstrass, Dedekind; the IVT is one of its cornerstones', 'd'],
+      ['other programmes on the map: Erlangen (geometry by symmetry), Langlands (fog)', 'd']], W), 'continents'));
+    out = out.concat(gap('organises fields and the bridges between them'));
+    out = out.concat(rung('L7', 'Fields', card('Field', 'single variable real analysis', '', [
+      '11 topics in Mathlib’s curriculum . depth 15..163 . 75 entries, 15 of them fog',
+      ['an area of the atlas (A2); a field holds theories, models and their theorems', 'd']], W), 'areas'));
+    out = out.concat(gap(''));
+    out = out.concat(rung('L6', 'Models', card('Model', 'ℝ', 'instance : ConditionallyCompleteLinearOrder ℝ', [
+      'the real line satisfies the theory below, so every theorem of the theory holds on ℝ',
+      ['Mathlib/Algebra/Order/Archimedean/Real/Basic.lean', 'd']], W, K), 'instances'));
+    out = out.concat(card('Counterexample', 'ℚ is not a model', '', [
+      'ℚ is not conditionally complete: on [0, 2] the map x ↦ x² − 2 goes from −2 to 2 and never hits 0',
+      ['a defeated variant of the Crossing: drop completeness and the theorem fails', 'd']], W).map(function (r) { return [S(' '.repeat(19)), S('│ ', 'd')].concat(r); }));
+    out = out.concat(gap('a model instantiates a theory'));
+    out = out.concat(rung('L5', 'Theories', card('Theory', 'complete dense lines', 'ConditionallyCompleteLinearOrder + DenselyOrdered + OrderTopology', [
+      'a signature with axioms as fields, together with every theorem proved over it',
+      ['exactly the four conditions of the Crossing of the Interval', 'd']], W), 'classes'));
+    out = out.concat(gap('a theory collects theorems that share hypotheses'));
+    var thm = card('Theorem', 'Intermediate value', 'intermediate_value_Icc', [
+      'a ≤ b → ContinuousOn f (Set.Icc a b) → Set.Icc (f a) (f b) ⊆ f \'\' Set.Icc a b'], W, K);
+    out = out.concat(rung('L4', 'Theorems', thm, 'and routes'));
+    [
+      [[S('route 1 ', 'aw'), S('Mathlib, through connectedness (Lemmas 38.1, 36.2, 3.50, 3.52); methods: cases; contradiction inside 37.1  ', ''), S('▁', 'g')]],
+      [[S('route 2 ', 'vw'), S('by supremum: c’s last crossing sup {x | f x ≤ c}, then continuity there        ', ''), S('open: not in this world', 'v')]],
+      [[S('route 3 ', 'vw'), S('by bisection: nested intervals, then completeness                              ', ''), S('open: not in this world', 'v')]]
+    ].forEach(function (r) { out.push([S(' '.repeat(19)), S('│ ', 'd'), S('  ├─ ', 'a')].concat(r[0])); });
+    out.push([S(' '.repeat(19)), S('│ ', 'd'), S('  └─ ', 'r'), S('Counterexample ', 'rw'), S('the Step at Zero: without continuity the value 1/2 is never taken', '')]);
+    out = out.concat(gap('a route that stands on different places, or uses another main method, counts as a new proof'));
+    out = out.concat(rung('L3', 'Lemmas', card('Lemma', '', 'isPreconnected_Icc', ['IsPreconnected (Set.Icc a b): an interval is connected'], W, K), 'idea roads'));
+    out = out.concat(gap(''));
+    out = out.concat(rung('L2', 'Definitions', card('Definition', '', 'ContinuousOn', ['ContinuousOn : (X → Y) → Set X → Prop   f has no jumps on s'], W, K), 'and'));
+    out = out.concat(card('Construction', 'ℝ from ℚ', 'structure Real where ofCauchy', [
+      'a real number is a class of Cauchy sequences of rationals (CauSeq.Completion.Cauchy)',
+      ['every model starts as a construction: build the object, then prove it satisfies a theory', 'd']], W).map(function (r, i) { return [S(i === 0 ? '    constructions  ' : ' '.repeat(19), 'd'), S('│ ', 'd')].concat(r); }));
+    out = out.concat(gap(''));
+    var bed = '▓▓ Axiom propext ▓▓ Axiom Quot.sound ▓▓ Axiom Classical.choice ▓▓';
+    out.push([S('L1  ', 'aw'), S('Axioms'.padEnd(15), 'w'), S('┤ ', 'd'), S('▓'.repeat(W), 's')]);
+    out.push([S('    '), S('bedrock'.padEnd(15), 'd'), S('│ ', 'd'), S(bed.padEnd(W, '▓'), 'sw')]);
+    out.push([S(' '.repeat(19)), S('│ ', 'd'), S('▓'.repeat(W), 's')]);
+    out.push([S('L0  ', 'aw'), S('Foundation'.padEnd(15), 'w'), S('┤ ', 'd'), S('█'.repeat(W), 's')]);
+    out.push([S('    '), S('the kernel'.padEnd(15), 'd'), S('│ ', 'd'), S('█ Lean’s type theory: dependent types . universes . inductive types . definitional equality . the kernel checks '.padEnd(W, '█'), 'sw')]);
+    out.push([S(' '.repeat(19)), S('┴ ', 'd'), S('█ not ZFC: the foundation decides what a proof is; it is shown, never hidden '.padEnd(W, '█'), 's')]);
+    return { theme: this.props.theme ?? 'night', lines: out.map(function (segs) { return { segs: segs.filter(function (s) { return s.t.length; }) }; }) };
+  }
+}
+</script>
+</body>
+</html>

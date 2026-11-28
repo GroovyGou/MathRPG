@@ -1,0 +1,120 @@
+{
+ "id": "2026-11-27-masullo-route",
+ "date": "2026-11-27",
+ "kind": "route",
+ "title": "A second route to the Riemann hypothesis, measured through its fog: rank at least 283",
+ "title_tr": "Riemann hipotezine ikinci bir rota, sisiyle birlikte ölçüldü: rank en az 283",
+ "summary": "The Lean formalisation of Masullo's draft rests on one unproved step; measured with it as fog, riemannHypothesis stands at rank {{results.rank_lower_bound}} or more, on {{results.closure_places}} places.",
+ "summary_tr": "Masullo taslağının Lean formalleştirmesi tek bir ispatsız adıma dayanıyor; bu adım sis sayılarak ölçüldüğünde riemannHypothesis {{results.rank_lower_bound}}. rankta ya da daha yukarıda, {{results.closure_places}} yerin üzerinde duruyor.",
+ "subject": "riemannHypothesis (Main of mccorvie/riemann-masullo)",
+ "pin": {
+  "repo": "https://github.com/mccorvie/riemann-masullo",
+  "commit": "6dfe34ef2ef48f1f2c2cfd2274b73663a0eac07c",
+  "lean": "v4.36.0",
+  "mathlib": "fc4f59e"
+ },
+ "results": {
+  "rank_lower_bound": 283,
+  "fog_places_on_the_route": 1,
+  "fog_place": "RiemannMasullo.traceFormula_exteriorZeros",
+  "fog_place_rank": 274,
+  "fog_place_user": "RiemannMasullo.heckeL_zero_re_eq_half",
+  "fog_place_user_rank": 279,
+  "sorry_declarations_in_build": 6,
+  "axioms": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "closure_places": 50171,
+  "closure_own_places": 731,
+  "closure_mathlib_places": 49440,
+  "alpoge_main_rank": 344,
+  "alpoge_main_closure_places": 780705,
+  "build_jobs": 18984,
+  "build_errors": 0,
+  "build_minutes_local": 47,
+  "environment_places": 298727,
+  "rank_pass_seconds": 597,
+  "map_places": 50177,
+  "map_spearman_rank_150_up": 0.91,
+  "mathlib_landmarks": {
+   "Complex.exists_root": 220,
+   "legendreSym.quadratic_reciprocity": 84,
+   "intermediate_value_Icc": 39
+  },
+  "rank_rule": "rule v1 (before 28.11.2026)"
+ },
+ "files": [
+  {
+   "path": "masullo-front.png",
+   "where": "note",
+   "sha256": "ea773a3265bd2467e34e8f25937906769e1b01021a46a8501ad36313d60af3fc",
+   "caption": "Front view of the 50,177 places that riemannHypothesis and the GRH statement heckeLFunction_zeros_re stand on together: height is rank, left to right is the Jaccard layout. Blue: Mathlib; orange: the formalisation's own places; red: the longest chain (283).",
+   "caption_tr": "riemannHypothesis ile GRH önermesi heckeLFunction_zeros_re'nin birlikte üzerinde durduğu 50.177 yerin önden görünüşü: yükseklik rank, soldan sağa Jaccard yerleşimi. Mavi: Mathlib; turuncu: formalleştirmenin kendi yerleri; kırmızı: en uzun zincir (283)."
+  },
+  {
+   "path": "masullo-top.png",
+   "where": "note",
+   "sha256": "38152d0f23044c6ad447773956e6e97ff9c14edad886f2912f4fcbd41a2e964e",
+   "caption": "The same places seen from above. The white dot is the fog: Theorem 12.5.1.1, the one unproved step on the route.",
+   "caption_tr": "Aynı yerler yukarıdan. Beyaz nokta sis: rotadaki tek ispatsız adım, Teorem 12.5.1.1."
+  },
+  {
+   "path": "masullo-20261127/masullo.json",
+   "where": "not published",
+   "sha256": "18f751faef771057afd5b40b2bd56bca60e9eca2c887d2377abb013a780bce80",
+   "why": "kept with the maintainers' records; reproducible with the commands below"
+  },
+  {
+   "path": "masullo-20261127/masullo-layout.tsv.gz",
+   "where": "not published",
+   "sha256": "763948369fd29158e1be9c4e41fa3684caad60fd78a0287eba743811e40a0979",
+   "why": "the map's coordinates (name, rank, x, z); kept with the maintainers' records"
+  }
+ ],
+ "scripts": [
+  "git clone https://github.com/mccorvie/riemann-masullo && cd riemann-masullo && git checkout 6dfe34ef",
+  "lake exe cache get && lake build Main",
+  "lake env lean MasulloRank.lean   # MathRPG's rank tool with `import Main`; #math_rank, #place_modules, #place_edges",
+  "py -3 world/metric_layout_np.py masullo-closure-ranks.tsv.gz masullo-edges.tsv.gz --out masullo --pivot-mode random"
+ ],
+ "credit": [
+  {
+   "work": "The Music of the Primes (draft of 20 November 2026), a claimed proof of the generalized Riemann hypothesis for Hecke L-functions",
+   "authors": "Alessandro Maria Masullo",
+   "licence": "no licence stated; we link to it and do not reproduce it",
+   "note": "An unrefereed draft that its author calls unfinished. Nothing here says whether it is right."
+  },
+  {
+   "work": "riemann-masullo, the Lean 4 formalisation of that draft",
+   "authors": "Ryan McCorvie and the project's contributors",
+   "licence": "Apache 2.0",
+   "note": "We built it and measured it with our own commands; we changed nothing in it."
+  },
+  {
+   "work": "Lean 4 and Mathlib",
+   "authors": "the Lean FRO, the Lean 4 contributors and the Mathlib contributors",
+   "licence": "Apache 2.0"
+  }
+ ],
+ "links": [
+  {
+   "text": "The formalisation",
+   "url": "https://github.com/mccorvie/riemann-masullo"
+  },
+  {
+   "text": "The open step (issue #5571)",
+   "url": "https://github.com/mccorvie/riemann-masullo/issues/5571"
+  },
+  {
+   "text": "The announcement (Ravi Vakil)",
+   "url": "https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/"
+  },
+  {
+   "text": "A survey of the argument (John Baez)",
+   "url": "https://johncarlosbaez.wordpress.com/2026/11/22/masullo-on-the-riemann-hypothesis/"
+  }
+ ]
+}

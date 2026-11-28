@@ -1,0 +1,20 @@
+{
+  "name": "scenery_strip",
+  "module": "scenery",
+  "description": "16-column seeded scenery strip (1 sky row, 1 river row, 1 terrain row) generated from 64-bit SplitMix64 seed 0, plus a distinctness seed.",
+  "input": {
+    "width": 16,
+    "options": {
+      "seed": "0",
+      "skyRows": 1,
+      "riverRows": 1,
+      "terrainRows": 1
+    },
+    "otherSeed": "1"
+  },
+  "expected": [
+    "     .      +.. ",
+    "≈ ≈≈≈~≈≈≈≈     ≈",
+    ",░░░░░░░░░·░░▒░░"
+  ]
+}

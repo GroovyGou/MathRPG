@@ -1,0 +1,8 @@
+{
+  "axioms": {
+    "Classical.choice": "From the bare fact that something exists, you may pick one. This is the axiom of choice; proofs that avoid it are constructive.",
+    "Quot.sound": "Things that are related become equal in the quotient: gluing by a relation really glues.",
+    "propext": "Two propositions that imply each other are equal."
+  },
+  "bedrock": "Bedrock is Lean's own logic and core types: the ground every place is built on."
+}

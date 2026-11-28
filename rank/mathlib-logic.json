@@ -1,0 +1,1559 @@
+{
+ "areas": [
+  {
+   "area": "Core",
+   "counts": [
+    [
+     "0",
+     215
+    ],
+    [
+     "Π1",
+     8540
+    ],
+    [
+     "Σ1",
+     3
+    ],
+    [
+     "Π2",
+     523
+    ],
+    [
+     "Π3",
+     18
+    ],
+    [
+     "-",
+     2265
+    ]
+   ],
+   "levelled": 9299,
+   "mean_n": 1.036993,
+   "places": 11564,
+   "share_n_ge_2": 0.058178,
+   "share_sigma": 0.000323
+  },
+  {
+   "area": "Mathlib.Algebra",
+   "counts": [
+    [
+     "0",
+     320
+    ],
+    [
+     "Π1",
+     37504
+    ],
+    [
+     "Σ1",
+     22
+    ],
+    [
+     "Π2",
+     4463
+    ],
+    [
+     "Σ2",
+     2
+    ],
+    [
+     "Π3",
+     177
+    ],
+    [
+     "Π4",
+     7
+    ],
+    [
+     "-",
+     7685
+    ]
+   ],
+   "levelled": 42495,
+   "mean_n": 1.106365,
+   "places": 50180,
+   "share_n_ge_2": 0.109401,
+   "share_sigma": 0.000565
+  },
+  {
+   "area": "Mathlib.AlgebraicGeometry",
+   "counts": [
+    [
+     "0",
+     135
+    ],
+    [
+     "Π1",
+     3447
+    ],
+    [
+     "Σ1",
+     3
+    ],
+    [
+     "Π2",
+     411
+    ],
+    [
+     "Σ2",
+     2
+    ],
+    [
+     "Π3",
+     43
+    ],
+    [
+     "Π4",
+     2
+    ],
+    [
+     "Π5",
+     1
+    ],
+    [
+     "-",
+     878
+    ]
+   ],
+   "levelled": 4044,
+   "mean_n": 1.092483,
+   "places": 4922,
+   "share_n_ge_2": 0.113501,
+   "share_sigma": 0.001236
+  },
+  {
+   "area": "Mathlib.AlgebraicTopology",
+   "counts": [
+    [
+     "0",
+     100
+    ],
+    [
+     "Π1",
+     2659
+    ],
+    [
+     "Σ1",
+     1
+    ],
+    [
+     "Π2",
+     264
+    ],
+    [
+     "Π3",
+     3
+    ],
+    [
+     "Π4",
+     3
+    ],
+    [
+     "-",
+     1157
+    ]
+   ],
+   "levelled": 3030,
+   "mean_n": 1.059076,
+   "places": 4187,
+   "share_n_ge_2": 0.089109,
+   "share_sigma": 0.00033
+  },
+  {
+   "area": "Mathlib.Analysis",
+   "counts": [
+    [
+     "0",
+     940
+    ],
+    [
+     "Π1",
+     21579
+    ],
+    [
+     "Σ1",
+     23
+    ],
+    [
+     "Π2",
+     2873
+    ],
+    [
+     "Σ2",
+     7
+    ],
+    [
+     "Π3",
+     272
+    ],
+    [
+     "Π4",
+     47
+    ],
+    [
+     "Π5",
+     4
+    ],
+    [
+     "-",
+     2048
+    ]
+   ],
+   "levelled": 25745,
+   "mean_n": 1.102583,
+   "places": 27793,
+   "share_n_ge_2": 0.124413,
+   "share_sigma": 0.001165
+  },
+  {
+   "area": "Mathlib.Basic",
+   "counts": [
+    [
+     "0",
+     139
+    ],
+    [
+     "Π1",
+     1700
+    ],
+    [
+     "Π2",
+     250
+    ],
+    [
+     "Σ2",
+     2
+    ],
+    [
+     "Π3",
+     8
+    ],
+    [
+     "Π4",
+     2
+    ],
+    [
+     "-",
+     183
+    ]
+   ],
+   "levelled": 2101,
+   "mean_n": 1.064255,
+   "places": 2284,
+   "share_n_ge_2": 0.124703,
+   "share_sigma": 0.000952
+  },
+  {
+   "area": "Mathlib.CategoryTheory",
+   "counts": [
+    [
+     "0",
+     242
+    ],
+    [
+     "Π1",
+     25066
+    ],
+    [
+     "Σ1",
+     10
+    ],
+    [
+     "Π2",
+     2682
+    ],
+    [
+     "Π3",
+     184
+    ],
+    [
+     "Π4",
+     24
+    ],
+    [
+     "-",
+     9912
+    ]
+   ],
+   "levelled": 28208,
+   "mean_n": 1.102099,
+   "places": 38120,
+   "share_n_ge_2": 0.102453,
+   "share_sigma": 0.000355
+  },
+  {
+   "area": "Mathlib.Combinatorics",
+   "counts": [
+    [
+     "0",
+     103
+    ],
+    [
+     "Π1",
+     5859
+    ],
+    [
+     "Σ1",
+     15
+    ],
+    [
+     "Π2",
+     789
+    ],
+    [
+     "Σ2",
+     2
+    ],
+    [
+     "Π3",
+     77
+    ],
+    [
+     "Π4",
+     6
+    ],
+    [
+     "Π5",
+     4
+    ],
+    [
+     "-",
+     889
+    ]
+   ],
+   "levelled": 6855,
+   "mean_n": 1.12779,
+   "places": 7744,
+   "share_n_ge_2": 0.128082,
+   "share_sigma": 0.00248
+  },
+  {
+   "area": "Mathlib.Computability",
+   "counts": [
+    [
+     "0",
+     123
+    ],
+    [
+     "Π1",
+     995
+    ],
+    [
+     "Σ1",
+     6
+    ],
+    [
+     "Π2",
+     120
+    ],
+    [
+     "Σ2",
+     4
+    ],
+    [
+     "Π3",
+     15
+    ],
+    [
+     "Π4",
+     1
+    ],
+    [
+     "-",
+     448
+    ]
+   ],
+   "levelled": 1264,
+   "mean_n": 1.026899,
+   "places": 1712,
+   "share_n_ge_2": 0.110759,
+   "share_sigma": 0.007911
+  },
+  {
+   "area": "Mathlib.Condensed",
+   "counts": [
+    [
+     "0",
+     3
+    ],
+    [
+     "Π1",
+     94
+    ],
+    [
+     "Π2",
+     37
+    ],
+    [
+     "Π3",
+     12
+    ],
+    [
+     "-",
+     165
+    ]
+   ],
+   "levelled": 146,
+   "mean_n": 1.39726,
+   "places": 311,
+   "share_n_ge_2": 0.335616,
+   "share_sigma": 0.0
+  },
+  {
+   "area": "Mathlib.Control",
+   "counts": [
+    [
+     "0",
+     6
+    ],
+    [
+     "Π1",
+     233
+    ],
+    [
+     "Σ1",
+     4
+    ],
+    [
+     "Π2",
+     16
+    ],
+    [
+     "-",
+     172
+    ]
+   ],
+   "levelled": 259,
+   "mean_n": 1.03861,
+   "places": 431,
+   "share_n_ge_2": 0.061776,
+   "share_sigma": 0.015444
+  },
+  {
+   "area": "Mathlib.Data",
+   "counts": [
+    [
+     "0",
+     403
+    ],
+    [
+     "Π1",
+     15574
+    ],
+    [
+     "Σ1",
+     11
+    ],
+    [
+     "Π2",
+     2294
+    ],
+    [
+     "Σ2",
+     1
+    ],
+    [
+     "Π3",
+     127
+    ],
+    [
+     "Σ3",
+     1
+    ],
+    [
+     "Π4",
+     10
+    ],
+    [
+     "Π5",
+     3
+    ],
+    [
+     "-",
+     2497
+    ]
+   ],
+   "levelled": 18424,
+   "mean_n": 1.118867,
+   "places": 20921,
+   "share_n_ge_2": 0.132219,
+   "share_sigma": 0.000706
+  },
+  {
+   "area": "Mathlib.Dynamics",
+   "counts": [
+    [
+     "0",
+     7
+    ],
+    [
+     "Π1",
+     728
+    ],
+    [
+     "Σ1",
+     1
+    ],
+    [
+     "Π2",
+     92
+    ],
+    [
+     "Π3",
+     11
+    ],
+    [
+     "-",
+     75
+    ]
+   ],
+   "levelled": 839,
+   "mean_n": 1.127533,
+   "places": 914,
+   "share_n_ge_2": 0.122765,
+   "share_sigma": 0.001192
+  },
+  {
+   "area": "Mathlib.FieldTheory",
+   "counts": [
+    [
+     "0",
+     5
+    ],
+    [
+     "Π1",
+     2058
+    ],
+    [
+     "Σ1",
+     1
+    ],
+    [
+     "Π2",
+     285
+    ],
+    [
+     "Π3",
+     18
+    ],
+    [
+     "-",
+     348
+    ]
+   ],
+   "levelled": 2367,
+   "mean_n": 1.133502,
+   "places": 2715,
+   "share_n_ge_2": 0.12801,
+   "share_sigma": 0.000422
+  },
+  {
+   "area": "Mathlib.Geometry",
+   "counts": [
+    [
+     "0",
+     36
+    ],
+    [
+     "Π1",
+     4924
+    ],
+    [
+     "Σ1",
+     15
+    ],
+    [
+     "Π2",
+     502
+    ],
+    [
+     "Σ2",
+     1
+    ],
+    [
+     "Π3",
+     45
+    ],
+    [
+     "Π4",
+     4
+    ],
+    [
+     "-",
+     675
+    ]
+   ],
+   "levelled": 5527,
+   "mean_n": 1.102949,
+   "places": 6202,
+   "share_n_ge_2": 0.099873,
+   "share_sigma": 0.002895
+  },
+  {
+   "area": "Mathlib.GroupTheory",
+   "counts": [
+    [
+     "0",
+     58
+    ],
+    [
+     "Π1",
+     6061
+    ],
+    [
+     "Σ1",
+     11
+    ],
+    [
+     "Π2",
+     1078
+    ],
+    [
+     "Σ2",
+     3
+    ],
+    [
+     "Π3",
+     101
+    ],
+    [
+     "Π4",
+     2
+    ],
+    [
+     "-",
+     1267
+    ]
+   ],
+   "levelled": 7314,
+   "mean_n": 1.168307,
+   "places": 8581,
+   "share_n_ge_2": 0.161881,
+   "share_sigma": 0.001914
+  },
+  {
+   "area": "Mathlib.InformationTheory",
+   "counts": [
+    [
+     "0",
+     18
+    ],
+    [
+     "Π1",
+     100
+    ],
+    [
+     "Π2",
+     6
+    ],
+    [
+     "-",
+     6
+    ]
+   ],
+   "levelled": 124,
+   "mean_n": 0.903226,
+   "places": 130,
+   "share_n_ge_2": 0.048387,
+   "share_sigma": 0.0
+  },
+  {
+   "area": "Mathlib.Init",
+   "counts": [
+    [
+     "-",
+     3
+    ]
+   ],
+   "levelled": 0,
+   "mean_n": null,
+   "places": 3,
+   "share_n_ge_2": null,
+   "share_sigma": null
+  },
+  {
+   "area": "Mathlib.Lean",
+   "counts": [
+    [
+     "-",
+     4
+    ]
+   ],
+   "levelled": 0,
+   "mean_n": null,
+   "places": 4,
+   "share_n_ge_2": null,
+   "share_sigma": null
+  },
+  {
+   "area": "Mathlib.LinearAlgebra",
+   "counts": [
+    [
+     "0",
+     118
+    ],
+    [
+     "Π1",
+     9279
+    ],
+    [
+     "Σ1",
+     4
+    ],
+    [
+     "Π2",
+     1031
+    ],
+    [
+     "Σ2",
+     4
+    ],
+    [
+     "Π3",
+     88
+    ],
+    [
+     "Π4",
+     8
+    ],
+    [
+     "Π5",
+     2
+    ],
+    [
+     "Π9",
+     1
+    ],
+    [
+     "-",
+     1669
+    ]
+   ],
+   "levelled": 10535,
+   "mean_n": 1.107546,
+   "places": 12204,
+   "share_n_ge_2": 0.107641,
+   "share_sigma": 0.000759
+  },
+  {
+   "area": "Mathlib.Logic",
+   "counts": [
+    [
+     "0",
+     35
+    ],
+    [
+     "Π1",
+     1588
+    ],
+    [
+     "Σ1",
+     3
+    ],
+    [
+     "Π2",
+     158
+    ],
+    [
+     "Σ2",
+     1
+    ],
+    [
+     "Π3",
+     18
+    ],
+    [
+     "-",
+     456
+    ]
+   ],
+   "levelled": 1803,
+   "mean_n": 1.088741,
+   "places": 2259,
+   "share_n_ge_2": 0.09817,
+   "share_sigma": 0.002219
+  },
+  {
+   "area": "Mathlib.MeasureTheory",
+   "counts": [
+    [
+     "0",
+     102
+    ],
+    [
+     "Π1",
+     9257
+    ],
+    [
+     "Σ1",
+     9
+    ],
+    [
+     "Π2",
+     1843
+    ],
+    [
+     "Σ2",
+     4
+    ],
+    [
+     "Π3",
+     163
+    ],
+    [
+     "Π4",
+     23
+    ],
+    [
+     "-",
+     740
+    ]
+   ],
+   "levelled": 11401,
+   "mean_n": 1.187703,
+   "places": 12141,
+   "share_n_ge_2": 0.178318,
+   "share_sigma": 0.00114
+  },
+  {
+   "area": "Mathlib.ModelTheory",
+   "counts": [
+    [
+     "0",
+     22
+    ],
+    [
+     "Π1",
+     953
+    ],
+    [
+     "Σ1",
+     6
+    ],
+    [
+     "Π2",
+     159
+    ],
+    [
+     "Σ2",
+     2
+    ],
+    [
+     "Π3",
+     10
+    ],
+    [
+     "-",
+     357
+    ]
+   ],
+   "levelled": 1152,
+   "mean_n": 1.138021,
+   "places": 1509,
+   "share_n_ge_2": 0.148438,
+   "share_sigma": 0.006944
+  },
+  {
+   "area": "Mathlib.NumberTheory",
+   "counts": [
+    [
+     "0",
+     385
+    ],
+    [
+     "Π1",
+     5108
+    ],
+    [
+     "Σ1",
+     14
+    ],
+    [
+     "Π2",
+     456
+    ],
+    [
+     "Σ2",
+     1
+    ],
+    [
+     "Π3",
+     80
+    ],
+    [
+     "Σ3",
+     1
+    ],
+    [
+     "Π4",
+     4
+    ],
+    [
+     "Π5",
+     3
+    ],
+    [
+     "-",
+     849
+    ]
+   ],
+   "levelled": 6052,
+   "mean_n": 1.042631,
+   "places": 6901,
+   "share_n_ge_2": 0.090053,
+   "share_sigma": 0.002644
+  },
+  {
+   "area": "Mathlib.Order",
+   "counts": [
+    [
+     "0",
+     186
+    ],
+    [
+     "Π1",
+     13496
+    ],
+    [
+     "Σ1",
+     4
+    ],
+    [
+     "Π2",
+     2155
+    ],
+    [
+     "Σ2",
+     4
+    ],
+    [
+     "Π3",
+     310
+    ],
+    [
+     "Π4",
+     41
+    ],
+    [
+     "Π5",
+     2
+    ],
+    [
+     "-",
+     1805
+    ]
+   ],
+   "levelled": 16198,
+   "mean_n": 1.168169,
+   "places": 18003,
+   "share_n_ge_2": 0.155081,
+   "share_sigma": 0.000494
+  },
+  {
+   "area": "Mathlib.Probability",
+   "counts": [
+    [
+     "0",
+     41
+    ],
+    [
+     "Π1",
+     2969
+    ],
+    [
+     "Σ1",
+     1
+    ],
+    [
+     "Π2",
+     723
+    ],
+    [
+     "Σ2",
+     2
+    ],
+    [
+     "Π3",
+     30
+    ],
+    [
+     "Π4",
+     1
+    ],
+    [
+     "-",
+     260
+    ]
+   ],
+   "levelled": 3767,
+   "mean_n": 1.198301,
+   "places": 4027,
+   "share_n_ge_2": 0.20069,
+   "share_sigma": 0.000796
+  },
+  {
+   "area": "Mathlib.RepresentationTheory",
+   "counts": [
+    [
+     "0",
+     5
+    ],
+    [
+     "Π1",
+     1306
+    ],
+    [
+     "Σ1",
+     3
+    ],
+    [
+     "Π2",
+     98
+    ],
+    [
+     "Σ2",
+     4
+    ],
+    [
+     "-",
+     519
+    ]
+   ],
+   "levelled": 1416,
+   "mean_n": 1.068503,
+   "places": 1935,
+   "share_n_ge_2": 0.072034,
+   "share_sigma": 0.004944
+  },
+  {
+   "area": "Mathlib.RingTheory",
+   "counts": [
+    [
+     "0",
+     213
+    ],
+    [
+     "Π1",
+     13711
+    ],
+    [
+     "Σ1",
+     12
+    ],
+    [
+     "Π2",
+     1750
+    ],
+    [
+     "Σ2",
+     6
+    ],
+    [
+     "Π3",
+     197
+    ],
+    [
+     "Σ3",
+     1
+    ],
+    [
+     "Π4",
+     18
+    ],
+    [
+     "-",
+     2350
+    ]
+   ],
+   "levelled": 15908,
+   "mean_n": 1.125283,
+   "places": 18258,
+   "share_n_ge_2": 0.123963,
+   "share_sigma": 0.001194
+  },
+  {
+   "area": "Mathlib.SetTheory",
+   "counts": [
+    [
+     "0",
+     292
+    ],
+    [
+     "Π1",
+     2131
+    ],
+    [
+     "Σ1",
+     3
+    ],
+    [
+     "Π2",
+     310
+    ],
+    [
+     "Π3",
+     18
+    ],
+    [
+     "-",
+     252
+    ]
+   ],
+   "levelled": 2754,
+   "mean_n": 1.019608,
+   "places": 3006,
+   "share_n_ge_2": 0.119099,
+   "share_sigma": 0.001089
+  },
+  {
+   "area": "Mathlib.Tactic",
+   "counts": [
+    [
+     "0",
+     15
+    ],
+    [
+     "Π1",
+     428
+    ],
+    [
+     "Π2",
+     30
+    ],
+    [
+     "Π3",
+     3
+    ],
+    [
+     "Π4",
+     5
+    ],
+    [
+     "-",
+     558
+    ]
+   ],
+   "levelled": 481,
+   "mean_n": 1.074844,
+   "places": 1039,
+   "share_n_ge_2": 0.079002,
+   "share_sigma": 0.0
+  },
+  {
+   "area": "Mathlib.Topology",
+   "counts": [
+    [
+     "0",
+     291
+    ],
+    [
+     "Π1",
+     17706
+    ],
+    [
+     "Σ1",
+     18
+    ],
+    [
+     "Π2",
+     3190
+    ],
+    [
+     "Σ2",
+     11
+    ],
+    [
+     "Π3",
+     530
+    ],
+    [
+     "Π4",
+     151
+    ],
+    [
+     "Π5",
+     7
+    ],
+    [
+     "-",
+     3060
+    ]
+   ],
+   "levelled": 21904,
+   "mean_n": 1.203205,
+   "places": 24964,
+   "share_n_ge_2": 0.177547,
+   "share_sigma": 0.001324
+  },
+  {
+   "area": "Mathlib.Util",
+   "counts": [
+    [
+     "-",
+     46
+    ]
+   ],
+   "levelled": 0,
+   "mean_n": null,
+   "places": 46,
+   "share_n_ge_2": null,
+   "share_sigma": null
+  }
+ ],
+ "counts": [
+  [
+   "0",
+   4558
+  ],
+  [
+   "Π1",
+   215053
+  ],
+  [
+   "Σ1",
+   203
+  ],
+  [
+   "Π2",
+   28588
+  ],
+  [
+   "Σ2",
+   63
+  ],
+  [
+   "Π3",
+   2558
+  ],
+  [
+   "Σ3",
+   3
+  ],
+  [
+   "Π4",
+   359
+  ],
+  [
+   "Π5",
+   26
+  ],
+  [
+   "Π9",
+   1
+  ],
+  [
+   "-",
+   43598
+  ]
+ ],
+ "definition": "Read the statement with polarity (positive at the top). forall x : A with A not a Prop is a universal quantifier; with A a Prop it is an implication (A read with the polarity flipped). Exists and ExistsUnique are existential quantifiers; Not P and P -> False flip the polarity; And, Or pass through; Iff is two implications. Under negative polarity a universal counts as existential and the reverse. Everything else is a leaf; no definition is unfolded. Level: the largest number of alternating quantifier blocks along a path from the top to a leaf, with that path's outermost kind (Pi universal, Sigma existential, 0 none). Prop-valued defs are read on their own formula (source value); data, types and structures get no level.",
+ "examples": {
+  "-": [
+   "Ab",
+   "ST",
+   "lp",
+   "Acc",
+   "Btw",
+   "CSA",
+   "Coe",
+   "Con"
+  ],
+  "0": [
+   "Sbtw",
+   "Wbtw",
+   "AccPt",
+   "IsGLB",
+   "IsLUB",
+   "Memℓp",
+   "Cauchy",
+   "HasSum"
+  ],
+  "Π1": [
+   "em",
+   "mt",
+   "sq",
+   "em'",
+   "comm",
+   "refl",
+   "symm",
+   "CovBy"
+  ],
+  "Π2": [
+   "fkg",
+   "funext",
+   "holley",
+   "Con.ext",
+   "Frm.ext",
+   "Lat.ext",
+   "PMF.ext",
+   "Set.ext"
+  ],
+  "Π3": [
+   "hofer",
+   "IsCauSeq",
+   "IsLasker",
+   "bergelson",
+   "isOpen_mk",
+   "bergelson'",
+   "cauchy_iff",
+   "iInf_mono'"
+  ],
+  "Π4": [
+   "zorn_ge₀",
+   "zorn_le₀",
+   "cauchy_iff'",
+   "zorn_subset",
+   "Real.of_near",
+   "ENat.iInf_sum",
+   "ENat.sum_iSup",
+   "cauchySeq_iff"
+  ],
+  "Π5": [
+   "Padic.complete'",
+   "Padic.complete''",
+   "QPF.Cofix.bisim'",
+   "PFunctor.M.bisim'",
+   "hasSum_iff_hasSum",
+   "MvQPF.Cofix.bisim'",
+   "hasProd_iff_hasProd",
+   "Finset.rado_selection"
+  ],
+  "Π9": [
+   "Submodule.basis_of_pid_aux"
+  ],
+  "Σ1": [
+   "Odd",
+   "Even",
+   "IsConj",
+   "IsCusp",
+   "IsUnit",
+   "SameRay",
+   "Ideal.FG",
+   "IsSquare"
+  ],
+  "Σ2": [
+   "IsGδ",
+   "Pi.Lex",
+   "Similar",
+   "JoinedIn",
+   "CauSeq.Pos",
+   "IsCoercive",
+   "Set.Bounded",
+   "ExistsUnique"
+  ],
+  "Σ3": [
+   "Dioph",
+   "Multiset.IsDershowitzMannaLT",
+   "IsDiscreteValuationRing.HasUnitMulPowIrreducibleFactorization"
+  ]
+ },
+ "format": "mathrpg-logic/1",
+ "inputs": {
+  "ranks": {
+   "file": "mathlib.tsv",
+   "sha256": "8cf82763c10fccc4c9e4844460ff65d4b6ab4abf1f32599380d0d233013601ae"
+  },
+  "tsv": {
+   "file": "mathlib-logic.tsv",
+   "sha256": "63124ea94ac976804ef48ce6252b0224528c0efa553afc87aec2cd1e6d12d55a"
+  }
+ },
+ "levelled": 251412,
+ "mean_n": 1.120933,
+ "mixed": 1,
+ "places": 295010,
+ "quantifiers_median": 6,
+ "rank": {
+  "missing": 0,
+  "places": 251412,
+  "spearman_n_vs_rank": 0.027712,
+  "spearman_n_vs_rank_statements_only": 0.023793
+ },
+ "scenes": {
+  "ivt": {
+   "counts": [
+    [
+     "0",
+     14
+    ],
+    [
+     "Π1",
+     215
+    ],
+    [
+     "Σ1",
+     1
+    ],
+    [
+     "Π2",
+     35
+    ],
+    [
+     "Π3",
+     3
+    ],
+    [
+     "Π4",
+     1
+    ],
+    [
+     "-",
+     106
+    ]
+   ],
+   "levelled": 269,
+   "not_in_tsv": [],
+   "places": 375,
+   "spearman_n_vs_closure_size": 0.171975,
+   "spearman_n_vs_layout": {
+    "layout-aligned": {
+     "x": -0.205175,
+     "y": 0.042313
+    },
+    "layout-compass": {
+     "x": 0.010715,
+     "y": 0.146665
+    },
+    "layout-polar": {
+     "x": -0.111609,
+     "y": 0.194139
+    },
+    "layout-residual": {
+     "x": 0.120262,
+     "y": 0.058632
+    },
+    "metric": {
+     "x": 0.181301,
+     "y": 0.089786
+    }
+   },
+   "spearman_n_vs_rank": 0.173871,
+   "top": [
+    "Filter.HasBasis.tendsto_iff",
+    "continuousOn_iff'",
+    "isOpen_prod_iff",
+    "order_separated",
+    "Bool.forall_bool",
+    "Bool.forall_bool'",
+    "DirectedOn",
+    "Filter.HasBasis.mem_iff"
+   ],
+   "top_levels": [
+    "Π4",
+    "Π3",
+    "Π3",
+    "Π3",
+    "Π2",
+    "Π2",
+    "Π2",
+    "Π2"
+   ],
+   "world": "intermediate_value_Icc"
+  },
+  "reciprocity": {
+   "counts": [
+    [
+     "0",
+     160
+    ],
+    [
+     "Π1",
+     5128
+    ],
+    [
+     "Σ1",
+     11
+    ],
+    [
+     "Π2",
+     451
+    ],
+    [
+     "Σ2",
+     4
+    ],
+    [
+     "Π3",
+     60
+    ],
+    [
+     "Π4",
+     1
+    ],
+    [
+     "Π5",
+     2
+    ],
+    [
+     "-",
+     1226
+    ]
+   ],
+   "levelled": 5817,
+   "not_in_tsv": [],
+   "places": 7043,
+   "spearman_n_vs_closure_size": -0.053012,
+   "spearman_n_vs_layout": {
+    "layout-aligned": {
+     "x": 0.046499,
+     "y": -0.039276
+    },
+    "layout-compass": {
+     "x": 0.043862,
+     "y": -0.066565
+    },
+    "layout-polar": {
+     "x": -0.011992,
+     "y": -0.040428
+    },
+    "layout-residual": {
+     "x": -0.004023,
+     "y": -0.026154
+    },
+    "metric": {
+     "x": -0.040756,
+     "y": -0.044022
+    }
+   },
+   "spearman_n_vs_rank": -0.059822,
+   "top": [
+    "Padic.complete'",
+    "Padic.complete''",
+    "CategoryTheory.PreGaloisCategory.exists_set_ker_evaluation_subset_of_isOpen",
+    "AbsoluteValue.IsAdmissible.exists_approx",
+    "AbsoluteValue.IsAdmissible.exists_approx_aux",
+    "AbsoluteValue.IsAdmissible.exists_partition",
+    "AbsoluteValue.exists_partition_int",
+    "Action.exists_openSubgroup_of_isContinuous_of_finite"
+   ],
+   "top_levels": [
+    "Π5",
+    "Π5",
+    "Π4",
+    "Π3",
+    "Π3",
+    "Π3",
+    "Π3",
+    "Π3"
+   ],
+   "world": "The Reciprocity world in Mathlib"
+  }
+ },
+ "sources": [
+  [
+   "none",
+   43598
+  ],
+  [
+   "type",
+   249406
+  ],
+  [
+   "value",
+   2006
+  ]
+ ],
+ "spearman_n_vs_quantifiers": 0.275064,
+ "with_hidden": 168339
+}

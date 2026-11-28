@@ -1,0 +1,16 @@
+web/texts/*.json text eol=lf
+rank/*.json text eol=lf
+scenes/*.json text eol=lf
+world/fixtures/scenes/** text eol=lf
+world/fixtures/scenes-render/*.json text eol=lf
+topology/*-metric.json text eol=lf
+topology/*-composition.json text eol=lf
+topology/*-layout-*.json text eol=lf
+world/data/compass.json text eol=lf
+world/fixtures/quests/** text eol=lf
+topology/flt-quests.json text eol=lf
+server/*.sh text eol=lf
+server/fixtures/** text eol=lf
+topology/catalogue.json text eol=lf
+topology/atlas-large.json text eol=lf
+world/fixtures/catalogue/** text eol=lf

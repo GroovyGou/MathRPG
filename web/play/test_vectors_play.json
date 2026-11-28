@@ -1,0 +1,174 @@
+{
+  "menu": {
+    "main": [["Play", "atlas"], ["Learn", "learn"], ["My work", "mywork"]],
+    "settings": ["Settings", "settings"],
+    "learn": [["Lessons", "lessons"], ["Encounters", "encounters"], ["Stories and frames", "stories"], ["Help", "help"]],
+    "mywork": [["Journal", "journal"], ["Workbench", "workbench"]],
+    "play": [
+      [null, "#/atlas"], ["", "#/atlas"], ["#/", "#/atlas"], ["#/bogus", "#/atlas"], ["world/ivt", "#/atlas"],
+      ["#/learn", "#/atlas"], ["#/mywork", "#/atlas"], ["#/settings", "#/atlas"],
+      ["#/world/ivt?place=Set", "#/world/ivt?place=Set"], ["#/raid/flt", "#/raid/flt"],
+      ["#/lessons", "#/lessons"], ["#/workbench/training/MathRPG.Training.mean_between",
+        "#/workbench/training/MathRPG.Training.mean_between"]
+    ],
+    "old": ["#/atlas", "#/world/ivt", "#/encounters", "#/encounter/e1", "#/raids", "#/raid/flt", "#/raid/rh",
+      "#/help", "#/help/controls", "#/settings", "#/lessons", "#/lesson/1", "#/quest/flt/FLT.Bosses.B4_proof",
+      "#/workbench", "#/workbench/training/MathRPG.Training.mean_between", "#/journal"],
+    "trail": {
+      "labels": {
+        "worlds": {"ivt": "IVT", "flt": "FLT", "rh": "Riemann hypothesis"},
+        "help": {"controls": "Controls"},
+        "raids": {
+          "flt": {"map": "flt", "title": "Fermat’s Last Theorem"},
+          "rh": {"map": "rh", "title": "Riemann hypothesis"},
+          "masullo": {"map": null, "title": "Riemann hypothesis: Masullo’s route"}
+        }
+      },
+      "routes": [
+        ["#/", []],
+        ["#/learn", [["Menu", "#/"], ["Learn", null]]],
+        ["#/lessons", [["Menu", "#/"], ["Learn", "#/learn"], ["Lessons", null]]],
+        ["#/lesson/3", [["Menu", "#/"], ["Learn", "#/learn"], ["Lessons", "#/lessons"], ["Lesson 3", null]]],
+        ["#/encounters", [["Menu", "#/"], ["Learn", "#/learn"], ["Encounters", null]]],
+        ["#/encounter/square", [["Menu", "#/"], ["Learn", "#/learn"], ["Encounters", "#/encounters"], ["square", null]]],
+        ["#/stories", [["Menu", "#/"], ["Learn", "#/learn"], ["Stories and frames", null]]],
+        ["#/help", [["Menu", "#/"], ["Learn", "#/learn"], ["Help", null]]],
+        ["#/help/controls", [["Menu", "#/"], ["Learn", "#/learn"], ["Help", "#/help"], ["Controls", null]]],
+        ["#/help/unknown-topic", [["Menu", "#/"], ["Learn", "#/learn"], ["Help", "#/help"], ["unknown-topic", null]]],
+        ["#/mywork", [["Menu", "#/"], ["My work", null]]],
+        ["#/journal", [["Menu", "#/"], ["My work", "#/mywork"], ["Journal", null]]],
+        ["#/workbench", [["Menu", "#/"], ["My work", "#/mywork"], ["Workbench", null]]],
+        ["#/workbench/training/MathRPG.Training.mean_between", [["Menu", "#/"], ["My work", "#/mywork"],
+          ["Workbench", "#/workbench"], ["MathRPG.Training.mean_between", null]]],
+        ["#/atlas", [["Menu", "#/"], ["Atlas", null]]],
+        ["#/atlas?layout=compass", [["Menu", "#/"], ["Atlas", null]]],
+        ["#/world/ivt", [["Menu", "#/"], ["Atlas", "#/atlas"], ["IVT", null]]],
+        ["#/world/ivt?layout=compass&place=Set.Mem", [["Menu", "#/"], ["Atlas", "#/atlas?layout=compass"],
+          ["IVT", "#/world/ivt?layout=compass"], ["Set.Mem", null]]],
+        ["#/world/reciprocity?lesson=3", [["Menu", "#/"], ["Atlas", "#/atlas?lesson=3"], ["reciprocity", null]]],
+        ["#/raids", [["Menu", "#/"], ["Atlas", "#/atlas"], ["Raids", null]]],
+        ["#/raid/flt", [["Menu", "#/"], ["Atlas", "#/atlas"], ["FLT", "#/world/flt"], ["Raid board", null]]],
+        ["#/raid/rh", [["Menu", "#/"], ["Atlas", "#/atlas"], ["Riemann hypothesis", "#/world/rh"], ["Raid board", null]]],
+        ["#/raid/masullo", [["Menu", "#/"], ["Atlas", "#/atlas"], ["Raids", "#/raids"],
+          ["Riemann hypothesis: Masullo’s route", null]]],
+        ["#/quest/flt/FLT.Bosses.B4_proof", [["Menu", "#/"], ["Atlas", "#/atlas"], ["FLT", "#/world/flt"],
+          ["Raid board", "#/world/flt?raid=1"], ["FLT.Bosses.B4_proof", null]]],
+        ["#/world/flt?raid=1", [["Menu", "#/"], ["Atlas", "#/atlas"], ["FLT", "#/world/flt"], ["Raid board", null]]],
+        ["#/world/flt?layout=compass&raid=1&quest=FLT.Bosses.B4_proof", [["Menu", "#/"],
+          ["Atlas", "#/atlas?layout=compass"], ["FLT", "#/world/flt?layout=compass"],
+          ["Raid board", "#/world/flt?layout=compass&raid=1"], ["FLT.Bosses.B4_proof", null]]],
+        ["#/world/flt?raid=1&place=FLT.Bosses.B1_proof", [["Menu", "#/"], ["Atlas", "#/atlas"], ["FLT", "#/world/flt"],
+          ["Raid board", "#/world/flt?raid=1"], ["FLT.Bosses.B1_proof", null]]],
+        ["#/world/rh?raid=1", [["Menu", "#/"], ["Atlas", "#/atlas"], ["Riemann hypothesis", "#/world/rh"],
+          ["Raid board", null]]],
+        ["#/world/ivt?raid=1&quest=Q", [["Menu", "#/"], ["Atlas", "#/atlas"], ["IVT", null]]],
+        ["#/settings", [["Menu", "#/"], ["Settings", null]]],
+        ["#/bogus", [["Menu", "#/"], ["Screen not found", null]]]
+      ]
+    }
+  },
+  "training": {
+    "world": "training",
+    "name": "MathRPG.Training.mean_between",
+    "proof": "by\n  constructor <;> linarith",
+    "cursor": {"line": 25, "column": 2},
+    "goal": "a b : ℝ\nh : a < b\n⊢ a < (a + b) / 2 ∧ (a + b) / 2 < b",
+    "accepted": {
+      "compiles": true, "sorry": false, "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "axioms_known": true, "standard_axioms": true, "statement_ok": true, "accepted": true
+    },
+    "rejected": {
+      "compiles": true, "sorry": true, "axioms": ["sorryAx"],
+      "axioms_known": true, "standard_axioms": false, "statement_ok": true, "accepted": false
+    },
+    "message": {
+      "line": 24, "column": 82, "end_line": 24, "end_column": 87,
+      "severity": "warning", "text": "declaration uses 'sorry'"
+    }
+  },
+  "journal": {
+    "log": {"ok": true},
+    "proofs": [{
+      "quest": "flt/FLT.Bosses.B4_proof",
+      "witness_at": "2026-11-24T01:02:03Z",
+      "log_entry": {"category": "ai-assisted", "at": "2026-11-24T01:03:00Z"},
+      "verified": {"demo": true},
+      "files": {
+        "proof": {"path": "proofs/flt/FLT.Bosses.B4_proof.lean"},
+        "pdf": {"path": "flt/FLT.Bosses.B4_proof.pdf"},
+        "tex": {"path": "flt/FLT.Bosses.B4_proof.tex"},
+        "demo": {"path": "flt/FLT.Bosses.B4_proof.demo.json"}
+      },
+      "attachments": [
+        {"path": "attachments/preview/notes.pdf", "verified": true},
+        {"path": "attachments/movie/scene.mp4", "verified": true}
+      ]
+    }]
+  },
+  "symbols": {
+    "to": "→", "forall": "∀", "exists": "∃", "R": "ℝ", "N": "ℕ", "le": "≤", "ne": "≠",
+    "and": "∧", "or": "∨", "neg": "¬", "lam": "λ", "<": "⟨", ">": "⟩", "sub": "⊆",
+    "in": "∈", "circ": "∘", "x": "×", "alpha": "α", "Omega": "Ω"
+  },
+  "lessons": {
+    "targets": {
+      "#roam": ["web/world3d/app.js", "id=\"roam\""],
+      "#view": ["web/world3d/app.js", "\"atlas-view\" : \"view\""],
+      "#places": ["web/world3d/app.js", "id=\"places\"", "id=\"inspect\""],
+      "#selection > .dim": ["web/world3d/renderer.js", "<p class=\"dim\">${kindOf(n)}"],
+      "#selection .place-texts section:has(> pre) > pre": ["web/world3d/texts.js", "block(\"Statement\"", "element(doc, \"pre\""],
+      "#selection .place-texts section:has(> pre) h3 small": ["web/world3d/texts.js", "element(doc, \"h3\"", "element(doc, \"small\", credit)", "(checked)"],
+      "#selection .place-texts section > a": ["web/world3d/texts.js", "says.append(link(doc, \"source\", source))"],
+      "[data-role=\"prover\"]": ["web/index.html", "data-role=\"prover\""],
+      "#enc-input": ["web/index.html", "id=\"enc-input\""],
+      "#selection p:has([data-mode=\"travel\"])": ["web/world3d/renderer.js", "<p>${esc(n.info)} <button data-mode=\"travel\">"],
+      "#selection [data-mode=\"travel\"]": ["web/world3d/renderer.js", "data-mode=\"travel\""],
+      "#atlas-button": ["web/world3d/app.js", "id=\"atlas-button\""],
+      ".atlas-road[aria-label^=\"IVT ↔ Reciprocity\"]": ["web/world3d/atlas.js", "button.className = \"atlas-road\"", "button.setAttribute(\"aria-label\", description)"],
+      "#legend .proof-fog": ["web/world3d/renderer.js", "\"proof-fog\"", "$(\"legend\").replaceChildren"],
+      "#selection > ul": ["web/world3d/renderer.js", "${conditionalText(n)}</p><ul>"],
+      "[data-lesson-destination]": ["web/play/lessons.js", "destination.setAttribute(\"data-lesson-destination\""],
+      "#raid a[data-quest=\"FLT.Bosses.B4_proof\"]": ["web/world3d/raid.js", "anchor.setAttribute(\"data-quest\", name)"],
+      ".quest-screen section > pre": ["web/play/quest.js", "root.classList.add(\"quest-screen\")", "section(root, \"Lean statement\"", "el(\"pre\", quest.statement_lean)"],
+      "a[href=\"#/workbench/training/MathRPG.Training.add_comm'\"]": ["web/play/quest.js", "link(\"Open in the workbench\", routeHash(\"workbenchItem\", args))"],
+      "#lean-proof": ["web/play/workbench/editor.js", "id: \"lean-proof\""],
+      ".workbench-code > button": ["web/play/workbench/index.js", "class: \"workbench-code\"", "code.append(el(\"h2\", quest.file), editor.root, check"]
+    }
+  },
+  "wholeProof": {
+    "worlds": {"rh": {"files": ["topology/rh-world-full-1.tsv.gz", "topology/rh-world-full-2.tsv.gz", "topology/rh-world-full-3.tsv.gz"], "places": 765870, "bytes": 11427020}},
+    "scene": "topology/rh-world-3d.json",
+    "closure": 780705,
+    "settings": [
+      [{"worldDetail": "whole"}, "whole"], [{"worldDetail": "summit"}, null], [{"worldDetail": "WHOLE"}, null],
+      [{"worldDetail": 1}, null], [{}, null]
+    ]
+  },
+  "mapFacts": {
+    "kinds": [
+      ["topology/ivt-world-3d.html", "layered"], ["topology/reciprocity-world-3d.html", "ring"],
+      ["topology/flt-world-3d.json", "ring"], ["topology/rh-world-3d.json", "summit"]
+    ],
+    "catalogueKind": "layered",
+    "ground": {
+      "layered": "Left-right is the order inside each rank, chosen so that roads cross less (barycentre sweeps); it means nothing by itself. Depth is the first part of the name: one row per namespace, in alphabetical order.",
+      "ring": "Each disc is a district (one group of Lean modules), set on a ring in ladder order from quadratic reciprocity to FLT. Where a place sits on its disc means nothing; bridges lie between the districts they stand on.",
+      "summit": "Left-right and depth: the Jaccard layout of the whole library (places that stand on much the same things lie close).",
+      "metric": "Distance on the ground means shared foundations: two places are close when they stand mostly on the same places of Mathlib, and far apart when they stand on mostly different ones. Left, right and depth have no meaning of their own, and two dimensions keep only the coarse picture, so a short distance is a hint, not a proof; the exact distance is in the data.",
+      "polar": "The angle is the main foundation area, and the edge means one area only. Places with the same main area and the same mixedness coincide."
+    },
+    "colour": [
+      ["topology/ivt-world-3d.html", "district", "The kind of place."],
+      ["topology/ivt-world-3d.html", "size", "Foundation size: how many places a place stands on, on a log scale (steps in the Key)."],
+      ["topology/ivt-world-3d.html", "area", "Dominant area: the area of Mathlib most of a place's foundations come from."],
+      ["topology/reciprocity-world-3d.html", "district", "The district, one group of Lean modules; the Key names them."],
+      ["topology/rh-world-3d.json", "district", "The first part of the name (its top namespace)."]
+    ],
+    "places": [
+      ["topology/ivt-world-3d.html", "375 shown, and 104 of Lean's ground below rank 0", "0 to 22"],
+      ["topology/rh-world-3d.json", "14,835 shown", "0 to 344"]
+    ],
+    "atlas": {"worlds": "214 on the map; 8 without mapped places (listed above it)", "roads": 1000, "stress": "0.73"},
+    "settings": [[{"mapFacts": false}, false], [{"mapFacts": true}, null], [{"mapFacts": "off"}, null], [{}, null]]
+  }
+}

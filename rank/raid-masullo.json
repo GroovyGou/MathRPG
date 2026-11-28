@@ -1,0 +1,37 @@
+{
+ "target": "riemannHypothesis",
+ "target_rank": 283,
+ "summary": {
+  "realm": 50171,
+  "quests": 1,
+  "ready_quests": 1,
+  "assumed_places": 6,
+  "land": 50165,
+  "land_share": 0.99988
+ },
+ "quests": [
+  {
+   "name": "RiemannMasullo.traceFormula_exteriorZeros",
+   "module": "RiemannMasullo.Ch12_TraceGeometric.Sec5",
+   "rank": 274,
+   "kind": "sorry",
+   "kinds": [
+    "sorry"
+   ],
+   "impact": 5,
+   "needs": [],
+   "ready": true
+  }
+ ],
+ "ready": [
+  "RiemannMasullo.traceFormula_exteriorZeros"
+ ],
+ "critical_path": [
+  {
+   "name": "RiemannMasullo.traceFormula_exteriorZeros",
+   "module": "RiemannMasullo.Ch12_TraceGeometric.Sec5",
+   "rank": 274
+  }
+ ],
+ "seconds": 3
+}

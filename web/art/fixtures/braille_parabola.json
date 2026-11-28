@@ -1,0 +1,40 @@
+{
+  "name": "braille_parabola",
+  "module": "braille",
+  "description": "Caller-supplied points along y = x^2 on [-15, 15] plotted into an 8x4 braille cell grid (16x16 subpixels) with Bresenham segments.",
+  "input": {
+    "options": {
+      "cols": 8,
+      "rows": 4,
+      "xMin": -15,
+      "xMax": 15,
+      "yMin": 0,
+      "yMax": 225,
+      "connect": true
+    },
+    "points": [
+      [-15, 225],
+      [-13, 169],
+      [-11, 121],
+      [-9, 81],
+      [-7, 49],
+      [-5, 25],
+      [-3, 9],
+      [-1, 1],
+      [1, 1],
+      [3, 9],
+      [5, 25],
+      [7, 49],
+      [9, 81],
+      [11, 121],
+      [13, 169],
+      [15, 225]
+    ]
+  },
+  "expected": [
+    "⢇⠀⠀⠀⠀⠀⠀⡜",
+    "⠘⡄⠀⠀⠀⠀⢠⠃",
+    "⠀⢱⠀⠀⠀⢀⠎⠀",
+    "⠀⠀⠑⢄⡠⠊⠀⠀"
+  ]
+}

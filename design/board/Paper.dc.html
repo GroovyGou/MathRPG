@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>V3 Paper view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+.night{--bg:#15140F;--panel:#1C1A15;--ink:#EBE6D8;--dim:#A39C89;--amber:#E8B85C;--blue:#8FB3FF;--green:#6FD08C;--red:#FF8A80;--violet:#C9A3FF;--stone:#8C8677;--line:#3A362C}
+.paper{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1D1B16;--dim:#5F5A4F;--amber:#8A5A00;--blue:#2457A6;--green:#1F7A3A;--red:#B3261E;--violet:#6B3FA0;--stone:#6E685B;--line:#D8D2C2}
+.a{color:var(--amber)}.b{color:var(--blue)}.g{color:var(--green)}.r{color:var(--red)}.v{color:var(--violet)}.s{color:var(--stone)}.d{color:var(--dim)}.w{font-weight:700}
+.aw{color:var(--amber);font-weight:700}.bw{color:var(--blue);font-weight:700}.rw{color:var(--red);font-weight:700}.gw{color:var(--green);font-weight:700}
+a{color:#8FB3FF}a:hover{color:#B9CFFF}
+</style>
+</helmet>
+<div class="{{theme}}" style="background: var(--bg); color: var(--ink); font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; min-height: 1200px; box-sizing: border-box; padding: 32px 24px;">
+<div style="max-width: 1232px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap;">
+<span style="font-size: 28px; font-weight: 700; color: var(--amber);">V3</span>
+<span style="font-size: 18px;">Paper view: the same world read as a paper, from the ground up; numbers match the relief</span>
+</div>
+<div style="background: var(--panel); border: 1px solid var(--line); padding: 20px; overflow-x: auto; font-size: 13px; line-height: 1.5; white-space: pre;">
+<sc-for list="{{lines}}" as="line" hint-placeholder-count="60"><div><sc-for list="{{line.segs}}" as="s" hint-placeholder-count="1"><span class="{{s.c}}">{{s.t}}</span></sc-for></div></sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["night","paper"],"default":"night"},"$preview":{"width":1280,"height":1200}}'>
+var FR = {
+  Definition: { f: 'b', tl: '┌', tr: '┐', bl: '└', br: '┘', h: '─', v: '│' },
+  Proposition: { f: 'a', tl: '╭', tr: '╮', bl: '╰', br: '╯', h: '─', v: '│' },
+  Lemma: { f: 'a', tl: '┌', tr: '┐', bl: '└', br: '┘', h: '┄', v: '┆' },
+  Theorem: { f: 'a', tl: '╔', tr: '╗', bl: '╚', br: '╝', h: '═', v: '║' },
+  Counterexample: { f: 'r', tl: '┌', tr: '┐', bl: '└', br: '┘', h: '─', v: '│', broken: true }
+};
+function S(t, c) { return { t: t, c: c || '' }; }
+function card(kind, num, title, lean, body, W, opts) {
+  opts = opts || {};
+  var F = FR[kind], rows = [];
+  var head = kind + (num ? ' ' + num : '') + (title ? ' (' + title + ')' : '');
+  var tail = lean ? ' ' + lean + ' ' : '';
+  var fill = W - 4 - head.length - tail.length;
+  var mid = F.broken ? ' ' + F.h.repeat(Math.max(fill - 4, 1)) + ' ╳ ' : ' ' + F.h.repeat(Math.max(fill, 1));
+  rows.push([S(F.tl + F.h + ' ', F.f), S(head, F.f + 'w'), S(mid, F.f), S(tail), S(F.h + F.tr, F.f)]);
+  body.forEach(function (line, i) {
+    var mark = i === 0 ? ((opts.classical ? '◆ ' : '  ') + '▁ kernel') : '';
+    var cls = typeof line === 'object' ? line[1] : '';
+    var t = typeof line === 'object' ? line[0] : line;
+    var inner = W - 4 - mark.length;
+    if (t.length > inner) t = t.slice(0, inner - 1) + '…';
+    rows.push([S(F.v + ' ', F.f), S(t, cls), S(' '.repeat(inner - t.length)), S(mark.slice(0, 2), 'w'), S(mark.slice(2), 'g'), S(' ' + F.v, F.f)]);
+  });
+  rows.push([S(F.bl + F.h.repeat(W - 2) + F.br, F.f)]);
+  return rows;
+}
+function proof(lines, W) {
+  var rows = [];
+  lines.forEach(function (t, i) {
+    var first = i === 0, last = i === lines.length - 1;
+    var body = first ? t.slice(6) : t;
+    var used = (first ? 6 : 0) + body.length + (last ? 1 : 0);
+    rows.push([S(' │ ', 'd'), S(first ? 'Proof.' : '', 'w'), S(body), S(' '.repeat(Math.max(W - 3 - used, 1))), S(last ? '∎' : '', 'w')]);
+  });
+  return rows;
+}
+function rank(h) { var k = Math.round(h / 4); return [S('rank '), S('▮'.repeat(k), 'a'), S('▯'.repeat(10 - k), 'd'), S(' ' + String(h).padStart(2) + '  ')]; }
+function gutter(h, first) { return first ? rank(h) : [S(' '.repeat(20))]; }
+function section(out, h, title) {
+  out.push([S(' ')]);
+  out.push([S('§' + h + '  ', 'aw'), S(title, 'w'), S('   rank ' + h + ': everything here stands only on §0–§' + (h - 1), 'd')]);
+}
+function place(out, h, rows) { rows.forEach(function (r, i) { out.push(gutter(h, i === 0).concat(r)); }); }
+
+class Component extends DCLogic {
+  renderVals() {
+    var W = 96, out = [];
+    out.push([S('THE CROSSING OF THE INTERVAL', 'aw'), S('   a world over Mathlib, Lean 4.36.0 . the closure of intermediate_value_Icc: 982 places, true ranks 0..39', 'd')]);
+    out.push([S('Contents  ', 'd'), S('§0–§2 foundations . §3 the ends . §4 connectedness . §17 continuity . §36–§37 the closed-set argument . §38 the interval . §39 the theorem', 'd')]);
+    section(out, 3, 'The ends of the interval');
+    place(out, 3, card('Lemma', '3.50', '', 'Set.left_mem_Icc', ['a ∈ Set.Icc a b ↔ a ≤ b', ['in words: a lies in [a, b] exactly when a ≤ b', 'd']], W));
+    place(out, 3, card('Lemma', '3.52', '', 'Set.right_mem_Icc', ['b ∈ Set.Icc a b ↔ a ≤ b', ['in words: b lies in [a, b] exactly when a ≤ b', 'd']], W));
+    section(out, 4, 'Connectedness');
+    place(out, 4, card('Definition', '4.39', '', 'IsPreconnected', ['IsPreconnected : Set α → Prop', ['in words: s cannot be split by two open sets', 'd']], W));
+    section(out, 17, 'Continuity');
+    place(out, 17, card('Definition', '17.1', '', 'ContinuousOn', ['ContinuousOn : (X → Y) → Set X → Prop', ['in words: f has no jumps on s', 'd'], ['body not exported yet: the export carries a definition’s type and hash, not its value', 'r']], W, { classical: true }));
+    section(out, 36, 'Continuous images');
+    place(out, 36, card('Lemma', '36.2', '', 'IsPreconnected.intermediate_value', ['IsPreconnected s → a ∈ s → b ∈ s → ContinuousOn f s → Set.Icc (f a) (f b) ⊆ f \'\' s', ['binders and instances hidden; the inspector shows them all', 'd']], W, { classical: true }));
+    section(out, 38, 'The interval');
+    place(out, 38, card('Lemma', '38.1', '', 'isPreconnected_Icc', ['IsPreconnected (Set.Icc a b)', ['for a conditionally complete, densely ordered line with the order topology', 'd']], W, { classical: true }));
+    place(out, 38, proof(['Proof. Uses Proposition 37.1 with Definitions 4.30 (closed) and 4.39 (preconnected);', 'completeness and density of the line enter as hypotheses of 37.1.'], W));
+    section(out, 39, 'The theorem');
+    place(out, 39, card('Theorem', '39.1', 'Intermediate value', 'intermediate_value_Icc', ['a ≤ b → ContinuousOn f (Set.Icc a b) → Set.Icc (f a) (f b) ⊆ f \'\' Set.Icc a b', ['in words: a continuous function on [a, b] takes every value between f a and f b', 'd']], W, { classical: true }));
+    place(out, 39, proof(['Proof. Lemma 38.1 makes [a, b] connected; Lemma 36.2 carries every value between', 'f a and f b into the image; Lemmas 3.50 and 3.52 place a and b in [a, b].'], W));
+    out.push([S(' ')]);
+    place(out, 39, [[S('Remark. ', 'w'), S('The hypothesis “continuous” cannot be dropped:', '')]].concat(
+      card('Counterexample', '', 'the Step at Zero', 'step_not_tendsto_one', ['the step jumps at 0 and never takes the value 1/2', ['Refuter’s certified strategy: ε = 1/2, then x = −δ/2', 'd']], W)));
+    out.push([S(' ')]);
+    out.push([S('rank ▮ ', 'd'), S('the same height as the block in the relief', 'd'), S('    ◆ ', 'w'), S('classical reasoning below', 'd'), S('    ▁ ', 'g'), S('kernel-checked, not yet audited', 'd')]);
+    return { theme: this.props.theme ?? 'night', lines: out.map(function (segs) { return { segs: segs.filter(function (s) { return s.t.length; }) }; }) };
+  }
+}
+</script>
+</body>
+</html>

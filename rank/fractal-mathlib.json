@@ -1,0 +1,79 @@
+{
+ "places": 295010,
+ "edges": 34449362,
+ "largest_component": 293171,
+ "diameter_estimate": 9,
+ "box_counting": {
+  "l_B_and_N_B": [
+   [
+    1,
+    293171
+   ],
+   [
+    3,
+    132740
+   ],
+   [
+    5,
+    1154
+   ],
+   [
+    7,
+    472
+   ],
+   [
+    9,
+    100
+   ]
+  ],
+  "d_B": NaN,
+  "power_R2": NaN,
+  "exp_R2": NaN,
+  "verdict": "too few scales (1 points): the graph is too small or too tight to tell",
+  "fit_points": 1
+ },
+ "mass_radius": {
+  "r_and_M": [
+   [
+    1,
+    233.97
+   ],
+   [
+    2,
+    170921.7
+   ],
+   [
+    3,
+    251103.82
+   ],
+   [
+    4,
+    291342.28
+   ]
+  ],
+  "d_f": NaN,
+  "power_R2": NaN,
+  "exp_R2": NaN,
+  "verdict": "too few scales (1 points): the graph is too small or too tight to tell",
+  "fit_points": 1
+ },
+ "cone_growth": {
+  "samples": 2000,
+  "k": 1.8955251518564782,
+  "k_ci95": [
+   1.878613201170036,
+   1.9129180644326342
+  ],
+  "k_by_rank_band": {
+   "1-20": 1.67,
+   "20-60": 2.11,
+   "60-max": 1.79
+  },
+  "power_R2": 0.9486364206540133,
+  "exp_R2": 0.7346890171771403,
+  "verdict": "power law fits better: fractal-like at these scales",
+  "median_cone": 351,
+  "largest_cone": 31190
+ },
+ "seconds": 788
+}

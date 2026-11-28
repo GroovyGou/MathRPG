@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Relief 3D</title>
+<link rel="icon" type="image/svg+xml" href="../art/brand/app-icon-32.svg">
+<link rel="stylesheet" href="../play/viewer.css">
+</head>
+<body class="legacy-viewer">
+<div class="viewer" id="viewer"><p role="status">Loading scene…</p></div>
+<script type="module">
+const root = document.getElementById("viewer");
+try {
+  const { mount, legacyOptions } = await import("./app.js");
+  const { gameViewerHash } = await import("../play/routes.js");
+  await mount(root, { ...legacyOptions(),
+    gameHref: href => new URL("../play/" + gameViewerHash(href), location.href) });
+} catch (error) {
+  root.querySelector('[role="status"]').textContent = `The viewer could not load: ${error.message}`;
+  console.error(error);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+ "target": "riemannHypothesis",
+ "target_rank": 344,
+ "summary": {
+  "realm": 780705,
+  "quests": 0,
+  "ready_quests": 0,
+  "assumed_places": 0,
+  "land": 780705,
+  "land_share": 1.0
+ },
+ "quests": [],
+ "ready": [],
+ "critical_path": [],
+ "finished": {
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ }
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A2 Undergraduate atlas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+.night{--bg:#15140F;--panel:#1C1A15;--ink:#EBE6D8;--dim:#A39C89;--amber:#E8B85C;--blue:#8FB3FF;--green:#6FD08C;--red:#FF8A80;--violet:#C9A3FF;--teal:#6FD3C8;--stone:#8C8677;--line:#3A362C}
+.paper{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1D1B16;--dim:#5F5A4F;--amber:#8A5A00;--blue:#2457A6;--green:#1F7A3A;--red:#B3261E;--violet:#6B3FA0;--teal:#11746C;--stone:#6E685B;--line:#D8D2C2}
+.a{color:var(--amber)}.b{color:var(--blue)}.g{color:var(--green)}.v{color:var(--violet)}.t{color:var(--teal)}.s{color:var(--stone)}.d{color:var(--dim)}.w{font-weight:700}
+.aw{color:var(--amber);font-weight:700}.vw{color:var(--violet);font-weight:700}.tw{color:var(--teal);font-weight:700}.gw{color:var(--green);font-weight:700}
+a{color:#8FB3FF}a:hover{color:#B9CFFF}
+</style>
+</helmet>
+<div class="{{theme}}" style="background: var(--bg); color: var(--ink); font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; min-height: 1200px; box-sizing: border-box; padding: 32px 24px;">
+<div style="max-width: 1232px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap;">
+<span style="font-size: 28px; font-weight: 700; color: var(--amber);">A2</span>
+<span style="font-size: 18px;">The undergraduate atlas: Mathlib's own curriculum, each area standing as deep as its files, fog above</span>
+</div>
+<div style="background: var(--panel); border: 1px solid var(--line); padding: 20px; overflow-x: auto; font-size: 13px; line-height: 1.25; white-space: pre;">
+<sc-for list="{{lines}}" as="line" hint-placeholder-count="60"><div><sc-for list="{{line.segs}}" as="s" hint-placeholder-count="1"><span class="{{s.c}}">{{s.t}}</span></sc-for></div></sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["night","paper"],"default":"night"},"$preview":{"width":1280,"height":1200}}'>
+// world/atlas.py over the pinned Mathlib: depth = rank of a file in Mathlib's import graph (8,712 modules, deepest 188).
+// [label, area, min depth, max depth, median of topic medians, fog entries, all entries]
+var AREAS = [
+  ['LinAlg', 'Linear algebra', 21, 153, 115, 10, 60],
+  ['Groups', 'Group theory', 9, 156, 115, 7, 39],
+  ['Rings', 'Ring theory', 11, 165, 58, 3, 61],
+  ['Forms', 'Bilinear and quadratic forms', 38, 135, 119, 7, 39],
+  ['Geom', 'Affine and Euclidean geometry', 19, 129, 67, 15, 29],
+  ['Real', 'Single variable real analysis', 15, 163, 119, 15, 75],
+  ['Cplx', 'Single variable complex analysis', 87, 165, 163, 14, 30],
+  ['Topol', 'Topology', 15, 162, 107, 3, 44],
+  ['MultiV', 'Multivariable calculus', 67, 164, 164, 24, 41],
+  ['Measure', 'Measures and integration', 47, 170, 156, 4, 38],
+  ['Prob', 'Probability theory', 47, 177, 141, 9, 38],
+  ['Distr', 'Distribution calculus', 101, 169, 168, 25, 39],
+  ['Numer', 'Numerical analysis', 116, 116, 116, 34, 36]
+];
+// Freek's 100 theorems found in Mathlib with a file depth (56 matched); a few are named
+var LANDMARKS = [[11, 'Cantor'], [32, 'infinitely many primes'], [70, 'intermediate value'], [103, 'ℝ is uncountable'], [117, '√2 is irrational'], [126, 'Pythagoras'], [155, 'quadratic reciprocity'], [157, 'fundamental thm of calculus'], [165, 'fundamental thm of algebra'], [180, 'Dirichlet']];
+var OTHER = [20, 34, 42, 43, 43, 45, 49, 52, 52, 53, 53, 54, 88, 94, 102, 106, 110, 111, 112, 112, 113, 113, 115, 119, 120, 124, 125, 126, 127, 127, 127, 130, 130, 131, 136, 136, 136, 138, 139, 155, 162, 162, 163, 165, 166, 167];
+function S(t, c) { return { t: t, c: c || '' }; }
+class Component extends DCLogic {
+  renderVals() {
+    var STEP = 8, ROWS = 24, COL = 9, FOGROWS = 4, RULER = 8;
+    var W = RULER + AREAS.length * COL + 4 + 34;
+    var H = FOGROWS + 1 + ROWS;
+    var g = [], k = [];
+    for (var r = 0; r < H; r++) { g.push(Array(W).fill(' ')); k.push(Array(W).fill('')); }
+    function put(r, c, ch, cl) { if (r >= 0 && r < H && c >= 0 && c < W) { g[r][c] = ch; k[r][c] = cl; } }
+    function text(r, c, s, cl) { for (var i = 0; i < s.length; i++) put(r, c + i, s[i], cl); }
+    function rowOf(depth) { return FOGROWS + 1 + (ROWS - 1 - Math.floor(depth / STEP)); }
+    text(0, 0, '  fog  ', 'vw');
+    text(FOGROWS, 0, '───────', 'd');
+    for (var d = 0; d < ROWS * STEP; d += 24) text(rowOf(d), 0, String(d).padStart(4) + ' ┤', 'd');
+    AREAS.forEach(function (a, i) {
+      var c = RULER + i * COL + 3, ratio = a[5] / a[6], fogRows = Math.max(1, Math.round(ratio * FOGROWS));
+      for (var fr = FOGROWS - fogRows; fr < FOGROWS; fr++) text(fr, c - 1, '░▒░', 'v');
+      text(FOGROWS, c - 1, String(a[5]).padStart(3), 'vw');
+      for (var dd = a[2]; dd <= a[3]; dd += STEP) put(rowOf(dd), c, '│', 's');
+      put(rowOf(a[3]), c, '┬', 's'); put(rowOf(a[2]), c, '┴', 's');
+      put(rowOf(a[4]), c, '●', 'aw');
+    });
+    // you are here: the intermediate value theorem, depth 70, in real analysis
+    var realCol = RULER + 5 * COL + 3;
+    put(rowOf(70), realCol + 1, '@', 'aw');
+    // landmarks column
+    var lc = RULER + AREAS.length * COL + 2;
+    for (var r2 = FOGROWS + 1; r2 < H; r2++) put(r2, lc, '┆', 'd');
+    OTHER.forEach(function (dep) { put(rowOf(dep), lc, '★', 'a'); });
+    var used = {};
+    LANDMARKS.forEach(function (l) {
+      var r3 = rowOf(l[0]);
+      while (used[r3]) r3 -= 1;
+      used[r3] = true;
+      put(rowOf(l[0]), lc, '★', 'aw');
+      text(r3, lc + 2, (String(l[0]).padStart(3) + ' ' + l[1]).slice(0, 31), l[1] === 'intermediate value' ? 'aw' : '');
+    });
+    var out = [];
+    out.push([S('THE UNDERGRADUATE ATLAS', 'aw'), S('   13 areas . 67 topics . 569 entries: 352 in Mathlib, 170 fog, 47 unmatched . source: Mathlib docs/undergrad.yaml', 'd')]);
+    out.push([S(' ')]);
+    for (var r4 = 0; r4 < H; r4++) {
+      var segs = [], cur = null;
+      for (var c4 = 0; c4 < W; c4++) { if (cur && cur.c === k[r4][c4]) cur.t += g[r4][c4]; else { cur = S(g[r4][c4], k[r4][c4]); segs.push(cur); } }
+      out.push(segs);
+    }
+    var labels = ' '.repeat(RULER);
+    AREAS.forEach(function (a) { labels += a[0].padEnd(COL); });
+    out.push([S('   0 ┴' + '─'.repeat(W - 6), 'd')]);
+    out.push([S(labels, 'w'), S('  100 theorems', 'aw')]);
+    out.push([S(' ')]);
+    out.push([S('READING IT', 'aw')]);
+    out.push([S('  height   ', 'w'), S('Mathlib import depth (a true rank: Mathlib’s imports have no cycles). Each area spans the depths of its files.', 'd')]);
+    out.push([S('  ●        ', 'aw'), S('median depth of the area’s topics      ', 'd'), S('┬ ┴ ', 's'), S('deepest and shallowest file', 'd')]);
+    out.push([S('  ░▒░ n    ', 'v'), S('fog: n curriculum entries Mathlib lacks; the cloud’s height is their share. Lifting fog is research work.', 'd')]);
+    out.push([S('  ★        ', 'a'), S('a theorem of the 100-list found in Mathlib (56 placed by depth; 78 in Mathlib, 22 elsewhere)', 'd')]);
+    out.push([S('  @        ', 'aw'), S('you: the intermediate value theorem, depth 70, in real analysis. Enter zooms to its cone (the v2 relief).', 'd')]);
+    out.push([S(' ')]);
+    out.push([S('WHAT THE DATA SAYS', 'aw')]);
+    out.push([S('  Areas are not layers: every area spans most of Mathlib’s depth. Numerical analysis is almost all fog (34 of 36).', 'd')]);
+    out.push([S('  A topic graph built from imports collapses (67 topics merge into 18 places, rank at most 2), so roads are drawn', 'd')]);
+    out.push([S('  between landmarks and declarations, where they are exact, and areas are drawn as depth ranges.', 'd')]);
+    return { theme: this.props.theme ?? 'night', lines: out.map(function (segs) { return { segs: segs.filter(function (s) { return s.t.length; }) }; }) };
+  }
+}
+</script>
+</body>
+</html>

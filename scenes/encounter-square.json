@@ -1,0 +1,278 @@
+{
+  "banner": "picture, not proof",
+  "id": "encounter-square",
+  "layer": "V1",
+  "seed": "09bd45037e56daee",
+  "sources": [
+    {
+      "path": "world/encounters.toml",
+      "sha256": "85e88dc8ecbddc26ba634b52abdeccf7cc00ff1c9c51b2744e64409a41e7cb6c"
+    },
+    {
+      "path": "world/encounter.py",
+      "sha256": "9719f4e66b984adf5f0c21bc95d10409f5e2c9a8e82c9f63f29008e26df71860"
+    },
+    {
+      "path": "MathRPGLean/EpsDelta.lean",
+      "sha256": "f6f6e6f6f60ed71a9b85555265cd32d5f008f05a406e74452a83161c4b1bd448"
+    },
+    {
+      "path": "world/data/axiom-records.json",
+      "sha256": "99edae10cf177a3f32fd5fa2a90833d17fc965c02670c51c8e1323ace47e7842"
+    },
+    {
+      "path": "design/visual-grammar.md",
+      "sha256": "2d21c4cf2ea614de64054d0ae585aafcd1927610e2a9c9e5c54bec174752eecc"
+    }
+  ],
+  "spec": "mathrpg-scene/1",
+  "steps": [
+    {
+      "at": "0",
+      "op": "title",
+      "subtitle": "the Gate that Keeps its Distance",
+      "text": "The Squaring Gate"
+    },
+    {
+      "at": "4",
+      "label": "Lean source · MathRPG.EpsDelta.square_continuous_at_two",
+      "op": "statement",
+      "text": "∀ ε > 0, ∃ δ > 0, ∀ x : ℝ, |x - 2| < δ → |x ^ 2 - 4| < ε"
+    },
+    {
+      "at": "9",
+      "op": "caption",
+      "tex": "Squaring is continuous at 2: for every $\\varepsilon$ $>$ 0 there is a $\\delta$ $>$ 0 such that $|$x $-$ 2$|$ $<$ $\\delta$ forces $|$x$^{2}$ $-$ 4$|$ $<$ $\\varepsilon$.",
+      "text": "Squaring is continuous at 2: for every ε > 0 there is a δ > 0 such that |x − 2| < δ forces |x² − 4| < ε."
+    },
+    {
+      "at": "15",
+      "op": "axes",
+      "x": [
+        "0",
+        "4"
+      ],
+      "y": [
+        "0",
+        "16"
+      ]
+    },
+    {
+      "at": "16",
+      "op": "plot",
+      "samples": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1/4",
+          "1/16"
+        ],
+        [
+          "1/2",
+          "1/4"
+        ],
+        [
+          "3/4",
+          "9/16"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "5/4",
+          "25/16"
+        ],
+        [
+          "3/2",
+          "9/4"
+        ],
+        [
+          "7/4",
+          "49/16"
+        ],
+        [
+          "2",
+          "4"
+        ],
+        [
+          "9/4",
+          "81/16"
+        ],
+        [
+          "5/2",
+          "25/4"
+        ],
+        [
+          "11/4",
+          "121/16"
+        ],
+        [
+          "3",
+          "9"
+        ],
+        [
+          "13/4",
+          "169/16"
+        ],
+        [
+          "7/2",
+          "49/4"
+        ],
+        [
+          "15/4",
+          "225/16"
+        ],
+        [
+          "4",
+          "16"
+        ]
+      ]
+    },
+    {
+      "at": "18",
+      "op": "caption",
+      "tex": "Play 1: the Refuter names $\\varepsilon$ = 1",
+      "text": "Play 1: the Refuter names ε = 1"
+    },
+    {
+      "at": "19",
+      "axis": "y",
+      "center": "4",
+      "half": "1",
+      "label": "ε = 1",
+      "op": "band"
+    },
+    {
+      "at": "22",
+      "op": "caption",
+      "tex": "Prover (certified): $\\delta$ = 0.2",
+      "text": "Prover (certified): δ = 0.2"
+    },
+    {
+      "at": "22",
+      "axis": "x",
+      "center": "2",
+      "half": "1/5",
+      "label": "δ = 0.2",
+      "op": "window"
+    },
+    {
+      "at": "25",
+      "label": "Refuter's farthest try (no breach found): x = 2.196875",
+      "op": "point",
+      "x": "703/320",
+      "y": "494209/102400"
+    },
+    {
+      "at": "28",
+      "holds": true,
+      "op": "verdict",
+      "tex": "x=\\tfrac{703}{320},\\quad f(x)\\approx 4.82626,\\quad |f(x)-4|\\approx 0.826260<\\varepsilon=1",
+      "text": "f(x) = x² at x = 2.196875:  |f(x) − 4| = 0.826259765625 < ε = 1"
+    },
+    {
+      "at": "32",
+      "op": "caption",
+      "tex": "Play 2: the Refuter names $\\varepsilon$ = 0.1",
+      "text": "Play 2: the Refuter names ε = 0.1"
+    },
+    {
+      "at": "33",
+      "axis": "y",
+      "center": "4",
+      "half": "1/10",
+      "label": "ε = 0.1",
+      "op": "band"
+    },
+    {
+      "at": "36",
+      "op": "caption",
+      "tex": "Prover (certified): $\\delta$ = 0.02",
+      "text": "Prover (certified): δ = 0.02"
+    },
+    {
+      "at": "36",
+      "axis": "x",
+      "center": "2",
+      "half": "1/50",
+      "label": "δ = 0.02",
+      "op": "window"
+    },
+    {
+      "at": "39",
+      "label": "Refuter's farthest try (no breach found): x = 2.0196875",
+      "op": "point",
+      "x": "6463/3200",
+      "y": "41770369/10240000"
+    },
+    {
+      "at": "42",
+      "holds": true,
+      "op": "verdict",
+      "tex": "x=\\tfrac{6463}{3200},\\quad f(x)\\approx 4.07914,\\quad |f(x)-4|\\approx 0.0791376<\\varepsilon=\\tfrac{1}{10}",
+      "text": "f(x) = x² at x = 2.0196875:  |f(x) − 4| = ≈0.079137598 < ε = 0.1"
+    },
+    {
+      "at": "46",
+      "op": "caption",
+      "tex": "Play 3: the Refuter names $\\varepsilon$ = 0.001",
+      "text": "Play 3: the Refuter names ε = 0.001"
+    },
+    {
+      "at": "47",
+      "axis": "y",
+      "center": "4",
+      "half": "1/1000",
+      "label": "ε = 0.001",
+      "op": "band"
+    },
+    {
+      "at": "50",
+      "op": "caption",
+      "tex": "Prover (certified): $\\delta$ = 0.0002",
+      "text": "Prover (certified): δ = 0.0002"
+    },
+    {
+      "at": "50",
+      "axis": "x",
+      "center": "2",
+      "half": "1/5000",
+      "label": "δ = 0.0002",
+      "op": "window"
+    },
+    {
+      "at": "53",
+      "label": "Refuter's farthest try (no breach found): x = 2.000196875",
+      "op": "point",
+      "x": "640063/320000",
+      "y": "409680643969/102400000000"
+    },
+    {
+      "at": "56",
+      "holds": true,
+      "op": "verdict",
+      "tex": "x\\approx 2.00020,\\quad f(x)\\approx 4.00079,\\quad |f(x)-4|\\approx 0.000787539<\\varepsilon=\\tfrac{1}{1000}",
+      "text": "f(x) = x² at x = 2.000196875:  |f(x) − 4| = ≈0.00078753876 < ε = 0.001"
+    },
+    {
+      "at": "60",
+      "op": "caption",
+      "tex": "The Prover holds a kernel-checked winning strategy: $\\delta$ = min(1, $\\varepsilon$/5)",
+      "text": "The Prover holds a kernel-checked winning strategy: δ = min(1, ε/5)"
+    },
+    {
+      "at": "64",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "name": "MathRPG.EpsDelta.squareDelta_wins",
+      "op": "certificate"
+    }
+  ],
+  "title": "The Squaring Gate"
+}

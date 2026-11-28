@@ -1,0 +1,284 @@
+{
+  "banner": "picture, not proof",
+  "id": "encounter-step",
+  "layer": "V1",
+  "seed": "ecdf53693307a2da",
+  "sources": [
+    {
+      "path": "world/encounters.toml",
+      "sha256": "85e88dc8ecbddc26ba634b52abdeccf7cc00ff1c9c51b2744e64409a41e7cb6c"
+    },
+    {
+      "path": "world/encounter.py",
+      "sha256": "9719f4e66b984adf5f0c21bc95d10409f5e2c9a8e82c9f63f29008e26df71860"
+    },
+    {
+      "path": "MathRPGLean/EpsDelta.lean",
+      "sha256": "f6f6e6f6f60ed71a9b85555265cd32d5f008f05a406e74452a83161c4b1bd448"
+    },
+    {
+      "path": "world/data/axiom-records.json",
+      "sha256": "99edae10cf177a3f32fd5fa2a90833d17fc965c02670c51c8e1323ace47e7842"
+    },
+    {
+      "path": "design/visual-grammar.md",
+      "sha256": "2d21c4cf2ea614de64054d0ae585aafcd1927610e2a9c9e5c54bec174752eecc"
+    }
+  ],
+  "spec": "mathrpg-scene/1",
+  "steps": [
+    {
+      "at": "0",
+      "op": "title",
+      "subtitle": "the Broken Stair of the Origin",
+      "text": "The Step at Zero"
+    },
+    {
+      "at": "4",
+      "label": "Lean source · MathRPG.EpsDelta.step_not_tendsto_one",
+      "op": "statement",
+      "text": "¬ ∀ ε > 0, ∃ δ > 0, ∀ x : ℝ, |x - 0| < δ → |step x - 1| < ε"
+    },
+    {
+      "at": "9",
+      "op": "caption",
+      "tex": "The step (0 left of zero, 1 from zero on) tends to 1 at 0: for every $\\varepsilon$ $>$ 0 there is a $\\delta$ $>$ 0 such that $|$x$|$ $<$ $\\delta$ forces $|$step(x) $-$ 1$|$ $<$ $\\varepsilon$.",
+      "text": "The step (0 left of zero, 1 from zero on) tends to 1 at 0: for every ε > 0 there is a δ > 0 such that |x| < δ forces |step(x) − 1| < ε."
+    },
+    {
+      "at": "15",
+      "op": "axes",
+      "x": [
+        "-2",
+        "2"
+      ],
+      "y": [
+        "0",
+        "2"
+      ]
+    },
+    {
+      "at": "16",
+      "op": "plot",
+      "samples": [
+        [
+          "-2",
+          "0"
+        ],
+        [
+          "-7/4",
+          "0"
+        ],
+        [
+          "-3/2",
+          "0"
+        ],
+        [
+          "-5/4",
+          "0"
+        ],
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "-3/4",
+          "0"
+        ],
+        [
+          "-1/2",
+          "0"
+        ],
+        [
+          "-1/4",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1/4",
+          "1"
+        ],
+        [
+          "1/2",
+          "1"
+        ],
+        [
+          "3/4",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "5/4",
+          "1"
+        ],
+        [
+          "3/2",
+          "1"
+        ],
+        [
+          "7/4",
+          "1"
+        ],
+        [
+          "2",
+          "1"
+        ]
+      ]
+    },
+    {
+      "at": "18",
+      "op": "caption",
+      "tex": "Play 1: the Refuter names $\\varepsilon$ = 0.5",
+      "text": "Play 1: the Refuter names ε = 0.5"
+    },
+    {
+      "at": "19",
+      "axis": "y",
+      "center": "1",
+      "half": "1/2",
+      "label": "ε = 0.5",
+      "op": "band"
+    },
+    {
+      "at": "22",
+      "op": "caption",
+      "tex": "Prover: $\\delta$ = 1",
+      "text": "Prover: δ = 1"
+    },
+    {
+      "at": "22",
+      "axis": "x",
+      "center": "0",
+      "half": "1",
+      "label": "δ = 1",
+      "op": "window"
+    },
+    {
+      "at": "25",
+      "label": "Refuter (certified): x = -0.5",
+      "op": "point",
+      "x": "-1/2",
+      "y": "0"
+    },
+    {
+      "at": "28",
+      "holds": false,
+      "op": "verdict",
+      "tex": "x=-\\tfrac{1}{2},\\quad f(x)=0,\\quad |f(x)-1|=1\\ge\\varepsilon=\\tfrac{1}{2}",
+      "text": "f(x) = step(x) at x = -0.5:  |f(x) − 1| = 1 ≥ ε = 0.5"
+    },
+    {
+      "at": "32",
+      "op": "caption",
+      "tex": "Play 2: the Refuter names $\\varepsilon$ = 0.5",
+      "text": "Play 2: the Refuter names ε = 0.5"
+    },
+    {
+      "at": "33",
+      "axis": "y",
+      "center": "1",
+      "half": "1/2",
+      "label": "ε = 0.5",
+      "op": "band"
+    },
+    {
+      "at": "36",
+      "op": "caption",
+      "tex": "Prover: $\\delta$ = 0.1",
+      "text": "Prover: δ = 0.1"
+    },
+    {
+      "at": "36",
+      "axis": "x",
+      "center": "0",
+      "half": "1/10",
+      "label": "δ = 0.1",
+      "op": "window"
+    },
+    {
+      "at": "39",
+      "label": "Refuter (certified): x = -0.05",
+      "op": "point",
+      "x": "-1/20",
+      "y": "0"
+    },
+    {
+      "at": "42",
+      "holds": false,
+      "op": "verdict",
+      "tex": "x=-\\tfrac{1}{20},\\quad f(x)=0,\\quad |f(x)-1|=1\\ge\\varepsilon=\\tfrac{1}{2}",
+      "text": "f(x) = step(x) at x = -0.05:  |f(x) − 1| = 1 ≥ ε = 0.5"
+    },
+    {
+      "at": "46",
+      "op": "caption",
+      "tex": "Play 3: the Refuter names $\\varepsilon$ = 0.5",
+      "text": "Play 3: the Refuter names ε = 0.5"
+    },
+    {
+      "at": "47",
+      "axis": "y",
+      "center": "1",
+      "half": "1/2",
+      "label": "ε = 0.5",
+      "op": "band"
+    },
+    {
+      "at": "50",
+      "op": "caption",
+      "tex": "Prover: $\\delta$ = 0.001",
+      "text": "Prover: δ = 0.001"
+    },
+    {
+      "at": "50",
+      "axis": "x",
+      "center": "0",
+      "half": "1/1000",
+      "label": "δ = 0.001",
+      "op": "window"
+    },
+    {
+      "at": "53",
+      "label": "Refuter (certified): x = -0.0005",
+      "op": "point",
+      "x": "-1/2000",
+      "y": "0"
+    },
+    {
+      "at": "56",
+      "holds": false,
+      "op": "verdict",
+      "tex": "x=-\\tfrac{1}{2000},\\quad f(x)=0,\\quad |f(x)-1|=1\\ge\\varepsilon=\\tfrac{1}{2}",
+      "text": "f(x) = step(x) at x = -0.0005:  |f(x) − 1| = 1 ≥ ε = 0.5"
+    },
+    {
+      "at": "60",
+      "op": "caption",
+      "tex": "This is the jump that the Crossing of the Interval forbids with its condition 'f has no jumps on [a, b]'.",
+      "text": "This is the jump that the Crossing of the Interval forbids with its condition 'f has no jumps on [a, b]'."
+    },
+    {
+      "at": "64",
+      "op": "caption",
+      "tex": "The Refuter holds a kernel-checked winning strategy: $\\varepsilon$ = 1/2, then answer any $\\delta$ with x = $-$$\\delta$/2",
+      "text": "The Refuter holds a kernel-checked winning strategy: ε = 1/2, then answer any δ with x = −δ/2"
+    },
+    {
+      "at": "68",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "name": "MathRPG.EpsDelta.step_refuter_wins",
+      "op": "certificate"
+    }
+  ],
+  "title": "The Step at Zero"
+}

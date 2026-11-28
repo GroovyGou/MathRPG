@@ -1,0 +1,85 @@
+{
+ "id": "2026-11-21-flt-rank",
+ "date": "2026-11-21",
+ "kind": "rank-record",
+ "title": "Fermat's Last Theorem in the FLT project stands at rank 249",
+ "title_tr": "FLT projesinde Fermat'nın Son Teoremi 249. rankta duruyor",
+ "summary": "PNat.pow_add_pow_ne_pow at rank {{results.rank}}; the project is unfinished, and the theorem still rests on {{results.open_sorry_places}} open places.",
+ "summary_tr": "PNat.pow_add_pow_ne_pow rank {{results.rank}}; proje henüz bitmedi ve teorem hâlâ {{results.open_sorry_places}} açık yere dayanıyor.",
+ "subject": "PNat.pow_add_pow_ne_pow (the FLT project's statement of Fermat's Last Theorem)",
+ "record": {
+  "declaration": "PNat.pow_add_pow_ne_pow",
+  "rank": 249
+ },
+ "pin": {
+  "repo": "https://github.com/ImperialCollegeLondon/FLT",
+  "commit": "019805815d7da565ed1e9f427b6fbd0cbc9d00d3",
+  "lean": "v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+ },
+ "results": {
+  "rank": 249,
+  "chain_length": 250,
+  "max_rank": 265,
+  "constants": 807205,
+  "places": 291500,
+  "members": 29794,
+  "plumbing": 360882,
+  "ground": 125029,
+  "rank_pass_seconds": 334,
+  "realm": 34127,
+  "open_sorry_places": 3,
+  "assumed_places": 10,
+  "land": 34117,
+  "project_flagged": 49,
+  "project_assumed": 113,
+  "mathlib_landmarks": {
+   "legendreSym.quadratic_reciprocity": 89,
+   "intermediate_value_Icc": 38
+  },
+  "rank_rule": "rule v1 (before 28.11.2026)"
+ },
+ "files": [
+  {
+   "path": "rank/flt.json",
+   "where": "repository",
+   "sha256": "ff64145d22e4caeb5aa91bcd68cd1b7d42cf6b4d8be58b86ca3ab3a266cd3483"
+  },
+  {
+   "path": "rank/raid-flt.json",
+   "where": "repository",
+   "sha256": "6ee6a5dbccdf18e72a4a5de667c2b4e551fb34220a7b9e2f0bc82724a736782a"
+  }
+ ],
+ "scripts": [
+  "# layout: <dir>/vendor/FLT and <dir>/projects/MathRPG-lean; FLTRank.lean writes into the latter's rank/",
+  "git clone https://github.com/ImperialCollegeLondon/FLT.git vendor/FLT && cd vendor/FLT",
+  "git checkout --detach 019805815d7da565ed1e9f427b6fbd0cbc9d00d3",
+  "lake exe cache get && lake build",
+  "lake env lean ../../projects/MathRPG-lean/FLTRank.lean",
+  "# or, in a sandbox VM: py -3 world/dominion.py build flt && py -3 world/dominion.py measure flt"
+ ],
+ "credit": [
+  {
+   "work": "FLT, the Lean formalisation of Fermat's Last Theorem",
+   "authors": "Kevin Buzzard, Imperial College London, and the FLT contributors",
+   "licence": "Apache 2.0",
+   "note": "Measured only; the numbers and declaration names here are derived from its environment."
+  },
+  {
+   "work": "Lean 4 and Mathlib",
+   "authors": "the Lean FRO, the Lean 4 contributors and the Mathlib contributors",
+   "licence": "Apache 2.0"
+  }
+ ],
+ "links": [
+  {
+   "text": "The FLT project",
+   "url": "https://github.com/ImperialCollegeLondon/FLT"
+  },
+  {
+   "text": "The measured commit",
+   "url": "https://github.com/ImperialCollegeLondon/FLT/tree/019805815d7da565ed1e9f427b6fbd0cbc9d00d3"
+  }
+ ]
+}

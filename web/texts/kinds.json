@@ -1,0 +1,8 @@
+{
+  "axiom": "An axiom is accepted without proof. Only three count as land: propext, Quot.sound and Classical.choice.",
+  "bedrock": "Bedrock is Lean's own logic and core types: the ground every place is built on.",
+  "definition": "A definition gives a name to a new object or notion. It is neither true nor false; it is useful or not.",
+  "plumbing": null,
+  "structure": "A structure bundles data with laws, for example a group: a set, an operation and the rules it obeys.",
+  "theorem": "A theorem is a statement with a proof the kernel accepted. Everything it stands on is lit below it."
+}

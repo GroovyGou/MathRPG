@@ -1,0 +1,1663 @@
+{
+ "format": "mathrpg-layout/1",
+ "inputs": {
+  "edges_sha256": "d06f73f4f212c3d47c99ada8e608af88e1e984757abcecb64424b447cc5bffa1",
+  "ranks_sha256": "4578a398d6ae8335a9eb292433a4cd31a64435327cbc6227fb1eae4480b8b05d",
+  "scene": "ivt-world-3d.html",
+  "scene_sha256": "7508f21fc01b125e8e19af55af80b1fe79c1d932334b7f5c219699c6378b3d9c"
+ },
+ "measures": {
+  "best_scale": 2.333813,
+  "crossings_metric": {
+   "front_x": 1137,
+   "front_x_adjacent": 641,
+   "side_z": 930
+  },
+  "crossings_old": {
+   "front_x": 1528,
+   "front_x_adjacent": 983,
+   "side_z": 1571
+  },
+  "d_mean": 0.921772,
+  "near_pairs": {
+   "metric": 184,
+   "old": 48,
+   "radius": 0.3804
+  },
+  "places": 375,
+  "roads": 930,
+  "spearman": 0.335825,
+  "stress1": 1.266426,
+  "stress1_scaled": 0.474251
+ },
+ "method": {
+  "bits_held": 482653,
+  "closure_size": 982,
+  "closures": "exact",
+  "cycle_edges_cut": 0,
+  "eigenvalues": [
+   24.304344,
+   14.197238
+  ],
+  "embedding": "classical",
+  "pairs": "all 70125",
+  "sweeps": 15
+ },
+ "not_places": [
+  "And",
+  "And.casesOn",
+  "And.imp",
+  "And.imp_left",
+  "And.intro",
+  "And.left",
+  "And.right",
+  "Array",
+  "Bool",
+  "Classical.byContradiction",
+  "Classical.choice",
+  "Classical.not_not",
+  "Classical.propDecidable",
+  "Decidable",
+  "Decidable.byCases",
+  "Decidable.byCases.match_1",
+  "Decidable.byContradiction",
+  "Decidable.decide",
+  "Decidable.intro",
+  "Decidable.isFalse",
+  "Decidable.reflects_decide",
+  "Eq",
+  "Eq.ge",
+  "Eq.mp",
+  "Eq.mpr",
+  "Eq.ndrec",
+  "Eq.rec",
+  "Eq.refl",
+  "Eq.symm",
+  "Eq.trans",
+  "Exists",
+  "Exists.casesOn",
+  "Exists.intro",
+  "Exists.rec",
+  "False",
+  "False.elim",
+  "False.rec",
+  "Function.comp",
+  "Iff",
+  "Iff.comm",
+  "Iff.intro",
+  "Iff.mp",
+  "Iff.mpr",
+  "Iff.not",
+  "Iff.not_right",
+  "Iff.of_eq",
+  "Iff.refl",
+  "Iff.rfl",
+  "Iff.symm",
+  "Iff.trans",
+  "Inhabited",
+  "List",
+  "List.TFAE.out",
+  "List.cons",
+  "List.instGetElem?NatLtLength",
+  "List.length",
+  "List.nil",
+  "Nat",
+  "Ne",
+  "Nonempty",
+  "Not",
+  "Option",
+  "Or",
+  "Or.casesOn",
+  "Or.elim",
+  "Or.inl",
+  "Or.inr",
+  "Or.rec",
+  "Or.resolve_left",
+  "Or.resolve_right",
+  "Or.symm",
+  "Prod",
+  "Quot",
+  "Quot.lift",
+  "Quot.mk",
+  "Quot.sound",
+  "Std.Refl",
+  "Std.Refl.mk",
+  "Std.Refl.refl",
+  "Std.ge_refl",
+  "Std.instReflLeOfIsPreorder",
+  "Std.le_refl",
+  "String",
+  "Substring.Raw",
+  "Subtype",
+  "True",
+  "True.intro",
+  "Unit",
+  "absurd",
+  "and_true",
+  "autoParam",
+  "congr",
+  "congrArg",
+  "congrFun'",
+  "eq_self",
+  "eq_true",
+  "id",
+  "iff_self",
+  "of_eq_true",
+  "outParam",
+  "propext",
+  "rfl",
+  "trivial",
+  "true_and"
+ ],
+ "places": {
+  "BddAbove": [
+   -3.548,
+   89.983
+  ],
+  "BddBelow": [
+   -3.454,
+   90.032
+  ],
+  "BiheytingAlgebra": [
+   4.851,
+   14.844
+  ],
+  "Bool.Reflects": [
+   11.223,
+   55.096
+  ],
+  "Bool.forall_bool": [
+   12.364,
+   58.568
+  ],
+  "Bool.forall_bool'": [
+   12.331,
+   58.565
+  ],
+  "BooleanAlgebra": [
+   -0.352,
+   13.632
+  ],
+  "BoundedOrder": [
+   12.068,
+   48.659
+  ],
+  "ClosedIciTopology": [
+   -10.715,
+   99.112
+  ],
+  "ClosedIicTopology": [
+   -10.818,
+   99.22
+  ],
+  "CoheytingAlgebra": [
+   2.271,
+   17.861
+  ],
+  "CompleteAtomicBooleanAlgebra": [
+   7.246,
+   38.367
+  ],
+  "CompleteBooleanAlgebra": [
+   2.834,
+   34.714
+  ],
+  "CompleteDistribLattice": [
+   4.503,
+   35.528
+  ],
+  "CompleteLattice": [
+   0.013,
+   38.982
+  ],
+  "CompleteSemilatticeInf": [
+   -8.396,
+   53.186
+  ],
+  "CompleteSemilatticeSup": [
+   -8.525,
+   53.076
+  ],
+  "ConditionallyCompleteLattice": [
+   -1.223,
+   45.279
+  ],
+  "ConditionallyCompleteLinearOrder": [
+   2.216,
+   30.292
+  ],
+  "ConditionallyCompletePartialOrder": [
+   0.225,
+   52.975
+  ],
+  "ConditionallyCompletePartialOrderSup": [
+   -4.456,
+   53.766
+  ],
+  "Continuous": [
+   -6.998,
+   117.068
+  ],
+  "Continuous.continuousOn": [
+   98.881,
+   67.874
+  ],
+  "Continuous.prodMk": [
+   57.396,
+   60.329
+  ],
+  "Continuous.tendsto": [
+   99.426,
+   66.365
+  ],
+  "ContinuousAt": [
+   15.776,
+   63.72
+  ],
+  "ContinuousOn": [
+   87.751,
+   60.463
+  ],
+  "ContinuousOn.mono": [
+   96.217,
+   64.201
+  ],
+  "ContinuousWithinAt": [
+   87.802,
+   60.426
+  ],
+  "DFunLike": [
+   13.869,
+   58.541
+  ],
+  "DecidableLE": [
+   10.728,
+   53.153
+  ],
+  "DecidableLT": [
+   10.728,
+   53.153
+  ],
+  "DecidableRel": [
+   11.35,
+   55.596
+  ],
+  "DenselyOrdered": [
+   12.29,
+   58.555
+  ],
+  "DirectedOn": [
+   -6.965,
+   99.358
+  ],
+  "Disjoint": [
+   -3.797,
+   17.682
+  ],
+  "Disjoint.inter_eq": [
+   10.417,
+   40.34
+  ],
+  "Disjoint.le_bot": [
+   4.669,
+   15.112
+  ],
+  "Disjoint.mono": [
+   -0.867,
+   20.139
+  ],
+  "Disjoint.mono_left": [
+   2.621,
+   22.003
+  ],
+  "Disjoint.symm": [
+   4.137,
+   26.564
+  ],
+  "DistribLattice": [
+   -4.152,
+   10.243
+  ],
+  "Equiv": [
+   14.632,
+   58.84
+  ],
+  "Equiv.refl": [
+   15.445,
+   58.92
+  ],
+  "EquivLike": [
+   14.676,
+   58.833
+  ],
+  "Filter": [
+   -9.649,
+   114.132
+  ],
+  "Filter.HasBasis": [
+   -7.258,
+   109.576
+  ],
+  "Filter.HasBasis.inf_principal": [
+   97.659,
+   66.14
+  ],
+  "Filter.HasBasis.mem_iff": [
+   -5.175,
+   105.608
+  ],
+  "Filter.HasBasis.tendsto_iff": [
+   11.757,
+   66.692
+  ],
+  "Filter.Tendsto": [
+   3.537,
+   69.251
+  ],
+  "Filter.Tendsto.mono_left": [
+   85.569,
+   58.047
+  ],
+  "Filter.hasBasis_biInf_principal": [
+   99.025,
+   64.208
+  ],
+  "Filter.inf_principal": [
+   96.439,
+   62.227
+  ],
+  "Filter.isGLB_sInf": [
+   18.297,
+   55.579
+  ],
+  "Filter.isLUB_sSup": [
+   12.317,
+   55.11
+  ],
+  "Filter.le_principal_iff": [
+   7.029,
+   54.593
+  ],
+  "Filter.map": [
+   -0.654,
+   99.212
+  ],
+  "Filter.map_mono": [
+   85.605,
+   57.919
+  ],
+  "Filter.mem_inf_of_left": [
+   84.734,
+   56.538
+  ],
+  "Filter.mem_inf_of_right": [
+   84.734,
+   56.538
+  ],
+  "Filter.mem_of_superset": [
+   -7.257,
+   109.854
+  ],
+  "Filter.principal": [
+   0.55,
+   53.24
+  ],
+  "Filter.principal_mono": [
+   8.865,
+   54.766
+  ],
+  "Filter.principal_univ": [
+   95.277,
+   61.809
+  ],
+  "Filter.sInf": [
+   10.488,
+   55.462
+  ],
+  "Filter.tendsto_map'_iff": [
+   6.152,
+   67.72
+  ],
+  "Filter.univ_mem": [
+   -7.215,
+   109.872
+  ],
+  "Filter.univ_mem'": [
+   -3.184,
+   102.984
+  ],
+  "FunLike": [
+   14.673,
+   58.639
+  ],
+  "Function.Surjective.forall": [
+   12.609,
+   58.568
+  ],
+  "GaloisCoinsertion": [
+   1.143,
+   40.111
+  ],
+  "GaloisCoinsertion.liftBoundedOrder": [
+   15.403,
+   35.33
+  ],
+  "GaloisCoinsertion.liftCompleteLattice": [
+   29.088,
+   43.272
+  ],
+  "GaloisCoinsertion.liftLattice": [
+   17.853,
+   29.219
+  ],
+  "GeneralizedBooleanAlgebra": [
+   -2.01,
+   13.142
+  ],
+  "GeneralizedCoheytingAlgebra": [
+   -2.583,
+   13.848
+  ],
+  "GeneralizedHeytingAlgebra": [
+   -0.641,
+   11.009
+  ],
+  "HImp": [
+   12.563,
+   55.492
+  ],
+  "HNot": [
+   12.948,
+   57.624
+  ],
+  "HeytingAlgebra": [
+   1.812,
+   11.209
+  ],
+  "Iic_mem_nhds": [
+   94.324,
+   61.68
+  ],
+  "Iio_mem_nhds": [
+   94.677,
+   61.605
+  ],
+  "IsClosed": [
+   -8.783,
+   119.894
+  ],
+  "IsClosed.Icc_subset_of_forall_mem_nhdsGT_of_Icc_subset": [
+   77.777,
+   66.121
+  ],
+  "IsClosed.Icc_subset_of_forall_mem_nhdsWithin": [
+   77.729,
+   66.118
+  ],
+  "IsClosed.closure_subset_iff": [
+   24.586,
+   58.922
+  ],
+  "IsClosed.inter": [
+   87.212,
+   61.219
+  ],
+  "IsCompl.compl_eq": [
+   50.594,
+   37.938
+  ],
+  "IsCompl.symm": [
+   13.141,
+   33.226
+  ],
+  "IsGLB": [
+   -1.898,
+   84.721
+  ],
+  "IsGreatest": [
+   -5.281,
+   93.067
+  ],
+  "IsLUB": [
+   -2.088,
+   84.616
+  ],
+  "IsLUB.mem_closure": [
+   81.111,
+   66.35
+  ],
+  "IsLeast": [
+   -5.381,
+   93.035
+  ],
+  "IsOpen": [
+   -10.361,
+   123.174
+  ],
+  "IsOpen.inter": [
+   -8.115,
+   118.884
+  ],
+  "IsOpen.isClosed_compl": [
+   82.968,
+   57.96
+  ],
+  "IsOpen.mem_nhds": [
+   99.578,
+   65.867
+  ],
+  "IsOpen.preimage": [
+   -5.408,
+   113.594
+  ],
+  "IsOpen.union": [
+   40.214,
+   57.607
+  ],
+  "IsPreconnected": [
+   -5.708,
+   112.348
+  ],
+  "IsPreconnected.image": [
+   95.25,
+   68.895
+  ],
+  "IsPreconnected.intermediate_value": [
+   87.159,
+   66.539
+  ],
+  "IsPreconnected.intermediate_value₂": [
+   87.595,
+   66.517
+  ],
+  "Lattice": [
+   -5.916,
+   12.845
+  ],
+  "LinearOrder": [
+   -0.865,
+   16.428
+  ],
+  "Ord": [
+   8.148,
+   43.307
+  ],
+  "Order.Frame": [
+   2.434,
+   34.654
+  ],
+  "Order.Preimage": [
+   12.765,
+   58.61
+  ],
+  "OrderBot": [
+   11.178,
+   51.754
+  ],
+  "OrderClosedTopology": [
+   55.991,
+   59.709
+  ],
+  "OrderDual": [
+   23.869,
+   59.559
+  ],
+  "OrderDual.ofDual": [
+   23.997,
+   59.568
+  ],
+  "OrderTop": [
+   12.233,
+   54.448
+  ],
+  "OrderTopology": [
+   -7.983,
+   92.392
+  ],
+  "OrderTopology.to_orderClosedTopology": [
+   91.06,
+   65.337
+  ],
+  "Ordering": [
+   8.655,
+   45.266
+  ],
+  "PartialOrder": [
+   -7.687,
+   17.76
+  ],
+  "PartialOrder.lift": [
+   4.655,
+   28.596
+  ],
+  "Pi.partialOrder": [
+   4.134,
+   31.236
+  ],
+  "PreconnectedSpace": [
+   -4.377,
+   109.29
+  ],
+  "Preorder": [
+   -3.712,
+   34.882
+  ],
+  "Preorder.topology": [
+   -9.264,
+   94.161
+  ],
+  "Prop.partialOrder": [
+   -3.012,
+   25.057
+  ],
+  "Quot.liftOn": [
+   11.223,
+   58.988
+  ],
+  "SProd": [
+   12.477,
+   58.554
+  ],
+  "SemilatticeInf": [
+   -7.188,
+   12.888
+  ],
+  "SemilatticeSup": [
+   -6.769,
+   14.943
+  ],
+  "Set": [
+   -11.727,
+   108.915
+  ],
+  "Set.Elem": [
+   -6.995,
+   100.004
+  ],
+  "Set.Icc": [
+   -16.48,
+   74.65
+  ],
+  "Set.Icc_eq_empty": [
+   2.213,
+   46.687
+  ],
+  "Set.Icc_self": [
+   4.41,
+   50.116
+  ],
+  "Set.Icc_subset_Icc": [
+   -9.761,
+   69.273
+  ],
+  "Set.Ici": [
+   -16.077,
+   74.94
+  ],
+  "Set.Ico": [
+   -15.958,
+   74.531
+  ],
+  "Set.Ico_subset_Icc_self": [
+   -1.922,
+   64.355
+  ],
+  "Set.Iic": [
+   -16.208,
+   75.07
+  ],
+  "Set.Iio": [
+   -16.392,
+   75.366
+  ],
+  "Set.Iio_subset_Iic_self": [
+   -6.574,
+   68.58
+  ],
+  "Set.Ioc": [
+   -15.874,
+   74.499
+  ],
+  "Set.Ioi": [
+   -16.281,
+   75.302
+  ],
+  "Set.Ioo": [
+   -15.887,
+   74.496
+  ],
+  "Set.Nonempty": [
+   -8.103,
+   101.087
+  ],
+  "Set.Nonempty.ne_empty": [
+   5.382,
+   50.017
+  ],
+  "Set.Subset": [
+   -10.04,
+   105.897
+  ],
+  "Set.Subset.refl": [
+   -6.436,
+   99.242
+  ],
+  "Set.Subset.rfl": [
+   -3.578,
+   94.153
+  ],
+  "Set.Subset.trans": [
+   -6.317,
+   98.846
+  ],
+  "Set.compl_inter": [
+   82.812,
+   55.498
+  ],
+  "Set.compl_union": [
+   81.683,
+   54.972
+  ],
+  "Set.diff": [
+   -6.397,
+   99.44
+  ],
+  "Set.domRestrict": [
+   -3.854,
+   93.506
+  ],
+  "Set.ext": [
+   -3.405,
+   87.472
+  ],
+  "Set.forall_mem_image": [
+   6.405,
+   75.915
+  ],
+  "Set.forall_mem_range": [
+   9.455,
+   74.27
+  ],
+  "Set.iUnion": [
+   -1.1,
+   90.563
+  ],
+  "Set.image": [
+   -7.481,
+   100.593
+  ],
+  "Set.image_subset_iff": [
+   7.124,
+   76.93
+  ],
+  "Set.image_univ": [
+   9.522,
+   77.635
+  ],
+  "Set.inter": [
+   -11.94,
+   113.11
+  ],
+  "Set.inter_assoc": [
+   7.415,
+   36.272
+  ],
+  "Set.inter_comm": [
+   5.157,
+   37.371
+  ],
+  "Set.inter_left_comm": [
+   12.169,
+   36.19
+  ],
+  "Set.inter_self": [
+   10.006,
+   37.482
+  ],
+  "Set.inter_subset_left": [
+   -4.011,
+   44.817
+  ],
+  "Set.inter_subset_right": [
+   -4.011,
+   44.817
+  ],
+  "Set.left_mem_Icc": [
+   -8.121,
+   64.794
+  ],
+  "Set.mem_image_of_mem": [
+   -4.216,
+   94.047
+  ],
+  "Set.mem_univ": [
+   -8.059,
+   107.701
+  ],
+  "Set.nonempty_iff_ne_empty": [
+   4.84,
+   49.877
+  ],
+  "Set.nonempty_of_mem": [
+   -4.948,
+   94.374
+  ],
+  "Set.not_disjoint_iff": [
+   11.197,
+   42.97
+  ],
+  "Set.not_disjoint_iff_nonempty_inter": [
+   12.139,
+   43.89
+  ],
+  "Set.not_nonempty_iff_eq_empty": [
+   4.266,
+   49.737
+  ],
+  "Set.preimage": [
+   -7.644,
+   101.974
+  ],
+  "Set.preimage_union": [
+   -2.44,
+   90.952
+  ],
+  "Set.prod": [
+   -7.163,
+   99.362
+  ],
+  "Set.range": [
+   -7.424,
+   101.396
+  ],
+  "Set.right_mem_Icc": [
+   -3.98,
+   62.057
+  ],
+  "Set.sInter": [
+   -7.108,
+   99.762
+  ],
+  "Set.sUnion": [
+   -10.262,
+   110.538
+  ],
+  "Set.singleton": [
+   -6.754,
+   99.39
+  ],
+  "Set.subset_compl_iff_disjoint_right": [
+   82.487,
+   55.019
+  ],
+  "Set.subset_inter": [
+   -4.027,
+   44.813
+  ],
+  "Set.subset_inter_iff": [
+   1.023,
+   38.258
+  ],
+  "Set.subset_univ": [
+   -7.679,
+   106.862
+  ],
+  "Set.union": [
+   -7.482,
+   99.743
+  ],
+  "Set.union_comm": [
+   6.728,
+   42.924
+  ],
+  "Set.union_eq_iUnion": [
+   37.328,
+   53.264
+  ],
+  "Set.union_inter_distrib_right": [
+   36.773,
+   42.207
+  ],
+  "Set.univ": [
+   -12.048,
+   115.441
+  ],
+  "Subtype.coe_image": [
+   -0.22,
+   82.599
+  ],
+  "Subtype.preconnectedSpace": [
+   93.451,
+   68.865
+  ],
+  "Subtype.range_coe": [
+   11.604,
+   75.243
+  ],
+  "Subtype.range_val": [
+   11.951,
+   74.719
+  ],
+  "TopologicalSpace": [
+   -11.571,
+   123.639
+  ],
+  "TopologicalSpace.GenerateOpen": [
+   -10.252,
+   117.971
+  ],
+  "TopologicalSpace.ext": [
+   -8.376,
+   118.838
+  ],
+  "TopologicalSpace.gc_generateFrom": [
+   41.843,
+   58.744
+  ],
+  "TopologicalSpace.gciGenerateFrom": [
+   43.21,
+   58.632
+  ],
+  "TopologicalSpace.generateFrom": [
+   -8.147,
+   115.942
+  ],
+  "TopologicalSpace.induced": [
+   37.369,
+   59.24
+  ],
+  "TopologicalSpace.mkOfClosure": [
+   -7.831,
+   115.313
+  ],
+  "Topology.IsInducing": [
+   37.449,
+   59.275
+  ],
+  "Topology.IsInducing.continuous": [
+   97.821,
+   67.915
+  ],
+  "Topology.IsInducing.continuous_iff": [
+   97.977,
+   67.901
+  ],
+  "Topology.IsInducing.isOpen_iff": [
+   37.586,
+   59.339
+  ],
+  "Topology.IsInducing.isPreconnected_image": [
+   93.597,
+   68.866
+  ],
+  "Topology.IsInducing.subtypeVal": [
+   37.511,
+   59.306
+  ],
+  "and_comm": [
+   12.107,
+   57.986
+  ],
+  "and_iff_left_iff_imp": [
+   11.951,
+   57.317
+  ],
+  "and_self": [
+   13.018,
+   57.305
+  ],
+  "bot_le": [
+   12.045,
+   51.909
+  ],
+  "bot_unique": [
+   0.865,
+   23.147
+  ],
+  "closure": [
+   -5.599,
+   112.872
+  ],
+  "closure_minimal": [
+   22.93,
+   58.696
+  ],
+  "compareOfLessAndEq": [
+   6.55,
+   37.464
+  ],
+  "compl_compl": [
+   81.695,
+   51.262
+  ],
+  "compl_inf": [
+   81.542,
+   50.988
+  ],
+  "compl_sup": [
+   21.019,
+   20.267
+  ],
+  "compl_sup_distrib": [
+   20.774,
+   19.461
+  ],
+  "compl_surjective": [
+   81.358,
+   51.696
+  ],
+  "cond": [
+   12.484,
+   58.534
+  ],
+  "continuousAt_const": [
+   99.203,
+   66.186
+  ],
+  "continuousOn_const": [
+   98.326,
+   67.91
+  ],
+  "continuousOn_iff'": [
+   95.922,
+   68.915
+  ],
+  "continuousOn_iff_continuous_domRestrict": [
+   96.847,
+   68.944
+  ],
+  "continuousOn_univ": [
+   99.238,
+   67.767
+  ],
+  "continuousWithinAt_iff_continuousAt_domRestrict": [
+   97.603,
+   68.54
+  ],
+  "continuous_const": [
+   99.078,
+   67.318
+  ],
+  "continuous_def": [
+   -5.41,
+   113.714
+  ],
+  "continuous_id": [
+   -4.068,
+   110.596
+  ],
+  "continuous_iff_continuousAt": [
+   99.554,
+   67.257
+  ],
+  "continuous_iff_isClosed": [
+   83.425,
+   58.922
+  ],
+  "continuous_prodMk": [
+   57.421,
+   60.307
+  ],
+  "csSup_le": [
+   0.631,
+   41.665
+  ],
+  "csSup_mem_closure": [
+   80.645,
+   66.303
+  ],
+  "disjoint_comm": [
+   2.419,
+   24.718
+  ],
+  "disjoint_compl_left": [
+   10.455,
+   14.158
+  ],
+  "disjoint_compl_right": [
+   15.306,
+   19.446
+  ],
+  "disjoint_iff_inf_le": [
+   3.065,
+   13.065
+  ],
+  "dite": [
+   10.384,
+   52.19
+  ],
+  "exists_between": [
+   12.303,
+   58.558
+  ],
+  "exists_prop_congr": [
+   12.731,
+   58.682
+  ],
+  "forall_congr": [
+   10.845,
+   59.502
+  ],
+  "forall_congr'": [
+   12.953,
+   57.702
+  ],
+  "funext": [
+   10.443,
+   59.216
+  ],
+  "ge_antisymm": [
+   -4.912,
+   19.485
+  ],
+  "ge_antisymm_iff": [
+   0.981,
+   23.814
+  ],
+  "ge_trans": [
+   -1.007,
+   34.696
+  ],
+  "himp_bot": [
+   2.971,
+   12.81
+  ],
+  "hnot_inf_distrib": [
+   21.516,
+   21.994
+  ],
+  "iInf": [
+   -3.698,
+   94.793
+  ],
+  "iSup": [
+   -3.91,
+   95.186
+  ],
+  "iff_and_self": [
+   11.597,
+   55.834
+  ],
+  "iff_or_self": [
+   11.632,
+   55.869
+  ],
+  "iff_self_and": [
+   11.844,
+   56.782
+  ],
+  "iff_self_or": [
+   11.79,
+   56.778
+  ],
+  "imp_congr_right": [
+   12.595,
+   58.58
+  ],
+  "implies_congr": [
+   12.734,
+   59.166
+  ],
+  "implies_true": [
+   12.936,
+   58.604
+  ],
+  "inf_assoc": [
+   7.626,
+   17.27
+  ],
+  "inf_comm": [
+   5.551,
+   16.601
+  ],
+  "inf_eq_right": [
+   7.693,
+   18.01
+  ],
+  "inf_idem": [
+   10.319,
+   20.723
+  ],
+  "inf_le_inf_left": [
+   8.142,
+   20.111
+  ],
+  "inf_le_left": [
+   -5.067,
+   13.019
+  ],
+  "inf_le_right": [
+   -5.067,
+   13.019
+  ],
+  "inf_left_comm": [
+   12.297,
+   20.472
+  ],
+  "inf_top_eq": [
+   12.424,
+   21.265
+  ],
+  "instInhabitedTrue.default": [
+   12.486,
+   58.556
+  ],
+  "intermediate_value_Icc": [
+   73.535,
+   65.95
+  ],
+  "intermediate_value_univ₂": [
+   82.42,
+   60.7
+  ],
+  "isClosed_Icc": [
+   94.036,
+   68.164
+  ],
+  "isClosed_Ici": [
+   -9.134,
+   96.813
+  ],
+  "isClosed_Iic": [
+   -9.258,
+   96.93
+  ],
+  "isClosed_compl_iff": [
+   83.054,
+   57.923
+  ],
+  "isClosed_le": [
+   87.545,
+   63.754
+  ],
+  "isClosed_le_prod": [
+   55.971,
+   59.734
+  ],
+  "isCompl_compl": [
+   30.221,
+   28.2
+  ],
+  "isLUB_csSup": [
+   -0.162,
+   41.261
+  ],
+  "isOpen_Iio": [
+   21.946,
+   38.89
+  ],
+  "isOpen_compl_iff": [
+   -7.035,
+   116.027
+  ],
+  "isOpen_gt'": [
+   -2.457,
+   87.017
+  ],
+  "isOpen_iUnion": [
+   9.787,
+   89.256
+  ],
+  "isOpen_iff_generate_intervals": [
+   -6.343,
+   92.966
+  ],
+  "isOpen_iff_mem_nhds": [
+   99.942,
+   66.683
+  ],
+  "isOpen_iff_nhds": [
+   99.998,
+   66.642
+  ],
+  "isOpen_induced_iff": [
+   37.483,
+   59.282
+  ],
+  "isOpen_lt'": [
+   -5.285,
+   91.382
+  ],
+  "isOpen_prod_iff": [
+   95.002,
+   68.1
+  ],
+  "isOpen_sUnion": [
+   -8.24,
+   118.954
+  ],
+  "isOpen_univ": [
+   -8.115,
+   118.884
+  ],
+  "isPreconnected_Icc": [
+   75.579,
+   65.916
+  ],
+  "isPreconnected_Icc_aux": [
+   76.515,
+   66.026
+  ],
+  "isPreconnected_closed_iff": [
+   86.141,
+   60.646
+  ],
+  "ite": [
+   9.643,
+   49.615
+  ],
+  "ite_eq_left": [
+   9.55,
+   48.731
+  ],
+  "ite_eq_right": [
+   9.55,
+   48.731
+  ],
+  "le_antisymm": [
+   -4.675,
+   20.161
+  ],
+  "le_compl_iff_disjoint_right": [
+   10.477,
+   14.204
+  ],
+  "le_csSup": [
+   1.306,
+   42.182
+  ],
+  "le_himp_iff": [
+   0.693,
+   12.765
+  ],
+  "le_inf": [
+   -5.211,
+   12.994
+  ],
+  "le_inf_iff": [
+   1.182,
+   13.34
+  ],
+  "le_max_iff": [
+   3.593,
+   20.794
+  ],
+  "le_max_left": [
+   5.294,
+   20.554
+  ],
+  "le_max_right": [
+   5.294,
+   20.554
+  ],
+  "le_min": [
+   3.648,
+   20.87
+  ],
+  "le_min_iff": [
+   3.315,
+   20.236
+  ],
+  "le_of_lt": [
+   -0.217,
+   37.792
+  ],
+  "le_of_not_ge": [
+   -0.383,
+   16.401
+  ],
+  "le_or_gt": [
+   1.778,
+   19.666
+  ],
+  "le_refl": [
+   -1.767,
+   34.032
+  ],
+  "le_rfl": [
+   0.48,
+   34.331
+  ],
+  "le_total": [
+   -0.624,
+   16.389
+  ],
+  "le_trans": [
+   -1.502,
+   34.213
+  ],
+  "lowerBounds": [
+   -8.315,
+   100.163
+  ],
+  "lt_csSup_iff": [
+   35.575,
+   38.419
+  ],
+  "lt_iff_le_not_ge": [
+   -1.809,
+   35.646
+  ],
+  "lt_irrefl": [
+   3.538,
+   37.0
+  ],
+  "lt_isLUB_iff": [
+   23.221,
+   32.362
+  ],
+  "lt_min": [
+   4.912,
+   22.887
+  ],
+  "lt_min_iff": [
+   4.666,
+   22.279
+  ],
+  "lt_of_le_not_ge": [
+   -0.107,
+   37.264
+  ],
+  "lt_of_le_of_lt": [
+   3.713,
+   39.273
+  ],
+  "lt_of_lt_of_le": [
+   3.714,
+   39.273
+  ],
+  "lt_of_not_ge": [
+   1.042,
+   17.977
+  ],
+  "lt_or_ge": [
+   1.416,
+   18.829
+  ],
+  "max_def": [
+   -0.424,
+   17.068
+  ],
+  "max_ind": [
+   0.854,
+   17.844
+  ],
+  "max_le": [
+   3.631,
+   20.951
+  ],
+  "max_le_iff": [
+   3.293,
+   20.308
+  ],
+  "mem_nhdsGT_iff_exists_Ioo_subset'": [
+   84.717,
+   66.512
+  ],
+  "mem_nhdsWithin": [
+   99.438,
+   68.071
+  ],
+  "mem_nhds_iff": [
+   99.589,
+   65.841
+  ],
+  "min_def": [
+   -0.456,
+   16.955
+  ],
+  "min_ind": [
+   0.801,
+   17.658
+  ],
+  "min_le_iff": [
+   3.492,
+   20.58
+  ],
+  "min_le_left": [
+   5.203,
+   20.361
+  ],
+  "min_le_right": [
+   5.203,
+   20.361
+  ],
+  "ne_of_lt": [
+   4.448,
+   38.35
+  ],
+  "nhds": [
+   13.661,
+   63.263
+  ],
+  "nhdsWithin": [
+   87.642,
+   59.985
+  ],
+  "nhdsWithin_Ioc_eq_nhdsGT": [
+   94.706,
+   64.892
+  ],
+  "nhdsWithin_basis_open": [
+   99.537,
+   68.054
+  ],
+  "nhdsWithin_eq_map_subtype_coe": [
+   98.175,
+   68.49
+  ],
+  "nhdsWithin_hasBasis": [
+   97.893,
+   67.106
+  ],
+  "nhdsWithin_inter": [
+   97.23,
+   64.026
+  ],
+  "nhdsWithin_inter_of_mem": [
+   97.58,
+   67.143
+  ],
+  "nhdsWithin_le_iff": [
+   97.621,
+   67.041
+  ],
+  "nhdsWithin_le_nhds": [
+   97.605,
+   67.149
+  ],
+  "nhdsWithin_le_of_mem": [
+   97.544,
+   67.046
+  ],
+  "nhdsWithin_mono": [
+   96.268,
+   63.574
+  ],
+  "nhdsWithin_univ": [
+   97.654,
+   64.76
+  ],
+  "nhds_basis_opens": [
+   99.524,
+   65.724
+  ],
+  "nhds_def": [
+   14.329,
+   63.187
+  ],
+  "not_false": [
+   12.458,
+   58.537
+  ],
+  "not_le_of_gt": [
+   -0.182,
+   37.27
+  ],
+  "or_iff_left_iff_imp": [
+   11.8,
+   57.275
+  ],
+  "or_iff_right_iff_imp": [
+   11.632,
+   56.343
+  ],
+  "order_separated": [
+   21.678,
+   40.278
+  ],
+  "sdiff_inf_distrib": [
+   18.25,
+   19.449
+  ],
+  "subset_closure": [
+   22.93,
+   58.696
+  ],
+  "sup_comm": [
+   8.031,
+   25.987
+  ],
+  "sup_eq_iSup": [
+   29.754,
+   49.149
+  ],
+  "sup_himp_distrib": [
+   18.635,
+   18.616
+  ],
+  "tendsto_const_nhds": [
+   99.292,
+   66.148
+  ],
+  "tendsto_nhds": [
+   99.359,
+   66.135
+  ],
+  "tendsto_nhdsWithin_iff_subtype": [
+   97.752,
+   68.526
+  ],
+  "tfae_mem_nhdsGT": [
+   85.377,
+   66.534
+  ],
+  "top_sdiff'": [
+   3.159,
+   15.804
+  ],
+  "upperBounds": [
+   -8.32,
+   100.139
+  ]
+ },
+ "scale": {
+  "factor": 145.054616,
+  "old_centre": [
+   22.5,
+   58.314
+  ],
+  "old_spread_p95": 76.083
+ },
+ "world": "intermediate_value_Icc"
+}

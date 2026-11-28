@@ -1,0 +1,39 @@
+[
+  {
+    "test": "card",
+    "place": {"kind": "Definition", "number": "17.1", "name": "ContinuousOn", "review": "kernel", "axioms": []},
+    "text": "┌─ Definition 17.1 · ContinuousOn ─┐\n▁ kernel"
+  },
+  {
+    "test": "card",
+    "place": {"kind": "Lemma", "number": "38.1", "name": "isPreconnected_Icc", "review": "audited", "axioms": ["Classical.choice"]},
+    "text": "┌┄ Lemma 38.1 · isPreconnected_Icc ┄┐\n◆ ▃ audited"
+  },
+  {
+    "test": "card",
+    "place": {"kind": "Proposition", "number": "18.1", "name": "isPreconnected_closed_iff", "review": "understood", "axioms": []},
+    "text": "╭─ Proposition 18.1 · isPreconnected_closed_iff ─╮\n▅ understood"
+  },
+  {
+    "test": "card",
+    "place": {"kind": "Theorem", "number": "39.1", "name": "intermediate_value_Icc", "title": "Intermediate value", "review": "canonical", "axioms": ["Classical.choice"]},
+    "text": "╔═ Theorem 39.1 (Intermediate value) · intermediate_value_Icc ═╗\n◆ █ canonical"
+  },
+  {
+    "test": "card-header",
+    "place": {"kind": "Proposition", "name": "MathRPG.EpsDelta.square_continuous_at_two", "title": "The Squaring Gate", "area": "analysis", "review": "kernel", "axioms": []},
+    "text": "Proposition (The Squaring Gate) · MathRPG.EpsDelta.square_continuous_at_two"
+  },
+  {
+    "test": "relief",
+    "levels": 3,
+    "places": [
+      {"kind": "Definition", "number": "0.1", "rank": 0, "usedBy": 8, "visited": true, "axioms": []},
+      {"kind": "Definition", "number": "0.2", "rank": 0, "usedBy": 3, "visited": false, "axioms": []},
+      {"kind": "Lemma", "number": "1.1", "rank": 1, "usedBy": 2, "visited": true, "mark": "▾", "axioms": []},
+      {"kind": "Proposition", "number": "2.1", "rank": 2, "usedBy": 1, "visited": true, "mark": "@", "axioms": ["Classical.choice"]},
+      {"kind": "Theorem", "number": "3.1", "rank": 3, "usedBy": 0, "visited": false, "mark": "▴", "axioms": []}
+    ],
+    "text": "                                           ▴\n                                  @        T3.1\nr 3 ┤                    ▾        P2.1◆    ╶──▗\nr 2 ┤                    L1.1     ▄▄▄▗     │  │\nr 1 ┤  D0.1     D0.2     ▄▄▄▗     ▒██▓     │  │\nr 0 ┤  ▄▄▄▄▄▄▗  ╶───▗    ▒██▓     ▒██▓     │  │\n       ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░\n       ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓"
+  }
+]

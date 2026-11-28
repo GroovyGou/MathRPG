@@ -1,0 +1,1110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathRPG: Army of Truth</title>
+<link rel="icon" type="image/svg+xml" href="./art/brand/app-icon-32.svg">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f4f1e8; --panel: #fffdf7; --ink: #1d1b16; --dim: #5f5a4f; --line: #c8c1af;
+    --accent: #2457a6; --good: #236331; --bad: #a4211c; --stone: #6e685b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #15140f; --panel: #1c1a15; --ink: #ebe6d8; --dim: #a39c89; --line: #555044;
+      --accent: #a6c2ff; --good: #82d79a; --bad: #ff9a90; --stone: #a39c89;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #15140f; --panel: #1c1a15; --ink: #ebe6d8; --dim: #a39c89; --line: #555044;
+    --accent: #a6c2ff; --good: #82d79a; --bad: #ff9a90; --stone: #a39c89;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink); background: var(--bg);
+    font: 0.875rem/1.5 "JetBrains Mono", ui-monospace, Consolas, "DejaVu Sans Mono", monospace;
+  }
+  main, .masthead { width: min(100% - 2rem, 80rem); margin-inline: auto; }
+  main { padding-bottom: 3rem; }
+  .masthead { padding: 1.5rem 0 1rem; }
+  .motto { color: var(--dim); margin: 0; }
+  html:lang(tr) .motto:lang(en), html:not(:lang(tr)) .motto:lang(tr) { display: none; }
+  h1 { font-size: clamp(1.3rem, 4vw, 2rem); line-height: 1.2; margin: .35rem 0 1rem; }
+  h2 { font-size: 1rem; }
+  p { margin: .6rem 0; }
+  nav { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+  button, input { font: inherit; }
+  button { cursor: pointer; }
+  nav button, .btn {
+    color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+    padding: .35rem .65rem;
+  }
+  nav button[aria-current="true"] { color: var(--accent); border-color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
+  button:hover, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .text-button { color: var(--accent); background: none; border: 0; padding: 0; text-align: left; overflow-wrap: anywhere; }
+  .text-button:hover { text-decoration: underline; }
+  .bearing { border-block: 1px solid var(--line); margin-bottom: 1rem; padding: .5rem 0; }
+  .bearing p { margin: .15rem 0; }
+  .laws, .good { color: var(--good); } .laws.fail, .bad { color: var(--bad); }
+  .dim { color: var(--dim); }
+  #progress { margin-inline-start: auto; }
+  .board, .panel { background: var(--panel); border: 1px solid var(--line); padding: .8rem; min-width: 0; }
+  .board { margin-bottom: 1rem; }
+  .board h2, .panel h2 { margin-top: 0; }
+  pre { font: inherit; margin: 0; overflow-x: auto; }
+  .wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .place-texts section { border-top: 1px solid var(--line); margin-top: .65rem; }
+  .place-texts h3 { font-size: 1em; margin: .45rem 0; }
+  .place-texts small { font-weight: normal; }
+  .place-texts pre, .place-doc { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .analysis { --hue: 208; }
+  .topology { --hue: 142; }
+  .order-topology { --hue: 155; }
+  .order { --hue: 12; }
+  .lattices { --hue: 23; }
+  .sets { --hue: 265; }
+  .set-operations { --hue: 279; }
+  .number-theory { --hue: 42; }
+  .stone { --hue: 42; --sat: 12%; }
+  .definition { --light: 85%; }
+  .lemma, .proposition, .counterexample { --light: 65%; }
+  .theorem { --light: 50%; }
+  .environment {
+    --frame: hsl(var(--hue) var(--sat, 55%) 48%);
+    min-width: 0; border: 1px solid var(--frame); background: var(--panel); margin: 0 0 .85rem;
+    overflow: hidden;
+  }
+  .environment.lemma { border-style: dashed; }
+  .environment.proposition { border-radius: .75rem; }
+  .environment.theorem { border: 4px double var(--frame); }
+  .card-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem;
+    background: hsl(var(--hue) var(--sat, 55%) var(--light)); color: #111;
+    padding: .5rem .8rem; overflow-wrap: anywhere;
+  }
+  .card-head h2 { margin: 0; }
+  .cross { color: #740e09; }
+  .card-body { padding: .65rem .8rem; overflow-wrap: anywhere; }
+  .review { white-space: nowrap; }
+  .relief-scroll { overflow-x: auto; color: var(--dim); }
+  .relief-scroll pre { width: max-content; min-width: 100%; font-size: .82rem; line-height: 1.25; }
+  .pillar {
+    --face-light: calc(18% + (var(--light) - 50%) * .5);
+    color: hsl(var(--hue) var(--sat, 55%) var(--face-light));
+  }
+  .pillar-top { color: hsl(var(--hue) var(--sat, 55%) calc(var(--face-light) + 8%)); }
+  .pillar-side { color: hsl(var(--hue) var(--sat, 55%) calc(var(--face-light) - 8%)); }
+  :root[data-theme="dark"] .pillar { --face-light: var(--light); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .pillar { --face-light: var(--light); }
+  }
+  .stone-layer { color: var(--stone); }
+  .place-key, .road-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: .3rem 1rem; }
+  .marker { display: inline-block; min-width: 1ch; color: var(--good); }
+  .road-grid ul { padding-left: 1.3rem; margin: .25rem 0 .7rem; }
+  .road-grid li { margin: .15rem 0; }
+  .selected { outline: 1px solid var(--accent); outline-offset: 2px; }
+  .paper-section > h2 { border-bottom: 1px solid var(--line); padding: .4rem 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .rank-bar { color: var(--accent); }
+  #enc-list { display: flex; flex-wrap: wrap; gap: .45rem 1.2rem; padding: 0; list-style: none; }
+  #enc-controls { border-top: 1px solid var(--line); padding: .65rem .8rem; }
+  .row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: .5rem 0; }
+  input[type=text] { color: var(--ink); background: var(--bg); border: 1px solid var(--line); padding: .25rem .4rem; width: 14em; max-width: 100%; }
+  input[type=text].void { background: #000; color: transparent; caret-color: transparent; }
+  #void-note, #enc-error { flex-basis: 100%; }
+  .pipeline { display: flex; flex-wrap: wrap; gap: .3rem .65rem; list-style: none; padding: .6rem 0 0; border-top: 1px solid var(--line); }
+  .pipeline li + li::before { content: "→ "; color: var(--dim); }
+  .pipeline [data-reached="true"] { color: var(--good); }
+  [hidden] { display: none !important; }
+
+  /* ---------- inside the game shell (?play=1 in a frame): the shell's palette, no masthead ---------- */
+  :root.in-game {
+    --bg: #f4f1e8; --panel: #fffdf7; --ink: #2a2720; --dim: #635d4d; --line: #c8c0ad;
+    --accent: #a23a1c; --good: #176235; --bad: #a4211c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root.in-game:not([data-theme="light"]) {
+      --bg: #15140f; --panel: #1d1b16; --ink: #ebe6d8; --dim: #b8b09b; --line: #5d5748;
+      --accent: #ff9568; --good: #8de5a0; --bad: #ff9a90;
+    }
+  }
+  :root.in-game[data-theme="dark"] {
+    --bg: #15140f; --panel: #1d1b16; --ink: #ebe6d8; --dim: #b8b09b; --line: #5d5748;
+    --accent: #ff9568; --good: #8de5a0; --bad: #ff9a90;
+  }
+  .in-game body { font: 1rem/1.55 system-ui, sans-serif; }
+  .in-game :is(.masthead, .bearing, #address-note) { display: none; }
+  .in-game main { width: min(100% - 2rem, 72rem); padding: .25rem 0 1.5rem; }
+
+  /* ---------- encounters ---------- */
+  #tab-enc { font: 1rem/1.55 system-ui, sans-serif; }
+  #tab-enc code, .enc-mono { font: .85rem/1.5 ui-monospace, Consolas, monospace; }
+  .enc-intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1.5rem; margin-bottom: 1rem; }
+  .enc-lede { max-width: 46rem; margin: 0; }
+  #enc-progress { margin: 0; font-size: .9rem; }
+  #enc-list {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: .75rem; list-style: none; padding: 0; margin: 0 0 1.5rem;
+  }
+  .enc-tile {
+    display: flex; flex-direction: column; gap: .2rem; width: 100%; height: 100%; text-align: left;
+    padding: .85rem 1rem; color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+    border-radius: .5rem; font: inherit;
+  }
+  .enc-tile:hover { border-color: var(--accent); outline: 0; }
+  .enc-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .enc-tile[aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .enc-title { font: 600 1.1rem/1.3 Georgia, serif; }
+  .enc-epithet { color: var(--dim); font-style: italic; font-size: .9rem; }
+  .enc-formula { margin-top: .35rem; font: .85rem/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+  .enc-badge {
+    align-self: flex-start; margin-top: .4rem; padding: .05rem .55rem; font-size: .75rem;
+    color: var(--good); border: 1px solid var(--good); border-radius: 1rem;
+  }
+  #enc-list.compact { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+  #enc-list.compact .enc-tile { flex-direction: row; align-items: center; gap: .5rem; padding: .3rem .8rem; border-radius: 2rem; }
+  #enc-list.compact :is(.enc-epithet, .enc-formula) { display: none; }
+  #enc-list.compact .enc-title { font: 500 .9rem/1.3 system-ui, sans-serif; }
+  #enc-list.compact .enc-badge { margin: 0; }
+  .enc-claim {
+    padding: 1rem 1.25rem; margin-bottom: 1rem; background: var(--panel);
+    border: 1px solid var(--line); border-inline-start: 4px solid var(--accent); border-radius: .5rem;
+  }
+  .enc-kicker { margin: 0; color: var(--dim); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+  .enc-claim h2 { font: 500 clamp(1.5rem, 4vw, 2.1rem)/1.15 Georgia, serif; margin: .2rem 0 .6rem; }
+  .enc-statement { font-size: 1.08rem; max-width: 48rem; }
+  .enc-math {
+    padding: .6rem .9rem; overflow-x: auto; white-space: nowrap; background: var(--bg); border-radius: .35rem;
+    font: 1.05rem/1.5 "Cambria Math", "STIX Two Math", Georgia, serif;
+  }
+  #enc-controls { border: 0; padding: 0; }
+  .enc-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.25rem; align-items: start; }
+  @media (max-width: 52rem) { .enc-stage { grid-template-columns: minmax(0, 1fr); } }
+  .enc-play h3, .enc-figure h3 { margin: 0 0 .6rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); }
+  .enc-roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .6rem; margin-bottom: 1rem; }
+  .enc-roles .role {
+    display: flex; flex-direction: column; gap: .2rem; text-align: left; padding: .8rem 1rem; font: inherit;
+    color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: .5rem;
+  }
+  .enc-roles .role:hover { border-color: var(--accent); outline: 0; }
+  .enc-roles .role strong { color: var(--accent); font-size: 1.05rem; }
+  .enc-roles .role span { color: var(--dim); font-size: .9rem; }
+  .enc-form { margin: 0 0 1rem; padding: .8rem 1rem; background: var(--panel); border: 1px solid var(--accent); border-radius: .5rem; }
+  .enc-form label { display: block; font-weight: 600; margin-bottom: .4rem; }
+  .enc-form .row { margin: 0; }
+  #tab-enc input[type=text] { width: 12em; padding: .45rem .6rem; border-radius: .3rem; font: 1.05rem ui-monospace, Consolas, monospace; }
+  .enc-form .hint { margin: .4rem 0 0; color: var(--dim); font-size: .85rem; }
+  .btn.primary { padding: .45rem 1.1rem; color: var(--bg); background: var(--accent); border-color: var(--accent); border-radius: .3rem; font-weight: 600; }
+  #enc-log { display: flex; flex-direction: column; gap: .15rem; }
+  #enc-log:empty { display: none; }
+  .log-intro { color: var(--dim); }
+  .log-play { margin-top: .6rem; padding-top: .5rem; border-top: 1px solid var(--line); font-weight: 600; }
+  .log-line { padding-inline-start: .9rem; overflow-wrap: anywhere; }
+  .log-calc { padding-inline-start: .9rem; color: var(--dim); font: .85rem/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+  .log-good { color: var(--good); font-weight: 600; }
+  .log-bad { color: var(--bad); font-weight: 600; }
+  .enc-verdict { margin-top: .9rem; padding: .8rem 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; }
+  .enc-verdict > div { overflow-wrap: anywhere; }
+  .enc-verdict .verdict-head { font-weight: 600; }
+  .enc-verdict p { margin: .35rem 0; }
+  .enc-verdict.is-theorem { border-color: var(--good); }
+  .enc-verdict.is-false { border-color: var(--bad); }
+  .verdict-badge { display: inline-block; padding: .1rem .6rem; border-radius: 1rem; font-weight: 600; font-size: .9rem; }
+  .is-theorem .verdict-badge { color: var(--good); border: 1px solid var(--good); }
+  .is-false .verdict-badge { color: var(--bad); border: 1px solid var(--bad); }
+  .enc-verdict dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: .1rem; margin: .5rem 0 0; }
+  .enc-verdict dt { color: var(--dim); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; margin-top: .35rem; }
+  .enc-verdict dd { margin: 0; overflow-wrap: anywhere; }
+  .enc-figure { margin: 0; padding: .9rem; background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; }
+  #plot svg { display: block; width: 100%; height: auto; }
+  #plot svg text { font: 12px system-ui, sans-serif; fill: var(--dim); }
+  #plot .band { fill: var(--good); fill-opacity: .13; }
+  #plot .band-edge { stroke: var(--good); stroke-dasharray: 4 3; stroke-width: 1; }
+  #plot .window { fill: var(--accent); fill-opacity: .1; }
+  #plot .window-edge { stroke: var(--accent); stroke-dasharray: 4 3; stroke-width: 1; }
+  #plot .axis { stroke: var(--line); stroke-width: 1; }
+  #plot .curve { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  #plot .c-plain { stroke: var(--ink); }
+  #plot .c-in { stroke: var(--good); }
+  #plot .c-out { stroke: var(--bad); stroke-width: 4; }
+  #plot .c-off { stroke: var(--dim); stroke-opacity: .55; }
+  #plot .pick { stroke: var(--ink); stroke-dasharray: 2 3; }
+  #plot .dot-in { fill: var(--good); } #plot .dot-out { fill: var(--bad); }
+  #plot-caption { margin-top: .6rem; font-size: .88rem; }
+  #plot-caption p { margin: .2rem 0; }
+  .key { display: inline-block; width: .9rem; height: .25rem; margin-inline-end: .35rem; vertical-align: middle; border-radius: 1px; }
+  .key.in { background: var(--good); } .key.out { background: var(--bad); } .key.off { background: var(--dim); }
+  #tab-enc .pipeline { gap: .4rem; margin: 1.25rem 0 0; padding: 0; border: 0; counter-reset: stage; }
+  #tab-enc .pipeline li {
+    counter-increment: stage; display: flex; align-items: center; gap: .4rem; padding: .25rem .75rem .25rem .3rem;
+    color: var(--dim); border: 1px solid var(--line); border-radius: 2rem; font-size: .85rem;
+  }
+  #tab-enc .pipeline li::before, #tab-enc .pipeline li + li::before {
+    content: counter(stage); display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem;
+    color: inherit; border: 1px solid currentColor; border-radius: 50%; font-size: .75rem;
+  }
+  #tab-enc .pipeline [data-reached="true"] { color: var(--good); border-color: var(--good); }
+  #tab-enc .pipeline [data-reached="true"]::before { content: "✓"; color: var(--bg); background: var(--good); border-color: var(--good); }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <p class="motto" lang="en">Mathematics (the romantic era) is dead, and we have killed it.</p>
+  <p class="motto" lang="tr">Matematik öldü, onu biz öldürdük.</p>
+  <h1>MathRPG: Army of Truth</h1>
+  <nav aria-label="Screens">
+    <button data-tab="relief" aria-current="true">1 Relief</button>
+    <button data-tab="paper">2 Paper</button>
+    <button data-tab="enc">3 Encounter</button>
+    <button data-tab="ledger">4 Ledger</button>
+    <button class="btn" id="theme" title="Switch night and paper themes">Theme</button>
+    <span id="progress" class="dim"></span>
+  </nav>
+  <p id="laws" class="laws fail">Build the world with <code>python3 -I web/build.py</code> or <code>py -3 -I web/build.py</code>, then reload this page.</p>
+</header>
+
+<main id="world" hidden>
+  <div id="address-note" role="status"></div>
+  <div class="bearing" aria-label="Bearing">
+    <p id="breadcrumb"></p>
+    <p id="bearing-sentence" class="dim"></p>
+  </div>
+  <section id="tab-relief" aria-label="Relief">
+    <div class="board">
+      <h2>Hasse relief</h2>
+      <p id="relief-scope" class="dim"></p>
+      <div id="relief"></div>
+      <p class="dim">@ You · ▾ Stands on · ▴ Used by</p>
+    </div>
+    <div id="inspect"></div>
+    <p class="dim">↑ ↓ select a road · Enter or → walk it · ← or Backspace go back · Home returns to the summit</p>
+  </section>
+
+  <section id="tab-paper" aria-label="Paper" hidden>
+    <p id="paper-location"></p>
+    <div id="paper"></div>
+  </section>
+
+  <section id="tab-enc" aria-label="Encounter" hidden>
+    <div class="enc-intro">
+      <p class="enc-lede">Each encounter is an ε–δ claim about a function near a point. Play it as the Prover or as the Refuter; then see which side holds a winning strategy that the Lean kernel checked.</p>
+      <p id="enc-progress" class="dim"></p>
+    </div>
+    <ul id="enc-list" aria-label="Encounters"></ul>
+    <div id="enc-card"></div>
+    <div id="enc-controls" hidden>
+      <div class="enc-stage">
+        <div class="enc-play">
+          <h3>Play</h3>
+          <div id="enc-roles" class="enc-roles" hidden>
+            <button class="role" type="button" data-role="prover"><strong>Play as Prover</strong><span>The Refuter names ε; you answer with a δ.</span></button>
+            <button class="role" type="button" data-role="refuter"><strong>Play as Refuter</strong><span>You name ε, then pick an x to break the claim.</span></button>
+          </div>
+          <form id="enc-form" class="enc-form" hidden autocomplete="off">
+            <label id="enc-prompt" for="enc-input"></label>
+            <div class="row">
+              <input type="text" id="enc-input" inputmode="decimal" placeholder="0.01 or 1/100" aria-describedby="enc-error void-note">
+              <button class="btn primary">Play</button>
+            </div>
+            <p class="hint">Write a decimal, a fraction or a power of ten: 0.01, 1/100, 1e-2.</p>
+            <span id="void-note" role="status" hidden>This number is not in the world: a denominator cannot be 0.</span>
+            <span id="enc-error" class="bad" role="status"></span>
+          </form>
+          <div id="enc-log" aria-live="polite"></div>
+        </div>
+        <figure class="enc-figure">
+          <h3>Picture</h3>
+          <div id="plot"></div>
+          <figcaption id="plot-caption"></figcaption>
+        </figure>
+      </div>
+      <ol class="pipeline" aria-label="Certification stages">
+        <li>Play</li><li>Strategy</li><li>Lean statement</li><li>Kernel</li><li>Certificate</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="tab-ledger" aria-label="Ledger" hidden>
+    <div class="panel"><h2>Ledger</h2><pre id="ledger" class="wrap"></pre>
+      <div class="row"><button class="btn" id="reset">Forget my progress</button></div>
+    </div>
+    <div class="panel"><h2>Checks</h2><pre id="checks" class="wrap"></pre></div>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="grammar.js"></script>
+<script>
+"use strict";
+if (window.parent !== window && new URLSearchParams(location.search).has("play")) {
+  document.documentElement.classList.add("in-game");
+}
+const DATA = window.MATHRPG;
+if (DATA?.grammarVectors) startPage(DATA);
+
+function startPage(DATA) {
+/* ---------- exact rationals (BigInt) ---------- */
+const gcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
+class Q {
+  constructor(n, d = 1n) {
+    n = BigInt(n); d = BigInt(d);
+    if (d === 0n) throw new Error("zero denominator");
+    if (d < 0n) { n = -n; d = -d; }
+    const g = gcd(n, d) || 1n;
+    this.n = n / g; this.d = d / g;
+  }
+  static of(text) { const [n, d] = text.split("/"); return new Q(n, d ?? 1); }
+  add(o) { return new Q(this.n * o.d + o.n * this.d, this.d * o.d); }
+  sub(o) { return new Q(this.n * o.d - o.n * this.d, this.d * o.d); }
+  mul(o) { return new Q(this.n * o.n, this.d * o.d); }
+  div(o) { return new Q(this.n * o.d, this.d * o.n); }
+  abs() { return this.n < 0n ? new Q(-this.n, this.d) : this; }
+  cmp(o) { const l = this.n * o.d, r = o.n * this.d; return l < r ? -1 : l > r ? 1 : 0; }
+  lt(o) { return this.cmp(o) < 0; }
+  eq(o) { return this.cmp(o) === 0; }
+  key() { return `${this.n}/${this.d}`; }
+  num() { return Number(this.n) / Number(this.d); }
+}
+const Q0 = new Q(0), Q1 = new Q(1);
+const min = (a, b) => (a.lt(b) ? a : b);
+const pow10 = k => 10n ** BigInt(k);
+
+const ZERO_DENOMINATOR = Symbol("zero denominator");
+
+function parseNumber(text) {
+  const m = /^\s*([+-]?)(?:(\d+)\/(\d+)|(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?)\s*$/.exec(text.replace(",", "."));
+  if (!m) return null;
+  const sign = m[1] === "-" ? -1n : 1n;
+  if (m[2] !== undefined) {
+    const denominator = BigInt(m[3]);
+    return denominator === 0n ? ZERO_DENOMINATOR : new Q(sign * BigInt(m[2]), denominator);
+  }
+  const whole = m[4] || "", frac = m[5] || "";
+  if (!whole && !frac) return null;
+  let q = new Q(sign * BigInt(whole + frac || "0"), pow10(frac.length));
+  if (m[6]) { const e = parseInt(m[6], 10); q = e >= 0 ? q.mul(new Q(pow10(e))) : q.div(new Q(pow10(-e))); }
+  return q;
+}
+
+/* ---------- the engine (a port of world/encounter.py; test vectors keep the two equal) ---------- */
+const FUNCTIONS = {
+  square: { exact: x => x.mul(x), approx: x => x * x },
+  step: { exact: x => (x.lt(Q0) ? Q0 : Q1), approx: x => (x < 0 ? 0 : 1) },
+  const_seven: { exact: () => new Q(7), approx: () => 7 },
+  identity: { exact: x => x, approx: x => x },
+  linear: { exact: x => new Q(3).mul(x), approx: x => 3 * x },
+  square_plus_linear: { exact: x => x.mul(x).add(new Q(3).mul(x)), approx: x => x * x + 3 * x },
+  cube: { exact: x => x.mul(x.mul(x)), approx: x => x * x * x },
+};
+const squareDelta = eps => min(Q1, eps.div(new Q(5)));      // MathRPG.EpsDelta.squareDelta
+const constDelta = () => Q1;                                // MathRPG.EpsDelta.constDelta
+const identityDelta = eps => eps;                           // MathRPG.EpsDelta.identityDelta
+const linearDelta = eps => eps.div(new Q(3));               // MathRPG.EpsDelta.linearDelta
+const sumDelta = eps => min(squareDelta(eps.div(new Q(2))), linearDelta(eps.div(new Q(2))));       // ε/2 split
+const productDelta = eps => min(identityDelta(eps.div(new Q(18))), squareDelta(eps.div(new Q(4)))); // MathRPG.EpsDelta.productDelta
+const STRATEGIES = {
+  square_delta: { side: "Prover", delta: squareDelta },
+  const_delta: { side: "Prover", delta: constDelta },
+  identity_delta: { side: "Prover", delta: identityDelta },
+  linear_delta: { side: "Prover", delta: linearDelta },
+  sum_delta: { side: "Prover", delta: sumDelta },
+  product_delta: { side: "Prover", delta: productDelta },
+  step_refuter: { side: "Refuter", eps: () => new Q(1, 2), x: (x0, delta) => x0.sub(delta.div(new Q(2))) },
+};
+const gap = (enc, x) => FUNCTIONS[enc.f].exact(x).sub(Q.of(enc.L)).abs();
+const proverHolds = (enc, eps, x) => gap(enc, x).lt(eps);
+
+function searchBreach(enc, eps, delta) {
+  const x0 = Q.of(enc.x0), cands = [];
+  for (let k = 1; k < 64; k++) for (const s of [1, -1]) {
+    const t = delta.mul(Q1.sub(new Q(1n, 2n ** BigInt(k))));
+    cands.push(s === 1 ? x0.add(t) : x0.sub(t));
+  }
+  for (let i = -63; i < 64; i++) cands.push(x0.add(delta.mul(new Q(i, 64))));
+  const keyed = cands.map(c => [c, c.sub(x0).abs()]);
+  keyed.sort((a, b) => b[1].cmp(a[1]));                      // stable, like Python's sort
+  for (const [x] of keyed) if (!proverHolds(enc, eps, x)) return simplest(enc, eps, delta, x);
+  return null;
+}
+function simplest(enc, eps, delta, x) {
+  const x0 = Q.of(enc.x0);
+  for (let digits = 1; digits < 40; digits++) {
+    const scale = pow10(digits), t = (x.n * scale) / x.d;    // BigInt division truncates toward zero, like int()
+    for (const y of [new Q(t, scale), new Q(t + (Q0.lt(x) ? 1n : -1n), scale)])
+      if (y.sub(x0).abs().lt(delta) && !proverHolds(enc, eps, y)) return y;
+  }
+  return x;
+}
+function show(q) {
+  for (let digits = 0; digits < 13; digits++) {
+    const m = q.n * pow10(digits);
+    if (m % q.d === 0n) {
+      const v = m / q.d;
+      if (!digits) return v.toString();
+      const neg = v < 0n, s = (neg ? -v : v).toString().padStart(digits + 1, "0");
+      return (neg ? "-" : "") + s.slice(0, -digits) + "." + s.slice(-digits);
+    }
+  }
+  if (q.d < 10000n) return `${q.n}/${q.d}`;
+  return "≈" + formatG(q.num());
+}
+function formatG(x) {                                          // Python's '%.8g'
+  if (x === 0) return "0";
+  const [mant, e] = x.toExponential(7).split("e"), exp = parseInt(e, 10);
+  const strip = s => (s.includes(".") ? s.replace(/0+$/, "").replace(/\.$/, "") : s);
+  if (exp < -4 || exp >= 8) return strip(mant) + "e" + (exp < 0 ? "-" : "+") + String(Math.abs(exp)).padStart(2, "0");
+  return strip(x.toFixed(7 - exp));
+}
+
+function testEngine() {
+  const byId = Object.fromEntries(DATA.encounters.map(e => [e.id, e]));
+  const bad = [];
+  for (const v of DATA.vectors) {
+    let got, want;
+    if (v.test === "search") {
+      const b = searchBreach(byId[v.enc], Q.of(v.eps), Q.of(v.delta));
+      got = b && b.key(); want = v.breach;
+    } else if (v.test === "holds") {
+      got = proverHolds(byId[v.enc], Q.of(v.eps), Q.of(v.x)); want = v.holds;
+    } else if (v.test === "show") { got = show(Q.of(v.value)); want = v.text; }
+    else if (v.test === "delta") { got = squareDelta(Q.of(v.eps)).key(); want = v.delta; }
+    else if (v.test === "strategy") { got = STRATEGIES[v.strategy].delta(Q.of(v.eps)).key(); want = v.delta; }
+    if (got !== want) bad.push({ ...v, got });
+  }
+  return bad;
+}
+
+/* ---------- ledger (this browser only) ---------- */
+const STORE = "mathrpg.ledger.v1";
+function loadLedger() {
+  try { const l = JSON.parse(localStorage.getItem(STORE) || "{}"); return { visited: l.visited || [], certs: l.certs || [], won: l.won || 0, played: l.played || 0, broken: l.broken || [] }; }
+  catch { return { visited: [], certs: [], won: 0, played: 0, broken: [] }; }
+}
+let LEDGER = loadLedger();
+function saveLedger() { try { localStorage.setItem(STORE, JSON.stringify(LEDGER)); } catch { /* private window: keep in memory */ } }
+const addOnce = (list, item) => { if (!list.includes(item)) list.push(item); };
+const bar = (k, n, w = 20) => "[" + "#".repeat(Math.round((k / n) * w)).padEnd(w, ".") + `] ${k}/${n}`;
+
+/* ---------- world ---------- */
+const el = id => document.getElementById(id);
+const esc = Grammar.escape;
+const ENT = Object.fromEntries(DATA.entities.map(e => [e.name, e]));
+const B = DATA.binding;
+const ROAD = Object.fromEntries((B.road || []).map(r => [r.lean, r.role]));
+const COND = Object.fromEntries((B.condition || []).map(c => [c.lean, c.says]));
+const ROOT = ENT[DATA.root];
+const PLACES = DATA.entities.filter(e => e.role === "place").sort((a, b) =>
+  a.rank - b.rank || a.number.split(".")[1] - b.number.split(".")[1]);
+const USERS = Object.fromEntries(PLACES.map(e => [e.name, []]));
+for (const e of PLACES) for (const dep of e.standsOn) USERS[dep].push(e.name);
+
+const paths = new Map([[ROOT.name, [ROOT.name]]]);
+const queue = [ROOT.name];
+for (const name of queue) {
+  for (const next of ENT[name].standsOn) {
+    if (paths.has(next)) continue;
+    paths.set(next, [...paths.get(name), next]);
+    queue.push(next);
+  }
+}
+
+let here = ROOT.name, history = [], selected = 0, tab = "relief", hadPlaceAddress = false;
+
+function placeOf(name) {
+  if (!Object.hasOwn(ENT, name)) return null;
+  const entity = ENT[name];
+  if (entity.role === "member") return ENT[entity.owner];
+  return entity.role === "place" ? entity : null;
+}
+
+function openAddress() {
+  const name = new URLSearchParams(location.hash.slice(1)).get("p");
+  if (name === null && !hadPlaceAddress) return false;
+  hadPlaceAddress = name !== null;
+  const place = name === null ? null : placeOf(name);
+  el("address-note").textContent = name !== null && !place ? "no place with this name in this world" : "";
+  history = [];
+  selected = 0;
+  here = place?.name ?? ROOT.name;
+  if (tab !== "relief") switchTab("relief");
+  visit();
+  return true;
+}
+
+function link(name, opts) {
+  const place = placeOf(name);
+  if (!place) return esc(name);
+  return Grammar.placeLink(place, place.name === name ? opts : { ...opts, label: name });
+}
+
+function renderBearing() {
+  const e = ENT[here];
+  const path = paths.get(here);
+  el("breadcrumb").innerHTML = (path || [ROOT.name, here]).map((name, i) => {
+    const place = ENT[name];
+    const label = i === 0 ? `${Grammar.numbered(place)} (${B.world.title})` : Grammar.numbered(place);
+    return name === here ? esc(label) : link(name, { label });
+  }).join(path ? " ▸ " : " · ");
+  const difference = ROOT.rank - e.rank;
+  el("bearing-sentence").textContent = difference === 0
+    ? `You stand at rank ${e.rank}, the summit.`
+    : difference === 1
+      ? `You stand at rank ${e.rank}, one step below the summit.`
+      : `You stand at rank ${e.rank}, below the rank-${ROOT.rank} summit.`;
+}
+
+function orderedRoads(names) {
+  const priority = name => Object.hasOwn(ROAD, name) ? 0 : Object.hasOwn(COND, name) ? 1 : 2;
+  return [...names].sort((a, b) => priority(a) - priority(b) || ENT[b].rank - ENT[a].rank);
+}
+
+function cardFacts(e) {
+  return `<p class="dim">${esc(e.kind)} · ${esc(e.sort)} · ${esc(e.region)} · Review: ${esc(e.review)} · Hash: ${esc(e.hash)}</p>`;
+}
+
+let showReliefTexts;
+let reliefTextsUnavailable = !["http:", "https:"].includes(location.protocol);
+if (!reliefTextsUnavailable) {
+  import("./world3d/texts.js").then(({ showPlaceTexts }) => {
+    showReliefTexts = showPlaceTexts;
+    if (tab === "relief") loadReliefTexts(ENT[here]);
+  }).catch(() => {
+    reliefTextsUnavailable = true;
+    const note = el("inspect").querySelector(".place-texts-fallback");
+    if (note) note.hidden = false;
+  });
+}
+
+function loadReliefTexts(e) {
+  if (showReliefTexts) showReliefTexts(el("inspect").querySelector(".place-texts"), e);
+}
+
+function renderCard(e, view) {
+  const isRoot = e === ROOT;
+  const title = isRoot ? B.world.title : ROAD[e.name];
+  const note = COND[e.name];
+  const trials = DATA.encounters.filter(enc => enc.trial_for === e.name);
+  const facts = [
+    isRoot ? `<p>${esc(B.informal.claim)}</p><p class="dim">${esc(B.informal.motivation)}</p>` : "",
+    note ? `<p>${esc(note)}</p>` : "",
+    view === "relief" ?
+      `<div class="place-texts"><section><h3>Statement <small class="dim">Lean · printed view (not checked)</small></h3>
+        <pre class="wrap">${esc(e.statement)}</pre></section>
+        <p class="dim place-texts-fallback"${reliefTextsUnavailable ? "" : " hidden"}>Place texts are unavailable.</p></div>` :
+      `<pre class="wrap">${esc(e.statement)}</pre>`,
+    cardFacts(e),
+    `<p class="dim">Axioms · ${esc(e.axioms.join(", ") || "None")}</p>`,
+    e.external ? `<p class="dim">${esc(e.external)} dependencies outside the export</p>` : "",
+    trials.length ? `<p>Trials · ${trials.map(enc => Grammar.encounterLink(enc)).join(" · ")}</p>` : "",
+  ];
+  if (view === "relief") {
+    const down = orderedRoads(e.standsOn), up = orderedRoads(USERS[e.name]);
+    const list = (names, offset) => names.length ? `<ul>${names.map((name, i) =>
+      `<li${selected === i + offset ? ' class="selected"' : ""}>${link(name)}</li>`).join("")}</ul>` : "<p>—</p>";
+    facts.push(`<div class="road-grid"><div><strong>▾ Stands on</strong>${list(down, 0)}</div>
+      <div><strong>▴ Used by</strong>${list(up, down.length)}</div></div>`);
+    if (isRoot) {
+      facts.push(`<p>Conditions of the Crossing</p><ul>${(B.condition || []).map(c =>
+        `<li>${link(c.lean)} · ${esc(c.says)} ${DATA.encounters.filter(enc => enc.trial_for === c.lean)
+          .map(enc => Grammar.encounterLink(enc)).join(" · ")}</li>`).join("")}</ul>`);
+      facts.push(`<p class="dim">Scenery · ${esc((B.scenery || []).map(s => s.label).join(", "))}</p>`);
+    }
+  }
+  facts.push(`<details><summary>Direct Lean dependencies (${esc(e.deps.length)})</summary>
+    <p>${e.deps.map(name => link(name)).join(" · ") || "—"}</p></details>`);
+  const other = view === "paper" ? "relief" : "paper";
+  facts.push(`<p>${link(e.name, { view: other, label: view === "paper" ? "Show in Relief" : "Read in Paper" })}</p>`);
+  return Grammar.card({ ...e, title }, `<div class="card-body">${facts.join("")}</div>`);
+}
+
+function renderRelief() {
+  const e = ENT[here];
+  const down = orderedRoads(e.standsOn), up = orderedRoads(USERS[here]);
+  const neighbors = new Set([...down, ...up]);
+  // Keep the chart legible. All visible roads remain keyboard navigable in the card.
+  const local = new Set([here, ...down.slice(0, 6), ...up.slice(0, 4), ROOT.name]);
+  for (const name of paths.get(here) || []) {
+    if (local.size >= 12) break;
+    local.add(name);
+  }
+  const plotted = PLACES.filter(p => local.has(p.name)).map(p => ({
+    ...p, usedBy: USERS[p.name].length, visited: LEDGER.visited.includes(p.name),
+    mark: p.name === here ? "@" : neighbors.has(p.name) ? (down.includes(p.name) ? "▾" : "▴") : "",
+  }));
+  el("relief-scope").textContent = `${plotted.length} of ${PLACES.length} exported places · true ranks from Lean`;
+  el("relief").innerHTML = Grammar.relief(plotted, ROOT.rank, ROOT.axioms);
+  el("inspect").innerHTML = renderCard(e, "relief");
+  loadReliefTexts(e);
+}
+
+function renderPaper() {
+  el("paper-location").innerHTML = `Current place · ${link(here, { view: "paper" })}`;
+  el("paper").innerHTML = Grammar.paper(PLACES, ROOT.rank, e => renderCard(e, "paper"));
+}
+
+function focusPaper(name) {
+  const card = Array.from(el("paper").querySelectorAll("article"))[PLACES.findIndex(e => e.name === name)];
+  if (card) {
+    card.scrollIntoView({ block: "start" });
+    card.querySelector("button")?.focus({ preventScroll: true });
+  }
+}
+
+function go(name) {
+  const place = placeOf(name);
+  if (!place || place.name === here) return;
+  history.push(here);
+  here = place.name;
+  selected = 0;
+  el("address-note").textContent = "";
+  visit();
+}
+
+function visit() {
+  addOnce(LEDGER.visited, here);
+  saveLedger();
+  renderBearing();
+  renderHeader();
+  if (tab === "relief") renderRelief();
+  if (tab === "paper") renderPaper();
+}
+
+/* ---------- encounters ---------- */
+const SCHEDULE = [new Q(1), new Q(1, 10), new Q(1, 1000)];
+let E = null;   // the encounter in play
+
+function renderEncList() {
+  const list = el("enc-list");
+  list.classList.toggle("compact", Boolean(E));
+  list.innerHTML = DATA.encounters.map(enc => {
+    const current = E?.enc === enc ? ' aria-current="true"' : "";
+    const seen = LEDGER.certs.includes(enc.id) ? '<span class="enc-badge">certificate seen</span>' : "";
+    return `<li><button type="button" class="enc-tile" data-enc="${esc(enc.id)}"${current}>
+      <span class="enc-title">${esc(enc.title)}</span>
+      <span class="enc-epithet">${esc(enc.epithet)}</span>
+      <span class="enc-formula">f(x) = ${esc(enc.f_says)} · x → ${esc(enc.x0)} · claimed limit ${esc(enc.L)}</span>
+      ${seen}</button></li>`;
+  }).join("");
+  renderEncProgress();
+}
+
+function renderEncProgress() {
+  el("enc-progress").textContent = `Certificates seen ${LEDGER.certs.length} of ${DATA.encounters.length}` +
+    ` · plays won ${LEDGER.won} of ${LEDGER.played}`;
+}
+
+function openEncounter(id) {
+  const enc = DATA.encounters.find(e => e.id === id);
+  if (!enc) return;
+  if (E?.enc === enc) return switchTab("enc");
+  E = { enc, role: null, log: [], last: null };
+  switchTab("enc");
+  // Preserve the controls and their listeners as the claim card changes.
+  const controls = el("enc-controls");
+  const card = el("enc-card");
+  // The card does not say whether the claim is a theorem: the certificate tells at the end of a round.
+  card.innerHTML = `<article class="enc-claim">
+    <p class="enc-kicker">Encounter · ${esc(enc.epithet)}</p>
+    <h2>${esc(enc.title)}</h2>
+    <p class="enc-statement">${esc(enc.claim)}</p>
+    <p class="enc-math">∀ ε &gt; 0, ∃ δ &gt; 0, ∀ x, |x − ${esc(enc.x0)}| &lt; δ → |${esc(enc.f_says)} − ${esc(enc.L)}| &lt; ε</p>
+    ${enc.link ? `<p>${esc(enc.link)}</p>` : ""}
+    <p class="dim">Scenery · ${esc(enc.scenery)}</p>
+    <p class="dim">Lean claim · <code>${esc(enc.lean_claim)}</code></p>
+  </article>`;
+  card.append(controls);
+  controls.hidden = false;
+  el("enc-roles").hidden = false;
+  el("enc-form").hidden = true;
+  showVoid(false);
+  drawEnc();
+}
+
+function startRole(role) {
+  Object.assign(E, { role, play: 1, won: 0, log: [], eps: null, delta: null, x: null, last: null });
+  E.log.push(role === "prover"
+    ? "You are the Prover. The Refuter names ε; you answer δ; the Refuter hunts for an x that breaks it."
+    : "You are the Refuter. You name ε; the Prover answers δ; you pick x with |x − x0| < δ to break the claim.");
+  const cert = E.enc.certified;
+  if (role === "prover" && cert.side === "Refuter") E.log.push("(The Refuter here plays a certified strategy.)");
+  if (role === "refuter" && cert.side === "Prover") E.log.push("(The Prover here plays a certified strategy. Try anyway.)");
+  document.getElementById("enc-roles").hidden = true;
+  nextPlay();
+}
+
+function nextPlay() {
+  const cert = E.enc.certified;
+  E.eps = E.delta = E.x = null;
+  E.log.push("", `Play ${E.play}/3.`);
+  if (E.role === "prover") {
+    E.eps = cert.side === "Refuter" ? STRATEGIES[cert.strategy].eps() : SCHEDULE[E.play - 1];
+    E.log.push(`  Refuter: ε = ${show(E.eps)}`);
+    ask("delta", "Your δ");
+  } else ask("eps", "Your ε");
+  drawEnc();
+}
+
+function ask(phase, prompt) {
+  showVoid(false);
+  E.phase = phase;
+  document.getElementById("enc-form").hidden = false;
+  document.getElementById("enc-prompt").textContent = prompt;
+  const input = document.getElementById("enc-input");
+  input.value = ""; input.focus();
+  document.getElementById("enc-error").textContent = "";
+}
+
+function showVoid(visible) {
+  const input = el("enc-input");
+  input.classList.toggle("void", visible);
+  input.setAttribute("aria-invalid", String(visible));
+  el("void-note").hidden = !visible;
+}
+
+function submit(text) {
+  if (!E || E.phase === "done") return;
+
+  const err = document.getElementById("enc-error");
+  const v = parseNumber(text);
+  showVoid(v === ZERO_DENOMINATOR);
+  if (v === ZERO_DENOMINATOR) { err.textContent = ""; return; }
+  if (!v) { err.textContent = "write a number such as 0.01, 1/100 or 1e-3"; return; }
+  const cert = E.enc.certified, x0 = Q.of(E.enc.x0);
+  if ((E.phase === "eps" || E.phase === "delta") && !Q0.lt(v)) { err.textContent = "it must be greater than 0"; return; }
+  if (E.phase === "x" && !v.sub(x0).abs().lt(E.delta)) { err.textContent = `x must satisfy |x − ${E.enc.x0}| < ${show(E.delta)}`; return; }
+  err.textContent = "";
+  if (E.phase === "delta") {
+    E.delta = v; E.log.push(`  You: δ = ${show(v)}`);
+    if (cert.side === "Refuter") { E.x = STRATEGIES[cert.strategy].x(x0, v); E.log.push(`  Refuter (certified): x = ${show(E.x)}`); return decide(); }
+    E.x = searchBreach(E.enc, E.eps, v);
+    if (!E.x) { E.last = { eps: E.eps, delta: v, x: null, play: E.play, holds: true }; E.log.push(`  Refuter searched |x − ${E.enc.x0}| < ${show(v)} and found no breach.`, "  ✓ Play won."); return endPlay(true); }
+    E.log.push(`  Refuter: x = ${show(E.x)}`); return decide();
+  }
+  if (E.phase === "eps") {
+    E.eps = v; E.log.push(`  You: ε = ${show(v)}`);
+    if (cert.side === "Prover") { E.delta = STRATEGIES[cert.strategy].delta(v); E.log.push(`  Prover (certified): δ = ${show(E.delta)}`); }
+    else { E.delta = v.div(new Q(2)); E.log.push(`  Prover (no certificate, bluffing): δ = ${show(E.delta)}`); }
+    ask("x", `Your x, with |x − ${E.enc.x0}| < ${show(E.delta)}`);
+    return drawEnc();
+  }
+  if (E.phase === "x") { E.x = v; E.log.push(`  You: x = ${show(v)}`); return decide(); }
+}
+
+function decide() {
+  const holds = proverHolds(E.enc, E.eps, E.x);
+  E.last = { eps: E.eps, delta: E.delta, x: E.x, play: E.play, holds };
+  E.log.push(`    f(x) = ${E.enc.f_says} at x = ${show(E.x)}:  |f(x) − ${E.enc.L}| = ${show(gap(E.enc, E.x))} ${holds ? "<" : "≥"} ε = ${show(E.eps)}`);
+  const youWin = E.role === "prover" ? holds : !holds;
+  E.log.push(youWin ? (E.role === "prover" ? "  ✓ Play won." : "  ✓ Breach! You win this play.")
+                    : (E.role === "prover" ? "  ✗ Breach. The Refuter wins this play." : "  ✗ The inequality holds. The Prover wins this play."));
+  endPlay(youWin);
+}
+
+function endPlay(youWin) {
+  LEDGER.played++; if (youWin) { E.won++; LEDGER.won++; }
+  if (youWin && E.role === "refuter" && E.enc.certified.side === "Refuter") addOnce(LEDGER.broken, E.enc.id);
+  saveLedger();
+  renderEncProgress();
+  if (E.play < 3) { E.play++; nextPlay(); return; }
+  const cert = E.enc.certified;
+  addOnce(LEDGER.certs, E.enc.id); saveLedger();
+  E.log.push("", `You won ${E.won} of 3 plays as the ${E.role === "prover" ? "Prover" : "Refuter"}.`, "",
+    "Winning plays is not a proof. The certificate decides (L6):",
+    `  the ${cert.side} holds a kernel-checked winning strategy: ${cert.says}`,
+    `  Lean: ${cert.lean_certificate}`,
+    cert.side === "Refuter" ? `  so the claim is false: ${E.enc.lean_claim}\n  This encounter is a defeated variant (§4.5).`
+                            : `  so the claim is a theorem: ${E.enc.lean_claim}`);
+  E.phase = "done";
+  document.getElementById("enc-form").hidden = true;
+  document.getElementById("enc-roles").hidden = false;
+  drawEnc(); renderEncList(); renderHeader();
+}
+
+function drawEnc() {
+  // The log keeps its plain lines (the lessons read "Play 2/3." and "You won"); here they get a layout.
+  const parts = [];
+  for (const line of E.log) {
+    const text = line.trim();
+    if (!text) continue;
+    const s = esc(text);
+    if (text.startsWith("You won")) {
+      parts.push(verdictBox(s));
+      break;
+    }
+    if (/^Play \d\/3\.$/.test(text)) parts.push(`<div class="log-play">${s}</div>`);
+    else if (/✓/.test(text)) parts.push(`<div class="log-line log-good">${s}</div>`);
+    else if (/✗/.test(text)) parts.push(`<div class="log-line log-bad">${s}</div>`);
+    else if (/^f\(x\) = /.test(text)) parts.push(`<div class="log-calc">${s}</div>`);
+    else if (text.startsWith("You are the") || text.startsWith("(")) parts.push(`<div class="log-intro">${s}</div>`);
+    else parts.push(`<div class="log-line">${s}</div>`);
+  }
+  document.getElementById("enc-log").innerHTML = parts.join("");
+  const stage = E.phase === "done" ? 5 : E.role ? 1 : 0;
+  const steps = document.querySelectorAll(".pipeline li");
+  steps.forEach((step, i) => {
+    const reached = i < stage;
+    step.dataset.reached = String(reached);
+    step.setAttribute("aria-label", `${step.textContent}: ${reached ? "reached" : "pending"}`);
+  });
+  plot();
+}
+
+// The end of a round: the certificate, not the plays, decides (L6).
+function verdictBox(head) {
+  const cert = E.enc.certified, theorem = cert.side === "Prover";
+  return `<div class="enc-verdict ${theorem ? "is-theorem" : "is-false"}">
+    <div class="verdict-head">${head}</div>
+    <p>Winning plays is not a proof. The certificate decides.</p>
+    <p class="verdict-badge">${theorem ? "The claim is a theorem" : "The claim is false: a defeated variant"}</p>
+    <dl>
+      <dt>Winning strategy (${esc(cert.side)})</dt><dd>${esc(cert.says)}</dd>
+      <dt>Checked by the Lean kernel</dt><dd><code>${esc(cert.lean_certificate)}</code></dd>
+      <dt>${theorem ? "Theorem" : "Refuted claim"}</dt><dd><code>${esc(E.enc.lean_claim)}</code></dd>
+    </dl>
+  </div>`;
+}
+
+/* the picture: ε band around L, δ window around x0, the curve, the chosen x (SVG, floating point) */
+function plot() {
+  const out = document.getElementById("plot");
+  const caption = document.getElementById("plot-caption");
+  if (!E) { out.textContent = "Choose an encounter."; caption.textContent = ""; return; }
+  // until the new play has its δ (and after the last play), keep the picture of the play just decided
+  const P = E.last && (E.phase === "done" || !E.delta) ? E.last : E;
+  const enc = E.enc, f = FUNCTIONS[enc.f].approx, x0 = Q.of(enc.x0).num(), L = Q.of(enc.L).num();
+  const eps = (P.eps || new Q(1, 2)).num();
+  const delta = P.delta ? P.delta.num() : null;
+  const half = delta ? 2 * delta : eps, yHalf = 2 * eps;
+  if (!Number.isFinite(x0) || !Number.isFinite(L) || !Number.isFinite(half) ||
+      half <= 0 || !Number.isFinite(2 * half) || !Number.isFinite(2 * yHalf) || yHalf <= 0) {
+    out.textContent = "The current scale cannot be drawn. The play uses exact arithmetic.";
+    caption.textContent = "";
+    return;
+  }
+  const W = 560, H = 320, m = { l: 52, r: 14, t: 12, b: 44 };
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const X = x => m.l + ((x - (x0 - half)) / (2 * half)) * pw;
+  const Y = y => m.t + ((L + yHalf - y) / (2 * yHalf)) * ph;
+  const clampY = y => Math.max(m.t - ph, Math.min(m.t + 2 * ph, y));
+  const r = v => v.toFixed(1);
+  const svg = [];
+  svg.push(`<defs><clipPath id="plot-area"><rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph}"/></clipPath></defs>`);
+  svg.push(`<rect class="band" x="${m.l}" y="${r(Y(L + eps))}" width="${pw}" height="${r(Y(L - eps) - Y(L + eps))}"/>`);
+  if (delta) {
+    svg.push(`<rect class="window" x="${r(X(x0 - delta))}" y="${m.t}" width="${r(X(x0 + delta) - X(x0 - delta))}" height="${ph}"/>`);
+    for (const x of [x0 - delta, x0 + delta]) svg.push(`<line class="window-edge" x1="${r(X(x))}" x2="${r(X(x))}" y1="${m.t}" y2="${m.t + ph}"/>`);
+  }
+  for (const y of [L + eps, L - eps]) svg.push(`<line class="band-edge" x1="${m.l}" x2="${m.l + pw}" y1="${r(Y(y))}" y2="${r(Y(y))}"/>`);
+  svg.push(`<line class="axis" x1="${m.l}" x2="${m.l + pw}" y1="${m.t + ph}" y2="${m.t + ph}"/>`,
+    `<line class="axis" x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${m.t + ph}"/>`);
+  // the curve, in runs of one colour; a jump (the step function) breaks the line
+  const N = 240, runs = [];
+  let run = null, previous = null;
+  for (let i = 0; i <= N; i++) {
+    const x = x0 - half + (i * 2 * half) / N, y = f(x);
+    if (!Number.isFinite(y)) { run = null; continue; }
+    const inWin = delta ? Math.abs(x - x0) < delta : true, inBand = Math.abs(y - L) < eps;
+    const cls = !delta ? "c-plain" : inWin ? (inBand ? "c-in" : "c-out") : "c-off";
+    const point = [X(x), clampY(Y(y))];
+    // a jump: a big step whose midpoint is not between its ends (a steep but continuous curve passes between)
+    let jump = false;
+    if (previous && Math.abs(point[1] - previous[1]) > ph * 0.45) {
+      const mid = clampY(Y(f(x - half / N))), lo = Math.min(point[1], previous[1]), hi = Math.max(point[1], previous[1]);
+      jump = !(mid > lo + (hi - lo) * 0.1 && mid < hi - (hi - lo) * 0.1);
+    }
+    if (!run || run.cls !== cls || jump) {
+      run = { cls, points: previous && !jump ? [previous] : [] };
+      runs.push(run);
+    }
+    run.points.push(point);
+    previous = point;
+  }
+  svg.push(`<g clip-path="url(#plot-area)">${runs.filter(g => g.points.length > 1).map(g =>
+    `<polyline class="curve ${g.cls}" points="${g.points.map(p => p.map(r).join(",")).join(" ")}"/>`).join("")}`);
+  let pick = "";
+  if (P.x) {
+    const px = P.x.num(), py = f(px), cx = X(px), cy = clampY(Y(py));
+    const holds = P === E.last ? P.holds : Math.abs(py - L) < eps;
+    svg.push(`<line class="pick" x1="${r(cx)}" x2="${r(cx)}" y1="${m.t}" y2="${m.t + ph}"/>`,
+      `<circle class="${holds ? "dot-in" : "dot-out"}" cx="${r(cx)}" cy="${r(cy)}" r="5"/>`);
+    pick = `<text x="${r(Math.min(Math.max(cx, m.l + 8), m.l + pw - 8))}" y="${m.t + ph + 34}" text-anchor="middle">x</text>`;
+  }
+  svg.push("</g>");
+  const label = (x, y, text, anchor = "middle") =>
+    `<text x="${r(x)}" y="${r(y)}" text-anchor="${anchor}" dominant-baseline="middle">${text}</text>`;
+  svg.push(label(m.l - 6, Y(L + eps), "L+ε", "end"), label(m.l - 6, Y(L), "L", "end"), label(m.l - 6, Y(L - eps), "L−ε", "end"));
+  svg.push(label(X(x0), m.t + ph + 14, "x0"));
+  if (delta) svg.push(label(X(x0 - delta), m.t + ph + 14, "x0−δ"), label(X(x0 + delta), m.t + ph + 14, "x0+δ"));
+  svg.push(pick);
+  const verdictText = P === E.last ? `Play ${P.play}: ${P.holds ? "the inequality held" : "breach"}. ` : "";
+  out.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`${verdictText}Graph of f(x) = ${enc.f_says} near x0 = ${enc.x0} with the ε band around L = ${enc.L}` +
+    (delta ? " and the δ window around x0" : ""))}">${svg.join("")}</svg>`;
+  caption.innerHTML = `<p>${esc(verdictText)}L = ${esc(enc.L)} · x0 = ${esc(enc.x0)} · ε = ${P.eps ? esc(show(P.eps)) : "?"} · δ = ${P.delta ? esc(show(P.delta)) : "?"}` +
+    (P.x ? ` · x = ${esc(show(P.x))}` : "") + `</p>` +
+    (delta ? `<p><span class="key in"></span>inside the δ window and the ε band · <span class="key out"></span>inside the window, outside the band: a breach · <span class="key off"></span>outside the window</p>` : "") +
+    `<p class="dim">Drawn with floating point; the verdict in the log is exact.</p>`;
+}
+
+/* ---------- ledger screen, header ---------- */
+function renderLedger() {
+  const n = PLACES.length;
+  const lines = [
+    `Places visited      ${bar(PLACES.filter(p => LEDGER.visited.includes(p.name)).length, n)}`,
+    `Certificates seen   ${bar(LEDGER.certs.length, DATA.encounters.length)}`,
+    `Variants broken     ${bar(LEDGER.broken.length, DATA.encounters.filter(e => e.certified.side === "Refuter").length)}`,
+    `Plays won           ${LEDGER.won} of ${LEDGER.played}`,
+    "",
+    "Kept in this browser only. Credit that counts (authorship, audits, replications) comes with accounts (§13, F6).",
+  ];
+  document.getElementById("ledger").textContent = lines.join("\n");
+}
+function renderHeader() {
+  const visited = PLACES.filter(p => LEDGER.visited.includes(p.name)).length;
+  el("progress").textContent =
+    `visited ${visited}/${PLACES.length} · certificates ${LEDGER.certs.length}/${DATA.encounters.length}`;
+}
+
+const tabs = ["relief", "paper", "enc", "ledger"];
+function switchTab(next, listOnly = false) {
+  if (next === "enc" && !E && !listOnly) return openEncounter(DATA.encounters[0].id);
+  tab = next;
+  for (const b of document.querySelectorAll("nav [data-tab]"))
+    b.setAttribute("aria-current", String(b.dataset.tab === tab));
+  for (const t of tabs) el("tab-" + t).hidden = t !== tab;
+  renderBearing();
+  if (tab === "ledger") renderLedger();
+  if (tab === "relief") renderRelief();
+  if (tab === "paper") renderPaper();
+  if (tab === "enc") renderEncList();
+}
+
+/* ---------- wiring ---------- */
+document.addEventListener("click", ev => {
+  const a = ev.target.closest("[data-go],[data-enc],[data-tab],[data-role]");
+  if (!a) return;
+  if (a.dataset.tab) return switchTab(a.dataset.tab);
+  if (a.dataset.role) return startRole(a.dataset.role);
+  if ("enc" in a.dataset) {
+    openEncounter(a.dataset.enc);
+    if (window.showGameEncounter) {
+      window.dispatchEvent(new CustomEvent("game-encounter", { detail: a.dataset.enc }));
+    }
+    return;
+  }
+  go(a.dataset.go);
+  if (a.dataset.view) switchTab(a.dataset.view);
+  if (a.dataset.view === "paper") focusPaper(here);
+});
+document.addEventListener("keydown", ev => {
+  if (ev.target.tagName === "INPUT" || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+  if (/^[1-4]$/.test(ev.key)) {
+    switchTab(tabs[Number(ev.key) - 1]);
+    ev.preventDefault();
+    return;
+  }
+  if (tab !== "relief") return;
+  if (ev.key === "Enter" && ["BUTTON", "SUMMARY"].includes(ev.target.tagName)) return;
+  const items = [...orderedRoads(ENT[here].standsOn), ...orderedRoads(USERS[here])];
+  const count = Math.max(items.length, 1);
+  if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+    selected = (selected + (ev.key === "ArrowDown" ? 1 : -1) + count) % count;
+    renderRelief();
+  } else if (ev.key === "Enter" || ev.key === "ArrowRight") {
+    if (items[selected]) go(items[selected]);
+  } else if (ev.key === "ArrowLeft" || ev.key === "Backspace") {
+    if (history.length) { here = history.pop(); selected = 0; visit(); }
+  } else if (ev.key === "Home") go(ROOT.name);
+  else return;
+  ev.preventDefault();
+});
+el("enc-form").addEventListener("submit", ev => { ev.preventDefault(); submit(el("enc-input").value); });
+el("enc-input").addEventListener("input", () => showVoid(false));
+el("reset").addEventListener("click", () => {
+  LEDGER = { visited: [], certs: [], won: 0, played: 0, broken: [] };
+  saveLedger();
+  renderLedger();
+  renderHeader();
+});
+el("theme").addEventListener("click", () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme === "dark" || (root.dataset.theme !== "light" &&
+    matchMedia("(prefers-color-scheme: dark)").matches);
+  root.dataset.theme = dark ? "light" : "dark";
+});
+
+function testPage() {
+  const bad = [];
+  const probe = key => `"><x-${key}>&'`;
+  const escaped = key => `&quot;&gt;&lt;x-${key}&gt;&amp;&#39;`;
+  const enc = { id: probe("id"), x0: probe("x0"), L: probe("L"), title: probe("title"), f_says: "f" };
+  const e = { name: ROOT.name, kind: probe("kind"), review: probe("review"), hash: probe("hash"), axioms: [] };
+  const html = Grammar.encounterLink(enc, true) + Grammar.card(e, cardFacts(e));
+  const fields = ["id", "x0", "L", "title", "kind", "review", "hash"];
+  if (!html.includes(`data-enc="${escaped("id")}"`) ||
+      fields.some(key => html.includes(probe(key)) || !html.includes(escaped(key))))
+    bad.push({ test: "escape repository values" });
+
+  const originalLedger = JSON.stringify(LEDGER);
+  E = { enc: DATA.encounters[0], role: "prover", phase: "delta", play: 1, won: 0, log: [], last: null,
+    eps: Q1, delta: null, x: null };
+  const state = E;
+  const log = E.log;
+  for (const input of ["1/0", "1/00", "0/0"]) {
+    submit(input);
+    if (E !== state || E.log !== log || E.log.length || E.phase !== "delta" || E.play !== 1 ||
+        E.won !== 0 || E.last !== null || E.eps !== Q1 || E.delta !== null || E.x !== null ||
+        JSON.stringify(LEDGER) !== originalLedger || el("void-note").hidden ||
+        !el("enc-input").classList.contains("void"))
+      bad.push({ test: "zero denominator void", input });
+    showVoid(false);
+  }
+  E = null;
+  return bad;
+}
+
+const engineFailures = testEngine();
+const failed = [...engineFailures, ...Grammar.selfTest(DATA.grammarVectors), ...testPage()];
+const laws = el("laws");
+laws.textContent = failed.length ? `Self-test failed on ${failed.length} checks`
+  : `laws L2–L5 ✓ · engine = Python on ${DATA.vectors.length} vectors ✓ · visual grammar and UI ✓`;
+laws.classList.toggle("fail", failed.length > 0);
+el("checks").textContent = [
+  `Lean ${DATA.lean} · cone of ${DATA.root} at depth ${DATA.depth} · ${PLACES.length} places`,
+  `At build time: ${DATA.built}.`,
+  `Engine vectors: ${DATA.vectors.length - engineFailures.length}/${DATA.vectors.length} matched Python.`,
+  `Visual grammar: ${DATA.grammarVectors.length} fixed vectors. UI: escaping and 3 zero denominators.`,
+  ...failed.slice(0, 10).map(v => "  differs: " + JSON.stringify(v)),
+].join("\n");
+window.MATHRPG_SELFTEST = failed;
+el("world").hidden = false;
+if (!openAddress()) visit();
+window.addEventListener("hashchange", openAddress);
+
+if (window.parent !== window && new URLSearchParams(location.search).has("play")) {
+  window.showGameEncounter = (id, theme) => {
+    document.documentElement.dataset.theme = theme;
+    if (id && !DATA.encounters.some(enc => enc.id === id)) {
+      window.showGameEncounter(null, theme);
+      return false;
+    }
+    if (id) {
+      openEncounter(id);
+    } else {
+      E = null;
+      switchTab("enc", true);
+      const controls = el("enc-controls");
+      controls.hidden = true;
+      el("enc-card").replaceChildren(controls);
+    }
+    return true;
+  };
+}
+
+}
+</script>
+</body>
+</html>
