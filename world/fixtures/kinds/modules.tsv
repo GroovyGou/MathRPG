@@ -1,0 +1,8 @@
+Nat.Prime	Mathlib.Data.Nat.Prime.Defs		propext
+legendreSym	Mathlib.NumberTheory.LegendreSymbol.Basic		propext
+legendreSym.quadratic_reciprocity	Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity		propext,Quot.sound
+ModularForm	Mathlib.NumberTheory.ModularForms.Basic		propext
+ModularForm.coe_add	Mathlib.NumberTheory.ModularForms.Basic		propext
+ModularForm.missing_kind	Mathlib.NumberTheory.ModularForms.Basic		propext
+IsGalois	Mathlib.FieldTheory.Galois.Basic		propext
+Bridge.thm	Mathlib.Other.Bridge		propext

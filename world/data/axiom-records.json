@@ -1,0 +1,11 @@
+{
+ "about": "Lean's `#print axioms` output for the encounter certificates of basic theorems pack 1, word for word, from `timeout 20m lake env lean MathRPGLean/EpsDelta.lean` (exit 0, no errors, no warnings). world/scenes.py reads it (AXIOM_RECORDS) for the encounter scenes' certificate step. Re-run that command to check it.",
+ "file": "MathRPGLean/EpsDelta.lean",
+ "lean_output": [
+  "'MathRPG.EpsDelta.constDelta_wins' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'MathRPG.EpsDelta.identityDelta_wins' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'MathRPG.EpsDelta.linearDelta_wins' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'MathRPG.EpsDelta.sumDelta_wins' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'MathRPG.EpsDelta.productDelta_wins' depends on axioms: [propext, Classical.choice, Quot.sound]"
+ ]
+}

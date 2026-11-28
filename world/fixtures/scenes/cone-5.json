@@ -1,0 +1,14 @@
+{"root": "SceneFixture.crossing",
+ "lean": "fixture",
+ "depth": 2,
+ "declarations":
+ [{"name": "SceneFixture.crossing", "kind": "theorem", "projection": false,
+   "depsInCone": ["SceneFixture.connected", "SceneFixture.Interval"]},
+  {"name": "SceneFixture.connected", "kind": "theorem", "projection": false,
+   "depsInCone": ["SceneFixture.Interval", "SceneFixture.Order"]},
+  {"name": "SceneFixture.Interval", "kind": "definition", "projection": false,
+   "depsInCone": ["SceneFixture.Order"]},
+  {"name": "SceneFixture.Order", "kind": "structure", "projection": false,
+   "depsInCone": ["SceneFixture.Carrier"]},
+  {"name": "SceneFixture.Carrier", "kind": "definition", "projection": false,
+   "depsInCone": []}]}

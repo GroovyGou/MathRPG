@@ -1,0 +1,56 @@
+{
+ "target": "target",
+ "target_rank": 6,
+ "summary": {
+  "realm": 9,
+  "quests": 2,
+  "ready_quests": 1,
+  "assumed_places": 8,
+  "land": 1,
+  "land_share": 0.111111
+ },
+ "quests": [
+  {
+   "name": "sorry",
+   "module": "FLT.EllipticCurve.Fixture",
+   "rank": 1,
+   "kind": "sorry",
+   "kinds": [
+    "sorry"
+   ],
+   "impact": 7,
+   "needs": [],
+   "ready": true
+  },
+  {
+   "name": "axiom",
+   "module": "FLT.FreyCurve.Fixture",
+   "rank": 2,
+   "kind": "axiom:fixture",
+   "kinds": [
+    "axiom:fixture"
+   ],
+   "impact": 4,
+   "needs": [
+    "sorry"
+   ],
+   "ready": false
+  }
+ ],
+ "ready": [
+  "sorry"
+ ],
+ "critical_path": [
+  {
+   "name": "axiom",
+   "module": "FLT.FreyCurve.Fixture",
+   "rank": 2
+  },
+  {
+   "name": "sorry",
+   "module": "FLT.EllipticCurve.Fixture",
+   "rank": 1
+  }
+ ],
+ "seconds": 0
+}

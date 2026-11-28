@@ -1,0 +1,10 @@
+clear	Mathlib.NumberTheory.LegendreSymbol.Fixture
+sorry	FLT.EllipticCurve.Fixture	sorry
+left	FLT.EllipticCurve.Fixture
+right	FLT.Proof
+axiom	FLT.FreyCurve.Fixture	axiom:fixture
+second	FLT.Patching.Fixture
+third	FLT.Patching.Fixture
+fourth	FLT.Patching.Fixture
+target	FLT.Proof
+unrelated	FLT.Patching.Fixture	sorry

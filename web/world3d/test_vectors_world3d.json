@@ -1,0 +1,765 @@
+{
+  "largeAtlas": {
+    "viewport": [960, 640],
+    "catalogueCount": 222,
+    "positionedCount": 214,
+    "roadCount": 1000,
+    "lod": [[0, 126, 0], [0, 125, 1], [1, 140, 1], [0, 140, 0],
+            [1, 50, 2], [2, 60, 2], [1, 60, 1], [2, 66, 1], [1, 156, 0]],
+    "roadsInView": [
+      [-3, 0, 3, 0, true], [-3, -3, -2, 3, false], [-3, 0.6, 0.6, 3, false],
+      [1, -2, 1, 2, true], [0, 0, 0, 0, true], [2, 2, 2, 2, false]
+    ],
+    "query": ["FOURIER inversion", "Q3984053"],
+    "unmapped": ["Abel–Ruffini", "Q657482"],
+    "route": ["Q179467", "Q3984053", "Q6813106", "statement:RiemannHypothesis"],
+    "gatewayNames": ["Continuous.fourierInv_fourier_eq", "MeasureTheory.Integrable.fourierInv_fourier_eq",
+                     "integral_cexp_quadratic"],
+    "fixtureRoots": {
+      "Q179467": "Continuous.fourierInv_fourier_eq",
+      "Q3984053": "Continuous.fourierInv_fourier_eq",
+      "Q6813106": "mellinInv_mellin_eq",
+      "statement:RiemannHypothesis": "RiemannHypothesis",
+      "statement:FermatLastTheorem": "FermatLastTheorem"
+    },
+    "cacheOrder": ["a", "b", "a", "c", "b"],
+    "cacheFetches": ["a", "b", "c", "b"],
+    "replayFrames": 600
+  },
+  "legacyLinks": [
+    {
+      "query": "",
+      "scene": null,
+      "root": "intermediate_value_Icc"
+    },
+    {
+      "query": "?scene=ivt&layout=compass&colour=area&place=Set",
+      "scene": "ivt",
+      "root": "intermediate_value_Icc",
+      "layout": "compass",
+      "colour": "area",
+      "place": "Set"
+    },
+    {
+      "query": "?scene=reciprocity&layout=metric&colour=size&selftest&bench",
+      "scene": "reciprocity",
+      "root": "Reciprocity",
+      "layout": "metric",
+      "colour": "size",
+      "selftest": "",
+      "bench": ""
+    },
+    {
+      "query": "?scene=ivt&benchmark&profile#p=Set",
+      "scene": "ivt",
+      "root": "intermediate_value_Icc",
+      "benchmark": "",
+      "profile": "",
+      "place": "Set"
+    },
+    {
+      "query": "?scene=../../world/fixtures/fog/expected-scene.json",
+      "scene": "../../world/fixtures/fog/expected-scene.json",
+      "root": "Reciprocity"
+    },
+    {
+      "query": "?atlas",
+      "atlas": true
+    }
+  ],
+  "composition": {
+    "queries": [["", "district"], ["?colour=district", "district"], ["?colour=size", "size"],
+      ["?colour=area", "area"], ["?colour=wrong", "district"]],
+    "worlds": {
+      "ivt": {
+        "place": "intermediate_value_Icc",
+        "size": 982,
+        "shares": [491, 185, 142, 125, 15, 14, 9, 1],
+        "overlaps": [6, 5, 296],
+        "firstShare": "Order 50.0 % (491 / 982)",
+        "firstCorner": "0.6 % (6 / 982) of its foundations are also foundations of DistribLattice",
+        "range": [1, 982],
+        "areas": ["Core", "Basic", "Data", "Order", "Topology"],
+        "summary": "Order, Topology, Core, Data, Logic, Basic"
+      },
+      "reciprocity": {
+        "place": "legendreSym.quadratic_reciprocity",
+        "size": 6137,
+        "shares": [1828, 1530, 1327, 657, 170, 166, 110, 108, 85, 64, 47, 33, 12],
+        "overlaps": [5792, 179, 2670],
+        "firstShare": "Algebra 29.8 % (1828 / 6137)",
+        "firstCorner": "94.4 % (5792 / 6137) of its foundations are also foundations of NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT",
+        "range": [1, 36567],
+        "areas": ["Core", "Algebra", "Analysis", "CategoryTheory", "Data", "FieldTheory", "NumberTheory", "Order", "RepresentationTheory"],
+        "summary": "Algebra, Analysis, Topology, NumberTheory, Data, RingTheory"
+      }
+    }
+  },
+  "atlas": {
+    "regions": [
+      ["ivt", 5, 375, "Analysis"],
+      ["reciprocity", 81, 7043, "Number theory"],
+      ["flt", 21, 34127, "Number theory"],
+      ["rh", 270, 14575, "Number theory"]
+    ],
+    "roads": [
+      ["ivt", "reciprocity", 1, true],
+      ["flt", "ivt", 1, false],
+      ["flt", "reciprocity", 44, false],
+      ["rh", "ivt", 3, false],
+      ["rh", "reciprocity", 504, false]
+    ],
+    "liveGate": {
+      "name": "intermediate_value_Icc",
+      "rank": 39,
+      "ivt": [22.5, 58.5, 82.8],
+      "reciprocity": [-21.2365, 17.55, -40.2535]
+    },
+    "directGate": {
+      "nodes": [
+        {"name":"Gate.example","kind":"class","x":-99,"y":4,"z":99,"rank":2},
+        {"name":"User.one","x":-8,"y":14,"z":3,"rank":7},
+        {"name":"User.two","x":4,"y":16,"z":9,"rank":8},
+        {"name":"Through","x":100,"y":18,"z":100,"rank":9}
+      ],
+      "gate": {
+        "name":"Gate.example","rank":5,"destination":"Reciprocity","key":"fixture",
+        "stood_on_directly_by":{"ivt":{"count":2,"places":["User.one","User.two"]}},
+        "stood_on_through":{"ivt":{"count":1,"nearest":["Through"]}}
+      },
+      "position": [-2, 10, 6]
+    },
+    "viewport": [1280, 760],
+    "resizedViewport": [1180, 713],
+    "viewportOffset": [3, 47],
+    "trail": [
+      ["ivt"],
+      ["ivt", "reciprocity"],
+      ["ivt", "reciprocity", "ivt"],
+      ["ivt", "reciprocity"]
+    ]
+  },
+  "fog": [
+    {"name":"direct", "fields":{"fog":"assumed"}, "density":3, "dashed":false},
+    {"name":"one hop", "fields":{"conditional":1,"fogDistance":1,"unproved":["direct"]}, "density":2, "dashed":true},
+    {"name":"two hops", "fields":{"conditional":1,"fogDistance":2,"unproved":["direct"]}, "density":1, "dashed":true},
+    {"name":"three hops", "fields":{"conditional":1,"unproved":["direct"]}, "density":0, "dashed":true},
+    {"name":"trust only", "fields":{"assumed":true,"fogDistance":1}, "density":0, "dashed":false},
+    {"name":"clear", "fields":{}, "density":0, "dashed":false}
+  ],
+  "layout": {
+    "nodes": [
+      {"name": "Result", "role": "top", "rank": 2, "x": -4, "y": 2, "z": 0, "mx": 4, "mz": 0},
+      {"name": "Foundation", "role": "definition", "rank": 0, "x": -4, "y": 0, "z": 0, "mx": 4, "mz": 0},
+      {"name": "Nearby", "role": "result", "rank": 0, "x": 3, "y": 0, "z": -1, "mx": 4.1, "mz": -1},
+      {"name": "Fallback", "role": "result", "rank": 0, "x": -2, "y": 0, "z": 0},
+      {"name": "Stone", "role": "bedrock", "rank": -1, "x": 0, "y": -1, "z": 0}
+    ],
+    "edges": [[0, 1, 0]],
+    "labels": [{"text": "District", "x": -4, "y": 3, "z": 0, "mx": 4, "mz": 0}],
+    "viewport": [320, 240],
+    "camera": {"mode": "orbit", "yaw": 0, "pitch": 0, "center": [0, 0, 0], "span": 10, "zoom": 1},
+    "classic": [68.8, 120],
+    "halfway": [160, 120],
+    "metric": [251.2, 120],
+    "label": [251.2, 51.6],
+    "focusRoadY": 97,
+    "fallbacks": ["Fallback"],
+    "queries": [["", "metric"], ["?layout=metric", "metric"], ["?layout=classic", "classic"],
+      ["?layout=aligned", "aligned"], ["?layout=compass", "compass"],
+      ["?layout=residual", "residual"], ["?layout=polar", "polar"], ["?layout=unavailable", "metric"]],
+    "order": ["classic", "metric", "aligned", "compass", "residual", "polar"],
+    "alternateX": {"polar": -2.5, "aligned": -1, "residual": 1, "compass": 2.5},
+    "compassModes": ["aligned", "compass", "polar"],
+    "compass": [
+      ["Mathlib.Algebra", 0, "Algebra", 1, 0],
+      ["Mathlib.Analysis", 1.5707963267948966, "Analysis", 0, 1],
+      ["Core", 3.141592653589793, "Core", -1, 0],
+      ["other", 4.71238898038469, "other", 0, -1]
+    ]
+  },
+  "districtLabels": [
+    {
+      "name": "larger district wins and a suppressed box cannot hide another",
+      "boxes": [["small", 10, 36, 10, 30, 16], ["next", 20, 68, 10, 30, 16], ["large", 100, 4, 10, 30, 16]],
+      "visible": ["large", "next"]
+    },
+    {
+      "name": "equal sizes use name order and text height",
+      "boxes": [["beta", 40, 10, 10, 80, 18], ["alpha", 40, 20, 25, 80, 18], ["gamma", 40, 10, 48, 80, 18]],
+      "visible": ["alpha", "gamma"]
+    },
+    {
+      "name": "after zoom both formerly overlapping labels fit",
+      "boxes": [["small", 10, 52, 10, 30, 16], ["large", 100, 4, 10, 30, 16]],
+      "visible": ["large", "small"]
+    }
+  ],
+  "focus": {
+    "nodes": [
+      {"name": "Target", "rank": 4, "kind": "theorem", "role": "top"},
+      {"name": "Definition", "rank": 3, "kind": "def", "role": "d0"},
+      {"name": "Structure", "rank": 2, "kind": "structure", "role": "d0"},
+      {"name": "Class", "rank": 1, "kind": "class", "role": "d0"},
+      {"name": "Ground", "rank": 0, "kind": "axiom", "role": "d0"},
+      {"name": "User", "rank": 5, "kind": "theorem", "role": "chain"},
+      {"name": "Opaque", "rank": 2, "kind": "opaque", "role": "d0"},
+      {"name": "Hidden", "rank": 2, "kind": "inductive", "role": "d0", "hidden": true},
+      {"name": "Old peak", "rank": 5, "role": "top2"},
+      {"name": "Old lemma", "rank": 3, "role": "lemma"},
+      {"name": "Old district", "rank": 2, "role": "d0"},
+      {"name": "Old structure", "rank": 2, "role": "structure"}
+    ],
+    "edges": [[0,1,0],[1,2,0],[2,3,0],[3,4,0],[5,0,1],[1,6,0],[1,7,0],[0,9,2],[8,5,0]],
+    "hover": [0,1,5],
+    "depth": [[0,1],[0,1,2,6],[0,1,2,3,6],[0,1,2,3,4,6]],
+    "impact": [[0,5],[0,5,8]],
+    "directions": ["down","up"],
+    "chain": [0,1,2,3,4],
+    "labels": ["Target","Definition","Structure","Opaque","Class","Ground"],
+    "kinds": ["Theorem","Definition","Definition","Definition","Axiom","Theorem",
+      "Definition","Definition","Theorem","Theorem","Theorem","Definition"],
+    "shapes": ["sphere","cube","prism","prism","slab","sphere",
+      "cube","cube","octahedron","sphere","sphere","cube"]
+  },
+  "cases": [
+    {
+      "scene": "ivt",
+      "viewport": [
+        1280,
+        760
+      ],
+      "cameras": [
+        {
+          "center": [
+            22.594,
+            12,
+            71.7
+          ],
+          "span": 155.82085657574856,
+          "mode": "orbit",
+          "yaw": 0.35,
+          "pitch": 0.04,
+          "zoom": 1.8,
+          "eye": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "center": [
+            22.594,
+            12,
+            71.7
+          ],
+          "span": 155.82085657574856,
+          "mode": "roam",
+          "yaw": -0.22,
+          "pitch": -0.15,
+          "zoom": 1.8,
+          "eye": [
+            38.17608565757486,
+            30.698502789089826,
+            -68.53877091817371
+          ]
+        }
+      ],
+      "phase": [
+        {
+          "from": "BooleanAlgebra",
+          "to": "DistribLattice",
+          "time": 0.125,
+          "t": 0.18,
+          "expected": 0.3152697
+        },
+        {
+          "from": "BooleanAlgebra",
+          "to": "DistribLattice",
+          "time": 1.375,
+          "t": 0.18,
+          "expected": 1.2379665
+        },
+        {
+          "from": "BooleanAlgebra",
+          "to": "DistribLattice",
+          "time": 4.125,
+          "t": 0.18,
+          "expected": 0.7511894
+        },
+        {
+          "from": "le_rfl",
+          "to": "le_refl",
+          "time": 0.125,
+          "t": 0.54,
+          "expected": 0.124
+        },
+        {
+          "from": "le_rfl",
+          "to": "le_refl",
+          "time": 1.375,
+          "t": 0.54,
+          "expected": 0.374
+        },
+        {
+          "from": "le_rfl",
+          "to": "le_refl",
+          "time": 4.125,
+          "t": 0.54,
+          "expected": 0.624
+        },
+        {
+          "from": "hnot_inf_distrib",
+          "to": "congr",
+          "time": 0.125,
+          "t": 0.86,
+          "expected": 0.0547754
+        },
+        {
+          "from": "hnot_inf_distrib",
+          "to": "congr",
+          "time": 1.375,
+          "t": 0.86,
+          "expected": 0.2725292
+        },
+        {
+          "from": "hnot_inf_distrib",
+          "to": "congr",
+          "time": 4.125,
+          "t": 0.86,
+          "expected": 0.7515876
+        }
+      ],
+      "projection": [
+        {
+          "name": "intermediate_value_Icc",
+          "point": [
+            608.54877,
+            213.89924
+          ]
+        },
+        {
+          "name": "Bool.Reflects",
+          "point": [
+            1086.09941,
+            477.22
+          ]
+        },
+        {
+          "name": "nhdsWithin_mono",
+          "point": [
+            359.44792,
+            372.77195
+          ]
+        },
+        {
+          "name": "Eq.symm",
+          "point": [
+            783.38133,
+            523.91775
+          ]
+        },
+        {
+          "name": "Std.le_refl",
+          "point": [
+            1003.05837,
+            492.28603
+          ]
+        }
+      ],
+      "picking": [
+        {
+          "id": 273,
+          "name": "intermediate_value_Icc",
+          "point": [
+            608,
+            213
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Bool.Reflects",
+          "point": [
+            1086,
+            477
+          ]
+        },
+        {
+          "id": 355,
+          "name": "nhdsWithin_mono",
+          "point": [
+            359,
+            372
+          ]
+        },
+        {
+          "id": 421,
+          "name": "Eq.symm",
+          "point": [
+            783,
+            523
+          ]
+        },
+        {
+          "id": 478,
+          "name": "Std.le_refl",
+          "point": [
+            1003,
+            492
+          ]
+        }
+      ],
+      "realm": {
+        "name": "intermediate_value_Icc",
+        "point": [
+          608,
+          213
+        ],
+        "count": 476,
+        "rootCount": 479
+      },
+      "addresses": {
+        "query": "?scene=ivt&place=intermediate_value_Icc",
+        "hash": "#p=intermediate_value_Icc",
+        "name": "intermediate_value_Icc",
+        "count": 476,
+        "nested": "Set.inter_comm",
+        "nestedCount": 44,
+        "unknown": "#p=intermediate_value_icc",
+        "unknownMessage": "no place with this name in this world",
+        "search": "Icc inter"
+      }
+    },
+    {
+      "scene": "reciprocity",
+      "viewport": [
+        1280,
+        760
+      ],
+      "cameras": [
+        {
+          "center": [
+            -0.9500000000000028,
+            59.175,
+            -0.6999999999999957
+          ],
+          "span": 250.38435993488093,
+          "mode": "orbit",
+          "yaw": 0.3,
+          "pitch": 0.55,
+          "zoom": 1.35,
+          "eye": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "center": [
+            -0.9500000000000028,
+            59.175,
+            -0.6999999999999957
+          ],
+          "span": 250.38435993488093,
+          "mode": "roam",
+          "yaw": -0.22,
+          "pitch": -0.15,
+          "zoom": 1.35,
+          "eye": [
+            24.08843599348809,
+            89.2211231921857,
+            -226.04592394139283
+          ]
+        }
+      ],
+      "phase": [
+        {
+          "from": "AddChar.FiniteField.primitiveChar_to_Complex",
+          "to": "IsSepClosedOfCharZero.isCyclotomicExtension",
+          "time": 0.125,
+          "t": 0.18,
+          "expected": 0.3805912
+        },
+        {
+          "from": "AddChar.FiniteField.primitiveChar_to_Complex",
+          "to": "IsSepClosedOfCharZero.isCyclotomicExtension",
+          "time": 1.375,
+          "t": 0.18,
+          "expected": 0.6565029
+        },
+        {
+          "from": "AddChar.FiniteField.primitiveChar_to_Complex",
+          "to": "IsSepClosedOfCharZero.isCyclotomicExtension",
+          "time": 4.125,
+          "t": 0.18,
+          "expected": 0.1862534
+        },
+        {
+          "from": "PadicInt.Coe.ringHom_apply",
+          "to": "PadicInt.subring",
+          "time": 0.125,
+          "t": 0.54,
+          "expected": 1.4867341
+        },
+        {
+          "from": "PadicInt.Coe.ringHom_apply",
+          "to": "PadicInt.subring",
+          "time": 1.375,
+          "t": 0.54,
+          "expected": 0.4340752
+        },
+        {
+          "from": "PadicInt.Coe.ringHom_apply",
+          "to": "PadicInt.subring",
+          "time": 4.125,
+          "t": 0.54,
+          "expected": 0.5182256
+        },
+        {
+          "from": "Representation.linHom.invariantsEquivRepHom_apply",
+          "to": "Representation.IntertwiningMap.ext",
+          "time": 0.125,
+          "t": 0.86,
+          "expected": 1.1937645
+        },
+        {
+          "from": "Representation.linHom.invariantsEquivRepHom_apply",
+          "to": "Representation.IntertwiningMap.ext",
+          "time": 1.375,
+          "t": 0.86,
+          "expected": 1.2695288
+        },
+        {
+          "from": "Representation.linHom.invariantsEquivRepHom_apply",
+          "to": "Representation.IntertwiningMap.ext",
+          "time": 4.125,
+          "t": 0.86,
+          "expected": 0.301528
+        }
+      ],
+      "projection": [
+        {
+          "name": "ModularForm.evalE₄E₆_mvPolynomialEquiv_symm",
+          "point": [
+            773.08851,
+            33.22726
+          ]
+        },
+        {
+          "name": "NumberTheorySymbols.«termJ(_|_)»",
+          "point": [
+            896.01485,
+            630.11069
+          ]
+        },
+        {
+          "name": "Polynomial.exists_eq_polynomial",
+          "point": [
+            448.41591,
+            610.81684
+          ]
+        },
+        {
+          "name": "LSeries.convolution_def",
+          "point": [
+            653.40469,
+            398.65433
+          ]
+        },
+        {
+          "name": "fermatLastTheoremThree",
+          "point": [
+            894.66303,
+            192.31867
+          ]
+        }
+      ],
+      "picking": [
+        {
+          "id": 6414,
+          "name": "ModularForm.evalE₄E₆_mvPolynomialEquiv_symm",
+          "point": [
+            773,
+            33
+          ]
+        },
+        {
+          "id": 28,
+          "name": "NumberTheorySymbols.«termJ(_|_)»",
+          "point": [
+            896,
+            630
+          ]
+        },
+        {
+          "id": 2127,
+          "name": "Polynomial.exists_eq_polynomial",
+          "point": [
+            448,
+            610
+          ]
+        },
+        {
+          "id": 5729,
+          "name": "LSeries.convolution_def",
+          "point": [
+            653,
+            398
+          ]
+        },
+        {
+          "id": 6970,
+          "name": "fermatLastTheoremThree",
+          "point": [
+            894,
+            192
+          ]
+        }
+      ],
+      "realm": {
+        "name": "ModularForm.evalE₄E₆_mvPolynomialEquiv_symm",
+        "point": [
+          773,
+          33
+        ],
+        "count": 939,
+        "rootCount": 7043
+      }
+    }
+  ],
+  "placeTexts": {
+    "places": {
+      "ivt": {"name": "intermediate_value_Icc", "role": "top"},
+      "instances": {"name": "Fixture.instances", "kind": "Theorem"},
+      "reducible": {"name": "Fixture.reducible", "kind": "Theorem"},
+      "explicit": {"name": "Fixture.explicit", "kind": "Theorem"},
+      "failed": {"name": "Fixture.failed", "kind": "Theorem"},
+      "explicitLong": {"name": "Fixture.explicitLong", "kind": "Theorem"},
+      "failedLong": {"name": "Fixture.failedLong", "kind": "Theorem"},
+      "undocumented": {"name": "isPreconnected_Icc_aux", "kind": "Theorem"},
+      "axiom": {"name": "Classical.choice", "role": "axiom"},
+      "bedrock": {"name": "Sort", "role": "bedrock"},
+      "unsafe": {"name": "Synthetic.unsafe", "kind": "Definition"},
+      "missing": {"name": "Missing.shard", "kind": "Theorem"},
+      "offline": {"name": "Offline.shard", "kind": "Theorem", "statement": "True"}
+    },
+    "statements": {
+      "ivt": {"label": "same as the kernel's statement (checked)", "field": "statement", "note": "syntactic"},
+      "instances": {"label": "same as the kernel's statement (checked)", "field": "statement", "note": "up to instances"},
+      "reducible": {"label": "same as the kernel's statement (checked)", "field": "statement", "note": "up to reducible unfolding"},
+      "explicit": {"label": "explicit form", "field": "statementExplicit", "note": "the shorter form could not be checked", "toggle": true},
+      "failed": {"label": "not checked", "field": "statementExplicit", "note": "truncation in printed statement"},
+      "explicitLong": {"label": "explicit form", "field": "statement", "note": "explicit form too long to show"},
+      "failedLong": {"label": "not checked", "field": "statement", "note": "explicit form too long to show"},
+      "undocumented": {"label": "printed view (not checked)", "field": "statement"},
+      "offline": {"label": "printed view (not checked)", "field": "statement"}
+    },
+    "hover": "**Intermediate Value Theorem** for continuous functions on closed intervals, case `f a ≤ t ≤ f b`.",
+    "offline": "6e.json",
+    "files": {
+      "kinds.json": {
+        "theorem": "A theorem is a statement with a proof the kernel accepted. Everything it stands on is lit below it.",
+        "definition": "A definition gives a name to a new object or notion. It is neither true nor false; it is useful or not.",
+        "axiom": "An axiom is accepted without proof. Only three count as land: propext, Quot.sound and Classical.choice.",
+        "bedrock": "Bedrock is Lean's own logic and core types: the ground every place is built on."
+      },
+      "axioms.json": {
+        "Classical.choice": "From the bare fact that something exists, you may pick one. This is the axiom of choice; proofs that avoid it are constructive.",
+        "bedrock": "Bedrock is Lean's own logic and core types: the ground every place is built on."
+      },
+      "be.json": {
+        "intermediate_value_Icc": {
+          "doc": "**Intermediate Value Theorem** for continuous functions on closed intervals, case\n`f a ≤ t ≤ f b`.",
+          "statement": "∀ {α : Type u} [inst : TopologicalSpace α] [inst_1 : ConditionallyCompleteLinearOrder α] [OrderTopology α]\n  [DenselyOrdered α] {δ : Type u_1} [inst_4 : LinearOrder δ] [inst_5 : TopologicalSpace δ] [OrderClosedTopology δ]\n  {a b : α}, a ≤ b → ∀ {f : α → δ}, ContinuousOn f (Set.Icc a b) → Set.Icc (f a) (f b) ⊆ f '' Set.Icc a b",
+          "module": "Mathlib.Topology.Order.IntermediateValue",
+          "roundTrip": {"outcome": "ok", "check": "syntactic"}
+        }
+      },
+      "57.json": {
+        "Fixture.instances": {
+          "statement": "0 ≤ 1",
+          "roundTrip": {"outcome": "ok", "check": "instances"}
+        }
+      },
+      "96.json": {
+        "Fixture.reducible": {
+          "statement": "id True",
+          "roundTrip": {"outcome": "ok", "check": "reducible"}
+        }
+      },
+      "91.json": {
+        "Fixture.explicit": {
+          "statement": "∀ x : Nat, x = x",
+          "statementExplicit": "∀ x : Nat, @Eq Nat x x",
+          "roundTrip": {"outcome": "explicit", "reason": "mismatch", "explicitLength": 22}
+        }
+      },
+      "e7.json": {
+        "Fixture.failed": {
+          "statement": "⋯ = ⋯",
+          "statementExplicit": "@Eq Nat ⋯ ⋯",
+          "roundTrip": {"outcome": "failed", "reason": "truncation\nin printed statement", "explicitReason": "truncation", "explicitLength": 11}
+        }
+      },
+      "f6.json": {
+        "Fixture.explicitLong": {
+          "statement": "∀ x : Nat, x + 0 = x",
+          "roundTrip": {"outcome": "explicit", "reason": "mismatch", "explicitLength": 2400}
+        }
+      },
+      "b6.json": {
+        "Fixture.failedLong": {
+          "statement": "⋯ → False",
+          "roundTrip": {"outcome": "failed", "reason": "truncation", "explicitReason": "truncation", "explicitLength": 2500}
+        }
+      },
+      "19.json": {
+        "isPreconnected_Icc_aux": {
+          "doc": null,
+          "statement": "∀ (x y : α) (s t : Set α), x ≤ y → IsClosed s → IsClosed t → Icc a b ⊆ s ∪ t → x ∈ Icc a b ∩ s → y ∈ Icc a b ∩ t → (Icc a b ∩ (s ∩ t)).Nonempty",
+          "module": "Mathlib.Topology.Order.IntermediateValue"
+        }
+      },
+      "33.json": {
+        "Synthetic.unsafe": {
+          "doc": "<script>alert(1)</script> $a_b * c$ [bad](javascript:alert) ![image](x.png) *emphasis* [IVT](Mathlib/Topology/Order/IntermediateValue.html#intermediate_value_Icc)",
+          "statement": "True",
+          "module": null
+        }
+      }
+    }
+  },
+  "raid": {
+    "scene": {
+      "root": "T",
+      "nodes": [
+        {"name": "T", "rank": 4, "x": 0, "y": 30, "z": 0, "role": "top"},
+        {"name": "A", "rank": 2, "x": -13, "y": 15, "z": 0, "role": "chain"},
+        {"name": "Q2", "rank": 3, "x": 12, "y": 24, "z": 0, "role": "theorem"},
+        {"name": "B", "rank": 2, "x": 12, "y": 15, "z": 0, "role": "chain"},
+        {"name": "Q1", "rank": 1, "x": 4, "y": 8, "z": 0, "role": "axiom"},
+        {"name": "L", "rank": 1, "x": -11, "y": 5, "z": 0, "role": "result"},
+        {"name": "Ground", "rank": 0, "x": 5, "y": 0, "z": 0, "role": "definition"}
+      ],
+      "edges": [[0, 1, 1], [0, 2, 0], [1, 4, 0], [2, 3, 0], [2, 5, 0], [3, 4, 0],
+                [4, 6, 0], [5, 6, 0], [5, 4, 2]]
+    },
+    "map": {
+      "target": "T",
+      "target_rank": 4,
+      "summary": {"realm": 7, "quests": 2, "ready_quests": 1, "assumed_places": 5, "land": 2, "land_share": 0.285714},
+      "quests": [
+        {"name": "Q2", "module": "M.Q2", "rank": 3, "kind": "axiom:knownin1980s", "kinds": ["axiom:knownin1980s"],
+         "impact": 1, "needs": ["Q1"], "ready": false},
+        {"name": "Q1", "module": "M.Q1", "rank": 1, "kind": "sorry", "kinds": ["sorry"],
+         "impact": 4, "needs": [], "ready": true}
+      ],
+      "ready": ["Q1"],
+      "critical_path": [{"name": "Q2", "module": "M.Q2", "rank": 3}, {"name": "Q1", "module": "M.Q1", "rank": 1}]
+    },
+    "scaffolds": [["Q2", "axiom:knownin1980s"], ["Q1", "sorry"]],
+    "order": ["Q1", "Q2"],
+    "assumed": ["A", "B", "Q1", "Q2", "T"],
+    "critical": [["Q2", "Q1"]]
+  }
+}

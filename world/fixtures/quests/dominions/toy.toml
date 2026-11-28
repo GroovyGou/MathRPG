@@ -1,0 +1,9 @@
+# A fixture dominion for world/test_quests.py (MR-0054). Not a real project.
+name = "toy"
+repository = "https://github.com/example/ToyFLT"
+commit = "019805815d7d"
+toolchain = "leanprover/lean4:v4.35.0"
+licence = "Apache-2.0"
+third_party = "Toy (fixture)"
+imports = ["FLT"]
+landmarks = ["PNat.pow_add_pow_ne_pow"]

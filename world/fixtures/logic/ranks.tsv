@@ -1,0 +1,7 @@
+A.leaf	1
+A.pi1	2	A.leaf
+A.pi2	3	A.pi1
+B.sigma1	4	A.pi2
+B.mixed	5	B.sigma1
+B.pi3long	6	B.mixed
+C	0

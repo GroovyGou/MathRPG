@@ -1,0 +1,10 @@
+target	fourth	axiom
+fourth	third
+third	second
+second	left	right	axiom
+left	sorry
+right	sorry
+axiom	sorry
+sorry	clear
+clear
+unrelated

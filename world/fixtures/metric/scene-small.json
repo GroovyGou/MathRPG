@@ -1,0 +1,12 @@
+{"root": "fixture", "style": {"title": "Small scene (MR-0040 fixture)"},
+ "nodes": [
+  {"name": "p", "rank": 2, "x": 0.0, "y": 2, "z": 0.0, "group": "one"},
+  {"name": "q", "rank": 2, "x": 4.0, "y": 2, "z": 0.0, "group": "one"},
+  {"name": "x", "rank": 1, "x": 1.0, "y": 1, "z": 1.0, "group": "one"},
+  {"name": "y", "rank": 1, "x": 3.0, "y": 1, "z": 1.0, "group": "two"},
+  {"name": "c3", "rank": 3, "x": 8.0, "y": 3, "z": 2.0, "group": "two"},
+  {"name": "d", "rank": 3, "x": 6.0, "y": 3, "z": -2.0, "group": "two"},
+  {"name": "e", "rank": 1, "x": -4.0, "y": 1, "z": 3.0, "group": "two"},
+  {"name": "District anchor", "rank": 0, "x": 0.0, "y": 0, "z": 0.0}
+ ],
+ "edges": [[0, 2, 0], [0, 3, 0], [1, 2, 0], [1, 3, 0], [4, 5, 0], [6, 7, 3]]}

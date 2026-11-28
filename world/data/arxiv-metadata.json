@@ -1,0 +1,736 @@
+{
+ "format": "mathrpg-arxiv/1",
+ "licence": "arXiv metadata (titles, authors, abstracts, dates, identifiers) is offered under CC0 1.0; https://info.arxiv.org/help/api/tou.html. No PDF or source was fetched.",
+ "not_found": {},
+ "papers": {
+  "0907.4178": {
+   "abstract": "These notes are based on a series of lectures given first at the University of Warwick in spring 2008 and then at the Courant Institute, Imperial College London, and EPFL. It is an attempt to give a reasonably self-contained presentation of the basic theory of stochastic partial differential equations, taking for granted basic measure theory, functional analysis and probability theory, but nothing else. The approach taken in these notes is to focus on semilinear parabolic problems driven by additive noise. These can be treated as stochastic evolution equations in some infinite-dimensional Banach or Hilbert space that usually have nice regularising properties and they already form a very rich class of problems with many interesting properties. Furthermore, this class of problems has the advantage of allowing to completely pass under silence many subtle problems arising from stochastic integration in infinite-dimensional spaces.",
+   "authors": [
+    "Martin Hairer"
+   ],
+   "categories": [
+    "math.PR",
+    "math.AP"
+   ],
+   "cited_in": [
+    "references.bib:hairer2009introduction",
+    "provenance:hairer2009introduction"
+   ],
+   "doi": null,
+   "id": "0907.4178",
+   "journal_ref": null,
+   "primary_category": "math.PR",
+   "published": "2009-07-23T22:05:19Z",
+   "title": "An Introduction to Stochastic PDEs",
+   "updated": "2023-07-03T14:55:53Z",
+   "version": 2
+  },
+  "0912.5395": {
+   "abstract": "In this note we present eleven unit distance embeddings of the Heawood graph, i.e. the point-line incidence graph of the finite projective plane of order two, by way of pictures and 15 digit approximations of the coordinates of the vertices. These together with the defining algebraic equations suffice to calculate arbitrarily exact approximations for the exact embeddings, and so to show that the Heawood graph indeed is a unit-distance graph. Thus we refute a \"suspicion\" of V. Chvatal from 1972.",
+   "authors": [
+    "Eberhard H. -A. Gerbracht"
+   ],
+   "categories": [
+    "math.CO"
+   ],
+   "cited_in": [
+    "references.bib:gerbracht2009"
+   ],
+   "doi": null,
+   "id": "0912.5395",
+   "journal_ref": null,
+   "primary_category": "math.CO",
+   "published": "2009-12-30T00:56:32Z",
+   "title": "Eleven Unit Distance Embeddings of the Heawood Graph",
+   "updated": "2009-12-30T00:56:32Z",
+   "version": 1
+  },
+  "1103.0902": {
+   "abstract": "We define the notion of index-module for a couple of A-lattices in a vector space, A being a Dedekind ring. We apply this notion to prove by elementary means that a weak Gras conjecture (i.e for irreducible nontrivial Q-characters) holds for a suitable group of Stark units in global function fields.",
+   "authors": [
+    "Stéphane Viguié"
+   ],
+   "categories": [
+    "math.NT"
+   ],
+   "cited_in": [
+    "references.bib:viguie2011",
+    "provenance:viguie2011"
+   ],
+   "doi": null,
+   "id": "1103.0902",
+   "journal_ref": "Manuscripta Mathematica No. 136 pp. 445-460 (2011)",
+   "primary_category": "math.NT",
+   "published": "2011-03-04T13:41:02Z",
+   "title": "Index-modules and applications",
+   "updated": "2011-03-04T13:41:02Z",
+   "version": 1
+  },
+  "1104.3769": {
+   "abstract": "La Budde's method computes the characteristic polynomial of a real matrix A in two stages: first it applies orthogonal similarity transformations to reduce A to upper Hessenberg form H, and second it computes the characteristic polynomial of H from characteristic polynomials of leading principal submatrices of H. If A is symmetric, then H is symmetric tridiagonal, and La Budde's method simplifies to the Sturm sequence method. If A is diagonal then La Budde's method reduces to the Summation Algorithm, a Horner-like scheme used by the MATLAB function POLY to compute characteristic polynomials from eigenvalues. We present recursions to compute the individual coefficients of the characteristic polynomial in the second stage of La Budde's method, and derive running error bounds for symmetric and nonsymmetric matrices. We also show that La Budde's method can be more accurate than POLY, especially for indefinite and nonsymmetric matrices A. Unlike POLY, La Budde's method is not affected by illconditioning of eigenvalues, requires only real arithmetic, and allows the computation of individual coefficients.",
+   "authors": [
+    "Rizwana Rehman",
+    "Ilse C. F. Ipsen"
+   ],
+   "categories": [
+    "math.NA"
+   ],
+   "cited_in": [
+    "references.bib:rehmanipsen2011",
+    "provenance:rehmanipsen2011"
+   ],
+   "doi": null,
+   "id": "1104.3769",
+   "journal_ref": null,
+   "primary_category": "math.NA",
+   "published": "2011-04-19T15:13:13Z",
+   "title": "La Budde's Method for Computing Characteristic Polynomials",
+   "updated": "2011-04-19T15:13:13Z",
+   "version": 1
+  },
+  "1106.3249": {
+   "abstract": "Three themes of general topology: quotient spaces; absolute retracts; and inverse limits - are reapproached here in the setting of metrizable uniform spaces, with an eye to applications in geometric and algebraic topology. The results include: 1) If f: A -> Y is a uniformly continuous map, where X and Y are metric spaces and A is a closed subset of X, we show that the adjunction space X\\cup_f Y with the quotient uniformity (hence also with the topology thereof) is metrizable, by an explicit metric. This yields natural constructions of cone, join and mapping cylinder in the category of metrizable uniform spaces, which we show to coincide with those based on subspace (of a normed linear space); on product (with a cone); and on the isotropy of the l_2 metric. 2) We revisit Isbell's theory of uniform ANRs, as refined by Garg and Nhu in the metrizable case. The iterated loop spaces Ω^n P of a pointed compact polyhedron P are shown to be uniform ANRs. Four characterizations of uniform ANRs among metrizable uniform spaces X are given: (i) the completion of X is a uniform ANR, and the remainder is uniformly a Z-set in the completion; (ii) X is uniformly locally contractible and satisfies the Hahn approximation property; (iii) X is uniformly ε-homotopy dominated by a uniform ANR for each ε>0; (iv) X is an inverse limit of uniform ANRs with \"nearly splitting\" bonding maps. Several chapters are devoted primarily to exposition: (I) an introduction to uniform spaces, with a focus on the metrizable case; (V) the space of measurable functions; (VI) the space of probability measures and other measure spaces.",
+   "authors": [
+    "Sergey A. Melikhov"
+   ],
+   "categories": [
+    "math.GT",
+    "math.GN",
+    "math.MG"
+   ],
+   "cited_in": [
+    "references.bib:melikhov2011"
+   ],
+   "doi": null,
+   "id": "1106.3249",
+   "journal_ref": null,
+   "primary_category": "math.GT",
+   "published": "2011-06-16T14:54:16Z",
+   "title": "Metrizable uniform spaces",
+   "updated": "2022-11-17T22:18:15Z",
+   "version": 6
+  },
+  "1111.0602": {
+   "abstract": "We consider the problem of determining whether the union of two infinite matroids is a matroid. We introduce a superclass of the finitary matroids, the nearly finitary matroids, and prove that the union of two nearly finitary matroids is a nearly finitary matroid. On the other hand, we prove that the union of two arbitrary infinite matroids is not necessarily a matroid. Indeed, we show (under a weak additional assumption) that the nearly finitary matroids are essentially the largest class of matroids for which one can have a union theorem. We then extend the base packing theorem for finite matroids to finite families of co-finitary matroids. This, in turn, yields a matroidal proof for the tree-packing results for infinite graphs due to Diestel and Tutte.",
+   "authors": [
+    "Elad Aigner-Horev",
+    "Johannes Carmesin",
+    "Jan-Oliver Fröhlich"
+   ],
+   "categories": [
+    "math.CO"
+   ],
+   "cited_in": [
+    "references.bib:aignerhorev2012infinite",
+    "provenance:aignerhorev2012infinite"
+   ],
+   "doi": null,
+   "id": "1111.0602",
+   "journal_ref": null,
+   "primary_category": "math.CO",
+   "published": "2011-11-02T18:45:30Z",
+   "title": "Infinite matroid union",
+   "updated": "2012-07-09T12:15:39Z",
+   "version": 2
+  },
+  "1111.4914": {
+   "abstract": "We introduce a certain class of so-called perfectoid rings and spaces, which give a natural framework for Faltings' almost purity theorem, and for which there is a natural tilting operation which exchanges characteristic 0 and characteristic p. We deduce the weight-monodromy conjecture in certain cases by reduction to equal characteristic.",
+   "authors": [
+    "Peter Scholze"
+   ],
+   "categories": [
+    "math.AG",
+    "math.AC"
+   ],
+   "cited_in": [
+    "references.bib:scholze2011perfectoid"
+   ],
+   "doi": null,
+   "id": "1111.4914",
+   "journal_ref": null,
+   "primary_category": "math.AG",
+   "published": "2011-11-21T16:14:23Z",
+   "title": "Perfectoid spaces",
+   "updated": "2011-11-21T16:14:23Z",
+   "version": 1
+  },
+  "1207.6692": {
+   "abstract": "Discrete optimisation problems arise in many different areas and are studied under many different names. In many such problems the quantity to be optimised can be expressed as a sum of functions of a restricted form. Here we present a unifying theory of complexity for problems of this kind. We show that the complexity of a finite-domain discrete optimisation problem is determined by certain algebraic properties of the objective function, which we call weighted polymorphisms. We define a Galois connection between sets of rational-valued functions and sets of weighted polymorphisms and show how the closed sets of this Galois connection can be characterised. These results provide a new approach to studying the complexity of discrete optimisation. We use this approach to identify certain maximal tractable subproblems of the general problem, and hence derive a complete classification of complexity for the Boolean case.",
+   "authors": [
+    "David A. Cohen",
+    "Martin C. Cooper",
+    "Paidi Creed",
+    "Peter G. Jeavons",
+    "Stanislav Zivny"
+   ],
+   "categories": [
+    "cs.CC",
+    "cs.DM"
+   ],
+   "cited_in": [
+    "references.bib:cohen2012",
+    "provenance:cohen2012"
+   ],
+   "doi": "10.1137/130906398",
+   "id": "1207.6692",
+   "journal_ref": "SIAM Journal on Computing 42(5) 1915-1939 (2013)",
+   "primary_category": "cs.CC",
+   "published": "2012-07-28T09:01:36Z",
+   "title": "An Algebraic Theory of Complexity for Discrete Optimisation",
+   "updated": "2012-07-28T09:01:36Z",
+   "version": 1
+  },
+  "1409.8356": {
+   "abstract": "These notes -- originating from a one-semester class by their second author at the University of Minnesota -- survey some of the most important Hopf algebras appearing in combinatorics. After introducing coalgebras, bialgebras and Hopf algebras in general, we study the Hopf algebra of symmetric functions, including Zelevinsky's axiomatic characterization of it as a \"positive self-adjoint Hopf algebra\" and its application to the representation theory of symmetric and (briefly) finite general linear groups. The notes then continue with the quasisymmetric and the noncommutative symmetric functions, some Hopf algebras formed from graphs, posets and matroids, and the Malvenuto-Reutenauer Hopf algebra of permutations. Among the results surveyed are the Littlewood-Richardson rule and other symmetric function identities, Zelevinsky's structure theorem for PSHs, the antipode formula for P-partition enumerators, the Aguiar-Bergeron-Sottile universal property of QSym, the theory of Lyndon words, the Gessel-Reutenauer bijection, and Hazewinkel's polynomial freeness of QSym. The notes are written with a graduate student reader in mind, being mostly self-contained but requiring a good familiarity with multilinear algebra and -- for the representation-theory applications -- basic group representation theory.",
+   "authors": [
+    "Darij Grinberg",
+    "Victor Reiner"
+   ],
+   "categories": [
+    "math.CO",
+    "math.RA"
+   ],
+   "cited_in": [
+    "references.bib:GrinbergReiner2020",
+    "provenance:GrinbergReiner2020"
+   ],
+   "doi": null,
+   "id": "1409.8356",
+   "journal_ref": null,
+   "primary_category": "math.CO",
+   "published": "2014-09-30T00:38:48Z",
+   "title": "Hopf Algebras in Combinatorics",
+   "updated": "2020-07-28T17:30:28Z",
+   "version": 7
+  },
+  "1501.00204": {
+   "abstract": "The Euclidean dimension a graph $G$ is defined to be the smallest integer $d$ such that the vertices of $G$ can be located in $\\mathbb{R}^d$ in such a way that two vertices are unit distance apart if and only if they are adjacent in $G$. In this paper we determine the Euclidean dimension for twelve well known graphs. Five of these graphs, Dürer, Franklin, Desargues, Heawood and Tietze can be embedded in the plane, while the remaining graphs, Chvátal, Goldner-Harrary, Herschel, Fritsch, Grötzsch, Hoffman and Soifer have Euclidean dimension $3$. We also present explicit embeddings for all these graphs.",
+   "authors": [
+    "Jin Hyup Hong",
+    "Dan Ismailescu"
+   ],
+   "categories": [
+    "math.MG"
+   ],
+   "cited_in": [
+    "references.bib:hong2014"
+   ],
+   "doi": null,
+   "id": "1501.00204",
+   "journal_ref": null,
+   "primary_category": "math.MG",
+   "published": "2014-12-31T20:40:31Z",
+   "title": "On the Euclidean dimension of graphs",
+   "updated": "2014-12-31T20:40:31Z",
+   "version": 1
+  },
+  "1503.02349": {
+   "abstract": "Unlike some other formal systems, the proof system Metamath has no built-in concept of \"decimal number\" in the sense that arbitrary digit strings are not recognized by the system without prior definition. We present a system of theorems and definitions and an algorithm to apply these as basic operations to perform arithmetic calculations with a number of steps proportional to an arbitrary-precision arithmetic calculation. We consider as case study the formal proof of Bertrand's postulate, which required the calculation of many small primes. Using a Mathematica implementation, we were able to complete the first formal proof in Metamath using numbers larger than 10. Applications to the mechanization of Metamath proofs are discussed, and a heuristic argument for the feasability of large proofs such as Tom Hales' proof of the Kepler conjecture is presented.",
+   "authors": [
+    "Mario Carneiro"
+   ],
+   "categories": [
+    "math.LO",
+    "cs.LO"
+   ],
+   "cited_in": [
+    "references.bib:carneiro2015arithmetic",
+    "provenance:carneiro2015arithmetic"
+   ],
+   "doi": null,
+   "id": "1503.02349",
+   "journal_ref": null,
+   "primary_category": "math.LO",
+   "published": "2015-03-09T00:46:46Z",
+   "title": "Arithmetic in Metamath, Case Study: Bertrand's Postulate",
+   "updated": "2015-05-03T05:37:43Z",
+   "version": 2
+  },
+  "1504.05709": {
+   "abstract": "Proofs that a smooth morphism is flat available in the literature are long and difficult. We give a short proof of this fact.",
+   "authors": [
+    "Jesús Conde-Lago"
+   ],
+   "categories": [
+    "math.AG",
+    "math.AC"
+   ],
+   "cited_in": [
+    "references.bib:condelago2016shortproofsmoothimplies",
+    "provenance:condelago2016shortproofsmoothimplies"
+   ],
+   "doi": null,
+   "id": "1504.05709",
+   "journal_ref": null,
+   "primary_category": "math.AG",
+   "published": "2015-04-22T09:44:58Z",
+   "title": "A short proof of smooth implies flat",
+   "updated": "2016-02-12T12:57:53Z",
+   "version": 3
+  },
+  "1702.03691": {
+   "abstract": "We establish a general version of the Siegel-Sternberg linearization theorem for ultradiffentiable maps which includes the analytic case, the smooth case and the Gevrey case. It may regarded as a small divisior theorem without small divisor conditions. Along the way we give an exact characterization of those classes of ultradifferentiable maps which are closed under composition, and reprove regularity results for solutions of ode's and pde's. This will open up new directions in \\textsc{kam}-theory and other applications of ultradifferentiable functions.",
+   "authors": [
+    "Jürgen Pöschel"
+   ],
+   "categories": [
+    "math.DS",
+    "math.CA"
+   ],
+   "cited_in": [
+    "references.bib:poeschel2017siegelsternberg"
+   ],
+   "doi": null,
+   "id": "1702.03691",
+   "journal_ref": null,
+   "primary_category": "math.DS",
+   "published": "2017-02-13T09:50:50Z",
+   "title": "On the Siegel-Sternberg linearization theorem",
+   "updated": "2017-04-05T11:55:12Z",
+   "version": 2
+  },
+  "1707.00328": {
+   "abstract": "In part I we introduce vertex rings, which bear the same relation to vertex algebras (or VOAs) as commutative, associative rings do to commutative, associative algebras over the complex numbers. We show that vertex rings are characterized by Goddard axioms. These include a generalization of the translation-covariance axiom of VOA theory that involves a canonical Hasse-Schmidt derivation naturally associated to any vertex ring. We give several illustrative applications of these axioms, including the construction of vertex rings associated with the Virasoro algebra. We consider some categories of vertex rings, and the role played by the center of a vertex ring. In part II we extend the theory of Pierce bundles associated to a commutative ring to the setting of vertex rings. This amounts to the construction of certain reduced etale bundles of vertex rings functorially associated to a vertex ring. We introduce von Neumann regular vertex rings as a generalization of von Neumann regular commutative rings; we obtain a characterization of this class of vertex rings as those whose Pierce bundles are bundles of simple vertex rings.",
+   "authors": [
+    "Geoffrey Mason"
+   ],
+   "categories": [
+    "math.RA",
+    "math-ph"
+   ],
+   "cited_in": [
+    "references.bib:mason2017",
+    "provenance:mason2017"
+   ],
+   "doi": null,
+   "id": "1707.00328",
+   "journal_ref": null,
+   "primary_category": "math.RA",
+   "published": "2017-07-02T17:39:51Z",
+   "title": "Vertex rings and their Pierce bundles",
+   "updated": "2017-07-02T17:39:51Z",
+   "version": 1
+  },
+  "1802.01795": {
+   "abstract": "In this paper, we present a formalization of Matiyasevič's theorem, which states that the power function is Diophantine, forming the last and hardest piece of the MRDP theorem of the unsolvability of Hilbert's 10th problem. The formalization is performed within the Lean theorem prover, and necessitated the development of a small number theory library, including in particular the solution to Pell's equation and properties of the Pell $x,y$ sequences.",
+   "authors": [
+    "Mario Carneiro"
+   ],
+   "categories": [
+    "math.LO"
+   ],
+   "cited_in": [
+    "references.bib:carneiro2018matiyasevic",
+    "provenance:carneiro2018matiyasevic"
+   ],
+   "doi": null,
+   "id": "1802.01795",
+   "journal_ref": null,
+   "primary_category": "math.LO",
+   "published": "2018-02-06T04:47:19Z",
+   "title": "A Lean formalization of Matiyasevič's Theorem",
+   "updated": "2018-02-06T04:47:19Z",
+   "version": 1
+  },
+  "1805.11451": {
+   "abstract": "The behavior of nilpotents can reveal valuable information about the algebra. We give a simple proof of a classic result that a finite ring is commutative if all its nilpotents lie in the center.",
+   "authors": [
+    "Vineeth Chintala"
+   ],
+   "categories": [
+    "math.RA"
+   ],
+   "cited_in": [
+    "references.bib:chintala2020"
+   ],
+   "doi": null,
+   "id": "1805.11451",
+   "journal_ref": null,
+   "primary_category": "math.RA",
+   "published": "2018-05-26T07:18:41Z",
+   "title": "Sorry, the nilpotents are in the center",
+   "updated": "2020-06-19T00:34:45Z",
+   "version": 4
+  },
+  "1809.00533": {
+   "abstract": "In this paper we give another proof of the Chudnovsky formula for calculating $π$ - a proof in detail with means of basic complex analysis. With the exception of the tenth chapter, the proof is self-contained, with proofs provided for all the advanced theorems we use (e.g. for the Clausen formula and for the Picard-Fuchs differential equation). -- In diesem Aufsatz wird die Chudnovsky-Formel zur Berechnung von $π$ erneut bewiesen - wesentlich ausführlicher, mit elementaren Methoden der Funktionentheorie und der Analysis. Die benötigten fortgeschrittenen Sätze (z.B. die Clausen-Formel und die Picard-Fuchs-Differentialgleichung) werden ihrerseits ausführlich bewiesen. Nur im zehnten Kapitel verweisen wir auf externe Quellen.",
+   "authors": [
+    "Lorenz Milla"
+   ],
+   "categories": [
+    "math.NT",
+    "math.CV"
+   ],
+   "cited_in": [
+    "references.bib:Milla_2018",
+    "provenance:Milla_2018"
+   ],
+   "doi": null,
+   "id": "1809.00533",
+   "journal_ref": null,
+   "primary_category": "math.NT",
+   "published": "2018-09-03T10:19:25Z",
+   "title": "A detailed proof of the Chudnovsky formula with means of basic complex analysis -- Ein ausführlicher Beweis der Chudnovsky-Formel mit elementarer Funktionentheorie",
+   "updated": "2021-03-16T09:23:22Z",
+   "version": 6
+  },
+  "1904.09966": {
+   "abstract": "Pyknotic objects are (hyper)sheaves on the site of compacta. These provide a convenient way to do algebra and homotopy theory with additional topological information present. This appears, for example, when trying to contemplate the derived category of a local field. In this article, we present the basic theory of pyknotic objects, with a view to describing a simple set of everyday examples.",
+   "authors": [
+    "Clark Barwick",
+    "Peter Haine"
+   ],
+   "categories": [
+    "math.AG",
+    "math.AT",
+    "math.CT"
+   ],
+   "cited_in": [
+    "references.bib:barwickhaine2019",
+    "provenance:barwickhaine2019"
+   ],
+   "doi": null,
+   "id": "1904.09966",
+   "journal_ref": null,
+   "primary_category": "math.AG",
+   "published": "2019-04-22T17:36:42Z",
+   "title": "Pyknotic objects, I. Basic notions",
+   "updated": "2019-04-30T14:01:25Z",
+   "version": 2
+  },
+  "1906.08737": {
+   "abstract": "We systematically investigate morphisms and equivalences of toposes from multiple points of view. We establish a dual adjunction between morphisms and comorphisms of sites, introduce the notion of weak morphism of toposes and characterize the functors which induce such morphisms. In particular, we examine continuous comorphism of sites and show that this class of comorphisms notably includes all fibrations as well as morphisms of fibrations. We also establish a characterization theorem for essential geometric morphisms and locally connected morphisms in terms of continuous functors, and a relative version of the comprehensive factorization of a functor. Then we prove a general theorem providing necessary and sufficient explicit conditions for a morphism of sites to induce an equivalence of toposes. This stems from a detailed analysis of arrows in Grothendieck toposes and denseness conditions, which yields results of independent interest. We also derive site characterizations of the property of a geometric morphism to be an inclusion (resp. a surjection, hyperconnected, localic), as well as site-level descriptions of the surjection-inclusion and hyperconnected-localic factorizations of a geometric morphism.",
+   "authors": [
+    "Olivia Caramello"
+   ],
+   "categories": [
+    "math.CT",
+    "math.LO"
+   ],
+   "cited_in": [
+    "references.bib:caramello2020",
+    "provenance:caramello2020"
+   ],
+   "doi": null,
+   "id": "1906.08737",
+   "journal_ref": null,
+   "primary_category": "math.CT",
+   "published": "2019-06-20T16:33:47Z",
+   "title": "Denseness conditions, morphisms and equivalences of toposes",
+   "updated": "2020-08-03T15:24:38Z",
+   "version": 3
+  },
+  "1910.05934": {
+   "abstract": "These are notes on adic spaces. They are made available upon some requests in order to make quoting them easier.",
+   "authors": [
+    "Torsten Wedhorn"
+   ],
+   "categories": [
+    "math.AG",
+    "math.NT"
+   ],
+   "cited_in": [
+    "references.bib:wedhorn_adic"
+   ],
+   "doi": null,
+   "id": "1910.05934",
+   "journal_ref": null,
+   "primary_category": "math.AG",
+   "published": "2019-10-14T06:47:18Z",
+   "title": "Adic Spaces",
+   "updated": "2019-10-14T06:47:18Z",
+   "version": 1
+  },
+  "1911.09663": {
+   "abstract": "We solve a long-standing conjecture by Barker, proving that the minimal and maximal tensor products of two finite-dimensional proper cones coincide if and only if one of the two cones is generated by a linearly independent set. Here, given two proper cones $C_1$, $C_2$, their minimal tensor product is the cone generated by products of the form $x_1 \\otimes x_2$, where $x_1 \\in C_1$ and $x_2 \\in C_2$, while their maximal tensor product is the set of tensors that are positive under all product functionals $f_1 \\otimes f_2$, where $f_1$ is positive on $C_1$ and $f_2$ is positive on $C_2$. Our proof techniques involve a mix of convex geometry, elementary algebraic topology, and computations inspired by quantum information theory. Our motivation comes from the foundations of physics: as an application, we show that any two non-classical systems modelled by general probabilistic theories can be entangled.",
+   "authors": [
+    "Guillaume Aubrun",
+    "Ludovico Lami",
+    "Carlos Palazuelos",
+    "Martin Plavala"
+   ],
+   "categories": [
+    "math.FA",
+    "quant-ph"
+   ],
+   "cited_in": [
+    "references.bib:aubrunEntangleabilityCones2021",
+    "provenance:aubrunEntangleabilityCones2021"
+   ],
+   "doi": "10.1007/s00039-021-00565-5",
+   "id": "1911.09663",
+   "journal_ref": "Geom. Funct. Anal. 31(2):181-205, 2021",
+   "primary_category": "math.FA",
+   "published": "2019-11-21T18:49:57Z",
+   "title": "Entangleability of cones",
+   "updated": "2021-08-25T11:37:06Z",
+   "version": 3
+  },
+  "2008.03575": {
+   "abstract": "By using purely algebraic tools, we establish well-known properties of roots of Chebyshev polynomials. Especially, we show that these zeros are simple and lie in $(-1,1)$ and we prove in two ways that they are mostly irrational.",
+   "authors": [
+    "Lionel Ponton"
+   ],
+   "categories": [
+    "math.NT"
+   ],
+   "cited_in": [
+    "references.bib:ponton2020chebyshev",
+    "provenance:ponton2020chebyshev"
+   ],
+   "doi": null,
+   "id": "2008.03575",
+   "journal_ref": "Quadrature 123 (2022), p. 41-45 (in French)",
+   "primary_category": "math.NT",
+   "published": "2020-08-08T18:36:42Z",
+   "title": "Roots of Chebyshev Polynomials: a purely algebraic approach",
+   "updated": "2020-09-19T19:54:56Z",
+   "version": 2
+  },
+  "2101.00127": {
+   "abstract": "We formalize Hall's Marriage Theorem in the Lean theorem prover for inclusion in mathlib, which is a community-driven effort to build a unified mathematics library for Lean. One goal of the mathlib project is to contain all of the topics of a complete undergraduate mathematics education. We provide three presentations of the main theorem statement: in terms of indexed families of finite sets, of relations on types, and of matchings in bipartite graphs. We also formalize a version of Kőnig's lemma (in terms of inverse limits) to boost the theorem to the case of countably infinite index sets. We give a description of the design of the recent mathlib library for simple graphs, and we also give a necessary and sufficient condition for a simple graph to carry a function.",
+   "authors": [
+    "Alena Gusakov",
+    "Bhavik Mehta",
+    "Kyle A. Miller"
+   ],
+   "categories": [
+    "math.CO",
+    "cs.LO"
+   ],
+   "cited_in": [
+    "references.bib:Gusakov2021"
+   ],
+   "doi": null,
+   "id": "2101.00127",
+   "journal_ref": null,
+   "primary_category": "math.CO",
+   "published": "2021-01-01T01:10:31Z",
+   "title": "Formalizing Hall's Marriage Theorem in Lean",
+   "updated": "2021-01-01T01:10:31Z",
+   "version": 1
+  },
+  "2111.09722": {
+   "abstract": "In this paper, we deal with uniform spaces whose diagonal uniformity admits a basis consisting of equivalence relations. Such non-Archimedean uniform spaces are particularly interesting for applications in commutative ring theory, because uniformities stemming from valuations or directed systems of ideals are of this type. In general, apart from diagonal uniformities, there are two further approaches to the concept of uniform spaces: covering uniformities and systems of pseudo-metrics. For each of these ways of defining a uniformity, we isolate a non-Archimedean special case and show that these special cases themselves are equivalent to the notion of non-Archimedean diagonal uniformities. Moreover, we formulate a seperation axiom for topological spaces that tells exactly when the topology is induced by a non-Archimedean uniformity. In analogy to the classical metrizability theorems, we characterize when a non-Archimedean uniformity comes from a single pseudo-metric.",
+   "authors": [
+    "Daniel Windisch"
+   ],
+   "categories": [
+    "math.GN"
+   ],
+   "cited_in": [
+    "references.bib:windisch2021",
+    "provenance:windisch2021"
+   ],
+   "doi": null,
+   "id": "2111.09722",
+   "journal_ref": null,
+   "primary_category": "math.GN",
+   "published": "2021-11-18T14:29:20Z",
+   "title": "Equivalent characterizations of non-Archimedean uniform spaces",
+   "updated": "2021-11-18T14:29:20Z",
+   "version": 1
+  },
+  "2202.05360": {
+   "abstract": "Semilinear maps are a generalization of linear maps between vector spaces where we allow the scalar action to be twisted by a ring homomorphism such as complex conjugation. In particular, this generalization unifies the concepts of linear and conjugate-linear maps. We implement this generalization in Lean's \\textsf{mathlib} library, along with a number of important results in functional analysis which previously were impossible to formalize properly. Specifically, we prove the Fréchet--Riesz representation theorem and the spectral theorem for compact self-adjoint operators generically over real and complex Hilbert spaces. We also show that semilinear maps have applications beyond functional analysis by formalizing the one-dimensional case of a theorem of Dieudonné and Manin that classifies the isocrystals over an algebraically closed field with positive characteristic.",
+   "authors": [
+    "Frédéric Dupuis",
+    "Robert Y. Lewis",
+    "Heather Macbeth"
+   ],
+   "categories": [
+    "cs.LO",
+    "math.OA",
+    "math.SP"
+   ],
+   "cited_in": [
+    "references.bib:dupuis-lewis-macbeth2022",
+    "provenance:dupuis-lewis-macbeth2022"
+   ],
+   "doi": null,
+   "id": "2202.05360",
+   "journal_ref": null,
+   "primary_category": "cs.LO",
+   "published": "2022-02-10T22:49:57Z",
+   "title": "Formalized functional analysis with semilinear maps",
+   "updated": "2022-02-10T22:49:57Z",
+   "version": 1
+  },
+  "2203.08716": {
+   "abstract": "We undertake a study of the notion of a quantum graph over arbitrary finite-dimensional $C^*$-algebras $B$ equipped with arbitrary faithful states. Quantum graphs are realised principally as either certain operators on $L^2(B)$, the quantum adjacency matrices, or as certain operator bimodules over $B'$. We present a simple, purely algebraic approach to proving equivalence between these settings, thus recovering existing results in the tracial state setting. For non-tracial states, our approach naturally suggests a generalisation of the operator bimodule definition, which takes account of (some aspect of) the modular automorphism group of the state. Furthermore, we show that each such ``non-tracial'' quantum graphs corresponds to a ``tracial'' quantum graph which satisfies an extra symmetry condition. We study homomorphisms (or CP-morphisms) of quantum graphs arising from UCP maps, and the closely related examples of quantum graphs constructed from UCP maps. We show that these constructions satisfy automatic bimodule properties. We study quantum automorphisms of quantum graphs, give a definition of what it means for a compact quantum group to act on an operator bimodule, and prove an equivalence between this definition, and the usual notion defined using a quantum adjacency matrix. We strive to give a relatively self-contained, elementary, account, in the hope this will be of use to other researchers in the field.",
+   "authors": [
+    "Matthew Daws"
+   ],
+   "categories": [
+    "math.OA",
+    "math.QA"
+   ],
+   "cited_in": [
+    "references.bib:daws2024"
+   ],
+   "doi": "10.1090/cams/30",
+   "id": "2203.08716",
+   "journal_ref": "Comm. Amer. Math. Soc. 4 (2024), 117-181",
+   "primary_category": "math.OA",
+   "published": "2022-03-16T16:09:57Z",
+   "title": "Quantum graphs: different perspectives, homomorphisms and quantum automorphisms",
+   "updated": "2024-01-04T14:43:10Z",
+   "version": 3
+  },
+  "2305.10900": {
+   "abstract": "We survey a few strengthenings and generalizations of the Combinatorial Nullstellensatz of Alon and the Schwartz-Zippel Lemma. These lemmas guarantee the existence of (a certain number of) nonzeros of a multivariate polynomial when the variables run independently through sufficiently large ranges.",
+   "authors": [
+    "Günter Rote"
+   ],
+   "categories": [
+    "math.CO"
+   ],
+   "cited_in": [
+    "references.bib:Rote_2023",
+    "provenance:Rote_2023"
+   ],
+   "doi": null,
+   "id": "2305.10900",
+   "journal_ref": null,
+   "primary_category": "math.CO",
+   "published": "2023-05-18T11:54:59Z",
+   "title": "The Generalized Combinatorial Lason-Alon-Zippel-Schwartz Nullstellensatz Lemma",
+   "updated": "2023-05-18T11:54:59Z",
+   "version": 1
+  },
+  "2405.18645": {
+   "abstract": "We set up some basic module theory over semirings, with particular attention to what is needed in scheme theory over semirings. We show that while not all the usual definitions of vector bundle agree over semirings, all the usual definitions of line bundle do agree. We also show that the narrow class group of a number field can be recovered as a reflexive Picard group of its subsemiring of totally nonnegative algebraic integers.",
+   "authors": [
+    "James Borger",
+    "Jaiung Jun"
+   ],
+   "categories": [
+    "math.AG"
+   ],
+   "cited_in": [
+    "references.bib:BorgerJun2024"
+   ],
+   "doi": null,
+   "id": "2405.18645",
+   "journal_ref": null,
+   "primary_category": "math.AG",
+   "published": "2024-05-28T23:07:16Z",
+   "title": "Facets of module theory over semirings",
+   "updated": "2025-06-30T03:18:35Z",
+   "version": 3
+  },
+  "2411.16844": {
+   "abstract": "A poset $P$ is said to satisfy the finite antichain condition, or FAC, if it has no infinite antichain. It was conjectured by Aharoni and Korman in 1992 that any FAC poset $P$ possesses a chain $C$ and a partition into antichains such that $C$ meets every antichain of the partition. In this work we provide a counterexample to this conjecture, demonstrating that it is false. We also discuss variations of the conjecture which may yet be true.",
+   "authors": [
+    "Lawrence Hollom"
+   ],
+   "categories": [
+    "math.CO"
+   ],
+   "cited_in": [
+    "references.bib:hollom2025"
+   ],
+   "doi": null,
+   "id": "2411.16844",
+   "journal_ref": null,
+   "primary_category": "math.CO",
+   "published": "2024-11-25T19:00:01Z",
+   "title": "The Aharoni--Korman conjecture is false",
+   "updated": "2026-07-02T17:49:31Z",
+   "version": 5
+  },
+  "2604.05280": {
+   "abstract": "We define elliptic sequences over a commutative ring as sequences indexed by the (positive) integers satisfying a 4-parameter, highly symmetric family of homogeneous quartic relations among terms which we call elliptic relations. We classify elliptic sequences over a field into three types, and show that most of them are dilated multiples of standard elliptic divisibility sequences (EDSs) which form countably many 4-dimensional families. In particular, we show standard EDSs are elliptic in a purely algebraic way using intricate implications among elliptic relations, without relying on complex analytic theory of Weierstrass functions. We shall use results presented here to give a purely algebraic treatment of division polynomials in a follow-up paper.",
+   "authors": [
+    "Junyan Xu"
+   ],
+   "categories": [
+    "math.NT",
+    "math.AC"
+   ],
+   "cited_in": [
+    "references.bib:xu2026",
+    "provenance:xu2026"
+   ],
+   "doi": null,
+   "id": "2604.05280",
+   "journal_ref": null,
+   "primary_category": "math.NT",
+   "published": "2026-04-07T00:32:08Z",
+   "title": "On Elliptic Sequences over Commutative Rings",
+   "updated": "2026-04-07T00:32:08Z",
+   "version": 1
+  },
+  "math/0209360": {
+   "abstract": "These are notes of a series of lectures on sieves, presented during the Special Activity in Analytic Number Theory, at the Max-Planck Institute for Mathematics in Bonn, during the period January--June 2002.",
+   "authors": [
+    "D. R. Heath-Brown"
+   ],
+   "categories": [
+    "math.NT"
+   ],
+   "cited_in": [
+    "references.bib:heathbrown2002lecturessieves",
+    "provenance:heathbrown2002lecturessieves"
+   ],
+   "doi": null,
+   "id": "math/0209360",
+   "journal_ref": null,
+   "primary_category": "math.NT",
+   "published": "2002-09-25T22:49:28Z",
+   "title": "Lectures on sieves",
+   "updated": "2002-09-25T22:49:28Z",
+   "version": 1
+  },
+  "math/0403276": {
+   "abstract": "The aim of these notes is to collect and motivate the basic localization toolbox for the geometric study of ``spaces'', locally described by noncommutative rings and their categories of one-sided modules. We present the basics of Ore localization of rings and modules in much detail. Common practical techniques are studied as well. We also describe a counterexample for a folklore test principle. Localization in negatively filtered rings arising in deformation theory is presented. A new notion of the differential Ore condition is introduced in the study of localization of differential calculi. To aid the geometrical viewpoint, localization is studied with emphasis on descent formalism, flatness, abelian categories of quasicoherent sheaves and generalizations, and natural pairs of adjoint functors for sheaf and module categories. The key motivational theorems from the seminal works of Gabriel on localization, abelian categories and schemes are quoted without proof, as well as the related statements of Popescu, Watts, Deligne and Rosenberg. The Cohn universal localization does not have good flatness properties, but it is determined by the localization map already at the ring level. Cohn localization is here related to the quasideterminants of Gelfand and Retakh; and this may help understanding both subjects.",
+   "authors": [
+    "Zoran Skoda"
+   ],
+   "categories": [
+    "math.QA",
+    "hep-th",
+    "math.AG",
+    "math.RA"
+   ],
+   "cited_in": [
+    "references.bib:skoda2006",
+    "provenance:skoda2006"
+   ],
+   "doi": null,
+   "id": "math/0403276",
+   "journal_ref": "Lond.Math.Soc.Lect.Note Ser. 330 (2006) 220-313",
+   "primary_category": "math.QA",
+   "published": "2004-03-16T18:23:44Z",
+   "title": "Noncommutative localization in noncommutative geometry",
+   "updated": "2005-03-01T17:42:35Z",
+   "version": 2
+  },
+  "math/0412512": {
+   "abstract": "This is an introduction to Grothendieck's descent theory, with some stress on the general machinery of fibered categories and stacks.",
+   "authors": [
+    "Angelo Vistoli"
+   ],
+   "categories": [
+    "math.AG",
+    "math.CT"
+   ],
+   "cited_in": [
+    "references.bib:vistoli2004",
+    "provenance:vistoli2004"
+   ],
+   "doi": null,
+   "id": "math/0412512",
+   "journal_ref": null,
+   "primary_category": "math.AG",
+   "published": "2004-12-28T16:28:00Z",
+   "title": "Notes on Grothendieck topologies, fibered categories and descent theory",
+   "updated": "2007-05-24T16:31:12Z",
+   "version": 4
+  }
+ },
+ "sources": [
+  "provenance",
+  "references.bib"
+ ]
+}

@@ -1,0 +1,10 @@
+add	Nat
+mul	add
+add_comm	add
+mul_comm	mul
+pow	mul
+binom	pow	add_comm
+prime	mul
+inf_primes	prime	add_comm
+PropDef	prime	add
+norm	Nat

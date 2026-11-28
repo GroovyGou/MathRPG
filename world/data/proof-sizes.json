@@ -1,0 +1,10 @@
+{
+ "format": "mathrpg-proof-sizes/1",
+ "source": "ProofSizes.lean (lake env lean ProofSizes.lean), run 28.11.2026 on Mathlib at lake-manifest.json's pin",
+ "proofs": {
+  "one_add_one_eq_two": {"statement": "1 + 1 = (2 : R) for any AddMonoidWithOne R", "file": "Mathlib/Data/Nat/Cast/Defs.lean", "source_lines": 4, "term_tree_nodes": 1555, "term_dag_nodes": 199, "transitive_constants": 494, "transitive_dag_nodes": 17587},
+  "nat_one_add_one": {"statement": "(1 + 1 : ℕ) = 2, proved by rfl (defined in ProofSizes.lean, not in Mathlib)", "source_lines": 1, "term_tree_nodes": 37, "term_dag_nodes": 22, "transitive_constants": 32, "transitive_dag_nodes": 424},
+  "two_add_two_eq_four": {"statement": "2 + 2 = (4 : R)", "term_tree_nodes": 6697, "term_dag_nodes": 247, "transitive_constants": 502, "transitive_dag_nodes": 18820},
+  "Real.pi_gt_three": {"statement": "3 < π", "term_tree_nodes": 5600, "term_dag_nodes": 733, "transitive_constants": 16446, "transitive_dag_nodes": 2092485}
+ }
+}

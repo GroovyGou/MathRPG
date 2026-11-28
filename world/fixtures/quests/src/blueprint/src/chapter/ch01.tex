@@ -1,0 +1,20 @@
+% Fixture blueprint for world/test_quests.py (MR-0054); hand-written, not FLT's blueprint.
+\chapter{Toy}
+
+\begin{definition}[Galois representation]\label{def:galrep}
+  \lean{WeierstrassCurve.galoisRep}
+  \uses{def:torsion}
+  The action of $G_K$ on $E[n]$ gives $\rho_{E,n}\colon G_K\to\mathrm{GL}_2(\mathbb{Z}/n)$.
+\end{definition}
+
+\begin{theorem}\label{thm:torsion}
+  The torsion has the expected size.
+\end{theorem}
+
+\begin{theorem}[Boss]\label{thm:boss}
+  \lean{FLT.Bosses.B4_proof}
+  The last step.
+\end{theorem}
+\begin{proof}
+  By modularity lifting.
+\end{proof}

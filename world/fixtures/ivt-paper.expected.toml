@@ -1,0 +1,32 @@
+[[paper]]
+label = "def:continuous"
+kind = "definition"
+title = "Continuity on an interval"
+statement = "A map is \\emph{continuous} on the interval when it has no jumps there."
+lean = ["ContinuousOn"]
+uses = []
+proof = ""
+leanok = false
+
+[[paper]]
+label = "thm:crossing"
+kind = "theorem"
+title = "Crossing an interval"
+statement = "A continuous function takes every value between its endpoint values."
+lean = ["intermediate_value_Icc"]
+uses = ["def:continuous"]
+proof = "The image of an interval under a continuous map is an interval."
+leanok = true
+
+[[paper]]
+label = "cor:open"
+kind = "corollary"
+title = "An open question"
+statement = "The same argument should apply to the proposed extension."
+lean = []
+uses = ["thm:crossing"]
+proof = ""
+leanok = false
+
+[[fog]]
+label = "cor:open"

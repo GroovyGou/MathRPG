@@ -1,0 +1,9 @@
+name	kind	n	quantifiers	hidden	mixed	source	module
+A.leaf	0	0	0	1	0	type	Mathlib.Topology.Basic
+A.pi1	Π	1	3	0	0	type	Mathlib.Topology.Basic
+A.pi2	Π	2	2	1	0	type	Mathlib.Topology.Order
+B.sigma1	Σ	1	1	0	0	value	Mathlib.Algebra.Group.Defs
+B.mixed	Π	1	2	0	1	type	Mathlib.Algebra.Ring
+B.pi3long	Π	3	3	4	0	type	Mathlib.Algebra.Ring
+C	-					none	Init.Core
+D.pi1	Π	1	1	0	0	type	Init.Prelude

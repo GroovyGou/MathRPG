@@ -1,0 +1,3 @@
+{
+  "WeierstrassCurve.galoisRep": {"doc": null, "module": "FLT.Toy.Torsion", "roundTrip": {"check": "syntactic", "explicitReason": null, "outcome": "explicit", "reason": "mismatch"}, "statement": "∀ (E n : ℕ), n ≠ 0 → {x // x = E + n}", "statementExplicit": "∀ (E n : ℕ), @Ne ℕ n 0 → @Subtype ℕ fun x => @Eq ℕ x (@HAdd.hAdd ℕ ℕ ℕ instHAdd E n)"}
+}

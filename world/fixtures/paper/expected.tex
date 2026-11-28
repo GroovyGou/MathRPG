@@ -1,0 +1,60 @@
+\documentclass[a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\newcommand{\lean}[2][]{\texttt{\if\relax\detokenize{#1}\relax\detokenize{#2}\else#1\fi}}
+
+\title{An intermediate value proof}
+\author{Fixture Researcher \and Fixture Reviewer\thanks{\begin{tabular}{@{}p{.28\linewidth}p{.64\linewidth}@{}}
+\textbf{Author} & \textbf{CRediT roles} \\
+Fixture Researcher & Investigation, Methodology, Software \\
+Fixture Reviewer & Validation \\
+\end{tabular}}}
+\date{}
+\begin{document}
+\maketitle
+The Lean export supplies the statements and edges for this example.
+
+\noindent\textbf{AI-drafted, awaiting human approval.}\par
+This AI draft describes the route through preconnectedness.
+
+This paragraph has been checked by a human reader.
+
+\section{Theorems}
+\noindent \lean{IsPreconnected.intermediate_value}\par
+$\forall$ \{X : Type u\} \{$\alpha$ : Type v\} [inst : TopologicalSpace X] [inst\_1 : LinearOrder $\alpha$] [inst\_2 : TopologicalSpace $\alpha$]
+  [OrderClosedTopology $\alpha$] \{s : Set X\},
+  IsPreconnected s $\to$ $\forall$ \{a b : X\}, a $\in$ s $\to$ b $\in$ s $\to$ $\forall$ \{f : X $\to$ $\alpha$\}, ContinuousOn f s $\to$ Set.Icc (f a) (f b) $\subseteq$ f '' s\par
+Statement hash: 4206650279\par
+Review: unreviewed\par
+Uses: None\par
+
+\noindent \lean{intermediate_value_Icc}\par
+$\forall$ \{$\alpha$ : Type u\} [inst : TopologicalSpace $\alpha$] [inst\_1 : ConditionallyCompleteLinearOrder $\alpha$] [OrderTopology $\alpha$]
+  [DenselyOrdered $\alpha$] \{$\delta$ : Type u\_1\} [inst\_4 : LinearOrder $\delta$] [inst\_5 : TopologicalSpace $\delta$] [OrderClosedTopology $\delta$]
+  \{a b : $\alpha$\}, a $\le$ b $\to$ $\forall$ \{f : $\alpha$ $\to$ $\delta$\}, ContinuousOn f (Set.Icc a b) $\to$ Set.Icc (f a) (f b) $\subseteq$ f '' Set.Icc a b\par
+Statement hash: 1938259452\par
+Review: reviewed\par
+Uses: \lean{IsPreconnected.intermediate_value}\par
+
+\section{AI-use statement}
+fog: Fixture Model, 1 (recorded).
+
+fog: model undisclosed, version undisclosed (declared).
+
+\section{References}
+bib fixture-topology. Topology notes (synthetic fixture). fixture-v1
+
+arxiv fixture-v1. Supplement (synthetic fixture)
+
+\section{Verification appendix}
+\noindent\textbf{Toolchain:} leanprover/lean4:v4.36.0\par
+
+\noindent\textbf{Mathlib pin:} fc4f59e577feb1a4956671bc04ac18aaaf8cd842\par
+
+\noindent\textbf{Axioms in the Lean view:} Classical.choice, Quot.sound, propext\par
+
+\noindent\textbf{Build hash:} fixture export SHA-256 a0b33b50c1fc202ebd08afa8702c4d3c94e8b7ff8de2b4fcd405ab08053de809\par
+
+\noindent\textbf{Reproduce:} timeout 10m lake env lean Export.lean\par
+
+\end{document}

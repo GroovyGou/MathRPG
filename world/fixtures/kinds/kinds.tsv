@@ -1,0 +1,8 @@
+name	kind
+Bridge.thm	theorem
+IsGalois	class
+ModularForm	structure
+ModularForm.coe_add	theorem
+Nat.Prime	def
+legendreSym	def
+legendreSym.quadratic_reciprocity	theorem

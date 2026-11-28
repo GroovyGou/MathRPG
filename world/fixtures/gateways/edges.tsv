@@ -1,0 +1,11 @@
+p	x	y	Ground.notAPlace
+q	y	x
+x	z
+y	z
+z
+c1	z
+c2	c1
+c3	c2
+d	c2
+e0
+e	e0

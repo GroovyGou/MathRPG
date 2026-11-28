@@ -1,0 +1,267 @@
+{
+ "format": "mathrpg-quests/1",
+ "world": "toy",
+ "target": "PNat.pow_add_pow_ne_pow",
+ "pin": {
+  "repository": "https://github.com/example/ToyFLT",
+  "commit": "019805815d7d",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "checkout_head": null,
+  "pin_checked": false
+ },
+ "upstream_note": "This is open work of the FLT project, which coordinates it itself.",
+ "may_use_limit": 20,
+ "quests": [
+  {
+   "name": "WeierstrassCurve.galoisRep",
+   "module": "FLT.Toy.Torsion",
+   "kind": "sorry",
+   "rank": 4,
+   "ready": true,
+   "needs": [],
+   "file": "FLT/Toy/Torsion.lean",
+   "line_start": 24,
+   "line_end": 33,
+   "keyword": "def",
+   "statement_lean": "def galoisRep (E : ℕ) (n : ℕ) (h : n ≠ 0 := by decide) :\n    {x : ℕ // x = E + n} :=",
+   "statement_sha256": "d19585529754b19e0b86c267cdfa9af9d79e9a4168eebcf09b66f2504616e8ee",
+   "statement_span": {
+    "line_start": 27,
+    "col_start": 14,
+    "line_end": 28,
+    "col_end": 27,
+    "byte_start": 714,
+    "byte_end": 806
+   },
+   "proof_lean": "by\n  have key : E + n = E + n := by\n    have inner : n = n := by\n      rfl -- a comment with := inside\n    sorry\n  exact ⟨E + n, rfl⟩",
+   "proof_span": {
+    "line_start": 28,
+    "col_start": 28,
+    "line_end": 33,
+    "col_end": 20,
+    "byte_start": 807,
+    "byte_end": 944
+   },
+   "proof_has_sorry": true,
+   "readable": {
+    "statement": "∀ (E n : ℕ), @Ne ℕ n 0 → @Subtype ℕ fun x => @Eq ℕ x (@HAdd.hAdd ℕ ℕ ℕ instHAdd E n)",
+    "round_trip": "explicit",
+    "label": "the shorter form could not be checked",
+    "shows": "statementExplicit"
+   },
+   "blueprint": {
+    "label": "def:galrep",
+    "kind": "definition",
+    "title": "Galois representation",
+    "latex": "The action of $G_K$ on $E[n]$ gives $\\rho_{E,n}\\colon G_K\\to\\mathrm{GL}_2(\\mathbb{Z}/n)$.",
+    "proof_latex": null,
+    "uses": [
+     "def:torsion"
+    ],
+    "leanok": false,
+    "file": "chapter/ch01.tex",
+    "also": [
+     "lem:galrep-again"
+    ]
+   },
+   "may_use": [
+    {
+     "name": "Mid.lemma",
+     "module": "Mathlib.Mid",
+     "rank": 2,
+     "distance": 1
+    },
+    {
+     "name": "Nat.add_comm",
+     "module": "Mathlib.Nat",
+     "rank": 2,
+     "distance": 1
+    },
+    {
+     "name": "Nat.zero",
+     "module": "Init.Prelude",
+     "rank": 0,
+     "distance": 2
+    }
+   ],
+   "unlocks": {
+    "impact": 4,
+    "waiting_quests": [
+     "FLT.Bosses.B4_proof",
+     "FreyPackage.mazur"
+    ],
+    "critical_path_position": 1,
+    "next_on_critical_path": [
+     "FLT.Bosses.B4_proof"
+    ]
+   },
+   "project": {
+    "repository": "https://github.com/example/ToyFLT",
+    "commit": "019805815d7d",
+    "file_url": "https://github.com/example/ToyFLT/blob/019805815d7d/FLT/Toy/Torsion.lean#L24-L33",
+    "issues_url": "https://github.com/example/ToyFLT/issues"
+   },
+   "upstream_note": "This is open work of the FLT project, which coordinates it itself."
+  },
+  {
+   "name": "FLT.Bosses.B4_proof",
+   "module": "FLT.Toy.Proof",
+   "kind": "sorry",
+   "rank": 6,
+   "ready": false,
+   "needs": [
+    "WeierstrassCurve.galoisRep"
+   ],
+   "file": "FLT/Toy/Proof.lean",
+   "line_start": 9,
+   "line_end": 13,
+   "keyword": "theorem",
+   "statement_lean": "theorem B4_proof (a b : ℕ) (h : a = b) :\n    b = a :=",
+   "statement_sha256": "dde15c70bab77f2872ef95dc6e64947abf1e685723dcbf382cc65006ec0be88e",
+   "statement_span": {
+    "line_start": 10,
+    "col_start": 0,
+    "line_end": 11,
+    "col_end": 12,
+    "byte_start": 181,
+    "byte_end": 236
+   },
+   "proof_lean": "by\n  classical\n  sorry",
+   "proof_span": {
+    "line_start": 11,
+    "col_start": 13,
+    "line_end": 13,
+    "col_end": 7,
+    "byte_start": 237,
+    "byte_end": 259
+   },
+   "proof_has_sorry": true,
+   "readable": null,
+   "blueprint": {
+    "label": "thm:boss",
+    "kind": "theorem",
+    "title": "Boss",
+    "latex": "The last step.",
+    "proof_latex": "By modularity lifting.",
+    "uses": [],
+    "leanok": false,
+    "file": "chapter/ch01.tex",
+    "also": []
+   },
+   "may_use": [
+    {
+     "name": "Nat.add_comm",
+     "module": "Mathlib.Nat",
+     "rank": 2,
+     "distance": 1
+    },
+    {
+     "name": "Nat.le_refl",
+     "module": "Mathlib.Nat",
+     "rank": 2,
+     "distance": 1
+    },
+    {
+     "name": "Nat.zero",
+     "module": "Init.Prelude",
+     "rank": 0,
+     "distance": 2
+    },
+    {
+     "name": "Mid.lemma",
+     "module": "Mathlib.Mid",
+     "rank": 2,
+     "distance": 3
+    }
+   ],
+   "unlocks": {
+    "impact": 1,
+    "waiting_quests": [],
+    "critical_path_position": 0,
+    "next_on_critical_path": []
+   },
+   "project": {
+    "repository": "https://github.com/example/ToyFLT",
+    "commit": "019805815d7d",
+    "file_url": "https://github.com/example/ToyFLT/blob/019805815d7d/FLT/Toy/Proof.lean#L9-L13",
+    "issues_url": "https://github.com/example/ToyFLT/issues"
+   },
+   "upstream_note": "This is open work of the FLT project, which coordinates it itself."
+  },
+  {
+   "name": "FreyPackage.mazur",
+   "module": "FLT.Toy.Proof",
+   "kind": "axiom:knownin1980s",
+   "rank": 5,
+   "ready": false,
+   "needs": [
+    "WeierstrassCurve.galoisRep"
+   ],
+   "file": "FLT/Toy/Proof.lean",
+   "line_start": 19,
+   "line_end": 19,
+   "keyword": "theorem",
+   "statement_lean": "theorem mazur (p : ℕ) : p = p :=",
+   "statement_sha256": "8c852b2386485213dc9df058cba19092a02a69d3660f441c9478fb7437c9826d",
+   "statement_span": {
+    "line_start": 19,
+    "col_start": 0,
+    "line_end": 19,
+    "col_end": 32,
+    "byte_start": 300,
+    "byte_end": 334
+   },
+   "proof_lean": "knownin1980s",
+   "proof_span": {
+    "line_start": 19,
+    "col_start": 33,
+    "line_end": 19,
+    "col_end": 45,
+    "byte_start": 335,
+    "byte_end": 347
+   },
+   "proof_has_sorry": false,
+   "readable": null,
+   "blueprint": null,
+   "may_use": [
+    {
+     "name": "Nat.succ_ne_zero",
+     "module": "Mathlib.Nat",
+     "rank": 3,
+     "distance": 1
+    },
+    {
+     "name": "Mid.lemma",
+     "module": "Mathlib.Mid",
+     "rank": 2,
+     "distance": 2
+    },
+    {
+     "name": "Nat.add_comm",
+     "module": "Mathlib.Nat",
+     "rank": 2,
+     "distance": 2
+    },
+    {
+     "name": "Nat.zero",
+     "module": "Init.Prelude",
+     "rank": 0,
+     "distance": 2
+    }
+   ],
+   "unlocks": {
+    "impact": 1,
+    "waiting_quests": [],
+    "critical_path_position": null,
+    "next_on_critical_path": []
+   },
+   "project": {
+    "repository": "https://github.com/example/ToyFLT",
+    "commit": "019805815d7d",
+    "file_url": "https://github.com/example/ToyFLT/blob/019805815d7d/FLT/Toy/Proof.lean#L19-L19",
+    "issues_url": "https://github.com/example/ToyFLT/issues"
+   },
+   "upstream_note": "This is open work of the FLT project, which coordinates it itself."
+  }
+ ]
+}

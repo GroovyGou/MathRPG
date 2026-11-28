@@ -1,0 +1,148 @@
+{
+  "title": "An intermediate value proof",
+  "lean": {
+    "declarations": [
+      {
+        "name": "intermediate_value_Icc",
+        "kind": "theorem",
+        "statement": "∀ {α : Type u} [inst : TopologicalSpace α] [inst_1 : ConditionallyCompleteLinearOrder α] [OrderTopology α]\n  [DenselyOrdered α] {δ : Type u_1} [inst_4 : LinearOrder δ] [inst_5 : TopologicalSpace δ] [OrderClosedTopology δ]\n  {a b : α}, a ≤ b → ∀ {f : α → δ}, ContinuousOn f (Set.Icc a b) → Set.Icc (f a) (f b) ⊆ f '' Set.Icc a b",
+        "typeHash": "1938259452",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "depsInCone": [
+          "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+          "ConditionallyCompleteLinearOrder",
+          "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+          "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+          "ConditionallyCompletePartialOrderSup.toPartialOrder",
+          "ContinuousOn",
+          "DenselyOrdered",
+          "DistribLattice.toLattice",
+          "Iff.mpr",
+          "IsPreconnected.intermediate_value",
+          "LE.le",
+          "Lattice.toSemilatticeInf",
+          "LinearOrder",
+          "Membership.mem",
+          "OrderClosedTopology",
+          "OrderTopology",
+          "PartialOrder.toPreorder",
+          "Preorder.toLE",
+          "Preorder.toLT",
+          "SemilatticeInf.toPartialOrder",
+          "Set",
+          "Set.Icc",
+          "Set.image",
+          "Set.instLE",
+          "Set.instMembership",
+          "Set.left_mem_Icc",
+          "Set.right_mem_Icc",
+          "TopologicalSpace",
+          "instDistribLatticeOfLinearOrder",
+          "isPreconnected_Icc"
+        ]
+      },
+      {
+        "name": "IsPreconnected.intermediate_value",
+        "kind": "theorem",
+        "statement": "∀ {X : Type u} {α : Type v} [inst : TopologicalSpace X] [inst_1 : LinearOrder α] [inst_2 : TopologicalSpace α]\n  [OrderClosedTopology α] {s : Set X},\n  IsPreconnected s → ∀ {a b : X}, a ∈ s → b ∈ s → ∀ {f : X → α}, ContinuousOn f s → Set.Icc (f a) (f b) ⊆ f '' s",
+        "typeHash": "4206650279",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "depsInCone": [
+          "And.left",
+          "And.right",
+          "ContinuousOn",
+          "DistribLattice.toLattice",
+          "IsPreconnected",
+          "IsPreconnected.intermediate_value₂",
+          "LE.le",
+          "Lattice.toSemilatticeInf",
+          "LinearOrder",
+          "Membership.mem",
+          "OrderClosedTopology",
+          "PartialOrder.toPreorder",
+          "Preorder.toLE",
+          "SemilatticeInf.toPartialOrder",
+          "Set",
+          "Set.Icc",
+          "Set.image",
+          "Set.instLE",
+          "Set.instMembership",
+          "TopologicalSpace",
+          "continuousOn_const",
+          "instDistribLatticeOfLinearOrder"
+        ]
+      }
+    ]
+  },
+  "members": [
+    {
+      "id": "researcher",
+      "name": "Fixture Researcher",
+      "type": "human"
+    },
+    {
+      "id": "reviewer",
+      "name": "Fixture Reviewer",
+      "type": "human"
+    },
+    {
+      "id": "assistant",
+      "name": "Fixture Assistant",
+      "type": "ai"
+    },
+    {
+      "id": "observer",
+      "name": "Fixture Observer",
+      "type": "human"
+    }
+  ],
+  "places": {
+    "intermediate_value_Icc": {
+      "review": "reviewed",
+      "uses": [
+        "IsPreconnected.intermediate_value"
+      ],
+      "bib": [
+        "fixture-topology"
+      ]
+    }
+  },
+  "paragraphs": [
+    "The Lean export supplies the statements and edges for this example.",
+    "This AI draft describes the route through preconnectedness.",
+    "This paragraph has been checked by a human reader."
+  ],
+  "references": {
+    "bib": {
+      "fixture-topology": {
+        "title": "Topology notes (synthetic fixture)",
+        "arxiv": "fixture-v1"
+      },
+      "unused": {
+        "title": "Unused fixture title"
+      }
+    },
+    "arxiv": {
+      "fixture-v1": {
+        "title": "Supplement (synthetic fixture)"
+      },
+      "unused": {
+        "title": "Unused fixture supplement"
+      }
+    }
+  },
+  "verification": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "build_hash": "fixture export SHA-256 a0b33b50c1fc202ebd08afa8702c4d3c94e8b7ff8de2b4fcd405ab08053de809",
+    "reproduce": "timeout 10m lake env lean Export.lean"
+  }
+}

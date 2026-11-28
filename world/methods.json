@@ -1,0 +1,161 @@
+[
+ {
+  "name": "intermediate_value_Icc",
+  "kind": "theorem",
+  "methods": {},
+  "flags": [],
+  "classical": true,
+  "through_lemmas": {
+   "cases": [
+    "isPreconnected_Icc"
+   ]
+  }
+ },
+ {
+  "name": "Function.cantor_surjective",
+  "kind": "theorem",
+  "methods": {
+   "diagonalization": {
+    "strength": "weak",
+    "evidence": [
+     "iff_not_self"
+    ]
+   }
+  },
+  "flags": [],
+  "classical": false,
+  "through_lemmas": {}
+ },
+ {
+  "name": "Nat.exists_infinite_primes",
+  "kind": "theorem",
+  "methods": {
+   "construction": {
+    "strength": "weak",
+    "evidence": [
+     "Exists.intro"
+    ]
+   }
+  },
+  "flags": [],
+  "classical": true,
+  "through_lemmas": {
+   "induction": [
+    "Nat.factorial_pos"
+   ],
+   "cases": [
+    "Nat.minFac_dvd",
+    "Nat.minFac_pos"
+   ],
+   "contradiction": [
+    "ne_of_gt"
+   ]
+  }
+ },
+ {
+  "name": "irrational_sqrt_two",
+  "kind": "theorem",
+  "methods": {},
+  "flags": [],
+  "classical": true,
+  "through_lemmas": {
+   "computation": [
+    "Nat.prime_two"
+   ]
+  }
+ },
+ {
+  "name": "isPreconnected_Icc_aux",
+  "kind": "theorem",
+  "methods": {
+   "contradiction": {
+    "strength": "strong",
+    "evidence": [
+     "Classical.byContradiction",
+     "False.elim"
+    ]
+   },
+   "cases": {
+    "strength": "strong",
+    "evidence": [
+     "Or.elim"
+    ]
+   },
+   "construction": {
+    "strength": "weak",
+    "evidence": [
+     "Exists.intro"
+    ]
+   },
+   "limits and neighbourhoods": {
+    "strength": "weak",
+    "evidence": [
+     "nhdsWithin"
+    ]
+   }
+  },
+  "flags": [],
+  "classical": true,
+  "through_lemmas": {
+   "non-constructive choice": [
+    "Classical.byContradiction"
+   ]
+  }
+ },
+ {
+  "name": "Cardinal.not_countable_real",
+  "kind": "theorem",
+  "methods": {},
+  "flags": [],
+  "classical": true,
+  "through_lemmas": {}
+ },
+ {
+  "name": "Rat.instDenumerable",
+  "kind": "definition",
+  "methods": {},
+  "flags": [],
+  "classical": true,
+  "through_lemmas": {}
+ },
+ {
+  "name": "Finset.sum_range_id_mul_two",
+  "kind": "theorem",
+  "methods": {
+   "double counting / bijection / reflection": {
+    "strength": "strong",
+    "evidence": [
+     "Finset.sum_range_reflect"
+    ]
+   }
+  },
+  "flags": [],
+  "classical": true,
+  "through_lemmas": {}
+ },
+ {
+  "name": "ZMod.wilsons_lemma",
+  "kind": "theorem",
+  "methods": {
+   "construction": {
+    "strength": "weak",
+    "evidence": [
+     "Exists.intro"
+    ]
+   }
+  },
+  "flags": [],
+  "classical": true,
+  "through_lemmas": {
+   "non-constructive choice": [
+    "FiniteField.prod_univ_units_id_eq_neg_one"
+   ],
+   "induction": [
+    "Finset.prod_Ico_id_eq_factorial"
+   ],
+   "cases": [
+    "Nat.pos_of_ne_zero"
+   ]
+  }
+ }
+]

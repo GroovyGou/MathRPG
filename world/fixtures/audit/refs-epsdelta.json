@@ -1,0 +1,58 @@
+[
+ {
+  "name": "MathRPG.EpsDelta.squareDelta_wins",
+  "statement": "∀ (ε : ℝ) (hε : 0 < ε), 0 < squareDelta ε ∧ ∀ x : ℝ, |x - 2| < squareDelta ε → |x ^ 2 - 4| < ε"
+ },
+ {
+  "name": "MathRPG.EpsDelta.square_continuous_at_two",
+  "statement": "∀ ε > 0, ∃ δ > 0, ∀ x : ℝ, |x - 2| < δ → |x ^ 2 - 4| < ε"
+ },
+ {
+  "name": "MathRPG.EpsDelta.step_refuter_wins",
+  "statement": "∀ (δ : ℝ) (hδ : 0 < δ), |(-δ / 2) - 0| < δ ∧ ¬ |step (-δ / 2) - 1| < 1 / 2"
+ },
+ {
+  "name": "MathRPG.EpsDelta.step_not_tendsto_one",
+  "statement": "¬ ∀ ε > 0, ∃ δ > 0, ∀ x : ℝ, |x - 0| < δ → |step x - 1| < ε"
+ },
+ {
+  "name": "MathRPG.EpsDelta.constDelta_wins",
+  "statement": "∀ (ε : ℝ) (hε : 0 < ε), 0 < constDelta ε ∧ ∀ x : ℝ, |x - 3| < constDelta ε → |constSeven x - 7| < ε"
+ },
+ {
+  "name": "MathRPG.EpsDelta.const_continuous_at_three",
+  "statement": "∀ ε > 0, ∃ δ > 0, ∀ x : ℝ, |x - 3| < δ → |constSeven x - 7| < ε"
+ },
+ {
+  "name": "MathRPG.EpsDelta.identityDelta_wins",
+  "statement": "∀ (ε : ℝ) (hε : 0 < ε), 0 < identityDelta ε ∧ ∀ x : ℝ, |x - 3| < identityDelta ε → |x - 3| < ε"
+ },
+ {
+  "name": "MathRPG.EpsDelta.identity_continuous_at_three",
+  "statement": "∀ ε > 0, ∃ δ > 0, ∀ x : ℝ, |x - 3| < δ → |x - 3| < ε"
+ },
+ {
+  "name": "MathRPG.EpsDelta.linearDelta_wins",
+  "statement": "∀ (ε : ℝ) (hε : 0 < ε), 0 < linearDelta ε ∧ ∀ x : ℝ, |x - 2| < linearDelta ε → |3 * x - 6| < ε"
+ },
+ {
+  "name": "MathRPG.EpsDelta.linear_continuous_at_two",
+  "statement": "∀ ε > 0, ∃ δ > 0, ∀ x : ℝ, |x - 2| < δ → |3 * x - 6| < ε"
+ },
+ {
+  "name": "MathRPG.EpsDelta.sumDelta_wins",
+  "statement": "∀ (ε : ℝ) (hε : 0 < ε), 0 < sumDelta ε ∧ ∀ x : ℝ, |x - 2| < sumDelta ε → |x ^ 2 + 3 * x - 10| < ε"
+ },
+ {
+  "name": "MathRPG.EpsDelta.sum_continuous_at_two",
+  "statement": "∀ ε > 0, ∃ δ > 0, ∀ x : ℝ, |x - 2| < δ → |x ^ 2 + 3 * x - 10| < ε"
+ },
+ {
+  "name": "MathRPG.EpsDelta.productDelta_wins",
+  "statement": "∀ (ε : ℝ) (hε : 0 < ε), 0 < productDelta ε ∧ ∀ x : ℝ, |x - 2| < productDelta ε → |x * x ^ 2 - 8| < ε"
+ },
+ {
+  "name": "MathRPG.EpsDelta.product_continuous_at_two",
+  "statement": "∀ ε > 0, ∃ δ > 0, ∀ x : ℝ, |x - 2| < δ → |x * x ^ 2 - 8| < ε"
+ }
+]

@@ -1,0 +1,219 @@
+{
+ "world": "intermediate_value_Icc",
+ "method": "classical",
+ "places": 36,
+ "hasse_edges": 70,
+ "stress1": 0.7244767981577712,
+ "stress1_scaled": 0.33517890868750494,
+ "best_scale": 1.6817125499648753,
+ "spearman": 0.7337503353999393,
+ "crossings": {
+  "metric_front_x": 24,
+  "metric_side_z": 52,
+  "barycentre": 50,
+  "barycentre_topology_py": 50,
+  "metric_front_x_adjacent_only": 17,
+  "barycentre_adjacent_only": 44
+ },
+ "minhash": {
+  "pairs": 630,
+  "k": 256,
+  "mean_abs": 0.01282033801525573,
+  "rms": 0.018341635383410028,
+  "p95_abs": 0.0390625,
+  "max_abs": 0.07741477272727271
+ },
+ "d_range": [
+  0.1428571428571429,
+  1.0
+ ],
+ "eigenvalues": [
+  3.0407577094337768,
+  1.707047990484488,
+  1.1218230276943462,
+  0.9738246835509269
+ ],
+ "negative_eigen_mass": 0.010928071818631887,
+ "coords": {
+  "DenselyOrdered": {
+   "rank": 0,
+   "x": 0.00368,
+   "z": -0.001006
+  },
+  "PartialOrder": {
+   "rank": 0,
+   "x": -0.27816,
+   "z": -0.128901
+  },
+  "Preorder": {
+   "rank": 0,
+   "x": -0.231064,
+   "z": -0.313834
+  },
+  "Set": {
+   "rank": 0,
+   "x": 0.410804,
+   "z": -0.202973
+  },
+  "DirectedOn": {
+   "rank": 1,
+   "x": 0.317052,
+   "z": -0.15304
+  },
+  "Lattice": {
+   "rank": 1,
+   "x": -0.456491,
+   "z": -0.191788
+  },
+  "LinearOrder": {
+   "rank": 1,
+   "x": -0.410171,
+   "z": -0.223932
+  },
+  "SemilatticeInf": {
+   "rank": 1,
+   "x": -0.439321,
+   "z": -0.187606
+  },
+  "Set.Icc": {
+   "rank": 1,
+   "x": 0.08166,
+   "z": -0.313965
+  },
+  "Set.Nonempty": {
+   "rank": 1,
+   "x": 0.306531,
+   "z": -0.08662
+  },
+  "Set.Subset": {
+   "rank": 1,
+   "x": 0.338031,
+   "z": -0.068452
+  },
+  "Set.image": {
+   "rank": 1,
+   "x": 0.331888,
+   "z": -0.148277
+  },
+  "TopologicalSpace": {
+   "rank": 1,
+   "x": 0.477332,
+   "z": -0.037209
+  },
+  "ConditionallyCompleteLattice": {
+   "rank": 2,
+   "x": -0.203156,
+   "z": -0.049573
+  },
+  "ConditionallyCompletePartialOrderSup": {
+   "rank": 2,
+   "x": -0.122542,
+   "z": -0.094715
+  },
+  "ContinuousWithinAt": {
+   "rank": 2,
+   "x": 0.442923,
+   "z": 0.046287
+  },
+  "DistribLattice": {
+   "rank": 2,
+   "x": -0.461083,
+   "z": -5.5e-05
+  },
+  "IsClosed": {
+   "rank": 2,
+   "x": 0.405209,
+   "z": 0.061723
+  },
+  "IsPreconnected": {
+   "rank": 2,
+   "x": 0.290622,
+   "z": 0.200441
+  },
+  "OrderTopology": {
+   "rank": 2,
+   "x": 0.185468,
+   "z": -0.110787
+  },
+  "Set.left_mem_Icc": {
+   "rank": 2,
+   "x": 0.062343,
+   "z": -0.266557
+  },
+  "Set.right_mem_Icc": {
+   "rank": 2,
+   "x": 0.058058,
+   "z": -0.246647
+  },
+  "le_total": {
+   "rank": 2,
+   "x": -0.374791,
+   "z": -0.172968
+  },
+  "ConditionallyCompleteLinearOrder": {
+   "rank": 3,
+   "x": -0.200305,
+   "z": -0.001408
+  },
+  "ConditionallyCompletePartialOrder": {
+   "rank": 3,
+   "x": -0.124781,
+   "z": -0.045861
+  },
+  "ContinuousOn": {
+   "rank": 3,
+   "x": 0.398476,
+   "z": 0.105631
+  },
+  "OrderClosedTopology": {
+   "rank": 3,
+   "x": 0.16704,
+   "z": 0.002716
+  },
+  "Set.inter_comm": {
+   "rank": 3,
+   "x": -0.271515,
+   "z": 0.02356
+  },
+  "Set.union_comm": {
+   "rank": 3,
+   "x": -0.271515,
+   "z": 0.02356
+  },
+  "isPreconnected_closed_iff": {
+   "rank": 3,
+   "x": -0.144624,
+   "z": 0.341269
+  },
+  "IsPreconnected.intermediate_value₂": {
+   "rank": 4,
+   "x": -0.115968,
+   "z": 0.418129
+  },
+  "continuousOn_const": {
+   "rank": 4,
+   "x": 0.355246,
+   "z": 0.13493
+  },
+  "isPreconnected_Icc_aux": {
+   "rank": 4,
+   "x": -0.157733,
+   "z": 0.381051
+  },
+  "IsPreconnected.intermediate_value": {
+   "rank": 5,
+   "x": -0.099375,
+   "z": 0.421615
+  },
+  "isPreconnected_Icc": {
+   "rank": 5,
+   "x": -0.155,
+   "z": 0.423383
+  },
+  "intermediate_value_Icc": {
+   "rank": 6,
+   "x": -0.114765,
+   "z": 0.461877
+  }
+ }
+}

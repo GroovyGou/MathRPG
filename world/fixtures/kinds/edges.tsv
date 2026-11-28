@@ -1,0 +1,8 @@
+Nat.Prime
+legendreSym	Nat.Prime
+legendreSym.quadratic_reciprocity	legendreSym	Nat.Prime
+ModularForm
+ModularForm.coe_add	ModularForm
+ModularForm.missing_kind	ModularForm
+IsGalois
+Bridge.thm	legendreSym.quadratic_reciprocity	ModularForm.coe_add

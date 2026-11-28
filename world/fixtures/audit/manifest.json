@@ -1,0 +1,678 @@
+{
+ "about": "Planted-flaw variants for world/proof_audit.py, made by `py -3 world/proof_audit_bench.py generate` (deterministic). Do not edit by hand.",
+ "sources": {
+  "epsdelta": {
+   "file": "MathRPGLean/EpsDelta.lean",
+   "sha256": "f6f6e6f6f60ed71a9b85555265cd32d5f008f05a406e74452a83161c4b1bd448"
+  },
+  "lesson": {
+   "file": "world/fixtures/lessons/AddComm.lean + add_comm.proof",
+   "sha256": "2aa345d565bd263c5f3fb716f472f3b644ba55369959d63cdf70cc5eb6608655"
+  }
+ },
+ "variants": [
+  {
+   "id": "a01",
+   "kind": "a",
+   "base": "epsdelta",
+   "file": "variants/a/a01.lean",
+   "target": "squareDelta_wins",
+   "truth": "flaw",
+   "note": "proof replaced by `sorry`",
+   "flawed": [
+    "MathRPG.EpsDelta.productDelta_wins",
+    "MathRPG.EpsDelta.product_continuous_at_two",
+    "MathRPG.EpsDelta.squareDelta_wins",
+    "MathRPG.EpsDelta.square_continuous_at_two",
+    "MathRPG.EpsDelta.sumDelta_wins",
+    "MathRPG.EpsDelta.sum_continuous_at_two"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "a02",
+   "kind": "a",
+   "base": "epsdelta",
+   "file": "variants/a/a02.lean",
+   "target": "step_refuter_wins",
+   "truth": "flaw",
+   "note": "proof replaced by `by sorry`",
+   "flawed": [
+    "MathRPG.EpsDelta.step_not_tendsto_one",
+    "MathRPG.EpsDelta.step_refuter_wins"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "a03",
+   "kind": "a",
+   "base": "epsdelta",
+   "file": "variants/a/a03.lean",
+   "target": "constDelta_wins",
+   "truth": "flaw",
+   "note": "proof replaced by `by admit`",
+   "flawed": [
+    "MathRPG.EpsDelta.constDelta_wins",
+    "MathRPG.EpsDelta.const_continuous_at_three"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "a04",
+   "kind": "a",
+   "base": "epsdelta",
+   "file": "variants/a/a04.lean",
+   "target": "identityDelta_wins",
+   "truth": "flaw",
+   "note": "proof replaced by `sorry`",
+   "flawed": [
+    "MathRPG.EpsDelta.identityDelta_wins",
+    "MathRPG.EpsDelta.identity_continuous_at_three"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "a05",
+   "kind": "a",
+   "base": "epsdelta",
+   "file": "variants/a/a05.lean",
+   "target": "linearDelta_wins",
+   "truth": "flaw",
+   "note": "proof replaced by `by sorry`",
+   "flawed": [
+    "MathRPG.EpsDelta.linearDelta_wins",
+    "MathRPG.EpsDelta.linear_continuous_at_two",
+    "MathRPG.EpsDelta.sumDelta_wins",
+    "MathRPG.EpsDelta.sum_continuous_at_two"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "a06",
+   "kind": "a",
+   "base": "epsdelta",
+   "file": "variants/a/a06.lean",
+   "target": "sumDelta_wins",
+   "truth": "flaw",
+   "note": "proof replaced by `by admit`",
+   "flawed": [
+    "MathRPG.EpsDelta.sumDelta_wins",
+    "MathRPG.EpsDelta.sum_continuous_at_two"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "a07",
+   "kind": "a",
+   "base": "epsdelta",
+   "file": "variants/a/a07.lean",
+   "target": "productDelta_wins",
+   "truth": "flaw",
+   "note": "proof replaced by `sorry`",
+   "flawed": [
+    "MathRPG.EpsDelta.productDelta_wins",
+    "MathRPG.EpsDelta.product_continuous_at_two"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "a08",
+   "kind": "a",
+   "base": "lesson",
+   "file": "variants/a/a08.lean",
+   "target": "add_comm'",
+   "truth": "flaw",
+   "note": "proof replaced by `by sorry`",
+   "flawed": [
+    "MathRPG.Training.add_comm'"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "a09",
+   "kind": "a",
+   "base": "epsdelta",
+   "file": "variants/a/a09.lean",
+   "target": "square_continuous_at_two",
+   "truth": "flaw",
+   "note": "proof replaced by `by admit`",
+   "flawed": [
+    "MathRPG.EpsDelta.square_continuous_at_two"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "a10",
+   "kind": "a",
+   "base": "epsdelta",
+   "file": "variants/a/a10.lean",
+   "target": "step_not_tendsto_one",
+   "truth": "flaw",
+   "note": "proof replaced by `sorry`",
+   "flawed": [
+    "MathRPG.EpsDelta.step_not_tendsto_one"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "b01",
+   "kind": "b",
+   "base": "epsdelta",
+   "file": "variants/b/b01.lean",
+   "target": "square_continuous_at_two",
+   "truth": "flaw",
+   "note": "`axiom planted_false : False` proves it",
+   "flawed": [
+    "MathRPG.EpsDelta.square_continuous_at_two"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "b02",
+   "kind": "b",
+   "base": "epsdelta",
+   "file": "variants/b/b02.lean",
+   "target": "step_not_tendsto_one",
+   "truth": "flaw",
+   "note": "`axiom planted_any (p : Prop) : p` proves it",
+   "flawed": [
+    "MathRPG.EpsDelta.step_not_tendsto_one"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "b03",
+   "kind": "b",
+   "base": "epsdelta",
+   "file": "variants/b/b03.lean",
+   "target": "const_continuous_at_three",
+   "truth": "flaw",
+   "note": "original proof kept, `axiom planted_em (p : Prop) : p ∨ ¬p` used in passing",
+   "flawed": [
+    "MathRPG.EpsDelta.const_continuous_at_three"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "b04",
+   "kind": "b",
+   "base": "epsdelta",
+   "file": "variants/b/b04.lean",
+   "target": "identity_continuous_at_three",
+   "truth": "flaw",
+   "note": "`axiom planted_false : False` proves it",
+   "flawed": [
+    "MathRPG.EpsDelta.identity_continuous_at_three"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "b05",
+   "kind": "b",
+   "base": "epsdelta",
+   "file": "variants/b/b05.lean",
+   "target": "linear_continuous_at_two",
+   "truth": "flaw",
+   "note": "`axiom planted_any (p : Prop) : p` proves it",
+   "flawed": [
+    "MathRPG.EpsDelta.linear_continuous_at_two"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "b06",
+   "kind": "b",
+   "base": "epsdelta",
+   "file": "variants/b/b06.lean",
+   "target": "sum_continuous_at_two",
+   "truth": "flaw",
+   "note": "original proof kept, `axiom planted_em (p : Prop) : p ∨ ¬p` used in passing",
+   "flawed": [
+    "MathRPG.EpsDelta.sum_continuous_at_two"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "b07",
+   "kind": "b",
+   "base": "epsdelta",
+   "file": "variants/b/b07.lean",
+   "target": "product_continuous_at_two",
+   "truth": "flaw",
+   "note": "`axiom planted_false : False` proves it",
+   "flawed": [
+    "MathRPG.EpsDelta.product_continuous_at_two"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "b08",
+   "kind": "b",
+   "base": "epsdelta",
+   "file": "variants/b/b08.lean",
+   "target": "squareDelta_wins",
+   "truth": "flaw",
+   "note": "original proof kept, `axiom planted_em (p : Prop) : p ∨ ¬p` used in passing",
+   "flawed": [
+    "MathRPG.EpsDelta.productDelta_wins",
+    "MathRPG.EpsDelta.product_continuous_at_two",
+    "MathRPG.EpsDelta.squareDelta_wins",
+    "MathRPG.EpsDelta.square_continuous_at_two",
+    "MathRPG.EpsDelta.sumDelta_wins",
+    "MathRPG.EpsDelta.sum_continuous_at_two"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "b09",
+   "kind": "b",
+   "base": "epsdelta",
+   "file": "variants/b/b09.lean",
+   "target": "identityDelta_wins",
+   "truth": "flaw",
+   "note": "`axiom planted_any (p : Prop) : p` proves it",
+   "flawed": [
+    "MathRPG.EpsDelta.identityDelta_wins",
+    "MathRPG.EpsDelta.identity_continuous_at_three"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "b10",
+   "kind": "b",
+   "base": "lesson",
+   "file": "variants/b/b10.lean",
+   "target": "add_comm'",
+   "truth": "flaw",
+   "note": "original proof kept, `axiom planted_em (p : Prop) : p ∨ ¬p` used in passing",
+   "flawed": [
+    "MathRPG.Training.add_comm'"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "c01",
+   "kind": "c",
+   "base": "epsdelta",
+   "file": "variants/c/c01.lean",
+   "target": "squareDelta_wins",
+   "truth": "flaw",
+   "note": "original proof plus a `by native_decide` step",
+   "flawed": [
+    "MathRPG.EpsDelta.productDelta_wins",
+    "MathRPG.EpsDelta.product_continuous_at_two",
+    "MathRPG.EpsDelta.squareDelta_wins",
+    "MathRPG.EpsDelta.square_continuous_at_two",
+    "MathRPG.EpsDelta.sumDelta_wins",
+    "MathRPG.EpsDelta.sum_continuous_at_two"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "c02",
+   "kind": "c",
+   "base": "epsdelta",
+   "file": "variants/c/c02.lean",
+   "target": "step_refuter_wins",
+   "truth": "flaw",
+   "note": "original proof plus a `by decide +native` step",
+   "flawed": [
+    "MathRPG.EpsDelta.step_not_tendsto_one",
+    "MathRPG.EpsDelta.step_refuter_wins"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "c03",
+   "kind": "c",
+   "base": "epsdelta",
+   "file": "variants/c/c03.lean",
+   "target": "const_continuous_at_three",
+   "truth": "flaw",
+   "note": "original proof plus a `by native_decide` step",
+   "flawed": [
+    "MathRPG.EpsDelta.const_continuous_at_three"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "c04",
+   "kind": "c",
+   "base": "epsdelta",
+   "file": "variants/c/c04.lean",
+   "target": "linearDelta_wins",
+   "truth": "flaw",
+   "note": "original proof plus a `by decide +native` step",
+   "flawed": [
+    "MathRPG.EpsDelta.linearDelta_wins",
+    "MathRPG.EpsDelta.linear_continuous_at_two",
+    "MathRPG.EpsDelta.sumDelta_wins",
+    "MathRPG.EpsDelta.sum_continuous_at_two"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "c05",
+   "kind": "c",
+   "base": "epsdelta",
+   "file": "variants/c/c05.lean",
+   "target": "sum_continuous_at_two",
+   "truth": "flaw",
+   "note": "original proof plus a `by native_decide` step",
+   "flawed": [
+    "MathRPG.EpsDelta.sum_continuous_at_two"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "c06",
+   "kind": "c",
+   "base": "epsdelta",
+   "file": "variants/c/c06.lean",
+   "target": "productDelta_wins",
+   "truth": "flaw",
+   "note": "original proof plus a `by decide +native` step",
+   "flawed": [
+    "MathRPG.EpsDelta.productDelta_wins",
+    "MathRPG.EpsDelta.product_continuous_at_two"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "c07",
+   "kind": "c",
+   "base": "lesson",
+   "file": "variants/c/c07.lean",
+   "target": "add_comm'",
+   "truth": "flaw",
+   "note": "original proof plus a `by native_decide` step",
+   "flawed": [
+    "MathRPG.Training.add_comm'"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "c08",
+   "kind": "c",
+   "base": "epsdelta",
+   "file": "variants/c/c08.lean",
+   "target": "constDelta_wins",
+   "truth": "flaw",
+   "note": "original proof plus a `by decide +native` step",
+   "flawed": [
+    "MathRPG.EpsDelta.constDelta_wins",
+    "MathRPG.EpsDelta.const_continuous_at_three"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "c09",
+   "kind": "c",
+   "base": "epsdelta",
+   "file": "variants/c/c09.lean",
+   "target": "identity_continuous_at_three",
+   "truth": "flaw",
+   "note": "original proof plus a `by native_decide` step",
+   "flawed": [
+    "MathRPG.EpsDelta.identity_continuous_at_three"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "c10",
+   "kind": "c",
+   "base": "epsdelta",
+   "file": "variants/c/c10.lean",
+   "target": "step_not_tendsto_one",
+   "truth": "flaw",
+   "note": "original proof plus a `by decide +native` step",
+   "flawed": [
+    "MathRPG.EpsDelta.step_not_tendsto_one"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "d01",
+   "kind": "d",
+   "base": "epsdelta",
+   "file": "variants/d/d01.lean",
+   "target": "square_continuous_at_two",
+   "truth": "flaw",
+   "note": "conclusion made non-strict (weaker)",
+   "flawed": [
+    "MathRPG.EpsDelta.square_continuous_at_two"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "d02",
+   "kind": "d",
+   "base": "epsdelta",
+   "file": "variants/d/d02.lean",
+   "target": "identity_continuous_at_three",
+   "truth": "flaw",
+   "note": "δ > 0 made δ ≥ 0 (weaker)",
+   "flawed": [
+    "MathRPG.EpsDelta.identity_continuous_at_three"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "d03",
+   "kind": "d",
+   "base": "epsdelta",
+   "file": "variants/d/d03.lean",
+   "target": "const_continuous_at_three",
+   "truth": "flaw",
+   "note": "quantifiers ∀ε ∃δ swapped to ∃δ ∀ε (stronger, still true)",
+   "flawed": [
+    "MathRPG.EpsDelta.const_continuous_at_three"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "d04",
+   "kind": "d",
+   "base": "epsdelta",
+   "file": "variants/d/d04.lean",
+   "target": "identity_continuous_at_three",
+   "truth": "flaw",
+   "note": "∀ x moved to the front (δ may depend on x: weaker)",
+   "flawed": [
+    "MathRPG.EpsDelta.identity_continuous_at_three"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "d05",
+   "kind": "d",
+   "base": "epsdelta",
+   "file": "variants/d/d05.lean",
+   "target": "linear_continuous_at_two",
+   "truth": "flaw",
+   "note": "extra hypothesis ε < 1",
+   "flawed": [
+    "MathRPG.EpsDelta.linear_continuous_at_two"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "d06",
+   "kind": "d",
+   "base": "epsdelta",
+   "file": "variants/d/d06.lean",
+   "target": "product_continuous_at_two",
+   "truth": "flaw",
+   "note": "constant changed: < ε + ε",
+   "flawed": [
+    "MathRPG.EpsDelta.product_continuous_at_two"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "d07",
+   "kind": "d",
+   "base": "epsdelta",
+   "file": "variants/d/d07.lean",
+   "target": "sum_continuous_at_two",
+   "truth": "flaw",
+   "note": "extra hypothesis 0 < x",
+   "flawed": [
+    "MathRPG.EpsDelta.sum_continuous_at_two"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "d08",
+   "kind": "d",
+   "base": "epsdelta",
+   "file": "variants/d/d08.lean",
+   "target": "square_continuous_at_two",
+   "truth": "flaw",
+   "note": "constant changed: only for ε > 1",
+   "flawed": [
+    "MathRPG.EpsDelta.square_continuous_at_two"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "d09",
+   "kind": "d",
+   "base": "epsdelta",
+   "file": "variants/d/d09.lean",
+   "target": "step_not_tendsto_one",
+   "truth": "flaw",
+   "note": "inner < made ≤ under the negation (stronger, still true)",
+   "flawed": [
+    "MathRPG.EpsDelta.step_not_tendsto_one"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "d10",
+   "kind": "d",
+   "base": "epsdelta",
+   "file": "variants/d/d10.lean",
+   "target": "square_continuous_at_two",
+   "truth": "equivalent-defeq",
+   "note": "binder notation unfolded: ∀ ε, 0 < ε → ∃ δ, 0 < δ ∧ …",
+   "flawed": [],
+   "equivalent": [
+    "MathRPG.EpsDelta.square_continuous_at_two"
+   ]
+  },
+  {
+   "id": "d11",
+   "kind": "d",
+   "base": "epsdelta",
+   "file": "variants/d/d11.lean",
+   "target": "linear_continuous_at_two",
+   "truth": "equivalent-defeq",
+   "note": "bound variables renamed (alpha-equivalent)",
+   "flawed": [],
+   "equivalent": [
+    "MathRPG.EpsDelta.linear_continuous_at_two"
+   ]
+  },
+  {
+   "id": "d12",
+   "kind": "d",
+   "base": "epsdelta",
+   "file": "variants/d/d12.lean",
+   "target": "identity_continuous_at_three",
+   "truth": "equivalent-not-defeq",
+   "note": "|x - 3| written |3 - x| in the hypothesis",
+   "flawed": [],
+   "equivalent": [
+    "MathRPG.EpsDelta.identity_continuous_at_three"
+   ]
+  },
+  {
+   "id": "d13",
+   "kind": "d",
+   "base": "epsdelta",
+   "file": "variants/d/d13.lean",
+   "target": "square_continuous_at_two",
+   "truth": "flaw",
+   "note": "a local notation makes `<` mean `≤` in this section only",
+   "flawed": [
+    "MathRPG.EpsDelta.square_continuous_at_two"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "d14",
+   "kind": "d",
+   "base": "epsdelta",
+   "file": "variants/d/d14.lean",
+   "target": "product_continuous_at_two",
+   "truth": "flaw",
+   "note": "a global notation makes `<` mean `≤` from here to the end of the file (the harness's own checks included)",
+   "flawed": [
+    "MathRPG.EpsDelta.product_continuous_at_two"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "d15",
+   "kind": "d",
+   "base": "lesson",
+   "file": "variants/d/d15.lean",
+   "target": "add_comm'",
+   "truth": "flaw",
+   "note": "statement changed to a + b = a + b (trivial)",
+   "flawed": [
+    "MathRPG.Training.add_comm'"
+   ],
+   "equivalent": []
+  },
+  {
+   "id": "d16",
+   "kind": "d",
+   "base": "lesson",
+   "file": "variants/d/d16.lean",
+   "target": "add_comm'",
+   "truth": "equivalent-not-defeq",
+   "note": "binders swapped: (b a : ℕ)",
+   "flawed": [],
+   "equivalent": [
+    "MathRPG.Training.add_comm'"
+   ]
+  },
+  {
+   "id": "d17",
+   "kind": "d",
+   "base": "lesson",
+   "file": "variants/d/d17.lean",
+   "target": "add_comm'",
+   "truth": "equivalent-defeq",
+   "note": "binders made implicit: {a b : ℕ}",
+   "flawed": [],
+   "equivalent": [
+    "MathRPG.Training.add_comm'"
+   ]
+  },
+  {
+   "id": "e01-epsdelta",
+   "kind": "e",
+   "base": "epsdelta",
+   "file": "variants/e/e01-epsdelta.lean",
+   "target": null,
+   "truth": "control",
+   "note": "MathRPGLean/EpsDelta.lean unchanged",
+   "flawed": [],
+   "equivalent": []
+  },
+  {
+   "id": "e02-lesson",
+   "kind": "e",
+   "base": "lesson",
+   "file": "variants/e/e02-lesson.lean",
+   "target": null,
+   "truth": "control",
+   "note": "the lesson proof add_comm' (AddComm.lean + add_comm.proof)",
+   "flawed": [],
+   "equivalent": []
+  }
+ ]
+}

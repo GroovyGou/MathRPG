@@ -1,0 +1,7 @@
+{"format": "mathrpg-composition/1", "places": [
+ {"name": "A.leaf", "rank": 1, "size": 4},
+ {"name": "A.pi1", "rank": 2, "size": 3},
+ {"name": "A.pi2", "rank": 3, "size": 2},
+ {"name": "B.pi3long", "rank": 4, "size": 1},
+ {"name": "C", "rank": 0, "size": 1}
+]}

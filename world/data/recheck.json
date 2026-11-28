@@ -1,0 +1,51 @@
+{
+ "about": "Records of `py -3 world/recheck.py`: leanchecker replays of this repository's own modules. A record counts only while olean_sha256 and source_sha256 match the files (world/recheck.py status). See the module header of world/recheck.py for what it does and does not re-check.",
+ "records": [
+  {
+   "world": "mathrpg-lean",
+   "checker": "leanchecker",
+   "checker_path": "leanchecker",
+   "version": "bundled with Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+   "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+   "module": "MathRPGLean.EpsDelta",
+   "fresh": false,
+   "command": [
+    "lake",
+    "env",
+    "leanchecker",
+    "MathRPGLean.EpsDelta"
+   ],
+   "exit": 0,
+   "result": "ok",
+   "seconds": 18,
+   "tail": [],
+   "olean": ".lake/build/lib/lean/MathRPGLean/EpsDelta.olean",
+   "olean_sha256": "310a30e9f31cf39a2b3868c0f83aba55b1130c9cf99a27734dc7d9cd233f8420",
+   "source_sha256": "471dcd13476a24bbe51e4b11888da6dd44b400fcb7d1135c442e9f2c63fe9154",
+   "state": "ok"
+  },
+  {
+   "world": "mathrpg-lean",
+   "checker": "leanchecker",
+   "checker_path": "leanchecker",
+   "version": "bundled with Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+   "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+   "module": "MathRPGLean.Basic",
+   "fresh": false,
+   "command": [
+    "lake",
+    "env",
+    "leanchecker",
+    "MathRPGLean.Basic"
+   ],
+   "exit": 0,
+   "result": "ok",
+   "seconds": 14,
+   "tail": [],
+   "olean": ".lake/build/lib/lean/MathRPGLean/Basic.olean",
+   "olean_sha256": "eceacce31c045b17b79013efb6c7ea5bd173f8cbd6ec8d9d5d3867249492f920",
+   "source_sha256": "a88fef4d3efa63c9f9f5c948dd5ba1de3ea09d828ce8388ee83fa3d039e734a4",
+   "state": "ok"
+  }
+ ]
+}

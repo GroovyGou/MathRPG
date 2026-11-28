@@ -1,0 +1,6 @@
+[
+ {
+  "name": "MathRPG.Training.add_comm'",
+  "statement": "∀ (a b : ℕ), a + b = b + a"
+ }
+]

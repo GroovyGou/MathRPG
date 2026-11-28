@@ -1,0 +1,35 @@
+{
+  "spec": "mathrpg-scene/1",
+  "id": "intermediate-value-card",
+  "layer": "V0",
+  "title": "Intermediate value on an interval",
+  "seed": "a6936776c22926f0",
+  "banner": "picture, not proof",
+  "sources": [
+    {"path": "web/data.js", "sha256": "a6936776c22926f0b6493e590832e8edb983828064d0cb4a3a62fd4ef869829a"},
+    {"path": "ivt-cone.json", "sha256": "89d28f6caa5c02c5e0229fa257861eba398c87e13abce66e80233f398e853fde"}
+  ],
+  "steps": [
+    {"at": "1/2", "op": "title", "text": "Intermediate value on an interval", "subtitle": "intermediate_value_Icc"},
+    {"at": "1", "op": "statement", "label": "Lean · printed view (not checked)", "text": "∀ {α : Type u} [inst : TopologicalSpace α] [inst_1 : ConditionallyCompleteLinearOrder α] [OrderTopology α]\n  [DenselyOrdered α] {δ : Type u_1} [inst_4 : LinearOrder δ] [inst_5 : TopologicalSpace δ] [OrderClosedTopology δ]\n  {a b : α}, a ≤ b → ∀ {f : α → δ}, ContinuousOn f (Set.Icc a b) → Set.Icc (f a) (f b) ⊆ f '' Set.Icc a b"},
+    {"at": "2", "op": "caption", "text": "Five declarations from the theorem's dependency cone."},
+    {
+      "at": "5/2",
+      "op": "cone",
+      "nodes": [
+        {"name": "intermediate_value_Icc", "kind": "Theorem", "rank": "39"},
+        {"name": "IsPreconnected.intermediate_value", "kind": "Lemma", "rank": "36"},
+        {"name": "ContinuousOn", "kind": "Definition", "rank": "17"},
+        {"name": "Set.left_mem_Icc", "kind": "Lemma", "rank": "3"},
+        {"name": "Set.right_mem_Icc", "kind": "Lemma", "rank": "3"}
+      ],
+      "edges": [
+        ["intermediate_value_Icc", "IsPreconnected.intermediate_value"],
+        ["intermediate_value_Icc", "Set.left_mem_Icc"],
+        ["intermediate_value_Icc", "Set.right_mem_Icc"],
+        ["IsPreconnected.intermediate_value", "ContinuousOn"]
+      ],
+      "path": ["intermediate_value_Icc", "IsPreconnected.intermediate_value", "ContinuousOn"]
+    }
+  ]
+}

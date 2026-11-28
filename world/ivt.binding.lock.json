@@ -1,0 +1,15 @@
+{
+  "binding": 1,
+  "lean": "4.36.0",
+  "pins": {
+    "ConditionallyCompleteLinearOrder": "68e8ca50cebe918d",
+    "ContinuousOn": "458a42aa63263125",
+    "DenselyOrdered": "4d53d497dd92024b",
+    "IsPreconnected.intermediate_value": "3565bc2bbe070194",
+    "OrderTopology": "ce5564d3caa48c72",
+    "Set.left_mem_Icc": "a363b7a0fa030434",
+    "Set.right_mem_Icc": "57bc2433776276af",
+    "intermediate_value_Icc": "d15c7b944d0ab580",
+    "isPreconnected_Icc": "14f88551d6ca827f"
+  }
+}

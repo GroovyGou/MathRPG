@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Relief 3D</title>
+<style>
+  :root { --bg:#F4F1E8; --ink:#2A2720; --dim:#7A7464; --road:#C9C2AE; --line:#D8D2C2; --panel:rgba(244,241,232,0.92); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#15140F; --ink:#EBE6D8; --dim:#8D8676; --road:#3A362C; --line:#2C2922; --panel:rgba(21,20,15,0.9); } }
+  :root[data-theme="dark"] { --bg:#15140F; --ink:#EBE6D8; --dim:#8D8676; --road:#3A362C; --line:#2C2922; --panel:rgba(21,20,15,0.9); }
+  html, body { margin:0; height:100%; overflow:hidden; background:var(--bg); color:var(--ink);
+    font:13px/1.45 "JetBrains Mono", ui-monospace, Consolas, monospace; }
+  body { display:flex; flex-direction:column; }
+  header { padding:10px 16px; flex:none; border-bottom:1px solid var(--line); }
+  header b { color:#FF7333; }
+  .legend span { margin-right:14px; white-space:nowrap; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+  main { position:relative; flex:1; min-height:0; }
+  canvas { display:block; width:100%; height:100%; touch-action:none; cursor:grab; }
+  #tip { position:fixed; pointer-events:none; padding:3px 7px; background:var(--bg); border:1px solid var(--line);
+    display:none; max-width:80vw; overflow-wrap:anywhere; z-index:5; }
+  .dim { color:var(--dim); }
+  .box { position:absolute; background:var(--panel); border:1px solid var(--line); padding:6px 10px; max-width:min(380px, calc(100% - 52px)); }
+  #info { left:16px; bottom:16px; }
+  #info h4, #game h4 { margin:0 0 4px; font-size:13px; }
+  #info p { margin:2px 0; }
+  #crumbs { left:16px; top:12px; }
+  #crumbs button, #modes button, #game button, #game a, #fold { font:inherit; color:var(--ink); background:transparent;
+    border:1px solid var(--line); padding:2px 8px; margin:2px 4px 2px 0; cursor:pointer; text-decoration:none; display:inline-block; }
+  #modes { right:16px; top:12px; }
+  @media (max-width: 640px) { #modes { top:56px; right:auto; left:16px; } }
+  #modes button[aria-pressed="true"] { border-color:#FF7333; color:#FF7333; }
+  #game { left:50%; top:50%; transform:translate(-50%, -50%); display:none; z-index:4; }
+  #sel { right:16px; bottom:16px; display:none; max-height:60%; overflow:auto; }
+  #sel h4 { margin:0 0 4px; font-size:13px; overflow-wrap:anywhere; }
+  #sel button { font:inherit; color:var(--ink); background:transparent; border:1px solid var(--line); padding:2px 8px; margin:2px 4px 2px 0; cursor:pointer; }
+  #sel button[aria-pressed="true"] { border-color:#FF7333; color:#FF7333; }
+  #sel ol { margin:4px 0 0 18px; padding:0; } #sel li { overflow-wrap:anywhere; }
+  #info.closed .more { display:none; }
+  ul { margin:4px 0 0 16px; padding:0; }
+</style>
+</head>
+<body>
+<header>
+  <div id="title"></div>
+  <div class="legend" id="legend"></div>
+</header>
+<main>
+  <canvas id="c"></canvas>
+  <div class="box" id="crumbs"></div>
+  <div class="box" id="modes">
+    <button id="orbit" aria-pressed="true">orbit</button><button id="roam" aria-pressed="false">free roam</button><button id="flow" aria-pressed="true">flow</button>
+  </div>
+  <div class="box" id="info"></div>
+  <div class="box" id="game"></div>
+  <div class="box" id="sel"></div>
+</main>
+<div id="tip"></div>
+<script>
+const S = {"root":"Language.isRegular_iff_finite_range_leftQuotient","places":109,"b1":77,"mu":2,"nodes":[{"name":"DFA","rank":1,"x":15.5,"y":1.5,"z":0.0,"role":"definition"},{"name":"DFA.accepts","rank":4,"x":12.273,"y":6.0,"z":0.0,"role":"definition"},{"name":"DFA.acceptsFrom","rank":3,"x":13.5,"y":4.5,"z":0.0,"role":"definition"},{"name":"DFA.eval","rank":3,"x":12.214,"y":4.5,"z":0.0,"role":"definition"},{"name":"DFA.evalFrom","rank":2,"x":14.786,"y":3.0,"z":0.0,"role":"definition"},{"name":"DFA.evalFrom_append_singleton","rank":3,"x":8.357,"y":4.5,"z":0.0,"role":"result"},{"name":"DFA.evalFrom_of_append","rank":3,"x":14.786,"y":4.5,"z":0.0,"role":"result"},{"name":"DFA.eval_append_singleton","rank":4,"x":9.0,"y":6.0,"z":0.0,"role":"result"},{"name":"DFA.mem_accepts","rank":5,"x":7.364,"y":7.5,"z":0.0,"role":"result"},{"name":"DFunLike","rank":1,"x":12.5,"y":1.5,"z":0.6,"role":"definition"},{"name":"DecidablePred","rank":0,"x":14.062,"y":0.0,"z":1.2,"role":"definition"},{"name":"EmbeddingLike.injective","rank":3,"x":3.214,"y":4.5,"z":1.8,"role":"result"},{"name":"Equiv","rank":2,"x":7.071,"y":3.0,"z":2.4,"role":"definition"},{"name":"Equiv.injective","rank":5,"x":2.455,"y":7.5,"z":2.4,"role":"result"},{"name":"Equiv.ofInjective","rank":4,"x":0.818,"y":6.0,"z":2.4,"role":"definition"},{"name":"Equiv.ofLeftInverse","rank":3,"x":0.643,"y":4.5,"z":2.4,"role":"definition"},{"name":"Equiv.symm","rank":3,"x":7.071,"y":4.5,"z":2.4,"role":"definition"},{"name":"Equiv.trans","rank":4,"x":10.636,"y":6.0,"z":2.4,"role":"definition"},{"name":"EquivLike","rank":2,"x":9.643,"y":3.0,"z":3.0,"role":"definition"},{"name":"EquivLike.injective","rank":4,"x":2.455,"y":6.0,"z":3.0,"role":"result"},{"name":"Fin.fintype","rank":5,"x":10.636,"y":7.5,"z":3.6,"role":"definition"},{"name":"Fin.ne_of_lt","rank":1,"x":16.5,"y":1.5,"z":3.6,"role":"result"},{"name":"Finite","rank":3,"x":5.786,"y":4.5,"z":4.2,"role":"definition"},{"name":"Finite.Set.finite_image","rank":11,"x":3.0,"y":16.5,"z":4.2,"role":"result"},{"name":"Finite.exists_equiv_fin","rank":5,"x":12.273,"y":7.5,"z":4.2,"role":"result"},{"name":"Finite.of_equiv","rank":5,"x":4.091,"y":7.5,"z":4.2,"role":"result"},{"name":"Finite.of_fintype","rank":10,"x":9.0,"y":15.0,"z":4.2,"role":"chain"},{"name":"Finite.of_injective","rank":11,"x":9.0,"y":16.5,"z":4.2,"role":"result"},{"name":"Finset","rank":3,"x":10.929,"y":4.5,"z":4.8,"role":"chain"},{"name":"Finset.card","rank":4,"x":4.091,"y":6.0,"z":4.8,"role":"definition"},{"name":"Finset.filter","rank":4,"x":13.909,"y":6.0,"z":4.8,"role":"definition"},{"name":"Finset.image","rank":4,"x":5.727,"y":6.0,"z":4.8,"role":"definition"},{"name":"Finset.mem_univ_val","rank":6,"x":1.125,"y":9.0,"z":4.8,"role":"chain"},{"name":"Finset.univ","rank":5,"x":9.0,"y":7.5,"z":4.8,"role":"chain"},{"name":"Fintype","rank":4,"x":15.545,"y":6.0,"z":5.4,"role":"chain"},{"name":"Fintype.card","rank":6,"x":3.375,"y":9.0,"z":5.4,"role":"definition"},{"name":"Fintype.equivFin","rank":8,"x":9.0,"y":12.0,"z":5.4,"role":"chain"},{"name":"Fintype.finite","rank":9,"x":9.0,"y":13.5,"z":5.4,"role":"chain"},{"name":"Fintype.ofEquiv","rank":5,"x":17.182,"y":7.5,"z":5.4,"role":"definition"},{"name":"Fintype.ofFinset","rank":6,"x":12.375,"y":9.0,"z":5.4,"role":"definition"},{"name":"Fintype.subtype","rank":5,"x":15.545,"y":7.5,"z":5.4,"role":"definition"},{"name":"Fintype.truncEquivFin","rank":7,"x":4.5,"y":10.5,"z":5.4,"role":"chain"},{"name":"FunLike","rank":2,"x":10.929,"y":3.0,"z":6.0,"role":"definition"},{"name":"Function.Injective","rank":0,"x":9.562,"y":0.0,"z":6.6,"role":"definition"},{"name":"Function.Injective.comp","rank":1,"x":4.5,"y":1.5,"z":6.6,"role":"result"},{"name":"Function.LeftInverse","rank":0,"x":5.062,"y":0.0,"z":6.6,"role":"definition"},{"name":"Function.RightInverse","rank":1,"x":9.5,"y":1.5,"z":6.6,"role":"definition"},{"name":"Function.invFun","rank":1,"x":8.5,"y":1.5,"z":6.6,"role":"definition"},{"name":"Function.invFun_eq","rank":2,"x":4.5,"y":3.0,"z":6.6,"role":"result"},{"name":"Function.leftInverse_invFun","rank":3,"x":1.929,"y":4.5,"z":6.6,"role":"result"},{"name":"InvImage","rank":0,"x":16.312,"y":0.0,"z":7.2,"role":"definition"},{"name":"Language","rank":1,"x":11.5,"y":1.5,"z":7.8,"role":"definition"},{"name":"Language.IsRegular","rank":5,"x":5.727,"y":7.5,"z":7.8,"role":"definition"},{"name":"Language.IsRegular.finite_range_leftQuotient","rank":14,"x":4.5,"y":21.0,"z":7.8,"role":"result"},{"name":"Language.IsRegular.of_finite_range_leftQuotient","rank":15,"x":9.0,"y":22.5,"z":7.8,"role":"chain"},{"name":"Language.accepts_toDFA","rank":6,"x":5.625,"y":9.0,"z":7.8,"role":"result"},{"name":"Language.ext","rank":3,"x":9.643,"y":4.5,"z":7.8,"role":"result"},{"name":"Language.isRegular_iff","rank":6,"x":7.875,"y":9.0,"z":7.8,"role":"result"},{"name":"Language.isRegular_iff_finite_range_leftQuotient","rank":16,"x":9.0,"y":24.0,"z":7.8,"role":"top"},{"name":"Language.leftQuotient","rank":2,"x":8.357,"y":3.0,"z":7.8,"role":"definition"},{"name":"Language.leftQuotient_accepts","rank":6,"x":10.125,"y":9.0,"z":7.8,"role":"result"},{"name":"Language.leftQuotient_accepts_apply","rank":5,"x":13.909,"y":7.5,"z":7.8,"role":"result"},{"name":"Language.leftQuotient_append","rank":3,"x":4.5,"y":4.5,"z":7.8,"role":"result"},{"name":"Multiset","rank":1,"x":14.5,"y":1.5,"z":8.4,"role":"chain"},{"name":"Multiset.Mem","rank":2,"x":17.357,"y":3.0,"z":8.4,"role":"definition"},{"name":"Multiset.Nodup","rank":2,"x":13.5,"y":3.0,"z":8.4,"role":"chain"},{"name":"Multiset.card","rank":2,"x":5.786,"y":3.0,"z":8.4,"role":"definition"},{"name":"Multiset.filter","rank":3,"x":16.071,"y":4.5,"z":8.4,"role":"definition"},{"name":"Multiset.ofList","rank":2,"x":16.071,"y":3.0,"z":8.4,"role":"definition"},{"name":"Multiset.pmap","rank":3,"x":17.357,"y":4.5,"z":8.4,"role":"definition"},{"name":"Nat.lt","rank":0,"x":15.188,"y":0.0,"z":9.0,"role":"definition"},{"name":"Nonempty.some","rank":0,"x":1.688,"y":0.0,"z":9.6,"role":"definition"},{"name":"Quot.liftOn","rank":0,"x":12.938,"y":0.0,"z":10.2,"role":"definition"},{"name":"Quot.out","rank":0,"x":3.938,"y":0.0,"z":10.2,"role":"definition"},{"name":"Quot.recOnSubsingleton","rank":0,"x":0.562,"y":0.0,"z":10.2,"role":"definition"},{"name":"Quotient","rank":0,"x":11.812,"y":0.0,"z":10.8,"role":"chain"},{"name":"Set","rank":0,"x":8.438,"y":0.0,"z":11.4,"role":"definition"},{"name":"Set.Elem","rank":1,"x":7.5,"y":1.5,"z":11.4,"role":"definition"},{"name":"Set.Finite","rank":4,"x":7.364,"y":6.0,"z":11.4,"role":"definition"},{"name":"Set.Finite.fintype","rank":14,"x":13.5,"y":21.0,"z":11.4,"role":"chain"},{"name":"Set.Finite.image","rank":12,"x":3.0,"y":18.0,"z":11.4,"role":"result"},{"name":"Set.Finite.nonempty_fintype","rank":13,"x":13.5,"y":19.5,"z":11.4,"role":"chain"},{"name":"Set.Finite.to_subtype","rank":5,"x":0.818,"y":7.5,"z":11.4,"role":"result"},{"name":"Set.Subset","rank":1,"x":1.5,"y":1.5,"z":11.4,"role":"definition"},{"name":"Set.ext","rank":2,"x":12.214,"y":3.0,"z":11.4,"role":"result"},{"name":"Set.finite_def","rank":12,"x":15.0,"y":18.0,"z":11.4,"role":"chain"},{"name":"Set.finite_of_finite_preimage","rank":13,"x":4.5,"y":19.5,"z":11.4,"role":"result"},{"name":"Set.fintypeImage","rank":7,"x":13.5,"y":10.5,"z":11.4,"role":"definition"},{"name":"Set.image","rank":1,"x":2.5,"y":1.5,"z":11.4,"role":"definition"},{"name":"Set.image_preimage_eq_of_subset","rank":2,"x":0.643,"y":3.0,"z":11.4,"role":"result"},{"name":"Set.preimage","rank":1,"x":0.5,"y":1.5,"z":11.4,"role":"definition"},{"name":"Set.range","rank":1,"x":3.5,"y":1.5,"z":11.4,"role":"definition"},{"name":"Set.range_comp_subset_range","rank":2,"x":1.929,"y":3.0,"z":11.4,"role":"result"},{"name":"SetLike","rank":1,"x":13.5,"y":1.5,"z":12.0,"role":"definition"},{"name":"Subtype.coe_injective","rank":1,"x":5.5,"y":1.5,"z":12.6,"role":"result"},{"name":"Subtype.ext","rank":0,"x":6.188,"y":0.0,"z":12.6,"role":"result"},{"name":"Subtype.finite","rank":12,"x":9.0,"y":18.0,"z":12.6,"role":"result"},{"name":"Subtype.fintype","rank":6,"x":14.625,"y":9.0,"z":12.6,"role":"definition"},{"name":"Trunc","rank":1,"x":6.5,"y":1.5,"z":13.2,"role":"definition"},{"name":"Trunc.out","rank":2,"x":3.214,"y":3.0,"z":13.2,"role":"definition"},{"name":"WellFounded.Nat.eager","rank":0,"x":17.438,"y":0.0,"z":13.8,"role":"definition"},{"name":"WellFounded.Nat.fix","rank":1,"x":17.5,"y":1.5,"z":13.8,"role":"definition"},{"name":"dite","rank":0,"x":10.688,"y":0.0,"z":14.4,"role":"definition"},{"name":"finite_iff_exists_equiv_fin","rank":4,"x":17.182,"y":6.0,"z":15.0,"role":"result"},{"name":"finite_iff_nonempty_fintype","rank":11,"x":15.0,"y":16.5,"z":15.6,"role":"chain"},{"name":"funext","rank":1,"x":10.5,"y":1.5,"z":16.2,"role":"result"},{"name":"inferInstance","rank":0,"x":2.812,"y":0.0,"z":16.8,"role":"definition"},{"name":"nonempty_fintype","rank":6,"x":16.875,"y":9.0,"z":17.4,"role":"result"},{"name":"trueSetoid","rank":0,"x":7.312,"y":0.0,"z":18.0,"role":"definition"},{"name":"And","rank":-9,"x":0.712,"y":-13.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Classical.choice","rank":-9,"x":2.135,"y":-13.5,"z":0.0,"role":"axiom","info":"axiom: accepted without proof"},{"name":"Decidable","rank":-9,"x":3.558,"y":-13.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Eq","rank":-9,"x":4.981,"y":-13.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Exists","rank":-9,"x":6.404,"y":-13.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Fin","rank":-9,"x":7.827,"y":-13.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Id.run","rank":-9,"x":9.25,"y":-13.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Iff","rank":-9,"x":10.673,"y":-13.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List","rank":-9,"x":12.096,"y":-13.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Not","rank":-9,"x":13.519,"y":-13.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"PUnit","rank":-9,"x":14.942,"y":-13.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Quot.mk","rank":-9,"x":16.365,"y":-13.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"True.intro","rank":-9,"x":17.788,"y":-13.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"And.intro","rank":-10,"x":0.463,"y":-15.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Decidable.intro","rank":-10,"x":1.387,"y":-15.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Eq.refl","rank":-10,"x":2.312,"y":-15.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Exists.intro","rank":-10,"x":3.237,"y":-15.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"False","rank":-10,"x":4.162,"y":-15.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Function.comp","rank":-10,"x":5.088,"y":-15.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Id","rank":-10,"x":6.013,"y":-15.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Iff.intro","rank":-10,"x":6.938,"y":-15.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.cons","rank":-10,"x":7.862,"y":-15.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.nil","rank":-10,"x":8.787,"y":-15.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Nat","rank":-10,"x":9.713,"y":-15.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Nonempty","rank":-10,"x":10.637,"y":-15.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"PProd","rank":-10,"x":11.562,"y":-15.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"PUnit.unit","rank":-10,"x":12.488,"y":-15.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Quot","rank":-10,"x":13.412,"y":-15.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Subtype","rank":-10,"x":14.338,"y":-15.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"True","rank":-10,"x":15.262,"y":-15.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"autoParam","rank":-10,"x":16.188,"y":-15.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"id","rank":-10,"x":17.113,"y":-15.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"outParam","rank":-10,"x":18.038,"y":-15.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Classical.arbitrary","rank":-8,"x":0.487,"y":-12.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Classical.propDecidable","rank":-8,"x":1.461,"y":-12.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Eq.rec","rank":-8,"x":2.434,"y":-12.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Exists.choose","rank":-8,"x":3.408,"y":-12.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Exists.rec","rank":-8,"x":4.382,"y":-12.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Iff.mp","rank":-8,"x":5.355,"y":-12.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Iff.mpr","rank":-8,"x":6.329,"y":-12.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Iff.refl","rank":-8,"x":7.303,"y":-12.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.instMembership","rank":-8,"x":8.276,"y":-12.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.isSetoid","rank":-8,"x":9.25,"y":-12.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.ofFn","rank":-8,"x":10.224,"y":-12.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.rec","rank":-8,"x":11.197,"y":-12.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Ne","rank":-8,"x":12.171,"y":-12.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Quot.lift","rank":-8,"x":13.145,"y":-12.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Quot.sound","rank":-8,"x":14.118,"y":-12.0,"z":0.0,"role":"axiom","info":"axiom: accepted without proof"},{"name":"Unit","rank":-8,"x":15.092,"y":-12.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"propext","rank":-8,"x":16.066,"y":-12.0,"z":0.0,"role":"axiom","info":"axiom: accepted without proof"},{"name":"rfl","rank":-8,"x":17.039,"y":-12.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"trivial","rank":-8,"x":18.013,"y":-12.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Classical.decEq","rank":-7,"x":0.578,"y":-10.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Eq.symm","rank":-7,"x":1.734,"y":-10.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Eq.trans","rank":-7,"x":2.891,"y":-10.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Exists.casesOn","rank":-7,"x":4.047,"y":-10.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Iff.rfl","rank":-7,"x":5.203,"y":-10.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.Nodup","rank":-7,"x":6.359,"y":-10.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.Pairwise.imp","rank":-7,"x":7.516,"y":-10.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.below","rank":-7,"x":8.672,"y":-10.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.casesOn","rank":-7,"x":9.828,"y":-10.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.cons_ne_nil","rank":-7,"x":10.984,"y":-10.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.finRange","rank":-7,"x":12.141,"y":-10.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Unit.unit","rank":-7,"x":13.297,"y":-10.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"congr","rank":-7,"x":14.453,"y":-10.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"congrArg","rank":-7,"x":15.609,"y":-10.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"congrFun'","rank":-7,"x":16.766,"y":-10.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"eq_true","rank":-7,"x":17.922,"y":-10.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Eq.mpr","rank":-6,"x":1.321,"y":-9.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Id.instMonad","rank":-6,"x":3.964,"y":-9.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.brecOn.go","rank":-6,"x":6.607,"y":-9.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.reverseRec.match_1","rank":-6,"x":9.25,"y":-9.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"eq_self","rank":-6,"x":11.893,"y":-9.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"iff_self","rank":-6,"x":14.536,"y":-9.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"of_eq_true","rank":-6,"x":17.179,"y":-9.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"Id.instLawfulMonad","rank":-5,"x":3.083,"y":-7.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.brecOn","rank":-5,"x":9.25,"y":-7.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.mem_finRange","rank":-5,"x":15.417,"y":-7.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.Nodup.getEquivOfForallMemList","rank":-3,"x":2.312,"y":-4.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.foldl_eq_foldlM","rank":-3,"x":6.938,"y":-4.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.instAppend","rank":-3,"x":11.562,"y":-4.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.pairwise_lt_finRange","rank":-3,"x":16.188,"y":-4.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.append","rank":-4,"x":1.542,"y":-6.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.dropLast","rank":-4,"x":4.625,"y":-6.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.foldl","rank":-4,"x":7.708,"y":-6.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.foldlM","rank":-4,"x":10.792,"y":-6.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.getLast","rank":-4,"x":13.875,"y":-6.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.length","rank":-4,"x":16.958,"y":-6.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.append_assoc","rank":-2,"x":1.85,"y":-3.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.append_nil","rank":-2,"x":5.55,"y":-3.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.foldlM_append","rank":-2,"x":9.25,"y":-3.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.nodup_finRange","rank":-2,"x":12.95,"y":-3.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.reverseRec","rank":-2,"x":16.65,"y":-3.0,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.foldl_append","rank":-1,"x":4.625,"y":-1.5,"z":0.0,"role":"bedrock","info":"bedrock"},{"name":"List.reverseRecOn","rank":-1,"x":13.875,"y":-1.5,"z":0.0,"role":"bedrock","info":"bedrock"}],"edges":[[0,76,0],[1,2,0],[2,4,0],[2,51,0],[3,4,0],[4,0,0],[5,4,0],[6,4,0],[7,3,0],[7,5,0],[8,1,0],[8,3,0],[9,43,0],[11,42,0],[12,46,0],[13,12,0],[13,19,0],[14,15,0],[14,49,0],[15,12,0],[15,77,0],[15,91,0],[16,12,0],[17,16,0],[17,18,0],[17,42,0],[18,46,0],[19,11,0],[19,18,0],[20,34,0],[20,68,0],[21,70,0],[22,12,0],[23,26,0],[23,87,0],[23,106,0],[23,107,0],[24,103,0],[25,17,0],[25,22,0],[26,37,1],[27,13,0],[27,14,0],[27,20,0],[27,24,0],[27,25,0],[27,26,0],[27,44,0],[27,97,0],[28,65,1],[29,28,0],[29,66,0],[30,28,0],[30,67,0],[31,28,0],[32,33,1],[33,34,1],[34,28,1],[34,64,0],[34,93,0],[35,29,0],[35,33,0],[36,41,1],[36,99,0],[37,22,0],[37,36,1],[38,12,0],[38,18,0],[38,34,0],[38,42,0],[39,40,0],[39,77,0],[40,34,0],[40,69,0],[41,16,0],[41,32,1],[41,35,0],[41,74,0],[41,98,0],[42,9,0],[44,43,0],[46,45,0],[47,102,0],[48,47,0],[49,43,0],[49,45,0],[49,48,0],[51,76,0],[52,1,0],[52,34,0],[53,52,0],[53,60,0],[53,86,0],[53,92,0],[53,96,0],[54,55,0],[54,57,0],[54,79,1],[55,7,0],[55,8,0],[55,56,0],[55,62,0],[55,77,0],[55,91,0],[56,51,0],[56,84,0],[57,52,0],[58,53,0],[58,54,1],[59,51,0],[60,61,0],[61,1,0],[61,3,0],[61,6,0],[61,56,0],[61,59,0],[62,59,0],[62,105,0],[63,75,1],[64,63,0],[64,72,0],[65,63,1],[65,72,0],[66,63,0],[67,10,0],[67,68,0],[67,72,0],[68,63,0],[69,64,0],[69,68,0],[77,76,0],[78,22,0],[78,77,0],[79,71,0],[79,81,1],[80,23,0],[80,82,0],[81,85,1],[82,78,0],[83,76,0],[84,76,0],[84,105,0],[85,78,0],[85,104,1],[86,80,0],[86,89,0],[87,31,0],[87,33,0],[87,39,0],[87,88,0],[88,76,0],[89,83,0],[89,88,0],[89,90,0],[89,91,0],[90,76,0],[91,76,0],[92,83,0],[92,91,0],[93,43,0],[93,76,0],[94,43,0],[94,95,0],[96,27,0],[96,94,0],[97,30,0],[97,33,0],[97,40,0],[98,75,0],[98,108,0],[99,73,0],[99,98,0],[101,50,0],[101,70,0],[101,100,0],[103,22,0],[104,26,1],[104,106,0],[104,107,0],[105,72,0],[107,16,0],[107,20,0],[107,24,0],[107,38,0],[58,116,4],[58,129,4],[58,117,4],[54,112,4],[54,163,4],[54,113,4],[54,125,4],[54,148,4],[54,117,4],[54,138,4],[54,174,4],[54,175,4],[54,181,4],[54,183,4],[59,117,4],[59,189,4],[53,112,4],[53,177,4],[53,162,4],[53,127,4],[53,117,4],[53,174,4],[53,140,4],[91,112,4],[91,113,4],[52,112,4],[52,113,4],[51,117,4],[77,137,4],[57,112,4],[57,113,4],[57,116,4],[57,129,4],[55,112,4],[55,177,4],[55,163,4],[55,116,4],[55,117,4],[55,198,4],[55,130,4],[55,189,4],[55,131,4],[55,203,4],[55,138,4],[55,173,4],[55,174,4],[55,175,4],[55,181,4],[55,140,4],[55,182,4],[55,183,4],[55,158,4],[92,127,4],[86,112,4],[86,177,4],[86,162,4],[86,174,4],[86,140,4],[96,137,4],[2,117,4],[60,112,4],[60,127,4],[60,117,4],[3,117,4],[22,114,4],[22,132,4],[71,110,4],[71,133,4],[81,147,4],[81,133,4],[62,112,4],[62,163,4],[62,117,4],[62,197,4],[62,189,4],[62,138,4],[62,174,4],[62,175,4],[62,181,4],[62,183,4],[7,112,4],[7,117,4],[7,130,4],[7,189,4],[7,131,4],[56,112,4],[56,116,4],[56,117,4],[8,116,4],[8,165,4],[8,117,4],[89,112,4],[88,109,4],[88,112,4],[88,113,4],[94,137,4],[27,143,4],[27,113,4],[27,164,4],[27,114,4],[27,127,4],[27,132,4],[27,133,4],[4,117,4],[4,193,4],[105,112,4],[105,136,4],[105,120,4],[105,156,4],[105,174,4],[61,112,4],[61,163,4],[61,116,4],[61,117,4],[61,189,4],[61,138,4],[61,173,4],[61,174,4],[61,182,4],[61,183,4],[85,116,4],[85,133,4],[5,112,4],[5,163,4],[5,117,4],[5,130,4],[5,193,4],[5,202,4],[5,189,4],[5,131,4],[5,138,4],[5,174,4],[5,175,4],[5,181,4],[5,183,4],[84,112,4],[84,116,4],[84,174,4],[84,158,4],[23,143,4],[23,112,4],[23,124,4],[23,133,4],[43,112,4],[95,112,4],[95,137,4],[95,159,4],[25,114,4],[25,132,4],[97,137,4],[20,114,4],[20,171,4],[20,186,4],[20,200,4],[20,132,4],[14,133,4],[44,112,4],[44,127,4],[24,113,4],[24,114,4],[24,147,4],[24,132,4],[24,133,4],[9,141,4],[35,132,4],[36,161,4],[36,114,4],[72,112,4],[72,136,4],[72,155,4],[6,112,4],[6,117,4],[6,202,4],[6,189,4],[12,139,4],[104,116,4],[104,129,4],[104,133,4],[93,141,4],[63,117,4],[63,151,4],[101,132,4],[107,113,4],[107,164,4],[107,114,4],[107,132,4],[107,133,4],[17,127,4],[18,141,4],[18,112,4],[40,116,4],[40,137,4],[10,111,4],[68,117,4],[68,151,4],[68,120,4],[47,142,4],[47,143,4],[47,112,4],[47,113,4],[47,145,4],[47,133,4],[47,118,4],[15,133,4],[49,112,4],[49,125,4],[49,133,4],[49,159,4],[103,113,4],[103,125,4],[103,114,4],[103,116,4],[103,129,4],[103,132,4],[103,133,4],[29,132,4],[41,114,4],[41,117,4],[41,166,4],[41,187,4],[41,150,4],[41,151,4],[41,196,4],[41,120,4],[41,140,4],[45,112,4],[65,117,4],[65,166,4],[65,151,4],[75,136,4],[64,117,4],[64,150,4],[64,151,4],[100,112,4],[100,132,4],[70,132,4],[39,116,4],[69,117,4],[69,151,4],[69,120,4],[67,117,4],[67,151,4],[21,114,4],[21,132,4],[21,154,4],[102,111,4],[102,118,4],[48,142,4],[48,143,4],[48,111,4],[48,112,4],[48,163,4],[48,113,4],[48,145,4],[48,133,4],[48,118,4],[48,138,4],[48,174,4],[48,175,4],[48,181,4],[48,183,4],[66,117,4],[66,151,4],[66,196,4],[66,132,4],[66,155,4],[32,163,4],[32,138,4],[32,183,4],[74,136,4],[74,120,4],[98,120,4],[73,112,4],[73,136,4],[73,120,4],[108,138,4],[109,122,5],[122,109,5],[142,110,5],[142,133,5],[110,133,5],[161,143,5],[161,112,5],[143,110,5],[143,111,5],[111,123,5],[123,111,5],[112,124,5],[177,112,5],[177,144,5],[177,162,5],[144,112,5],[144,124,5],[124,112,5],[162,112,5],[162,144,5],[162,159,5],[163,112,5],[163,144,5],[113,125,5],[164,113,5],[164,125,5],[164,146,5],[145,113,5],[125,113,5],[146,113,5],[146,125,5],[114,132,5],[184,124,5],[184,128,5],[184,178,5],[184,157,5],[184,140,5],[178,127,5],[178,128,5],[178,157,5],[178,172,5],[115,128,5],[116,129,5],[129,116,5],[147,116,5],[148,116,5],[149,116,5],[149,129,5],[165,116,5],[165,149,5],[117,130,5],[117,131,5],[166,117,5],[166,154,5],[187,114,5],[187,117,5],[187,166,5],[187,150,5],[187,196,5],[167,127,5],[167,117,5],[167,150,5],[167,157,5],[191,117,5],[191,185,5],[197,112,5],[197,124,5],[197,163,5],[197,117,5],[197,130,5],[197,189,5],[197,131,5],[197,153,5],[197,138,5],[197,174,5],[197,175,5],[197,181,5],[197,183,5],[198,112,5],[198,124,5],[198,163,5],[198,117,5],[198,191,5],[198,130,5],[198,189,5],[198,131,5],[198,153,5],[198,138,5],[198,174,5],[198,175,5],[198,181,5],[198,140,5],[198,183,5],[168,117,5],[168,153,5],[168,134,5],[168,119,5],[185,117,5],[185,168,5],[185,179,5],[185,134,5],[179,117,5],[179,168,5],[179,130,5],[179,131,5],[179,153,5],[179,134,5],[179,119,5],[179,135,5],[169,117,5],[169,130,5],[169,131,5],[169,153,5],[130,117,5],[170,112,5],[170,126,5],[170,117,5],[170,130,5],[170,131,5],[170,154,5],[192,117,5],[192,185,5],[171,114,5],[171,117,5],[171,152,5],[171,132,5],[193,117,5],[193,185,5],[194,117,5],[194,185,5],[199,112,5],[199,163,5],[199,117,5],[199,130,5],[199,194,5],[199,189,5],[199,131,5],[199,153,5],[199,138,5],[199,173,5],[199,174,5],[199,175,5],[199,181,5],[199,183,5],[202,112,5],[202,163,5],[202,128,5],[202,184,5],[202,178,5],[202,115,5],[202,117,5],[202,193,5],[202,194,5],[202,199,5],[202,188,5],[202,189,5],[202,138,5],[202,173,5],[202,174,5],[202,175,5],[202,181,5],[202,183,5],[188,112,5],[188,163,5],[188,128,5],[188,184,5],[188,178,5],[188,115,5],[188,117,5],[188,193,5],[188,194,5],[188,138,5],[188,174,5],[188,181,5],[188,183,5],[195,117,5],[195,185,5],[195,131,5],[195,154,5],[189,117,5],[189,191,5],[150,117,5],[151,117,5],[196,117,5],[196,185,5],[196,132,5],[186,112,5],[186,163,5],[186,113,5],[186,114,5],[186,117,5],[186,171,5],[186,150,5],[186,152,5],[186,132,5],[186,138,5],[186,183,5],[131,117,5],[200,114,5],[200,166,5],[200,167,5],[200,171,5],[200,190,5],[200,132,5],[200,154,5],[152,114,5],[152,117,5],[152,130,5],[152,131,5],[152,132,5],[190,112,5],[190,177,5],[190,114,5],[190,117,5],[190,171,5],[190,196,5],[190,132,5],[190,173,5],[190,174,5],[190,140,5],[190,158,5],[153,117,5],[153,130,5],[153,131,5],[201,112,5],[201,144,5],[201,117,5],[201,130,5],[201,170,5],[201,192,5],[201,195,5],[201,189,5],[201,196,5],[201,131,5],[201,180,5],[201,132,5],[201,157,5],[180,117,5],[180,169,5],[180,130,5],[180,131,5],[180,157,5],[180,172,5],[203,117,5],[203,130,5],[203,189,5],[203,131,5],[203,201,5],[154,112,5],[154,118,5],[118,126,5],[119,135,5],[135,119,5],[155,112,5],[155,136,5],[120,136,5],[156,112,5],[156,136,5],[156,120,5],[138,121,5],[121,138,5],[157,119,5],[172,135,5],[172,157,5],[173,112,5],[173,144,5],[173,159,5],[174,112,5],[174,144,5],[174,159,5],[175,112,5],[175,144,5],[175,159,5],[181,112,5],[181,138,5],[181,176,5],[181,159,5],[176,112,5],[176,129,5],[176,138,5],[176,158,5],[176,160,5],[182,112,5],[182,116,5],[182,165,5],[182,138,5],[182,176,5],[183,112,5],[183,144,5],[183,162,5],[183,138,5],[183,160,5],[158,112,5],[158,116,5],[159,112,5],[159,124,5],[160,138,5],[160,121,5]],"style":{"legend":[["top","#FF7333","top of the cone"],["chain","#E8B85C","longest chain"],["definition","#8FB3FF","definition"],["result","#BFAD85","lemma / theorem"],["bedrock","#8D8676","bedrock: Lean's logic and core types"],["axiom","#D8D2C2","axiom"]],"sizes":{"axiom":7,"bedrock":2.4},"edges":{"4":["rgba(141,134,118,0.35)",0.5,null],"5":["rgba(141,134,118,0.6)",0.8,null]},"info":["Vertex: a place, one Lean declaration of Mathlib (a definition, lemma or theorem the kernel accepted).","Edge: \"stands on\": the upper place's statement or proof uses the lower one directly (instances and other plumbing folded away).","Height: the rank inside this map, the longest chain of places below counted among the places drawn. The map holds the top and every declaration reached from it in at most 6 steps of Lean's own dependencies (instances and other plumbing count as steps; the map folds them away); a place at that rim keeps none of its own foundations. So ranks here run lower than in all of Mathlib: the top stands at rank 16 here and at rank 39 in Mathlib. In all of Mathlib the top stands on 650 places; this map shows 107 of them. 1 of the places drawn are not among the top's foundations in Mathlib's place table: the cone export reached them through uses that table does not count.","Left-right: the place's slot in its rank, ordered so that roads cross less (barycentre sweeps). Depth: the first part of the name, one row per namespace in alphabetical order.","Below height 0, in stone: the bedrock. Lean's logic and core types (Eq, And, Exists, Nat …) and, larger and pale, the axioms Mathlib uses: propext, Quot.sound, Classical.choice. Their order is real too; an axiom's own statement needs Eq, so it stands on it.","Colour: the kind of place. Bold gold: the longest chain to the top."]},"height":{"top":"Language.isRegular_iff_finite_range_leftQuotient","depth":6,"cut":false,"requested_depth":6,"cap":20000,"top_rank":16,"mathlib_rank":39,"mathlib_places":650,"roots":1,"shown":109,"shown_below_top":107}};
+// A scene may carry its own style (world/reciprocity.py does); the IVT relief uses the defaults.
+const ST = S.style || {};
+const LEGEND = ST.legend || [["top", "#FF7333", "top of the cone"], ["chain", "#E8B85C", "longest chain"],
+  ["definition", "#8FB3FF", "definition"], ["result", "#BFAD85", "lemma / theorem"]];
+const COL = Object.assign(Object.fromEntries(LEGEND.map(([k, c]) => [k, c])), ST.colours || {});
+const SIZE = Object.assign({ top: 9, chain: 4.5 }, ST.sizes || {});
+const EDGE = Object.assign({ 0: [null, 0.7, null], 1: ["#E8B85C", 2.2, null] }, ST.edges || {});
+const INFO = ST.info || [
+  "Vertex: a place, one Lean declaration of Mathlib (a definition, lemma or theorem the kernel accepted).",
+  "Edge: \"stands on\": the upper place's statement or proof uses the lower one directly (instances and other plumbing folded away).",
+  "Height: the mathematical rank, the longest chain of places below. Left-right and depth are layout only: they mean nothing.",
+  "Colour: the kind of place. Bold gold: the longest chain to the top."];
+// "cone": entering a place shows everything it stands on (its smallest open set); "group": its district
+const NAV = ST.navigate || "cone";
+const cv = document.getElementById("c"), g = cv.getContext("2d"), tip = document.getElementById("tip");
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+document.getElementById("title").innerHTML = ST.title
+  ? `<b>${esc(ST.title)}</b> <span class="dim">${esc(ST.subtitle || "")}</span>`
+  : `<b>▲ ${esc(S.root)}</b> <span class="dim">: ${S.places} places . Hasse b1 = ${S.b1} . μ = ${S.mu}</span>`;
+document.getElementById("legend").innerHTML = LEGEND.map(([, c, label]) =>
+  `<span><i class="dot" style="background:${esc(c)}"></i>${esc(label)}</span>`).join("");
+
+// ---- the corner: what the picture means, and the controls
+const infoBox = document.getElementById("info");
+if (innerHeight < 820 || innerWidth < 700) infoBox.classList.add("closed");   // small screens: folded, one click opens it
+function renderInfo() {
+  const closed = infoBox.classList.contains("closed");
+  infoBox.innerHTML = `<h4>What you see <button id="fold">${closed ? "show" : "hide"}</button></h4><div class="more">` +
+    INFO.map(t => `<p>${esc(t)}</p>`).join("") +
+    `<ul class="dim"><li>orbit: drag to turn, wheel to zoom</li><li>free roam: W A S D move, Q E down / up, drag to look, Shift fast, wheel forward / back</li>` +
+    `<li>click a place: enter its realm; middle button, Backspace or zooming far out: back up</li>` +
+    `<li>flow: light runs inside each road from what is used to what uses it, the direction of proof. Hover a place to see only its roads</li>` +
+    `<li>Shift+click or right-click a place: what it needs, what stands on it, its longest chain and a reading order</li></ul></div>`;
+  document.getElementById("fold").onclick = () => { infoBox.classList.toggle("closed"); renderInfo(); };
+}
+renderInfo();
+
+// ---- realms: a stack of visible sets (null = the whole scene)
+const downAdj = S.nodes.map(() => []);
+for (const [p, q, kind] of S.edges) if (kind === 0 || kind === 1 || kind === 4 || kind === 5) downAdj[p].push(q);   // realms reach the bedrock
+const allDown = S.nodes.map(() => []), allUp = S.nodes.map(() => []);   // every "stands on" road (not fog)
+for (const [p, q, kind] of S.edges) if (kind !== 2) { allDown[p].push(q); allUp[q].push(p); }
+let stack = [{ name: ST.title || S.root, vis: null }];
+const visible = i => { const v = stack[stack.length - 1].vis; return !S.nodes[i].hidden && (!v || v.has(i)); };
+function realmOf(i) {
+  if (NAV === "group" && stack.length === 1) {        // top level: a district; inside it, cones as below
+    const grp = S.nodes[i].group;
+    return new Set(S.nodes.map((n, j) => j).filter(j => !S.nodes[j].hidden && (S.nodes[j].group === grp || (S.nodes[j].over || []).includes(grp))));
+  }
+  const cur = stack[stack.length - 1].vis, seen = new Set([i]), todo = [i];   // its cone inside the current realm
+  while (todo.length) for (const q of downAdj[todo.pop()]) if (!seen.has(q) && (!cur || cur.has(q))) { seen.add(q); todo.push(q); }
+  return seen;
+}
+function renderCrumbs() {
+  document.getElementById("crumbs").innerHTML = stack.map((u, k) =>
+    `<button data-k="${k}">${esc(k ? u.name : "⌂ " + u.name)}</button>`).join("<span class='dim'>›</span>");
+  for (const b of document.querySelectorAll("#crumbs button")) b.onclick = () => { stack = stack.slice(0, +b.dataset.k + 1); renderCrumbs(); refit(); };
+}
+const gameBox = document.getElementById("game");
+function enter(i) {
+  const n = S.nodes[i], cur = stack[stack.length - 1].vis, u = realmOf(i);
+  if (u.size <= 1 || (cur && u.size >= cur.size)) { openGame(n); return; }   // ground of this realm: play, not zoom
+  stack.push({ name: NAV === "group" && stack.length === 1 ? n.group : n.name, vis: u }); renderCrumbs(); refit();
+}
+function back() { if (stack.length > 1) { stack.pop(); renderCrumbs(); refit(); } }
+function openGame(n) {
+  const enc = (ST.encounters || {})[n.name];
+  gameBox.innerHTML = `<h4>${esc(n.name)}</h4><p class="dim">${n.role === "axiom" ? "An axiom: accepted without proof. This is the floor of the world."
+      : n.role === "bedrock" ? "Bedrock: part of Lean's logic or core types." : `rank ${n.rank}. Nothing further to enter here: this is ground.`}</p>` +
+    (enc ? `<p>An encounter is bound to this place.</p><a href="${esc(enc)}">play the encounter</a>`
+         : `<p>No encounter is bound to this place yet. The game screen opens here once one is written.</p>`) +
+    `<button id="close">close</button>`;
+  gameBox.style.display = "block";
+  document.getElementById("close").onclick = () => { gameBox.style.display = "none"; };
+}
+
+// ---- cameras: orbit around the visible world, or free roam with a position and a look direction
+const xs = S.nodes.map(n => n.x), ys = S.nodes.map(n => n.y), zs = S.nodes.map(n => n.z);
+const rng = a => Math.max(...a) - Math.min(...a);
+let span = Math.max(Math.hypot(rng(xs), rng(ys), rng(zs)), 1);
+let c0 = [0, 0, 0];
+let yaw = (ST.view || {}).yaw ?? 0.35, pitch = (ST.view || {}).pitch ?? 0.04, zoom = 1, shown = [], fitted = false;
+let mode = "orbit", cam = [0, 0, 0], lookYaw = 0, lookPitch = 0;
+function refit() {
+  const ids = S.nodes.map((n, i) => i).filter(visible);
+  const vals = f => ids.map(i => S.nodes[i][f]);
+  const mid = v => (Math.min(...v) + Math.max(...v)) / 2;
+  c0 = [mid(vals("x")), mid(vals("y")), mid(vals("z"))];
+  span = Math.max(Math.hypot(rng(vals("x")), rng(vals("y")), rng(vals("z"))), 1);
+  zoom = 1; fitted = false;
+  if (mode === "roam") setMode("roam"); else draw();
+}
+function project(n, w, h) {
+  let x, y, z;
+  if (mode === "roam") {
+    x = n.x - cam[0]; y = n.y - cam[1]; z = n.z - cam[2];
+    const cy = Math.cos(lookYaw), sy = Math.sin(lookYaw), cp = Math.cos(lookPitch), sp = Math.sin(lookPitch);
+    [x, z] = [x * cy - z * sy, x * sy + z * cy];
+    [y, z] = [y * cp - z * sp, y * sp + z * cp];
+    const f = 0.8 * Math.min(w, h);
+    return z > span * 0.005 ? [w / 2 + x * f / z, h / 2 - y * f / z, z, span / z / 4] : [NaN, NaN, -1, 0];
+  }
+  x = n.x - c0[0]; y = n.y - c0[1]; z = n.z - c0[2];
+  const cx = Math.cos(yaw), sx = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  [x, z] = [x * cx - z * sx, x * sx + z * cx];
+  [y, z] = [y * cp - z * sp, y * sp + z * cp];
+  const d = 2.2 * span, k = zoom * 0.95 * Math.min(w, h) / span * d / (d + z);
+  return [w / 2 + x * k, h / 2 - y * k, z, k * span / Math.min(w, h)];
+}
+function draw() {
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  cv.width = w * dpr; cv.height = h * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const css = getComputedStyle(document.documentElement);
+  g.clearRect(0, 0, w, h);
+  shown = S.nodes.map(n => project(n, w, h));
+  if (!fitted && mode === "orbit") {                // zoom so the visible world fills the view
+    fitted = true;
+    const ids = S.nodes.map((n, i) => i).filter(visible);
+    const px = ids.map(i => Math.abs(shown[i][0] - w / 2)), py = ids.map(i => Math.abs(shown[i][1] - h / 2));
+    zoom *= 0.8 * Math.min(w / 2 / Math.max(...px, 1), h / 2 / Math.max(...py, 1));
+    shown = S.nodes.map(n => project(n, w, h));
+  }
+  const vis = stack[stack.length - 1].vis;
+  for (const [p, q, kind] of S.edges) {
+    if (vis && !(vis.has(p) && vis.has(q))) continue;
+    if (!vis && NAV === "group" && kind === 0) continue;   // roads inside districts show once you enter one
+    const a = shown[p], b = shown[q];
+    if (isNaN(a[0]) || isNaN(b[0])) continue;
+    const [colour, width, dash] = EDGE[kind] || EDGE[0];
+    g.strokeStyle = colour || css.getPropertyValue("--road"); g.lineWidth = width; g.setLineDash(dash || []);
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+  }
+  g.setLineDash([]);
+  drawFlow(vis);
+  const order = S.nodes.map((n, i) => i).filter(visible).sort((i, j) => shown[j][2] - shown[i][2]);   // far first
+  for (const i of order) {
+    const n = S.nodes[i], [x, y, , k] = shown[i];
+    if (isNaN(x)) continue;
+    const r = (SIZE[n.role] || 2.6) * Math.min(mode === "roam" ? 5 : 1.6, Math.max(0.5, k));
+    g.globalAlpha = selSet && !selSet.has(i) ? 0.12 : 1;
+    g.fillStyle = COL[n.role] || "#BFAD85"; g.beginPath(); g.arc(x, y, r * (i === sel ? 1.8 : 1), 0, 7); g.fill();
+  }
+  g.globalAlpha = 1;
+  g.font = "bold 12px ui-monospace, Consolas, monospace";
+  if (!vis) for (const l of ST.labels || []) {        // district names on the top level only
+    const [x, y] = project(l, w, h);
+    if (isNaN(x)) continue;
+    g.fillStyle = l.colour || css.getPropertyValue("--ink");
+    const lw = g.measureText(l.text).width;
+    g.fillText(l.text, Math.max(4, Math.min(x - lw / 2, w - lw - 4)), y);
+  }
+  // the top of the current realm
+  const pool = vis ? [...vis] : S.nodes.map((n, i) => i).filter(i => S.nodes[i].role === "top");
+  if (pool.length && (vis || !ST.labels)) {
+    const topI = pool.reduce((a, b) => (S.nodes[b].rank > S.nodes[a].rank ? b : a));
+    if (!isNaN(shown[topI][0])) {
+      g.fillStyle = "#FF7333";
+      const label = "▲ " + S.nodes[topI].name, lw = g.measureText(label).width;
+      g.fillText(label, Math.max(4, Math.min(shown[topI][0] + 14, w - lw - 4)), shown[topI][1] - 14);
+    }
+  }
+}
+
+// ---- input
+let drag = null, pinch = null, moved = 0;
+const pts = new Map(), keys = new Set();
+cv.addEventListener("pointerdown", e => {
+  if (e.button === 1) { e.preventDefault(); back(); return; }   // middle button: up one realm
+  if (e.button === 2) return;                                    // right button: selection (contextmenu), never a click
+  cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0;
+  drag = [e.clientX, e.clientY, mode === "roam" ? lookYaw : yaw, mode === "roam" ? lookPitch : pitch]; cv.style.cursor = "grabbing";
+});
+cv.addEventListener("auxclick", e => e.preventDefault());
+cv.addEventListener("pointermove", e => {
+  if (pts.has(e.pointerId)) pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pts.size === 2) {
+    const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (pinch) setZoom(zoom * d / pinch); pinch = d; moved += 10; draw(); return;
+  }
+  if (drag && pts.size === 1) {
+    moved = Math.max(moved, Math.hypot(e.clientX - drag[0], e.clientY - drag[1]));
+    const dx = (e.clientX - drag[0]) * 0.006, dy = (e.clientY - drag[1]) * 0.006;
+    if (mode === "roam") { lookYaw = drag[2] + dx; lookPitch = Math.max(-1.4, Math.min(1.4, drag[3] - dy)); }
+    else { yaw = drag[2] + dx; pitch = Math.max(-1.4, Math.min(1.4, drag[3] + dy)); }
+    draw();
+  }
+  hover(e);
+});
+cv.addEventListener("pointerup", e => {
+  const click = drag && moved < 5 && pts.size === 1;
+  pts.delete(e.pointerId); pinch = null;
+  if (!pts.size) { drag = null; cv.style.cursor = "grab"; }
+  if (click) { const i = nearest(e); if (i >= 0) (e.shiftKey ? select(i) : enter(i)); }
+});
+cv.addEventListener("pointercancel", e => { pts.delete(e.pointerId); drag = null; pinch = null; });
+function setZoom(z) {
+  if (z < 0.3 && stack.length > 1) { back(); return; }          // zoomed far out: up to the enclosing realm
+  zoom = Math.min(12, Math.max(0.3, z));
+}
+cv.addEventListener("wheel", e => {
+  e.preventDefault();
+  if (mode === "roam") walk(0, 0, -Math.sign(e.deltaY) * span * 0.04);
+  else setZoom(zoom * Math.exp(-e.deltaY * 0.001));
+  draw();
+}, { passive:false });
+function nearest(e) {
+  const rc = cv.getBoundingClientRect(), mx = e.clientX - rc.left, my = e.clientY - rc.top;
+  let best = -1, bd = 12;
+  shown.forEach((s, i) => { if (!visible(i) || isNaN(s[0])) return; const d = Math.hypot(s[0] - mx, s[1] - my); if (d < bd) { bd = d; best = i; } });
+  return best;
+}
+let hoverI = -1;
+// ---- a selected place (Shift+click or right-click): what it needs (below), what stands on it (above),
+// a reading order and its longest chain down
+let sel = -1, selMode = null, selSet = null;
+const selBox = document.getElementById("sel");
+cv.addEventListener("contextmenu", e => { e.preventDefault(); select(nearest(e)); });
+function closureOf(i, adj) {
+  const seen = new Set([i]), todo = [i];
+  while (todo.length) for (const q of adj[todo.pop()]) if (!seen.has(q) && visible(q)) { seen.add(q); todo.push(q); }
+  return seen;
+}
+function select(i, m) {
+  sel = i; selMode = i < 0 ? null : (m || selMode || "needs");
+  selSet = i < 0 ? null : closureOf(i, selMode === "needs" ? allDown : allUp);
+  renderSel(); draw();
+}
+function chainDown(i) {
+  const out = [i];
+  for (let cur = i, k = 0; k < 400; k++) {
+    const next = allDown[cur].filter(visible).sort((a, b) => S.nodes[b].rank - S.nodes[a].rank)[0];
+    if (next === undefined) break; out.push(next); cur = next;
+  }
+  return out;
+}
+function renderSel() {
+  if (sel < 0) { selBox.style.display = "none"; return; }
+  const n = S.nodes[sel], needs = closureOf(sel, allDown), impact = closureOf(sel, allUp);
+  const order = [...needs].filter(j => j !== sel).sort((a, b) => S.nodes[a].rank - S.nodes[b].rank || (S.nodes[a].name < S.nodes[b].name ? -1 : 1));
+  const chain = chainDown(sel);
+  const item = j => `<li>${esc(S.nodes[j].name)} <span class="dim">${S.nodes[j].rank}</span></li>`;
+  selBox.innerHTML = `<h4>${esc(n.name)}</h4><p class="dim">rank ${n.rank}</p>` +
+    `<button data-m="needs" aria-pressed="${selMode === "needs"}">needs ${needs.size - 1}</button>` +
+    `<button data-m="impact" aria-pressed="${selMode === "impact"}">impact ${impact.size - 1}</button>` +
+    `<button data-m="close">close</button>` +
+    `<p class="dim">${selMode === "needs" ? "Lit: everything it stands on. Light flows towards it." : "Lit: everything that stands on it; if it fell, these would fall. Light flows away from it."}</p>` +
+    `<p><b>Longest chain down</b> (${chain.length - 1} steps)</p><ol>${chain.map(item).join("")}</ol>` +
+    `<p><b>Reading order</b> (lowest first, ${order.length})</p><ol>${order.slice(0, 25).map(item).join("")}</ol>` +
+    (order.length > 25 ? `<p class="dim">… ${order.length - 25} more</p>` : "");
+  selBox.style.display = "block";
+  for (const b of selBox.querySelectorAll("button")) b.onclick = () => b.dataset.m === "close" ? select(-1) : select(sel, b.dataset.m);
+}
+// ---- flow: a light moves along each road from the lower place (what is used) to the upper one (what uses it).
+// Many roads: only the hovered place's roads flow, so the picture stays readable and fast.
+let flowOn = true;
+const FLOW_SPEED = span / 12;                                 // world units per second (fixed at load)
+const STREAK = FLOW_SPEED * 0.35;                              // a streak is the road light covers in 0.35 s
+const SPAN0 = span;                                            // span changes when you enter a realm; lengths do not
+const lenCache = new Map();
+function worldLen(p, q) {
+  const key = p * 1e6 + q;
+  let v = lenCache.get(key);
+  if (v === undefined) {
+    const a = S.nodes[p], b = S.nodes[q];
+    v = Math.max(Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z), SPAN0 / 60);
+    lenCache.set(key, v);
+  }
+  return v;
+}
+const FLOW_ALL = 2500;
+function drawFlow(vis) {
+  if (!flowOn) return;
+  const t = performance.now() / 1000, W2 = cv.clientWidth, H2 = cv.clientHeight;
+  const roads = S.edges.filter(([p, q, kind]) => kind !== 2 && (!vis || (vis.has(p) && vis.has(q))));
+  const pick = selSet ? roads.filter(([p, q]) => selSet.has(p) && selSet.has(q)).slice(0, 4000)
+    : roads.length <= FLOW_ALL ? roads.filter(([p, q, kind]) => vis || kind < 4 || p === hoverI || q === hoverI)   // bedrock roads flow on demand
+    : roads.filter(([p, q]) => p === hoverI || q === hoverI);
+  // fibre optics: a short streak of light travels inside the road, bright at its head, fading behind it
+  g.save(); g.globalCompositeOperation = "lighter"; g.lineCap = "round";
+  const bright = pick.length > 300 ? 0.5 : 0.9;              // many roads at once: dimmer, so the picture stays readable
+  for (let k = 0; k < pick.length; k++) {
+    const [p, q, kind] = pick[k], a = shown[q], b = shown[p];   // from q (used) to p (uses it)
+    if (isNaN(a[0]) || isNaN(b[0])) continue;
+    const c = kind === 1 ? "255,196,96" : S.nodes[p].assumed ? "176,168,144" : "255,236,190";
+    if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 2) continue;
+    // The light lives in the world, never on the screen (21.11 night: walking back moved it backwards):
+    // - its speed and the streak's length are world units, so the cycle never depends on the camera;
+    // - its head and tail are points on the 3D road, projected like every vertex, so perspective cannot slide them.
+    const A = S.nodes[q], B = S.nodes[p], W = worldLen(p, q);
+    const tail = Math.min(0.5, STREAK / W);
+    const u = ((t * FLOW_SPEED / W) + ((p * 7919 + q * 104729) % 1000) / 1000) % (1 + tail);
+    const hd = Math.min(u, 1), s0 = Math.max(0, u - tail);      // head and end of the streak, as fractions of the road
+    if (hd <= s0) continue;
+    const at = f => project({ x: A.x + (B.x - A.x) * f, y: A.y + (B.y - A.y) * f, z: A.z + (B.z - A.z) * f }, W2, H2);
+    const P0 = at(s0), P1 = at(hd);
+    if (isNaN(P0[0]) || isNaN(P1[0])) continue;
+    const x0 = P0[0], y0 = P0[1], x1 = P1[0], y1 = P1[1];
+    const grad = g.createLinearGradient(x0, y0, x1, y1);
+    grad.addColorStop(0, `rgba(${c},0)`); grad.addColorStop(1, `rgba(${c},${bright})`);
+    g.strokeStyle = grad;
+    g.lineWidth = kind === 1 ? 3.2 : 2.2; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();   // the core
+    g.lineWidth = kind === 1 ? 7 : 5; g.globalAlpha = 0.25; g.stroke(); g.globalAlpha = 1;                // the halo
+  }
+  g.restore();
+}
+document.getElementById("flow").onclick = () => {
+  flowOn = !flowOn; document.getElementById("flow").setAttribute("aria-pressed", flowOn); draw();
+};
+function hover(e) {
+  const best = nearest(e);
+  hoverI = best;
+  if (best < 0) { tip.style.display = "none"; return; }
+  const n = S.nodes[best];
+  tip.innerHTML = `${esc(n.name)} <span class="dim">rank ${n.rank}${n.info ? " . " + esc(n.info) : ""}</span>`;
+  tip.style.display = "block";
+  tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + "px";
+  tip.style.top = (e.clientY + 14) + "px";
+}
+function walk(right, upward, forward) {
+  cam[0] += Math.sin(lookYaw) * forward + Math.cos(lookYaw) * right;
+  cam[2] += Math.cos(lookYaw) * forward - Math.sin(lookYaw) * right;
+  cam[1] += upward;
+}
+function setMode(m) {
+  mode = m;
+  document.getElementById("orbit").setAttribute("aria-pressed", m === "orbit");
+  document.getElementById("roam").setAttribute("aria-pressed", m === "roam");
+  if (m === "roam") {                 // start outside the visible world, looking at its middle
+    lookYaw = 0; lookPitch = -0.15;
+    const d = 1.1 * span;
+    cam = [c0[0], c0[1] + Math.sin(0.15) * d, c0[2] - d];
+  } else fitted = false;
+  draw();
+}
+document.getElementById("orbit").onclick = () => setMode("orbit");
+document.getElementById("roam").onclick = () => setMode("roam");
+addEventListener("keydown", e => {
+  if (e.key === "Escape") { gameBox.style.display = "none"; select(-1); return; }
+  if (e.key === "Backspace") { back(); return; }
+  keys.add(e.key.toLowerCase());
+  if (mode === "roam" && "wasdqe".includes(e.key.toLowerCase()) && e.key.length === 1) { step(); }   // a tap moves too
+});
+addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
+addEventListener("blur", () => keys.clear());
+let lastFrame = 0;
+const FRAME = 1000 / 30;                                         // at most 30 frames a second
+function step(dt = FRAME / 1000) {
+  const s = span * (keys.has("shift") ? 0.6 : 0.15) * dt;        // speed per second, the same at any frame rate
+  walk((keys.has("d") - keys.has("a")) * s, (keys.has("e") - keys.has("q")) * s, (keys.has("w") - keys.has("s")) * s);
+  draw();
+}
+function tick(now) {
+  if (now - lastFrame >= FRAME) {
+    const dt = Math.min(0.1, (now - lastFrame) / 1000);
+    lastFrame = now;
+    if (mode === "roam" && keys.size) step(dt);
+    else if (flowOn && !drag) draw();               // the lights move
+  }
+  requestAnimationFrame(tick);
+}
+addEventListener("resize", draw);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+renderCrumbs(); refit(); requestAnimationFrame(tick);
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+# MathRPG prototype F3 (21.11.2026): the first hand-written binding (formal-foundations.md §3.1, §24).
+# It refines the canonical encoder for the Intermediate Value Theorem. Every reference is a Lean name in the cone;
+# the checker refuses unknown names, and a binding can never change what a declaration is or depends on.
+
+binding = 1
+root = "intermediate_value_Icc"
+
+[world]
+title = "The Crossing of the Interval"
+epithet = "Unbroken Bridge of the Line"   # naming system of 10.11: [epithet] [body] of [name]
+
+[informal]
+claim = "A continuous function on a closed interval takes every value between its values at the ends."
+motivation = "No continuous path from one bank to the other can skip a level on the way."
+reading = { "a ≤ b" = "the interval is not empty", "ContinuousOn f (Set.Icc a b)" = "no jumps on the interval" }
+
+# The conditions of the encounter: what the Refuter may question.
+[[condition]]
+lean = "ContinuousOn"
+says = "f has no jumps on [a, b]"
+[[condition]]
+lean = "DenselyOrdered"
+says = "between any two points there is another (no gaps in the line)"
+[[condition]]
+lean = "ConditionallyCompleteLinearOrder"
+says = "bounded sets have least upper bounds (no holes in the line)"
+[[condition]]
+lean = "OrderTopology"
+says = "the topology is the one the order gives"
+
+# Idea roads: the proof's real route. Everything else in the cone is infrastructure.
+[[road]]
+lean = "isPreconnected_Icc"
+role = "an interval is connected"
+[[road]]
+lean = "IsPreconnected.intermediate_value"
+role = "a continuous image of a connected set keeps every value in between"
+[[road]]
+lean = "Set.left_mem_Icc"
+role = "a lies in [a, b]"
+[[road]]
+lean = "Set.right_mem_Icc"
+role = "b lies in [a, b]"
+
+# Infrastructure: plumbing roads shown collapsed (type-class projections, instances, notation).
+[infrastructure]
+prefixes = ["inst", "to"]
+regions = ["Membership", "LE", "Preorder", "PartialOrder", "Lattice", "SemilatticeInf", "DistribLattice",
+           "ConditionallyCompleteLattice", "ConditionallyCompletePartialOrder", "ConditionallyCompletePartialOrderSup",
+           "ConditionallyCompleteLinearOrder", "Iff"]
+
+[[scenery]]
+label = "two river banks, a and b, and a rope bridge between them"

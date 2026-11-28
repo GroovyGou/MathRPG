@@ -1,0 +1,26 @@
+{
+  "spec": "mathrpg-scene/1",
+  "id": "the-still-stone",
+  "layer": "V1",
+  "title": "The Still Stone",
+  "seed": "85e88dc8ecbddc26",
+  "banner": "picture, not proof",
+  "sources": [
+    {"path": "world/encounters.toml", "sha256": "85e88dc8ecbddc26ba634b52abdeccf7cc00ff1c9c51b2744e64409a41e7cb6c"},
+    {"path": "MathRPGLean/EpsDelta.lean", "sha256": "f6f6e6f6f60ed71a9b85555265cd32d5f008f05a406e74452a83161c4b1bd448"},
+    {"path": "tasks/MR-0020-basic-theorems-pack-1.md", "sha256": "70b2efa8c916187b506bffeb4386b60db87081515dd30d1f13477407fa625ec3"}
+  ],
+  "steps": [
+    {"at": "0", "op": "title", "text": "The Still Stone", "subtitle": "Encounter replay · the constant 7"},
+    {"at": "1", "op": "statement", "label": "Lean · const_continuous_at_three", "text": "∀ ε > 0, ∃ δ > 0, ∀ x : ℝ,\n  |x - 3| < δ → |constSeven x - 7| < ε"},
+    {"at": "2", "op": "caption", "text": "The Refuter chooses ε = 1/2.", "tex": "The \\textbf{Refuter} chooses $\\varepsilon = \\tfrac{1}{2}$."},
+    {"at": "2", "op": "axes", "x": ["0", "6"], "y": ["5", "9"]},
+    {"at": "2", "op": "plot", "samples": [["0", "7"], ["3/2", "7"], ["3", "7"], ["9/2", "7"], ["6", "7"]]},
+    {"at": "5/2", "op": "band", "axis": "y", "center": "7", "half": "1/2", "label": "ε = 1/2"},
+    {"at": "3", "op": "caption", "text": "The Prover answers with δ = 1.", "tex": "The Prover answers with $\\delta = 1$."},
+    {"at": "3", "op": "window", "axis": "x", "center": "3", "half": "1", "label": "δ = 1"},
+    {"at": "7/2", "op": "point", "x": "7/2", "y": "7", "label": "x = 7/2"},
+    {"at": "4", "op": "verdict", "holds": true, "text": "The image stays inside the ε band.", "tex": "x=\\tfrac{7}{2},\\quad f(x)=7,\\quad |f(x)-7|=0<\\varepsilon=\\tfrac{1}{2}"},
+    {"at": "5", "op": "certificate", "name": "MathRPG.EpsDelta.constDelta_wins", "axioms": ["propext", "Classical.choice", "Quot.sound"]}
+  ]
+}

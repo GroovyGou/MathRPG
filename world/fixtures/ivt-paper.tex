@@ -1,0 +1,23 @@
+\documentclass{article}
+\begin{document}
+\begin{definition}[Continuity on an interval]\label{def:continuous}
+A map is \emph{continuous} on the interval when it has no jumps there.
+\lean{ContinuousOn}
+\end{definition}
+
+\begin{theorem}[Crossing an interval]\label{thm:crossing}
+A continuous function takes every value between its endpoint values.
+\lean{intermediate_value_Icc}
+\uses{def:continuous}
+\end{theorem}
+% The proof belongs to the theorem above.
+\begin{proof}
+The image of an interval under a continuous map is an interval.
+\leanok
+\end{proof}
+
+\begin{corollary}[An open question]\label{cor:open}
+The same argument should apply to the proposed extension.
+\uses{thm:crossing}
+\end{corollary}
+\end{document}

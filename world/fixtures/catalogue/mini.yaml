@@ -1,0 +1,25 @@
+# A hand-written subset in the shape of Mathlib's docs/1000.yaml (fixture for MR-0048).
+
+Q1:
+  title: Binomial theorem
+  decl: binom
+  authors: Someone
+
+Q2:
+  title: "Infinitude of primes"
+  decls:
+    - inf_primes
+    - mul_comm
+  date: 2020
+
+Q3:
+  title: Not formalised
+
+Q4:
+  title: A statement
+  statement: PropDef
+  comment: "on-going: see elsewhere"
+
+Q5:
+  title: Missing name
+  decl: no_such_decl

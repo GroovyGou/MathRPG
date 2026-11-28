@@ -1,0 +1,156 @@
+{
+ "format": "mathrpg-demo/1",
+ "header": {
+  "session": "fixture-tiny-0001",
+  "who": "fixture-member",
+  "start": {
+   "Tiny.lean": {
+    "hash": "sha256:f5cd8414945a76fa1da3b7d891728346c3e769834ac0edb39870fb2ad954e804",
+    "text": "theorem two_add_two : 2 + 2 = 4 := by\n  sorry\n\ntheorem em_demo (p : Prop) : p ∨ ¬p := by\n  sorry\n"
+   }
+  }
+ },
+ "events": [
+  {
+   "seq": 0,
+   "type": "read",
+   "prev": "sha256:fcf12caa2e0027b85e2d092a4db0317ad688a0b770e282910e2426bc445d9e73",
+   "path": "Tiny.lean",
+   "content": "sha256:f5cd8414945a76fa1da3b7d891728346c3e769834ac0edb39870fb2ad954e804",
+   "hash": "sha256:5e66f6134e477f226e8e8f90b166d6d6806c9e62b07976b22530cdfde5281fdc"
+  },
+  {
+   "seq": 1,
+   "type": "tactic",
+   "prev": "sha256:5e66f6134e477f226e8e8f90b166d6d6806c9e62b07976b22530cdfde5281fdc",
+   "path": "Tiny.lean",
+   "decl": "two_add_two",
+   "tactic": "simp only []",
+   "ok": false,
+   "before": {
+    "hash": "sha256:1f6ab346e1ecee8716622ebf1a07151939af7d11edbe2ad64d6875cbcc1bd4b2",
+    "text": "⊢ 2 + 2 = 4"
+   },
+   "after": null,
+   "message": "simp made no progress",
+   "hash": "sha256:da3c16c56f30aa871825b7aab08d463ce740e8a6af73817e0dfc36e62978bb6f"
+  },
+  {
+   "seq": 2,
+   "type": "tactic",
+   "prev": "sha256:da3c16c56f30aa871825b7aab08d463ce740e8a6af73817e0dfc36e62978bb6f",
+   "path": "Tiny.lean",
+   "decl": "two_add_two",
+   "tactic": "rfl",
+   "ok": true,
+   "before": {
+    "hash": "sha256:1f6ab346e1ecee8716622ebf1a07151939af7d11edbe2ad64d6875cbcc1bd4b2",
+    "text": "⊢ 2 + 2 = 4"
+   },
+   "after": {
+    "hash": "sha256:d7064e63adc3d44cf9cf59b8d4bc453382f705da6e9d1ad9cc82503563a0a981",
+    "text": "no goals"
+   },
+   "message": null,
+   "hash": "sha256:654fee6e6eebc3da56e287dd0bb10475546ec934d6ab7712c1e4cd9163c7b809"
+  },
+  {
+   "seq": 3,
+   "type": "edit",
+   "prev": "sha256:654fee6e6eebc3da56e287dd0bb10475546ec934d6ab7712c1e4cd9163c7b809",
+   "path": "Tiny.lean",
+   "before": "sha256:f5cd8414945a76fa1da3b7d891728346c3e769834ac0edb39870fb2ad954e804",
+   "after": "sha256:11cde2a3541491c7b7605a2541ce7c5c7cdaff2a9c827034c9fa2596d974ea34",
+   "diff": [
+    {
+     "at": 1,
+     "del": [
+      "  sorry\n"
+     ],
+     "add": [
+      "  rfl\n"
+     ]
+    }
+   ],
+   "hash": "sha256:935c1ac4cdc0bef445bb4387686c3f5ba9eb16bb813d4da658aacfe1361414aa"
+  },
+  {
+   "seq": 4,
+   "type": "ai",
+   "prev": "sha256:935c1ac4cdc0bef445bb4387686c3f5ba9eb16bb813d4da658aacfe1361414aa",
+   "tool": "hint",
+   "model": "example-model",
+   "version": "0",
+   "prompt": "sha256:ef7cdd2afb4ae6f159e508aa73f95a81674eb3e7b4c096c93e86cabb0a0bfedd",
+   "response": "sha256:d6df6130bec0fcf4701879a48f20d84191b13bf3fed6f39e4d79b97893eaa3e8",
+   "hash": "sha256:795122b0ded073fc3c1be1c29029f1191eaceed3dc17bcb535c4c5a7e823be39"
+  },
+  {
+   "seq": 5,
+   "type": "tactic",
+   "prev": "sha256:795122b0ded073fc3c1be1c29029f1191eaceed3dc17bcb535c4c5a7e823be39",
+   "path": "Tiny.lean",
+   "decl": "em_demo",
+   "tactic": "exact Classical.em p",
+   "ok": true,
+   "before": {
+    "hash": "sha256:dbdcb200d9508ac87a3ba9d93b4dfba24a98fd4105b07e4f4afd6ff4094a1852",
+    "text": "p : Prop\n⊢ p ∨ ¬p"
+   },
+   "after": {
+    "hash": "sha256:d7064e63adc3d44cf9cf59b8d4bc453382f705da6e9d1ad9cc82503563a0a981",
+    "text": "no goals"
+   },
+   "message": null,
+   "hash": "sha256:a08f226c0b6517ebec20f87a0be4fdfb13b911f4818531734a30fe37a28b0c59"
+  },
+  {
+   "seq": 6,
+   "type": "edit",
+   "prev": "sha256:a08f226c0b6517ebec20f87a0be4fdfb13b911f4818531734a30fe37a28b0c59",
+   "path": "Tiny.lean",
+   "before": "sha256:11cde2a3541491c7b7605a2541ce7c5c7cdaff2a9c827034c9fa2596d974ea34",
+   "after": "sha256:4df8940a24de6be4253995091904590dc63dc0b5526e327a4aada6373f4798e4",
+   "diff": [
+    {
+     "at": 4,
+     "del": [
+      "  sorry\n"
+     ],
+     "add": [
+      "  exact Classical.em p\n"
+     ]
+    }
+   ],
+   "hash": "sha256:21845b189f2226be821ada0c389f4dab19eb28f094d17dd9f88d49569048ca28"
+  },
+  {
+   "seq": 7,
+   "type": "encounter",
+   "prev": "sha256:21845b189f2226be821ada0c389f4dab19eb28f094d17dd9f88d49569048ca28",
+   "encounter": "eps-delta-1",
+   "move": "choose δ = ε / 2",
+   "state": "sha256:bee3f03efc876825bc01dd3c16c640f25778fbf3ec31dedf7363a6c046333c62",
+   "hash": "sha256:66a1484a87b74fe5ba3857a9b07b6b2bdd19dbea03d9aaf73f7d6122f275cbb9"
+  },
+  {
+   "seq": 8,
+   "type": "end",
+   "prev": "sha256:66a1484a87b74fe5ba3857a9b07b6b2bdd19dbea03d9aaf73f7d6122f275cbb9",
+   "files": {
+    "Tiny.lean": "sha256:4df8940a24de6be4253995091904590dc63dc0b5526e327a4aada6373f4798e4"
+   },
+   "hash": "sha256:ee57625156fc9427c7fe084781ce820adaf48d373e9a89bc32f0b893085ffed9"
+  }
+ ],
+ "witnesses": [
+  {
+   "head": "sha256:935c1ac4cdc0bef445bb4387686c3f5ba9eb16bb813d4da658aacfe1361414aa",
+   "at": "2026-11-23T10:00:00Z"
+  },
+  {
+   "head": "sha256:ee57625156fc9427c7fe084781ce820adaf48d373e9a89bc32f0b893085ffed9",
+   "at": "2026-11-23T10:05:00Z"
+  }
+ ]
+}

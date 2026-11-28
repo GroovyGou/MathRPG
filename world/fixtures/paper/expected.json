@@ -1,0 +1,95 @@
+{
+  "ai_use": [
+    {
+      "evidence": "recorded",
+      "model": "Fixture Model",
+      "step": "fog",
+      "version": "1"
+    },
+    {
+      "evidence": "declared",
+      "model": null,
+      "step": "fog",
+      "version": null
+    }
+  ],
+  "authors": [
+    {
+      "id": "researcher",
+      "name": "Fixture Researcher",
+      "roles": [
+        "Investigation",
+        "Methodology",
+        "Software"
+      ]
+    },
+    {
+      "id": "reviewer",
+      "name": "Fixture Reviewer",
+      "roles": [
+        "Validation"
+      ]
+    }
+  ],
+  "paragraphs": [
+    {
+      "ai_drafted": false,
+      "human_approved": false,
+      "text": "The Lean export supplies the statements and edges for this example."
+    },
+    {
+      "ai_drafted": true,
+      "human_approved": false,
+      "text": "This AI draft describes the route through preconnectedness."
+    },
+    {
+      "ai_drafted": true,
+      "human_approved": true,
+      "text": "This paragraph has been checked by a human reader."
+    }
+  ],
+  "references": {
+    "arxiv": {
+      "fixture-v1": {
+        "title": "Supplement (synthetic fixture)"
+      }
+    },
+    "bib": {
+      "fixture-topology": {
+        "arxiv": "fixture-v1",
+        "title": "Topology notes (synthetic fixture)"
+      }
+    }
+  },
+  "schema": "mathrpg-paper/1",
+  "theorems": [
+    {
+      "hash": "4206650279",
+      "lean": "IsPreconnected.intermediate_value",
+      "review": "unreviewed",
+      "statement": "∀ {X : Type u} {α : Type v} [inst : TopologicalSpace X] [inst_1 : LinearOrder α] [inst_2 : TopologicalSpace α]\n  [OrderClosedTopology α] {s : Set X},\n  IsPreconnected s → ∀ {a b : X}, a ∈ s → b ∈ s → ∀ {f : X → α}, ContinuousOn f s → Set.Icc (f a) (f b) ⊆ f '' s",
+      "uses": []
+    },
+    {
+      "hash": "1938259452",
+      "lean": "intermediate_value_Icc",
+      "review": "reviewed",
+      "statement": "∀ {α : Type u} [inst : TopologicalSpace α] [inst_1 : ConditionallyCompleteLinearOrder α] [OrderTopology α]\n  [DenselyOrdered α] {δ : Type u_1} [inst_4 : LinearOrder δ] [inst_5 : TopologicalSpace δ] [OrderClosedTopology δ]\n  {a b : α}, a ≤ b → ∀ {f : α → δ}, ContinuousOn f (Set.Icc a b) → Set.Icc (f a) (f b) ⊆ f '' Set.Icc a b",
+      "uses": [
+        "IsPreconnected.intermediate_value"
+      ]
+    }
+  ],
+  "title": "An intermediate value proof",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "build_hash": "fixture export SHA-256 a0b33b50c1fc202ebd08afa8702c4d3c94e8b7ff8de2b4fcd405ab08053de809",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "reproduce": "timeout 10m lake env lean Export.lean",
+    "toolchain": "leanprover/lean4:v4.36.0"
+  }
+}

@@ -1,0 +1,12 @@
+name	rank
+Nat	0
+add	1
+mul	2
+add_comm	3
+mul_comm	3
+pow	3
+binom	4
+prime	2
+inf_primes	5
+PropDef	3
+norm	1
