@@ -22,7 +22,7 @@ from check import Quest, quests, rebuild, verdict
 ROUTE_TEST = r'''
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { routes, menu, learn, mywork, settingsLink, playHash, parseRoute, routeHash, viewerAddress, gameViewerHash,
+import { routes, menu, learn, mywork, settingsLink, playHash, playLabel, parseRoute, routeHash, viewerAddress, gameViewerHash,
   trail } from "./web/play/routes.js";
 import { readSave, writeSave } from "./web/play/settings.js";
 import { viewerParams } from "./web/world3d/app.js";
@@ -55,6 +55,7 @@ assert.deepEqual(destinations(mywork), menuVectors.mywork);
 for (const [, , about] of [...learn, ...mywork]) assert(about.length > 20 && about.endsWith("."));
 assert(!menu.some(([, hash]) => hash.startsWith("#/raid")));
 for (const [last, expected] of menuVectors.play) assert.equal(playHash(last), expected, String(last));
+for (const [last, expected] of menuVectors.playLabel) assert.equal(playLabel(last, menuVectors.trail.labels), expected, String(last));
 for (const hash of menuVectors.old) assert(parseRoute(hash), hash);
 console.log(`Main menu (${menu.map(([label]) => label).join(", ")} and a settings cog), Learn (${learn.length}), ` +
   `My work (${mywork.length}), Play resume (${menuVectors.play.length}) and old routes (${menuVectors.old.length}) passed.`);
@@ -2031,3 +2032,42 @@ class MapFacts(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+CAMERA_SWITCH_TEST = r'''
+import assert from "node:assert/strict";
+import { Simulation, projection, project } from "./web/world3d/camera.js";
+const nodes = [];
+for (let i = 0; i < 40; i++) nodes.push({ x: Math.cos(i) * 10, y: (i % 7) - 3, z: Math.sin(i * 1.3) * 10 });
+const ids = nodes.map((_, i) => i);
+const width = 800, height = 600;
+const sim = new Simulation({});
+sim.refit({ center: [0, 0, 0], span: 30 }, nodes, ids, width, height);
+sim.camera = { ...sim.camera, yaw: 0.9, pitch: 0.35, zoom: 1.7 };
+sim.sync();
+const near = [nodes[0], nodes[5], nodes[11], { x: 0, y: 0, z: 0 }];
+const shot = () => near.map(n => project(n, projection(sim.camera, width, height)));
+const before = shot();
+sim.setMode("roam", nodes, ids, width, height);
+assert.equal(sim.camera.mode, "roam");
+assert.equal(sim.camera.yaw, 0.9);
+assert.equal(sim.camera.pitch, 0.35);
+shot().forEach((p, i) => assert(Math.hypot(p[0] - before[i][0], p[1] - before[i][1]) < 1e-6, `orbit to roam ${i}`));
+sim.setMode("orbit", nodes, ids, width, height);
+const back = shot();
+back.forEach((p, i) => assert(Math.hypot(p[0] - before[i][0], p[1] - before[i][1]) < 1e-6, `round trip ${i}`));
+assert(Math.abs(sim.camera.zoom - 1.7) < 1e-9);
+sim.camera = { ...sim.camera, mode: "roam", eye: [3, 1, -25], yaw: 0.2, pitch: -0.1, zoom: 1 };
+sim.sync();
+const roamShot = shot();
+sim.setMode("orbit", nodes, ids, width, height);
+shot().forEach((p, i) => assert(Math.hypot(p[0] - roamShot[i][0], p[1] - roamShot[i][1]) < 1e-6, `roam to orbit ${i}`));
+sim.refit({ center: [0, 0, 0], span: 30 }, nodes, ids, width, height);
+assert.deepEqual(sim.camera.center, [0, 0, 0]);
+console.log("camera switch ok");
+'''
+
+
+class CameraSwitch(unittest.TestCase):
+    def test_tab_keeps_the_view(self):
+        self.assertIn("camera switch ok", run_node(CAMERA_SWITCH_TEST))

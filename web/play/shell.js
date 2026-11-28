@@ -2,8 +2,8 @@ import { mount, update, unmount } from "../world3d/app.js";
 import { loadAtlas } from "../world3d/atlas.js";
 import { buildRaid, gameRaidQuery, linkLayerQuests, loadRaid, raidForWorld, raidLayer, raidMark, raidRedirect,
   showRaid, viewerRaidQuery } from "../world3d/raid.js";
-import { gameViewerHash, learn, legacyPage, menu, menuScreens, mywork, parseRoute, playHash, routeHash, settingsLink,
-  trail, viewerAddress } from "./routes.js";
+import { gameViewerHash, learn, legacyPage, mapScreens, menu, mywork, parseRoute, playHash, playLabel, routeHash,
+  settingsLink, trail, viewerAddress } from "./routes.js";
 import { clearProgress, readSave, resetSettings, showSettings, writeSave } from "./settings.js";
 import { topics } from "./help.js";
 import { showStories } from "./stories.js";
@@ -121,7 +121,7 @@ function applyTheme() {
 }
 
 function remember(hash, route) {
-  if (route && !menuScreens.includes(route.name)) {
+  if (route && mapScreens.includes(route.name)) {
     save.last = hash;
     writeSave(save);
   }
@@ -180,8 +180,21 @@ function home() {
   root.querySelector("h1").after(tagline);
   const navigation = document.createElement("nav");
   navigation.setAttribute("aria-label", "Main menu");
-  // Play resumes the saved place; with nothing saved it opens the atlas.
-  list(navigation, menu.map(([label, hash], i) => [label, i ? hash : playHash(save.last)]), "main-menu");
+  list(navigation, menu.map(([label, hash], i) => i ? [label, hash] : [playLabel(save.last, trailLabels), playHash(save.last)]),
+    "main-menu");
+  const play = navigation.querySelector("a");
+  if (play && play.textContent !== menu[0][0]) {
+    requestAtlas().then(atlas => {
+      for (const [id, region] of atlas.regions) trailLabels.worlds[id] = region.label;
+      if (play.isConnected) play.textContent = playLabel(save.last, trailLabels);
+    }, () => {});
+  }
+  const site = document.querySelector('meta[name="mathrpg-site"]')?.content;
+  if (site) {
+    const back = link("Site", new URL(site, location.href).href);
+    back.className = "site-link";
+    navigation.append(back);
+  }
   const [label, hash] = settingsLink;
   const cog = link("", hash);
   cog.className = "settings-cog";
@@ -787,7 +800,7 @@ function openScreen(route, visit) {
     case "lesson": return card("Lesson").append(link("All lessons", "#/lessons"));
     case "raids":
     case "raid": return void openRaid(route, visit);
-    case "stories": return void showStories(card("Stories and frames"), { signal: pending.signal });
+    case "stories": return void showStories(card("Aphorisms and frames"), { signal: pending.signal });
     case "help":
     case "helpTopic": return help(route);
     case "quest": return void showQuest(card("Quest card"), route.args, { signal: pending.signal });

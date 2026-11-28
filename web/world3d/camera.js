@@ -4,6 +4,7 @@ export const position = n => [n.x, n.y, n.z];
 const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
 const mix = (a, b, f) => a + (b - a) * f;
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const ROAM_FOCAL = 0.8, ORBIT_FOCAL = 0.95 * 2.2;
 
 export function bounds(nodes, ids) {
   const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
@@ -21,7 +22,7 @@ export function projection(camera, width, height) {
   const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
   const roam = mode === "roam";
   const distance = roam ? 0 : 2.2 * span;
-  const focal = Math.min(width, height) * (roam ? 0.8 : zoom * 0.95 * 2.2);
+  const focal = Math.min(width, height) * (roam ? ROAM_FOCAL * (zoom ?? 1) : zoom * ORBIT_FOCAL);
   const near = span * 0.005, far = span * 1000;
   const axes = [[cy, 0, -sy], [-sy * sp, cp, -cy * sp], [sy * cp, sp, cy * cp]];
   // fit: the zoom that frames the whole realm, so apparent distances are measured from the fitted view.
@@ -140,6 +141,7 @@ export class Simulation {
   setMode(mode, nodes, ids, width, height) {
     const c = this.camera;
     if (c.mode === "orbit") this.orbitAngles = [c.yaw, c.pitch];
+    if (c.mode !== mode && (mode === "roam" || mode === "orbit")) return this.switchMode(mode, nodes, ids, width, height);
     const distance = c.span * 1.1;
     const [x, y, z] = c.center;
     this.camera = { ...c, mode, zoom: 1,
@@ -147,6 +149,24 @@ export class Simulation {
       pitch: mode === "orbit" ? this.orbitAngles[1] : -0.15,
       eye: [x, y + Math.sin(0.15) * distance, z - distance] };
     if (mode === "orbit") this.camera.zoom = this.camera.fit = fitZoom(this.camera, nodes, ids, width, height);
+    this.wheel = 0;
+    this.taps.clear();
+    this.sync();
+  }
+
+  switchMode(mode, nodes, ids, width, height) {
+    const c = this.camera;
+    const forward = projection(c, 1, 1).axes[2];
+    const distance = 2.2 * c.span;
+    if (mode === "roam") {
+      this.camera = { ...c, mode, zoom: c.zoom * ORBIT_FOCAL / ROAM_FOCAL,
+        eye: c.center.map((v, i) => v - forward[i] * distance) };
+    } else {
+      const realm = c.center;
+      this.camera = { ...c, mode, zoom: (c.zoom ?? 1) * ROAM_FOCAL / ORBIT_FOCAL,
+        center: c.eye.map((v, i) => v + forward[i] * distance) };
+      this.camera.fit = fitZoom({ ...this.camera, center: realm }, nodes, ids, width, height);
+    }
     this.wheel = 0;
     this.taps.clear();
     this.sync();

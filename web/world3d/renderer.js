@@ -1464,6 +1464,14 @@ function mapFacts(root, settings, remember, keyLabel, openKey, signal) {
         dd.textContent = text;
         return [dt, dd];
       }));
+      if (globalThis.location?.pathname.includes("/play/")) {
+        const dt = document.createElement("dt"), dd = document.createElement("dd"), a = document.createElement("a");
+        dt.textContent = "Claims";
+        a.href = "#/stories";
+        a.textContent = "Aphorisms about these maps, measured";
+        dd.append(a);
+        list.append(dt, dd);
+      }
       later();
     },
     rate(fps) {

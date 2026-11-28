@@ -281,6 +281,9 @@ def build_game(out: Path, root: Path = ROOT) -> list[str]:
             text, n = re.subn(r"(<meta charset=\"utf-8\">)", r"\1\n" + guard.replace("\\", "\\\\"), text, count=1)
             if n != 1:
                 raise SystemExit(f"{r}: no <meta charset> to put the storage guard after")
+            if r == "web/play/index.html":
+                site = f'<meta name="mathrpg-site" content="{rel("game/" + r, "index.html")}">'
+                text = text.replace(guard, guard + "\n" + site, 1)
             dest.write_text(text, encoding="utf-8", newline="\n")
         else:
             shutil.copyfile(root / r, dest)

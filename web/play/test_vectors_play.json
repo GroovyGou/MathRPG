@@ -2,14 +2,19 @@
   "menu": {
     "main": [["Play", "atlas"], ["Learn", "learn"], ["My work", "mywork"]],
     "settings": ["Settings", "settings"],
-    "learn": [["Lessons", "lessons"], ["Encounters", "encounters"], ["Stories and frames", "stories"], ["Help", "help"]],
+    "learn": [["Lessons", "lessons"], ["Encounters", "encounters"], ["Aphorisms and frames", "stories"], ["Help", "help"]],
     "mywork": [["Journal", "journal"], ["Workbench", "workbench"]],
     "play": [
       [null, "#/atlas"], ["", "#/atlas"], ["#/", "#/atlas"], ["#/bogus", "#/atlas"], ["world/ivt", "#/atlas"],
       ["#/learn", "#/atlas"], ["#/mywork", "#/atlas"], ["#/settings", "#/atlas"],
       ["#/world/ivt?place=Set", "#/world/ivt?place=Set"], ["#/raid/flt", "#/raid/flt"],
-      ["#/lessons", "#/lessons"], ["#/workbench/training/MathRPG.Training.mean_between",
-        "#/workbench/training/MathRPG.Training.mean_between"]
+      ["#/raids", "#/raids"], ["#/quest/flt/FLT.Bosses.B4_proof", "#/quest/flt/FLT.Bosses.B4_proof"],
+      ["#/lessons", "#/atlas"], ["#/stories", "#/atlas"], ["#/journal", "#/atlas"], ["#/workbench", "#/atlas"],
+      ["#/workbench/training/MathRPG.Training.mean_between", "#/atlas"]
+    ],
+    "playLabel": [
+      [null, "Play"], ["#/workbench", "Play"], ["#/atlas", "Continue: Atlas"], ["#/world/ivt?place=Set", "Continue: IVT"],
+      ["#/raid/flt", "Continue: FLT"], ["#/raids", "Continue: Raids"]
     ],
     "old": ["#/atlas", "#/world/ivt", "#/encounters", "#/encounter/e1", "#/raids", "#/raid/flt", "#/raid/rh",
       "#/help", "#/help/controls", "#/settings", "#/lessons", "#/lesson/1", "#/quest/flt/FLT.Bosses.B4_proof",
@@ -31,7 +36,7 @@
         ["#/lesson/3", [["Menu", "#/"], ["Learn", "#/learn"], ["Lessons", "#/lessons"], ["Lesson 3", null]]],
         ["#/encounters", [["Menu", "#/"], ["Learn", "#/learn"], ["Encounters", null]]],
         ["#/encounter/square", [["Menu", "#/"], ["Learn", "#/learn"], ["Encounters", "#/encounters"], ["square", null]]],
-        ["#/stories", [["Menu", "#/"], ["Learn", "#/learn"], ["Stories and frames", null]]],
+        ["#/stories", [["Menu", "#/"], ["Learn", "#/learn"], ["Aphorisms and frames", null]]],
         ["#/help", [["Menu", "#/"], ["Learn", "#/learn"], ["Help", null]]],
         ["#/help/controls", [["Menu", "#/"], ["Learn", "#/learn"], ["Help", "#/help"], ["Controls", null]]],
         ["#/help/unknown-topic", [["Menu", "#/"], ["Learn", "#/learn"], ["Help", "#/help"], ["unknown-topic", null]]],

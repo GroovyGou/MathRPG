@@ -27,7 +27,7 @@ proved.** The game shows, plays and teaches; a picture, a video, a game won or a
 | **Quest** | An open place of a big proof: a place that rests directly on `sorry` or on an extra axiom. Closing it turns the places above it into proved places. | `world/raid.py` |
 | **Raid** | A big formal proof with open quests, shown as a layer of its world's map (the **raid board**). The board counts the target and everything it stands on (`realm` in the data files); **assumed** places stand on a quest; **land** is the part proved from the three standard axioms only. | `world/raid.py`, `web/world3d/raid.js` |
 | **Frame** | A choice we made and could have made otherwise: a rotation or reflection of a map, the depth where a cone is cut, a tie-break between equally long chains, a threshold. | `world/aphorism_lab.py` |
-| **Invariant** | A statement whose verdict is the same in every frame tried. The Stories cards say "Invariant: …" or "Frame: …" for this. | `web/play/stories.js` |
+| **Invariant** | A statement whose verdict is the same in every frame tried. The aphorism cards say "Invariant: …" or "Frame: …" for this. | `web/play/stories.js` |
 
 ## Six kinds of statement
 
@@ -62,7 +62,7 @@ reading, so the two are never confused.
 
 ## The parts of the game
 
-The title screen has **Play** (the atlas, or where you were), **Learn** and **My work**.
+The title screen has **Play** (the atlas; after a visit it says "Continue" and returns to the last place on the map, never to a Learn or My work screen), **Learn**, **My work** and, on the demo site, **Site**.
 
 - **Atlas.** The map of the worlds. Map facts explains the positions (classical MDS of the shared-places distance;
   two dimensions keep only part of it, so nearness is a hint) and the roads. The raid strip lists the raids.
@@ -86,7 +86,7 @@ The title screen has **Play** (the atlas, or where you were), **Learn** and **My
   isolated sandbox (`AGENTS.md` section 5). Without a provider everything else works, and you can download your files.
   A quest's statement is locked; only the proof may change.
 - **Journal.** The proofs a provider saved for you, and this browser tab's scratch work.
-- **Stories and frames.** Short claims about mathematics, measured on the data: for example "Near on the map means
+- **Aphorisms and frames.** Short claims about mathematics, measured on the data: for example "Near on the map means
   similar foundations" or "Height on the map is the rank". Each claim becomes a number per context (a world, a pair
   of worlds) and a verdict at a threshold, and is evaluated under every frame of a declared family. Each card shows:
   - **frame invariance**: the share of contexts whose verdict is the same under every frame;

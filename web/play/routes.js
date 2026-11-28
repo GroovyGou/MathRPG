@@ -31,7 +31,7 @@ export const settingsLink = Object.freeze(["Settings", "#/settings"]);
 export const learn = Object.freeze([
   ["Lessons", "#/lessons", "Six short guided steps, from moving on the map to checking your first proof."],
   ["Encounters", "#/encounters", "ε–δ games: play the Prover or the Refuter, and see which side Lean says wins."],
-  ["Stories and frames", "#/stories", "Short stories about mathematics, measured: which survive a change of frame."],
+  ["Aphorisms and frames", "#/stories", "Short claims about mathematics, measured: which survive a change of frame."],
   ["Help", "#/help", "How the game works, controls, shapes and colours, fog, gateways, run categories and sources."],
 ]);
 export const mywork = Object.freeze([
@@ -39,13 +39,22 @@ export const mywork = Object.freeze([
   ["Workbench", "#/workbench", "Edit a Lean proof, write LaTeX notes and build an argument scene."],
 ]);
 
-// Menu screens are not places in the game, so they are not saved as the place to resume.
-export const menuScreens = Object.freeze(["home", "learn", "mywork", "settings"]);
+export const mapScreens = Object.freeze(["atlas", "world", "raids", "raid", "quest"]);
 
-// Where Play leads: the saved last screen or place, or the atlas when nothing (or nothing valid) is saved.
-export function playHash(last) {
+function mapRoute(last) {
   const route = typeof last === "string" && last.startsWith("#/") ? parseRoute(last) : null;
-  return route && !menuScreens.includes(route.name) ? last : menu[0][1];
+  return route && mapScreens.includes(route.name) ? route : null;
+}
+
+export function playHash(last) {
+  return mapRoute(last) ? last : menu[0][1];
+}
+
+export function playLabel(last, labels = {}) {
+  const route = mapRoute(last);
+  if (!route) return menu[0][0];
+  const parts = trail(route, labels);
+  return `Continue: ${(parts[2] ?? parts[1]).label}`;
 }
 
 export function parseRoute(hash) {
@@ -130,7 +139,7 @@ export function trail(route, labels = {}) {
     case "lesson": parts = [menuPart, learnPart, part("Lessons", "#/lessons"), part(`Lesson ${args.id}`)]; break;
     case "encounters": parts = [menuPart, learnPart, part("Encounters")]; break;
     case "encounter": parts = [menuPart, learnPart, part("Encounters", "#/encounters"), part(args.id)]; break;
-    case "stories": parts = [menuPart, learnPart, part("Stories and frames")]; break;
+    case "stories": parts = [menuPart, learnPart, part("Aphorisms and frames")]; break;
     case "help": parts = [menuPart, learnPart, part("Help")]; break;
     case "helpTopic": parts = [menuPart, learnPart, part("Help", "#/help"), part(labels.help?.[args.topic] ?? args.topic)];
       break;

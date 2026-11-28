@@ -67,7 +67,7 @@ elan, Lean `leanprover/lean4:v4.36.0` (`lean-toolchain`), several GB of disk for
 1. Play: `python3 -I tools/serve.py` (Windows: `py -3 -I tools/serve.py`) and open
    `http://127.0.0.1:8799/web/play/`. Stop it with Ctrl+C.
 2. Without any provider the game shows the atlas, the four committed worlds (IVT, Reciprocity, FLT, the Riemann
-   hypothesis) and whole-proof mode, raids, lessons 1–5, encounters, Stories and frames, Help, and the workbench
+   hypothesis) and whole-proof mode, raids, lessons 1–5, encounters, Aphorisms and frames, Help, and the workbench
    editor with its LaTeX and scene previews. The catalogue worlds open when their generated pages
    `worlds/<id>-world-3d.html` are present: a public copy ships them; a checkout without them shows "This world's
    page is not built in this copy." Place cards show Mathlib's docstring and statement only when the generated
