@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use MathRPG or its measurements, please cite it as below."
+title: "MathRPG: Army of Truth – Platonist Playground"
+type: software
+authors:
+  - name: "Groove Studies"
+repository-code: "https://github.com/GroovyGou/MathRPG"
+url: "https://mathrpg.groovestudies.com"
+abstract: "A game about the shape of formal mathematics: every definition and theorem of Mathlib is a place on a map, and a place's rank is the length of the longest chain of places it stands on. Lean's kernel decides what is proved."
+keywords:
+  - Lean
+  - Mathlib
+  - formal mathematics
+  - game

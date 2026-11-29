@@ -4,6 +4,15 @@ A game about the shape of formal mathematics. Every definition and theorem of [M
 
 **Status: an experimental proposal to the Lean community, not a release.** What it offers, why, and the questions we want the community's opinion on: [`docs/proposal-lean-community.md`](docs/proposal-lean-community.md). The licences below are drafts.
 
+**Play it online: [mathrpg.groovestudies.com](https://mathrpg.groovestudies.com)** (nothing to install), or run it locally below.
+
+| | |
+|---|---|
+| ![The atlas: each disc is a famous theorem with everything it stands on, grouped into islands by Mathlib folder; in 3D a disc stands at its rank](docs/images/atlas.png) | ![The world of the intermediate value theorem: 375 places, the gold longest chain down to Lean's ground](docs/images/world-ivt.png) |
+| **The atlas.** Each disc is a world: a famous theorem with everything it stands on. | **A world.** The intermediate value theorem and the 375 places below it. |
+| ![The Riemann hypothesis world: 14,575 places and the longest chain of 344 steps down to rank 0](docs/images/world-rh.png) | ![Aphorisms and frames: short claims about mathematics, measured, and whether their verdict survives a change of frame](docs/images/aphorisms-and-frames.png) |
+| **The Riemann hypothesis world.** 14,575 places and a longest chain of 344 steps down to rank 0. | **Aphorisms and frames.** Claims about mathematics, measured in several frames. |
+
 `MathRPG-lean` is the repository's name and `MathRPG` the Lean namespace (renaming them would change Lean names and every content hash).
 
 ## Play in the browser in 2 steps

@@ -6,6 +6,8 @@ title = "MathRPG: Army of Truth – Platonist Playground"
 # The public repository, once it has been created (for example https://github.com/<account>/MathRPG-lean).
 repo_url = "https://github.com/GroovyGou/MathRPG"
 
+site_url = "https://mathrpg.groovestudies.com"
+
 # The host: "cloudflare" (Cloudflare Pages) or "github" (GitHub Pages). The privacy page names it.
 host = "cloudflare"
 

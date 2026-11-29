@@ -71,6 +71,7 @@ GAME_FILES = ["rank/flt.json", "rank/raid-flt.json", "rank/raid-masullo.json", "
               "docs/how-the-game-works.md"]                     # linked from the game's Help ("How the game works")
 GAME_TREES = [("web", ("*",)), ("topology", ("*",)), ("worlds", ("*-world-3d.html",))]
 GAME_PAGES = ["web/index.html", "web/play/index.html", "web/world3d/index.html"]
+SOCIAL_IMAGE = ROOT / "docs" / "images" / "social-preview.png"
 SKIP_SUFFIXES = {".py", ".pyc", ".log", ".tsv"}
 
 EXTERNAL = re.compile(
@@ -124,7 +125,9 @@ def frame(lang: str, current: str, this_file: str, title: str, body: str, altern
     links.append(f'<a href="{rel(this_file, alternate)}" hreflang="{other}" lang="{other}" class="lang">{L["other"]}</a>')
     site_title = cfg["title_" + lang] if f"title_{lang}" in cfg else cfg["title"]
     full = site_title if current == "index" else f"{title} · {site_title}"
+    description = description or first_paragraph(body)
     desc = f'<meta name="description" content="{html.escape(description, quote=True)}">\n' if description else ""
+    desc += social_tags(cfg, lang, this_file, alternate, full, description)
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -150,6 +153,56 @@ def frame(lang: str, current: str, this_file: str, title: str, body: str, altern
 </body>
 </html>
 """
+
+
+def public_path(name: str) -> str:
+    if name.endswith("index.html"):
+        return "/" + name[: -len("index.html")]
+    return "/" + name[: -len(".html")] if name.endswith(".html") else "/" + name
+
+
+def first_paragraph(body: str, limit: int = 200) -> str:
+    m = re.search(r"<p>(.*?)</p>", body, re.S)
+    if not m:
+        return ""
+    text = " ".join(html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).split())
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(",;:")
+    return cut + "…"
+
+
+def social_tags(cfg: dict, lang: str, this_file: str, alternate: str, title: str, description: str) -> str:
+    base = (cfg.get("site_url") or "").rstrip("/")
+    if not base:
+        return ""
+    e = lambda s: html.escape(s, quote=True)
+    other = "tr" if lang == "en" else "en"
+    locale = {"en": "en_GB", "tr": "tr_TR"}
+    tags = [
+        f'<link rel="canonical" href="{e(base + public_path(this_file))}">',
+        f'<link rel="alternate" hreflang="{lang}" href="{e(base + public_path(this_file))}">',
+        f'<link rel="alternate" hreflang="{other}" href="{e(base + public_path(alternate))}">',
+        '<meta property="og:type" content="website">',
+        f'<meta property="og:site_name" content="{e(cfg["title"])}">',
+        f'<meta property="og:title" content="{e(title)}">',
+        f'<meta property="og:url" content="{e(base + public_path(this_file))}">',
+        f'<meta property="og:locale" content="{locale[lang]}">',
+        f'<meta property="og:image" content="{e(base + "/assets/" + SOCIAL_IMAGE.name)}">',
+        '<meta property="og:image:width" content="1280">',
+        '<meta property="og:image:height" content="640">',
+        '<meta name="twitter:card" content="summary_large_image">',
+    ]
+    if description:
+        tags.append(f'<meta property="og:description" content="{e(description)}">')
+    return "\n".join(tags) + "\n"
+
+
+def sitemap(cfg: dict, pages: list[str]) -> str:
+    base = cfg["site_url"].rstrip("/")
+    urls = "".join(f"<url><loc>{html.escape(base + public_path(p))}</loc></url>\n" for p in pages)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
 
 
 def site_fields(cfg: dict, lang: str) -> dict:
@@ -318,9 +371,19 @@ def build(out: Path, game: bool = True, cfg: dict | None = None) -> list[str]:
         (out / "assets" / "brand").mkdir(parents=True, exist_ok=True)
         shutil.copyfile(f, out / "assets" / "brand" / f.name)
         written.append(f"assets/brand/{f.name}")
-    written += build_pages(out, cfg, notes)
+    if SOCIAL_IMAGE.is_file():
+        shutil.copyfile(SOCIAL_IMAGE, out / "assets" / SOCIAL_IMAGE.name)
+        written.append(f"assets/{SOCIAL_IMAGE.name}")
+    pages = build_pages(out, cfg, notes)
+    written += pages
     if game:
         written += build_game(out)
+    if cfg.get("site_url"):
+        listed = [p for p in pages if p.endswith(".html")] + (["game/web/play/index.html"] if game else [])
+        (out / "sitemap.xml").write_text(sitemap(cfg, listed), encoding="utf-8", newline="\n")
+        (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {cfg['site_url'].rstrip('/')}/sitemap.xml\n",
+                                        encoding="utf-8", newline="\n")
+        written += ["sitemap.xml", "robots.txt"]
     return written
 
 

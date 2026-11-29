@@ -42,7 +42,7 @@ MAX_BYTES = 5 * 1024 * 1024
 # Paths are POSIX, relative to the repository root. `**` matches across folders (fnmatch's `*` already does).
 ALLOW = [
     "*.lean", "ivt-cone*.json", "MathRPGLean/*", "lakefile.toml", "lake-manifest.json", "lean-toolchain",
-    "README.md", "AGENTS.md", "CLAUDE.md", ".claude/skills/*", "THIRD_PARTY.md", "LICENSE", "LICENSE-CC-BY", "NOTICE", "ROADMAP.md", ".gitignore", ".gitattributes",
+    "README.md", "SECURITY.md", "CONTRIBUTING.md", "CITATION.cff", ".github/workflows/tests.yml", "AGENTS.md", "CLAUDE.md", ".claude/skills/*", "THIRD_PARTY.md", "LICENSE", "LICENSE-CC-BY", "NOTICE", "ROADMAP.md", ".gitignore", ".gitattributes",
     "design/*", "docs/*", "dominions/*", "landmarks/*", "rank/*.json", "rank/RULES.md", "rank/mathlib-data-places.txt", "rank/ivt-world.tsv", "rank/mathlib-axioms.tsv.gz", "registry/*",
     "scenes/*", "server/*", "site/*", "tools/*", "topology/*", "video/*", "web/*", "world/*", "worlds/manifest.json",
 ]
@@ -60,7 +60,7 @@ DENY = [
     ("*_tmp.py", "one-off leftover script"),
     ("site/dist/*", "built site"),
 ]
-ALWAYS_LISTED = {"rank/ivt-world.tsv", ".claude/skills/mathrpg/SKILL.md"}   # listed exceptions to a DENY rule
+ALWAYS_LISTED = {"rank/ivt-world.tsv", ".claude/skills/mathrpg/SKILL.md", ".github/workflows/tests.yml"}   # listed exceptions to a DENY rule
 # Generated files that ship although git ignores them: the world page of each world in worlds/manifest.json.
 WORLDS_MANIFEST = "worlds/manifest.json"
 WORLD_PAGE = re.compile(r"^worlds/[\w-]+-world-3d\.html$")
