@@ -2071,3 +2071,126 @@ console.log("camera switch ok");
 class CameraSwitch(unittest.TestCase):
     def test_tab_keeps_the_view(self):
         self.assertIn("camera switch ok", run_node(CAMERA_SWITCH_TEST))
+
+
+ATLAS_ISLANDS_TEST = r'''
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+globalThis.fetch = async url => {
+  const path = fileURLToPath(url);
+  if (!existsSync(path)) return { ok: false, status: 404 };
+  return { ok: true, json: async () => JSON.parse(readFileSync(path, "utf8")), text: async () => readFileSync(path, "utf8") };
+};
+const { AtlasFrame, ATLAS_HUBS, atlasRoadChoice, loadAtlas } = await import("./web/world3d/atlas.js");
+const { atlasFacts } = await import("./web/world3d/renderer.js");
+const { atlasRegionsOf, atlasRoadsOf, readSave } = await import("./web/play/settings.js");
+const atlas = await loadAtlas();
+assert.deepEqual([...atlas.islands.keys()].sort(), ["compass", "folder"]);
+const frame = new AtlasFrame(atlas, 1536, 1536, "folder");
+assert.equal(frame.grouping, "folder");
+for (const item of frame.regions) {
+  const at = item.region.islands.folder;
+  assert.equal(item.x, at.x * 1000);
+  assert.equal(item.y, -at.y * 1000);
+}
+assert.equal(frame.islands.length, atlas.islands.get("folder").regions.length);
+const road = frame.roads[0];
+frame.arrange("compass");
+assert.equal(frame.islands.length, atlas.islands.get("compass").regions.length);
+assert.equal(road.x, (road.from.x + road.to.x) / 2);
+assert(frame.regions.some(item => item.x !== item.region.islands.folder.x * 1000));
+frame.arrange(null);
+assert.equal(frame.islands.length, 0);
+assert.equal(frame.regions[0].x, frame.regions[0].region.position.x * 1000);
+assert(frame.regions.some(item => item.lift > 0) && Math.max(...frame.regions.map(item => item.lift)) === 160);
+const two = atlasRoadChoice(atlas, 2);
+assert(![...two].some(r => ATLAS_HUBS.includes(r.a) || ATLAS_HUBS.includes(r.b)));
+const worlds = new Set(atlas.roads.flatMap(r => [r.a, r.b]).filter(id => !ATLAS_HUBS.includes(id)));
+assert(two.size <= 2 * worlds.size);
+for (const id of worlds) {
+  const own = atlas.roads.filter(r => (r.a === id || r.b === id) && !ATLAS_HUBS.includes(r.a) && !ATLAS_HUBS.includes(r.b));
+  const best = Math.max(0, ...own.map(r => r.count));
+  if (own.length) assert(own.some(r => two.has(r) && r.count === best), id);
+}
+assert.equal(atlasRoadChoice(atlas, "all"), null);
+assert.equal(atlasRoadChoice(atlas, 0).size, 0);
+frame.arrange("folder");
+frame.showRoads(0);
+frame.update(800, 600, frame.centerX, frame.centerY, 0.3, null, "ivt");
+const shown = frame.items.slice(0, frame.count).filter(item => item.road);
+assert(shown.length > 0 && shown.every(item => item.road.a === "ivt" || item.road.b === "ivt"));
+const rows = new Map(atlasFacts(atlas, ["Mathlib.Algebra"], { grouping: "folder", roads: 2 }));
+assert(rows.get("Regions").startsWith("Folder of the statement: 15 islands"));
+assert(rows.get("Height").includes("rank of its own statement"));
+assert(rows.get("Roads").includes("each world's 2 with the most gateways"));
+assert.equal(atlasRegionsOf({}), "folder");
+assert.equal(atlasRoadsOf({ atlasRoads: 5 }), 2);
+const store = new Map([["mathrpg:play", JSON.stringify({ settings: { atlasRegions: "compass", atlasRoads: 2 } })]]);
+const save = readSave(() => ({ getItem: key => store.get(key) ?? null }));
+assert.equal(save.settings.atlasRegions, "compass");
+assert.equal(save.settings.atlasRoads, undefined);
+console.log("atlas islands ok");
+'''
+
+
+class AtlasIslands(unittest.TestCase):
+    def test_islands_roads_and_heights(self):
+        self.assertIn("atlas islands ok", run_node(ATLAS_ISLANDS_TEST))
+
+
+CONSOLE_TEST = r'''
+import assert from "node:assert/strict";
+import { commands, execute, words, matchWorlds, SCREENS, LAB_TOOLS, MAX_WORDS } from "./web/play/console.js";
+import { parseRoute } from "./web/play/routes.js";
+const went = [];
+const ctx = {
+  navigate: hash => went.push(hash), back: () => went.push("back"), leave: href => went.push(href),
+  site: () => null, worlds: async () => [["ivt", "Intermediate value theorem"], ["Q1", "Gödel's incompleteness theorem"],
+    ["Q2", "Gödel's completeness theorem"], ["flt", "FLT"]],
+  where: () => "Menu › Atlas", facts: () => null, camera: () => false, draw: () => false, view3d: () => false,
+  atlasChoice: (label, value) => went.push(`${label}=${value}`) > 0,
+  history: () => ["help"], clear: () => went.push("clear"),
+};
+const help = await execute("help", ctx);
+for (const name of Object.keys(commands)) assert(help.some(line => line.trimStart().startsWith(name)), name);
+assert.deepEqual(await execute("rm -rf /", ctx), ["No such command: rm. Type help."]);
+assert.deepEqual(await execute("constructor", ctx), ["No such command: constructor. Type help."]);
+assert.deepEqual(await execute("__proto__", ctx), ["No such command: __proto__. Type help."]);
+assert.deepEqual(await execute("   ", ctx), []);
+for (const hash of Object.values(SCREENS)) assert(parseRoute(hash), hash);
+await execute("open workbench", ctx);
+assert.equal(went.at(-1), "#/workbench");
+await execute("go ivt", ctx);
+assert.equal(went.at(-1), "#/world/ivt");
+await execute("go godels compl", ctx);
+assert.equal(went.at(-1), "#/world/Q2");
+const many = await execute("go godel", ctx);
+assert.equal(many[0], "Several worlds match:");
+assert.equal(went.at(-1), "#/world/Q2");
+assert.deepEqual(await execute("site", ctx), ["This copy of the game has no website beside it."]);
+assert.match((await execute("lab aphorism", ctx))[1], /aphorism_lab\.py/);
+assert.equal((await execute("lab", ctx)).length, Object.keys(LAB_TOOLS).length + 1);
+assert.match((await execute("go ${alert(1)}", ctx))[0], /No world matches/);
+assert.deepEqual(await execute("regions group", ctx), ["Regions: group."]);
+assert.equal(went.at(-1), "Regions=compass");
+assert.deepEqual(await execute("roads 2", ctx), ["Roads: 2 per world."]);
+assert.equal(went.at(-1), "Roads per world=2");
+assert.deepEqual(await execute("roads 5", ctx), ["roads 0|1|2|3|4|6|all"]);
+assert.match((await execute("draw far", ctx))[0], /3D map/);
+assert.equal(words("a ".repeat(50)).length, MAX_WORDS);
+assert.equal(words("x".repeat(500))[0].length, 200);
+assert.deepEqual(matchWorlds([["a", "Abel"]], ""), []);
+console.log("console ok");
+'''
+
+
+class Console(unittest.TestCase):
+    def test_commands(self):
+        self.assertIn("console ok", run_node(CONSOLE_TEST))
+
+    def test_console_evaluates_nothing(self):
+        source = (ROOT / "web" / "play" / "console.js").read_text(encoding="utf-8")
+        for word in ("eval(", "Function(", "innerHTML", "outerHTML", "insertAdjacentHTML", "fetch(", "import(",
+                     "localStorage", "sessionStorage", "document.write"):
+            self.assertNotIn(word, source)

@@ -19,6 +19,19 @@ export function worldDetailOf(settings) {
   return WORLD_DETAILS.includes(settings?.worldDetail) ? settings.worldDetail : DEFAULT_WORLD_DETAIL;
 }
 
+export const ATLAS_REGIONS = Object.freeze(["folder", "compass"]);
+export const DEFAULT_ATLAS_REGIONS = "folder";
+export const ATLAS_ROADS = Object.freeze([0, 1, 2, 3, 4, 6, "all"]);
+export const DEFAULT_ATLAS_ROADS = 2;
+
+export function atlasRegionsOf(settings) {
+  return ATLAS_REGIONS.includes(settings?.atlasRegions) ? settings.atlasRegions : DEFAULT_ATLAS_REGIONS;
+}
+
+export function atlasRoadsOf(settings) {
+  return ATLAS_ROADS.includes(settings?.atlasRoads) ? settings.atlasRoads : DEFAULT_ATLAS_ROADS;
+}
+
 export function readSave(storage = () => globalThis.localStorage) {
   let data;
   try {
@@ -40,6 +53,8 @@ export function readSave(storage = () => globalThis.localStorage) {
   // The 3D viewer's switches (legend, gateway rings, What you see panel, camera speed, flat or 3D atlas, Map facts).
   // Like the draw distance, only a value that differs from the default is kept.
   for (const name of ["legend", "gates", "atlas3d", "mapFacts"]) if (values?.[name] === false) settings[name] = false;
+  if (atlasRegionsOf(values) !== DEFAULT_ATLAS_REGIONS) settings.atlasRegions = atlasRegionsOf(values);
+  if (atlasRoadsOf(values) !== DEFAULT_ATLAS_ROADS) settings.atlasRoads = atlasRoadsOf(values);
   if (typeof values?.infoPanel === "boolean") settings.infoPanel = values.infoPanel;
   if (CAMERA_SPEEDS.includes(values?.cameraSpeed) && values.cameraSpeed !== 1) settings.cameraSpeed = values.cameraSpeed;
   return { settings, last: typeof data?.last === "string" ? data.last : null };

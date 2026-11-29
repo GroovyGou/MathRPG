@@ -34,6 +34,8 @@ export const topics = {
     <p>In free roam, W A S D move, Q and E move down and up, and Shift speeds you up. Click a place to select it
     or double-click to enter. Escape clears the selection. Use 1, 2, 3 or 0 to change its depth.
     Backspace goes back and M opens the atlas.</p>
+    <p>The key left of 1 opens the console on every screen. It runs only the game's own commands (help, open, go,
+    find, where, facts, camera, draw, view, lab, history, clear); type help for the list. Esc closes it.</p>
     <p>On the map, Tab switches between orbit and free roam; Shift+Tab leaves the map. Hold Z to move much
     more slowly. The View button opens the camera switch, Speed (the base speed), Layout, Colour by, Road flow,
     Gates, Whole proof (in a world that has one) and Map facts; Esc closes it. Map facts, in the map's top-left

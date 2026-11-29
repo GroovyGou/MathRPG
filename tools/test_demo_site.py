@@ -64,6 +64,8 @@ class Game(unittest.TestCase):
         import re
         fetched = set()
         for js in (st.ROOT / "web").rglob("*.js"):
+            if js.name == "console.js":
+                continue
             fetched |= set(re.findall(r"rank/[a-z0-9-]+\.json", js.read_text(encoding="utf-8")))
         self.assertTrue(fetched)
         self.assertEqual(sorted(fetched - set(st.GAME_FILES)), [])

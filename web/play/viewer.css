@@ -144,6 +144,9 @@
   .atlas-labels span { position:absolute; top:0; left:0; font-size:24px; line-height:1.2; white-space:nowrap;
     transform-origin:0 0; color:var(--ink); text-shadow:0 0 5px var(--bg), 0 0 9px var(--bg); }
   .draw-distance { display:inline-flex; align-items:center; gap:4px; max-width:100%; }
+  .draw-distance[hidden] { display:none; }
+  .atlas-labels span.atlas-island-name { font-size:15px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--dim); }
   .draw-distance input { width:7em; accent-color:var(--accent); }
   .draw-distance output { min-width:9ch; color:var(--dim); }
   /* Title row with the show/hide switches; grouped toolbar; What you see tabs. */

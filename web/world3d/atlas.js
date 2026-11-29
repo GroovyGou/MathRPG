@@ -16,13 +16,53 @@ export async function loadLegacyAtlas() {
 }
 
 export async function loadAtlas() {
-  const [data, catalogue, manifest, legacy] = await Promise.all([
+  const [data, catalogue, manifest, legacy, islands] = await Promise.all([
     read(new URL("topology/atlas-large.json", repository), true),
     read(new URL("topology/catalogue.json", repository), true),
     read(new URL("worlds/manifest.json", repository), true),
     loadLegacyAtlas(),
+    read(new URL("topology/atlas-islands.json", repository), true),
   ]);
-  return largeAtlasModel(data, catalogue, manifest, legacy);
+  return withIslands(largeAtlasModel(data, catalogue, manifest, legacy), islands);
+}
+
+export const ATLAS_HUBS = Object.freeze(["ivt", "reciprocity"]);
+export const ATLAS_HEIGHT = 160;
+
+export function withIslands(atlas, islands) {
+  if (islands?.format !== "mathrpg-atlas-islands/1") throw new Error("Unsupported atlas islands format.");
+  atlas.islands = new Map(Object.entries(islands.groupings).map(([key, grouping]) => [key, {
+    key, label: grouping.label, regions: grouping.regions }]));
+  for (const region of atlas.catalogue) {
+    if (!region.position) continue;
+    region.islands = {};
+    for (const [key, grouping] of Object.entries(islands.groupings)) {
+      const at = grouping.worlds[region.id];
+      if (at) region.islands[key] = at;
+    }
+    const statement = islands.statement[region.id];
+    region.statementRank = statement?.rank ?? null;
+    region.folder = statement?.folder ?? null;
+  }
+  return atlas;
+}
+
+export function atlasRoadChoice(atlas, perWorld) {
+  if (perWorld === "all" || perWorld === Infinity) return null;
+  const chosen = new Set(), byWorld = new Map();
+  for (const road of atlas.roads) {
+    if (ATLAS_HUBS.includes(road.a) || ATLAS_HUBS.includes(road.b)) continue;
+    for (const [world, other] of [[road.a, road.b], [road.b, road.a]]) {
+      const list = byWorld.get(world) ?? [];
+      list.push([road, other]);
+      byWorld.set(world, list);
+    }
+  }
+  for (const list of byWorld.values()) {
+    list.sort(([a, x], [b, y]) => b.count - a.count || (x < y ? -1 : x > y ? 1 : 0));
+    for (const [road] of list.slice(0, perWorld)) chosen.add(road);
+  }
+  return chosen;
 }
 
 export const compassColours = new Map([
@@ -267,26 +307,22 @@ class NearestHeap {
 }
 
 export class AtlasFrame {
-  constructor(atlas, budget = ATLAS_BUDGET, pointBudget = ATLAS_POINT_BUDGET) {
+  constructor(atlas, budget = ATLAS_BUDGET, pointBudget = ATLAS_POINT_BUDGET, grouping = null) {
+    this.atlas = atlas;
     this.regions = atlas.catalogue.filter(region => region.position).map(region => ({
-      region, x: region.position.x * 1000, y: -region.position.y * 1000,
-      radius: 2 + 0.72 * Math.log2(1 + region.places), level: 0,
+      region, x: 0, y: 0, radius: 2 + 0.72 * Math.log2(1 + region.places), level: 0,
+      height: Math.max(0, region.statementRank ?? 0),
     }));
+    const tallest = Math.max(1, ...this.regions.map(item => item.height));
+    for (const item of this.regions) item.lift = item.height / tallest * ATLAS_HEIGHT;
     this.byId = new Map(this.regions.map(item => [item.region.id, item]));
     this.roads = [];
     for (const road of atlas.roads) {
       const from = this.byId.get(road.a), to = this.byId.get(road.b);
-      if (!from || !to) continue;
-      const dx = to.x - from.x, dy = to.y - from.y;
-      this.roads.push({ road, from, to, x: (from.x + to.x) / 2, y: (from.y + to.y) / 2,
-        length: Math.hypot(dx, dy), angle: Math.atan2(dy, dx), stroke: 0.35 + 0.20 * Math.log2(1 + road.count) });
+      if (from && to) this.roads.push({ road, from, to, stroke: 0.35 + 0.20 * Math.log2(1 + road.count) });
     }
-    const xs = this.regions.map(item => item.x), ys = this.regions.map(item => item.y);
-    const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys);
-    this.mapWidth = right - left + 100;
-    this.mapHeight = bottom - top + 100;
-    this.centerX = (left + right) / 2;
-    this.centerY = (top + bottom) / 2;
+    this.choice = null;
+    this.arrange(grouping);
     // `items[0 … count)` is what this frame draws: the regions and roads (nearest first), then the preview points
     // (nearest first). `distances` are those of the regions and roads.
     this.main = new NearestHeap(budget);
@@ -298,6 +334,37 @@ export class AtlasFrame {
     this.count = 0;
     this.nearby = Array(3).fill(null);
     this.nearbyDistances = new Float64Array(this.nearby.length);
+  }
+
+  arrange(grouping) {
+    const islands = grouping && this.atlas.islands?.get(grouping);
+    this.grouping = islands ? grouping : null;
+    for (const item of this.regions) {
+      const at = islands && item.region.islands?.[grouping];
+      const point = at ?? item.region.position;
+      item.x = point.x * 1000;
+      item.y = -point.y * 1000;
+      item.island = at?.region ?? null;
+    }
+    for (const item of this.roads) {
+      const { from, to } = item, dx = to.x - from.x, dy = to.y - from.y;
+      Object.assign(item, { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2, length: Math.hypot(dx, dy),
+        angle: Math.atan2(dy, dx), across: Boolean(from.island && from.island !== to.island) });
+    }
+    this.islands = islands ? islands.regions.map(island => ({ island, x: island.x * 1000, y: -island.y * 1000,
+      radius: island.radius * 1000 })) : [];
+    const xs = this.regions.map(item => item.x), ys = this.regions.map(item => item.y);
+    for (const island of this.islands) xs.push(island.x - island.radius, island.x + island.radius);
+    for (const island of this.islands) ys.push(island.y - island.radius, island.y + island.radius);
+    const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys);
+    this.mapWidth = right - left + 100;
+    this.mapHeight = bottom - top + 100;
+    this.centerX = (left + right) / 2;
+    this.centerY = (top + bottom) / 2;
+  }
+
+  showRoads(perWorld) {
+    this.choice = atlasRoadChoice(this.atlas, perWorld);
   }
 
   // extent: the flat [width, height] that holds the whole view when the map is tilted (3D), for culling.
@@ -335,6 +402,7 @@ export class AtlasFrame {
     }
     for (let i = 0; i < this.roads.length; i++) {
       const item = this.roads[i];
+      if (this.choice && !this.choice.has(item.road) && item.road.a !== focusId && item.road.b !== focusId) continue;
       const ax = item.from.x - x, ay = item.from.y - y, bx = item.to.x - x, by = item.to.y - y;
       const distance = atlasRoadDistance(ax, ay, bx, by);
       const bleed = 2 / scale;

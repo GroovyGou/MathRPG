@@ -1,6 +1,6 @@
 # Navigation, console and atlas (design, 28.11.2026)
 
-Status: design only, not built. This note follows a playtest of the built demo site. It lists every page, says how
+Status: steps 1–4 built (28–29.11); see section 7. This note follows a playtest of the built demo site. It lists every page, says how
 they should link, and proposes an in-game console and a redesigned atlas. Each item is built only after it is
 approved.
 
@@ -150,4 +150,14 @@ never as HTML. Unknown words answer "No such command; type help."
 | 1 | Play continues on the map; "Site" link; Records through the shell; aphorism names and links | small |
 | 2 | Tab without a jump | small |
 | 3 | Console with the table above | medium |
-| 4 | Atlas regions, roads, 2D/3D, draw distance, panels | large; needs design choices |
+| 4 | Atlas regions, roads, 2D/3D, draw distance, panels | built 29.11 (choices below) |
+
+Choices made on 29.11.2026:
+- **Regions:** both groupings, chosen in a Regions menu: the folder of the world's own statement (default; folders
+  with fewer than four worlds under Other) and today's Mathlib group of most places.
+- **Layout:** separate islands; MDS inside each island, islands by the mean distance, spread until none overlap.
+- **Height (3D):** the rank of the world's own statement; a thin stem joins the raised disc to its spot on the ground.
+- **Roads:** each world's two with the most gateways (hub roads of IVT and Reciprocity not counted), all roads of
+  the selected world, and a Roads menu (0, 1, 2, 3, 4, 6 or all per world).
+- **Draw distance:** 3D only; far discs dim to 40 % and stay pickable, their names and roads fade.
+- **Map facts:** folded at the start on the atlas.

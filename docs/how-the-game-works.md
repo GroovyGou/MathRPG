@@ -64,8 +64,12 @@ reading, so the two are never confused.
 
 The title screen has **Play** (the atlas; after a visit it says "Continue" and returns to the last place on the map, never to a Learn or My work screen), **Learn**, **My work** and, on the demo site, **Site**.
 
-- **Atlas.** The map of the worlds. Map facts explains the positions (classical MDS of the shared-places distance;
-  two dimensions keep only part of it, so nearness is a hint) and the roads. The raid strip lists the raids.
+- **Atlas.** The map of the worlds, grouped into islands: by the Mathlib folder of each world's own statement
+  (the default) or by the Mathlib group most of its places come from. Inside an island, worlds lie by classical MDS
+  of the shared-places distance; two dimensions keep only part of it, so nearness is a hint. 2D is the flat map; 3D
+  raises each disc to the rank of its own statement, and only 3D has a draw distance. Roads: each world's strongest
+  two by default (the Roads menu), and all roads of the selected world. Islands come from
+  `world/atlas_islands.py` (`topology/atlas-islands.json`). The raid strip lists the raids.
 - **Worlds.** Height is rank. Select a place to read its **place card**: its rank, kind, foundations and, when the
   place texts are present, its Lean docstring and statement. Double-click to enter a place; Backspace goes back.
   Layouts (View) arrange the same places in other ways; height keeps its meaning. The IVT, Reciprocity, FLT and
@@ -99,6 +103,10 @@ The title screen has **Play** (the atlas; after a visit it says "Continue" and r
   majority merge is what fails). Every number on a card comes from `rank/aphorism-lab.json`, made by
   `world/aphorism_lab.py`. The cards use the words of the table in "Six kinds of statement" above: a
   translation is a measurable version of a claim, a frame a presentation choice, and a reading only an interpretation.
+- **Console.** The key left of 1 (or Settings › Open the console) opens a command line on every screen. It runs only
+  the commands in `web/play/console.js`: `help`, `open <screen>`, `go <world>`, `find <text>`, `where`, `facts`,
+  `camera orbit|roam`, `draw <distance>`, `view 2d|3d`, `regions folder|group`, `roads <count>|all`, `lab [tool]`, `history`, `clear`. Nothing typed is evaluated
+  as code. `lab` prints the local command for a lab tool, for your own terminal or AI assistant; it runs nothing.
 - **Help** and **Settings**: controls, shapes and colours, fog, gateways, layouts, run categories (Human,
   AI-assisted, Automated: who did the work; Lean checks it in every category) and sources.
 

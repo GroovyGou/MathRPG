@@ -11,6 +11,7 @@ import { el, linkRaidQuests, showPanelQuest, showQuest, usePlayStyles } from "./
 import { showWorkbench } from "./workbench/index.js";
 import { renderScratch } from "./workbench/scratch.js";
 import { showJournal } from "./journal.js";
+import { mountConsole } from "./console.js";
 import { createLessonGuide } from "./lessons.js";
 
 const title = "MathRPG: Army of Truth";
@@ -807,11 +808,19 @@ function openScreen(route, visit) {
     case "workbench":
     case "workbenchItem": return void showWorkbench(card("Workbench"), route.args, { signal: pending.signal });
     case "journal": return void showJournal(card("Journal"), { signal: pending.signal });
-    case "settings":
-      return showSettings(card("Settings"), save.settings, () => {
+    case "settings": {
+      const root = card("Settings");
+      showSettings(root, save.settings, () => {
         applyTheme();
         return writeSave(save);
       }, { startOver, resetSettings: settings => resetSettings(settings) });
+      const line = el("p", "The console runs the game's own commands: help, go, find, facts, lab and others. ");
+      const button = el("button", "Open the console", { type: "button" });
+      button.onclick = () => gameConsole?.open(true);
+      line.append(button, " (or press the key left of 1).");
+      root.append(line);
+      return;
+    }
     default: {
       const entry = future[route?.name];
       if (entry) card(entry[0]).append(`Coming in ${entry[1]}.`);
@@ -822,6 +831,52 @@ function openScreen(route, visit) {
 
 applyTheme();
 tools = createTools();
+const gameConsole = mountConsole(document, {
+  navigate: hash => { location.hash = hash; },
+  back: () => history.back(),
+  leave: href => { location.href = href; },
+  site: () => {
+    const site = document.querySelector('meta[name="mathrpg-site"]')?.content;
+    return site ? new URL(site, location.href).href : null;
+  },
+  worlds: () => requestAtlas().then(atlas => [...atlas.regions].map(([id, region]) => [id, region.label])),
+  where: () => trail(renderedRoute, trailLabels).map(part => part.label).join(" › "),
+  facts: () => {
+    const box = document.getElementById("map-facts-list");
+    if (!box || !isViewer(renderedRoute)) return null;
+    const terms = [...box.querySelectorAll("dt")];
+    return terms.map(dt => [dt.textContent, dt.nextElementSibling?.textContent ?? ""]);
+  },
+  camera: mode => {
+    const button = document.getElementById(mode);
+    if (!button || renderedRoute?.name !== "world") return false;
+    if (button.getAttribute("aria-pressed") !== "true") button.click();
+    return true;
+  },
+  draw: name => {
+    const input = document.querySelector('input[aria-label="Draw distance"]');
+    const index = ["near", "medium", "far", "unlimited"].indexOf(name);
+    if (!input || input.closest("[hidden]") || !isViewer(renderedRoute) || index < 0) return false;
+    input.value = String(index);
+    input.dispatchEvent(new Event("input"));
+    input.dispatchEvent(new Event("change"));
+    return true;
+  },
+  atlasChoice: (label, value) => {
+    const select = document.querySelector(`select[aria-label="${label}"]`);
+    if (!select || select.hidden || renderedRoute?.name !== "atlas") return false;
+    if (![...select.options].some(option => option.value === value)) return false;
+    select.value = value;
+    select.dispatchEvent(new Event("change"));
+    return true;
+  },
+  view3d: on => {
+    const button = document.querySelector(".atlas-view-toggle");
+    if (!button || renderedRoute?.name !== "atlas") return false;
+    if ((button.getAttribute("aria-pressed") === "true") !== on) button.click();
+    return true;
+  },
+});
 window.addEventListener("hashchange", render);
 window.addEventListener("popstate", render);
 render();

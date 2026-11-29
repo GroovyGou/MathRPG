@@ -1,0 +1,3183 @@
+{
+ "format": "mathrpg-atlas-islands/1",
+ "method": "classical MDS of the Jaccard distance inside each island; islands by MDS of the mean distance, spread until none overlap",
+ "min_region": 4,
+ "groupings": {
+  "compass": {
+   "label": "Mathlib group of most places",
+   "regions": [
+    {
+     "id": "Mathlib.Algebra",
+     "label": "Algebra",
+     "count": 110,
+     "x": 0.271943,
+     "y": -0.21682,
+     "radius": 0.395581
+    },
+    {
+     "id": "Core",
+     "label": "Core",
+     "count": 57,
+     "x": -0.250812,
+     "y": 0.283356,
+     "radius": 0.292154
+    },
+    {
+     "id": "Mathlib.Order",
+     "label": "Order",
+     "count": 36,
+     "x": -0.393372,
+     "y": -0.260447,
+     "radius": 0.2376
+    },
+    {
+     "id": "Mathlib.Data",
+     "label": "Data",
+     "count": 9,
+     "x": 0.201232,
+     "y": 0.339791,
+     "radius": 0.132
+    },
+    {
+     "id": "Mathlib.CategoryTheory",
+     "label": "Category theory",
+     "count": 2,
+     "x": 0.427836,
+     "y": 0.262696,
+     "radius": 0.07618
+    }
+   ],
+   "worlds": {
+    "Q11518": {
+     "region": "Mathlib.Algebra",
+     "x": 0.077923,
+     "y": -0.314881
+    },
+    "Q26708": {
+     "region": "Core",
+     "x": -0.018836,
+     "y": 0.321149
+    },
+    "Q132427": {
+     "region": "Mathlib.Algebra",
+     "x": 0.525328,
+     "y": -0.253602
+    },
+    "Q137164": {
+     "region": "Mathlib.Order",
+     "x": -0.537129,
+     "y": -0.268975
+    },
+    "Q154210": {
+     "region": "Mathlib.Algebra",
+     "x": 0.07642,
+     "y": -0.314511
+    },
+    "Q172298": {
+     "region": "Core",
+     "x": -0.139247,
+     "y": 0.219833
+    },
+    "Q179208": {
+     "region": "Mathlib.Algebra",
+     "x": 0.255052,
+     "y": 0.091604
+    },
+    "Q179467": {
+     "region": "Mathlib.Algebra",
+     "x": 0.539326,
+     "y": -0.252397
+    },
+    "Q180345X": {
+     "region": "Core",
+     "x": -0.344006,
+     "y": 0.198932
+    },
+    "Q180345": {
+     "region": "Core",
+     "x": -0.345922,
+     "y": 0.202249
+    },
+    "Q182505": {
+     "region": "Mathlib.Order",
+     "x": -0.535507,
+     "y": -0.27382
+    },
+    "Q188295": {
+     "region": "Core",
+     "x": -0.354441,
+     "y": 0.260954
+    },
+    "Q189136": {
+     "region": "Mathlib.Algebra",
+     "x": 0.113343,
+     "y": -0.334833
+    },
+    "Q190391": {
+     "region": "Mathlib.Algebra",
+     "x": 0.5472,
+     "y": -0.242374
+    },
+    "Q190556": {
+     "region": "Mathlib.Algebra",
+     "x": 0.048292,
+     "y": -0.253366
+    },
+    "Q191693": {
+     "region": "Mathlib.Order",
+     "x": -0.546768,
+     "y": -0.256739
+    },
+    "Q192760": {
+     "region": "Mathlib.Algebra",
+     "x": 0.530032,
+     "y": -0.247153
+    },
+    "Q193286": {
+     "region": "Mathlib.Algebra",
+     "x": 0.086496,
+     "y": -0.319701
+    },
+    "Q193878": {
+     "region": "Core",
+     "x": -0.268029,
+     "y": 0.170606
+    },
+    "Q193910": {
+     "region": "Core",
+     "x": -0.301957,
+     "y": 0.171126
+    },
+    "Q213603": {
+     "region": "Core",
+     "x": -0.407168,
+     "y": 0.305223
+    },
+    "Q220680": {
+     "region": "Mathlib.Algebra",
+     "x": 0.062145,
+     "y": -0.293082
+    },
+    "Q226014": {
+     "region": "Mathlib.Order",
+     "x": -0.536052,
+     "y": -0.272355
+    },
+    "Q245098": {
+     "region": "Mathlib.Order",
+     "x": -0.251143,
+     "y": -0.391591
+    },
+    "Q253214": {
+     "region": "Mathlib.Algebra",
+     "x": 0.257773,
+     "y": -0.251415
+    },
+    "Q258374": {
+     "region": "Core",
+     "x": -0.460583,
+     "y": 0.392039
+    },
+    "Q276082": {
+     "region": "Core",
+     "x": -0.311679,
+     "y": 0.255844
+    },
+    "Q282649": {
+     "region": "Mathlib.Algebra",
+     "x": 0.504299,
+     "y": -0.272336
+    },
+    "Q285719": {
+     "region": "Mathlib.Algebra",
+     "x": 0.08104,
+     "y": -0.315262
+    },
+    "Q288465": {
+     "region": "Mathlib.Algebra",
+     "x": 0.245744,
+     "y": 0.130117
+    },
+    "Q303402": {
+     "region": "Core",
+     "x": -0.242879,
+     "y": 0.124174
+    },
+    "Q318767": {
+     "region": "Mathlib.Algebra",
+     "x": 0.082811,
+     "y": -0.321766
+    },
+    "Q338886": {
+     "region": "Mathlib.Algebra",
+     "x": 0.461529,
+     "y": -0.278654
+    },
+    "Q386292": {
+     "region": "Mathlib.Algebra",
+     "x": 0.548152,
+     "y": -0.185955
+    },
+    "Q420714": {
+     "region": "Mathlib.Algebra",
+     "x": 0.314588,
+     "y": -0.317794
+    },
+    "Q422187": {
+     "region": "Core",
+     "x": -0.034901,
+     "y": 0.309324
+    },
+    "Q459547": {
+     "region": "Mathlib.Algebra",
+     "x": 0.08906,
+     "y": -0.316121
+    },
+    "Q468391": {
+     "region": "Core",
+     "x": -0.451899,
+     "y": 0.444268
+    },
+    "Q470877": {
+     "region": "Mathlib.Algebra",
+     "x": 0.49711,
+     "y": -0.277245
+    },
+    "Q472883": {
+     "region": "Mathlib.Algebra",
+     "x": 0.31642,
+     "y": -0.164254
+    },
+    "Q474881": {
+     "region": "Core",
+     "x": -0.181647,
+     "y": 0.398133
+    },
+    "Q505798": {
+     "region": "Core",
+     "x": -0.205461,
+     "y": 0.215206
+    },
+    "Q510197": {
+     "region": "Core",
+     "x": -0.305981,
+     "y": 0.214011
+    },
+    "Q530152": {
+     "region": "Mathlib.Algebra",
+     "x": 0.506835,
+     "y": -0.272475
+    },
+    "Q536640": {
+     "region": "Mathlib.Data",
+     "x": 0.187897,
+     "y": 0.334269
+    },
+    "Q537618": {
+     "region": "Mathlib.Algebra",
+     "x": 0.08719,
+     "y": -0.323398
+    },
+    "Q550402": {
+     "region": "Mathlib.Algebra",
+     "x": 0.549515,
+     "y": -0.19334
+    },
+    "Q570779": {
+     "region": "Core",
+     "x": -0.165571,
+     "y": 0.138886
+    },
+    "Q576478": {
+     "region": "Mathlib.Algebra",
+     "x": 0.527254,
+     "y": -0.25995
+    },
+    "Q595466": {
+     "region": "Core",
+     "x": -0.458551,
+     "y": 0.456063
+    },
+    "Q609612": {
+     "region": "Mathlib.Order",
+     "x": -0.255166,
+     "y": -0.09497
+    },
+    "Q619985": {
+     "region": "Core",
+     "x": -0.170799,
+     "y": 0.166237
+    },
+    "Q632546": {
+     "region": "Mathlib.Algebra",
+     "x": 0.330717,
+     "y": -0.300027
+    },
+    "Q642620": {
+     "region": "Mathlib.Algebra",
+     "x": 0.234824,
+     "y": -0.223015
+    },
+    "Q643826": {
+     "region": "Mathlib.Algebra",
+     "x": 0.444727,
+     "y": -0.279922
+    },
+    "Q656198": {
+     "region": "Core",
+     "x": -0.39186,
+     "y": 0.190641
+    },
+    "Q656645": {
+     "region": "Mathlib.Data",
+     "x": 0.189335,
+     "y": 0.319576
+    },
+    "Q656772": {
+     "region": "Mathlib.Algebra",
+     "x": 0.156532,
+     "y": 0.017309
+    },
+    "Q660799": {
+     "region": "Mathlib.Algebra",
+     "x": 0.115309,
+     "y": -0.331802
+    },
+    "Q670235": {
+     "region": "Core",
+     "x": -0.07968,
+     "y": 0.390919
+    },
+    "Q716171": {
+     "region": "Mathlib.Algebra",
+     "x": 0.161292,
+     "y": -0.01612
+    },
+    "Q718875": {
+     "region": "Core",
+     "x": -0.218811,
+     "y": 0.170915
+    },
+    "Q720469": {
+     "region": "Mathlib.Algebra",
+     "x": 0.147064,
+     "y": -0.013399
+    },
+    "Q727102": {
+     "region": "Mathlib.Algebra",
+     "x": 0.081992,
+     "y": -0.320104
+    },
+    "Q739403": {
+     "region": "Mathlib.Algebra",
+     "x": 0.084779,
+     "y": -0.317082
+    },
+    "Q752375": {
+     "region": "Mathlib.Order",
+     "x": -0.211998,
+     "y": -0.340799
+    },
+    "Q756946": {
+     "region": "Core",
+     "x": -0.393019,
+     "y": 0.227879
+    },
+    "Q764287": {
+     "region": "Mathlib.Data",
+     "x": 0.297947,
+     "y": 0.342121
+    },
+    "Q765987": {
+     "region": "Mathlib.Order",
+     "x": -0.262401,
+     "y": -0.388975
+    },
+    "Q776578": {
+     "region": "Core",
+     "x": -0.393481,
+     "y": 0.205938
+    },
+    "Q791663": {
+     "region": "Core",
+     "x": -0.382929,
+     "y": 0.435574
+    },
+    "Q810431": {
+     "region": "Mathlib.Algebra",
+     "x": 0.48654,
+     "y": -0.267167
+    },
+    "Q842953": {
+     "region": "Mathlib.Order",
+     "x": -0.544467,
+     "y": -0.25062
+    },
+    "Q848375": {
+     "region": "Mathlib.Algebra",
+     "x": 0.12134,
+     "y": -0.32349
+    },
+    "Q853067": {
+     "region": "Core",
+     "x": -0.45063,
+     "y": 0.429994
+    },
+    "Q859122": {
+     "region": "Mathlib.Algebra",
+     "x": 0.123222,
+     "y": -0.335428
+    },
+    "Q866116": {
+     "region": "Mathlib.Algebra",
+     "x": 0.087627,
+     "y": -0.31009
+    },
+    "Q869647": {
+     "region": "Mathlib.Order",
+     "x": -0.206023,
+     "y": -0.181716
+    },
+    "Q872088": {
+     "region": "Mathlib.Order",
+     "x": -0.210795,
+     "y": -0.208619
+    },
+    "Q877489": {
+     "region": "Mathlib.Algebra",
+     "x": 0.087858,
+     "y": -0.316816
+    },
+    "Q914517": {
+     "region": "Mathlib.Algebra",
+     "x": 0.164809,
+     "y": -0.08414
+    },
+    "Q931001": {
+     "region": "Mathlib.Algebra",
+     "x": 0.105657,
+     "y": -0.330212
+    },
+    "Q939927": {
+     "region": "Mathlib.Algebra",
+     "x": 0.135342,
+     "y": -0.291156
+    },
+    "Q943246": {
+     "region": "Mathlib.Algebra",
+     "x": 0.281762,
+     "y": -0.219257
+    },
+    "Q944297": {
+     "region": "Mathlib.Algebra",
+     "x": 0.092091,
+     "y": -0.312267
+    },
+    "Q967972": {
+     "region": "Mathlib.Algebra",
+     "x": 0.528288,
+     "y": -0.259047
+    },
+    "Q978688": {
+     "region": "Mathlib.Algebra",
+     "x": 0.067763,
+     "y": -0.122572
+    },
+    "Q1008566": {
+     "region": "Mathlib.Algebra",
+     "x": 0.530677,
+     "y": -0.245009
+    },
+    "Q1032886": {
+     "region": "Mathlib.Data",
+     "x": 0.310911,
+     "y": 0.348187
+    },
+    "Q1033910": {
+     "region": "Mathlib.Order",
+     "x": -0.208589,
+     "y": -0.1706
+    },
+    "Q1038716": {
+     "region": "Mathlib.Algebra",
+     "x": 0.247059,
+     "y": -0.312862
+    },
+    "Q1047749": {
+     "region": "Core",
+     "x": -0.221713,
+     "y": 0.167063
+    },
+    "Q1050203": {
+     "region": "Mathlib.Order",
+     "x": -0.202849,
+     "y": -0.322484
+    },
+    "Q1052678": {
+     "region": "Mathlib.Algebra",
+     "x": 0.064548,
+     "y": -0.293456
+    },
+    "Q1057919": {
+     "region": "Mathlib.Data",
+     "x": 0.157183,
+     "y": 0.407047
+    },
+    "Q1065257": {
+     "region": "Mathlib.Order",
+     "x": -0.234886,
+     "y": -0.326757
+    },
+    "Q1065966": {
+     "region": "Mathlib.Algebra",
+     "x": 0.22344,
+     "y": 0.136287
+    },
+    "Q1067156": {
+     "region": "Mathlib.Order",
+     "x": -0.539333,
+     "y": -0.238968
+    },
+    "Q1067156X": {
+     "region": "Mathlib.Order",
+     "x": -0.545476,
+     "y": -0.261766
+    },
+    "Q1068085": {
+     "region": "Mathlib.Algebra",
+     "x": 0.098307,
+     "y": -0.312541
+    },
+    "Q1068283": {
+     "region": "Core",
+     "x": -0.263344,
+     "y": 0.284293
+    },
+    "Q1068976": {
+     "region": "Mathlib.Algebra",
+     "x": 0.272026,
+     "y": -0.024047
+    },
+    "Q1077462": {
+     "region": "Mathlib.Order",
+     "x": -0.217493,
+     "y": -0.198956
+    },
+    "Q1082910": {
+     "region": "Mathlib.Data",
+     "x": 0.152738,
+     "y": 0.291682
+    },
+    "Q1097021": {
+     "region": "Mathlib.Algebra",
+     "x": 0.428567,
+     "y": -0.269642
+    },
+    "Q1137014": {
+     "region": "Mathlib.Order",
+     "x": -0.212769,
+     "y": -0.332592
+    },
+    "Q1137206": {
+     "region": "Mathlib.Algebra",
+     "x": 0.180554,
+     "y": -0.312751
+    },
+    "Q1139041": {
+     "region": "Core",
+     "x": -0.25354,
+     "y": 0.220051
+    },
+    "Q1140119": {
+     "region": "Mathlib.Algebra",
+     "x": 0.526841,
+     "y": -0.259927
+    },
+    "Q1148215": {
+     "region": "Mathlib.CategoryTheory",
+     "x": 0.373656,
+     "y": 0.262696
+    },
+    "Q1149022": {
+     "region": "Mathlib.Algebra",
+     "x": 0.414692,
+     "y": -0.283129
+    },
+    "Q1149458": {
+     "region": "Core",
+     "x": -0.149436,
+     "y": 0.251731
+    },
+    "Q1153584": {
+     "region": "Mathlib.Order",
+     "x": -0.537995,
+     "y": -0.237958
+    },
+    "Q1186808": {
+     "region": "Core",
+     "x": -0.279115,
+     "y": 0.186403
+    },
+    "Q1187646": {
+     "region": "Mathlib.Algebra",
+     "x": 0.236794,
+     "y": 0.155104
+    },
+    "Q1188392": {
+     "region": "Core",
+     "x": -0.027542,
+     "y": 0.371843
+    },
+    "Q1191319": {
+     "region": "Mathlib.Order",
+     "x": -0.537477,
+     "y": -0.271232
+    },
+    "Q1191709": {
+     "region": "Mathlib.Order",
+     "x": -0.543488,
+     "y": -0.262947
+    },
+    "Q1194053": {
+     "region": "Mathlib.Algebra",
+     "x": 0.087116,
+     "y": -0.305832
+    },
+    "Q1217677": {
+     "region": "Mathlib.Algebra",
+     "x": 0.457973,
+     "y": -0.281479
+    },
+    "Q1227702": {
+     "region": "Mathlib.Algebra",
+     "x": 0.547644,
+     "y": -0.200949
+    },
+    "Q1227703": {
+     "region": "Mathlib.Algebra",
+     "x": 0.415228,
+     "y": -0.277893
+    },
+    "Q1243340": {
+     "region": "Core",
+     "x": -0.38466,
+     "y": 0.238919
+    },
+    "Q1259814": {
+     "region": "Mathlib.Algebra",
+     "x": 0.228498,
+     "y": 0.099235
+    },
+    "Q1306095": {
+     "region": "Mathlib.Algebra",
+     "x": 0.519123,
+     "y": -0.258796
+    },
+    "Q1346677": {
+     "region": "Mathlib.Algebra",
+     "x": 0.078826,
+     "y": -0.308739
+    },
+    "Q1426292": {
+     "region": "Mathlib.Algebra",
+     "x": 0.114126,
+     "y": -0.328708
+    },
+    "Q1443036": {
+     "region": "Mathlib.Algebra",
+     "x": 0.447642,
+     "y": -0.274169
+    },
+    "Q1457052": {
+     "region": "Core",
+     "x": -0.174491,
+     "y": 0.242972
+    },
+    "Q1471282": {
+     "region": "Core",
+     "x": -0.31242,
+     "y": 0.231395
+    },
+    "Q1472120": {
+     "region": "Mathlib.Algebra",
+     "x": 0.114846,
+     "y": -0.322402
+    },
+    "Q1477053": {
+     "region": "Core",
+     "x": -0.458726,
+     "y": 0.440814
+    },
+    "Q1506253": {
+     "region": "Core",
+     "x": -0.023643,
+     "y": 0.424971
+    },
+    "Q1535225": {
+     "region": "Core",
+     "x": -0.120891,
+     "y": 0.257481
+    },
+    "Q1551745": {
+     "region": "Core",
+     "x": -0.118977,
+     "y": 0.17412
+    },
+    "Q1566341": {
+     "region": "Mathlib.Order",
+     "x": -0.315453,
+     "y": -0.370473
+    },
+    "Q1568811": {
+     "region": "Core",
+     "x": -0.466406,
+     "y": 0.421452
+    },
+    "Q1632433": {
+     "region": "Mathlib.Algebra",
+     "x": 0.219191,
+     "y": -0.04798
+    },
+    "Q1727461": {
+     "region": "Mathlib.Algebra",
+     "x": 0.186863,
+     "y": -0.271988
+    },
+    "Q1752621": {
+     "region": "Mathlib.Algebra",
+     "x": 0.211335,
+     "y": -0.169963
+    },
+    "Q1766814": {
+     "region": "Core",
+     "x": -0.036973,
+     "y": 0.412763
+    },
+    "Q1816952": {
+     "region": "Mathlib.Algebra",
+     "x": 0.244356,
+     "y": -0.021388
+    },
+    "Q1893717": {
+     "region": "Core",
+     "x": -0.069417,
+     "y": 0.405682
+    },
+    "Q1933521": {
+     "region": "Core",
+     "x": -0.068322,
+     "y": 0.405859
+    },
+    "Q1966978": {
+     "region": "Mathlib.Algebra",
+     "x": 0.51963,
+     "y": -0.263318
+    },
+    "Q2027347": {
+     "region": "Mathlib.Algebra",
+     "x": 0.42367,
+     "y": -0.280352
+    },
+    "Q2093886": {
+     "region": "Mathlib.Algebra",
+     "x": 0.191925,
+     "y": -0.017072
+    },
+    "Q2096184": {
+     "region": "Mathlib.Algebra",
+     "x": 0.54395,
+     "y": -0.247461
+    },
+    "Q2226625": {
+     "region": "Core",
+     "x": -0.29082,
+     "y": 0.243663
+    },
+    "Q2226677": {
+     "region": "Mathlib.Algebra",
+     "x": 0.535262,
+     "y": -0.229689
+    },
+    "Q2226786": {
+     "region": "Core",
+     "x": -0.323084,
+     "y": 0.24239
+    },
+    "Q2226800": {
+     "region": "Mathlib.Algebra",
+     "x": 0.170364,
+     "y": -0.006223
+    },
+    "Q2226868": {
+     "region": "Mathlib.Algebra",
+     "x": 0.085173,
+     "y": -0.317068
+    },
+    "Q2266397": {
+     "region": "Mathlib.Algebra",
+     "x": 0.088041,
+     "y": -0.316099
+    },
+    "Q2267175": {
+     "region": "Mathlib.Algebra",
+     "x": 0.082338,
+     "y": -0.313814
+    },
+    "Q2275191": {
+     "region": "Mathlib.Order",
+     "x": -0.545672,
+     "y": -0.252892
+    },
+    "Q2379132": {
+     "region": "Mathlib.Algebra",
+     "x": 0.118373,
+     "y": -0.051939
+    },
+    "Q2471737": {
+     "region": "Core",
+     "x": -0.33019,
+     "y": 0.218868
+    },
+    "Q2525646": {
+     "region": "Core",
+     "x": -0.05853,
+     "y": 0.324412
+    },
+    "Q2631152": {
+     "region": "Mathlib.Order",
+     "x": -0.534488,
+     "y": -0.272792
+    },
+    "Q2919401": {
+     "region": "Mathlib.Algebra",
+     "x": 0.234748,
+     "y": -0.215237
+    },
+    "Q3229335": {
+     "region": "Mathlib.Algebra",
+     "x": 0.527401,
+     "y": -0.259594
+    },
+    "Q3229352": {
+     "region": "Mathlib.Order",
+     "x": -0.535999,
+     "y": -0.27153
+    },
+    "Q3527102": {
+     "region": "Core",
+     "x": -0.208626,
+     "y": 0.163798
+    },
+    "Q3527118": {
+     "region": "Mathlib.Algebra",
+     "x": 0.142444,
+     "y": -0.260733
+    },
+    "Q3527166": {
+     "region": "Mathlib.Order",
+     "x": -0.536619,
+     "y": -0.271481
+    },
+    "Q3527189": {
+     "region": "Mathlib.Algebra",
+     "x": 0.226377,
+     "y": 0.150265
+    },
+    "Q3527205": {
+     "region": "Mathlib.Order",
+     "x": -0.387006,
+     "y": -0.269252
+    },
+    "Q3527215": {
+     "region": "Mathlib.Algebra",
+     "x": 0.057068,
+     "y": -0.306465
+    },
+    "Q3527217": {
+     "region": "Core",
+     "x": -0.408246,
+     "y": 0.411555
+    },
+    "Q3527219": {
+     "region": "Core",
+     "x": -0.387437,
+     "y": 0.201744
+    },
+    "Q3527230": {
+     "region": "Mathlib.Algebra",
+     "x": 0.142893,
+     "y": -0.162363
+    },
+    "Q3527241": {
+     "region": "Mathlib.Algebra",
+     "x": 0.211425,
+     "y": -0.030497
+    },
+    "Q3527250": {
+     "region": "Mathlib.Algebra",
+     "x": 0.527318,
+     "y": -0.259518
+    },
+    "Q3527263": {
+     "region": "Mathlib.Order",
+     "x": -0.257751,
+     "y": -0.147524
+    },
+    "Q3984053": {
+     "region": "Mathlib.Algebra",
+     "x": 0.539326,
+     "y": -0.252397
+    },
+    "Q4116459": {
+     "region": "Mathlib.Algebra",
+     "x": 0.191368,
+     "y": -0.222857
+    },
+    "Q4378868": {
+     "region": "Mathlib.Algebra",
+     "x": 0.526789,
+     "y": -0.259989
+    },
+    "Q4695203": {
+     "region": "Mathlib.Data",
+     "x": 0.205996,
+     "y": 0.316272
+    },
+    "Q4830725": {
+     "region": "Mathlib.Algebra",
+     "x": 0.294093,
+     "y": -0.033541
+    },
+    "Q4878586": {
+     "region": "Mathlib.CategoryTheory",
+     "x": 0.482016,
+     "y": 0.262696
+    },
+    "Q4950096": {
+     "region": "Mathlib.Order",
+     "x": -0.26741,
+     "y": -0.101841
+    },
+    "Q4971339": {
+     "region": "Mathlib.Algebra",
+     "x": 0.08209,
+     "y": -0.31528
+    },
+    "Q513028": {
+     "region": "Core",
+     "x": -0.037034,
+     "y": 0.408385
+    },
+    "Q5165492": {
+     "region": "Mathlib.Order",
+     "x": -0.54492,
+     "y": -0.261873
+    },
+    "Q5171652": {
+     "region": "Mathlib.Algebra",
+     "x": 0.149905,
+     "y": -0.285047
+    },
+    "Q5421989": {
+     "region": "Mathlib.Algebra",
+     "x": 0.110641,
+     "y": -0.324713
+    },
+    "Q5437947": {
+     "region": "Mathlib.Order",
+     "x": -0.544411,
+     "y": -0.264532
+    },
+    "Q5445112": {
+     "region": "Mathlib.Algebra",
+     "x": 0.543876,
+     "y": -0.247061
+    },
+    "Q5463860": {
+     "region": "Mathlib.Data",
+     "x": 0.15614,
+     "y": 0.407692
+    },
+    "Q5566491": {
+     "region": "Mathlib.Data",
+     "x": 0.152943,
+     "y": 0.29127
+    },
+    "Q5638886": {
+     "region": "Mathlib.Algebra",
+     "x": 0.111253,
+     "y": -0.223257
+    },
+    "Q6783821": {
+     "region": "Mathlib.Algebra",
+     "x": 0.12251,
+     "y": -0.024917
+    },
+    "Q6813106": {
+     "region": "Mathlib.Algebra",
+     "x": 0.539581,
+     "y": -0.252174
+    },
+    "Q7208500": {
+     "region": "Mathlib.Algebra",
+     "x": 0.502502,
+     "y": -0.275261
+    },
+    "Q7249519": {
+     "region": "Mathlib.Algebra",
+     "x": 0.344876,
+     "y": -0.319728
+    },
+    "Q7432915": {
+     "region": "Mathlib.Order",
+     "x": -0.227273,
+     "y": -0.234655
+    },
+    "Q7433182": {
+     "region": "Mathlib.Algebra",
+     "x": 0.133162,
+     "y": -0.028284
+    },
+    "Q7660749": {
+     "region": "Core",
+     "x": -0.250782,
+     "y": 0.152181
+    },
+    "Q7888360": {
+     "region": "Mathlib.Algebra",
+     "x": 0.273597,
+     "y": -0.019657
+    },
+    "Q9993851": {
+     "region": "Mathlib.Algebra",
+     "x": 0.142967,
+     "y": -0.334964
+    },
+    "Q11352023": {
+     "region": "Mathlib.Order",
+     "x": -0.539606,
+     "y": -0.239417
+    },
+    "Q16251580": {
+     "region": "Core",
+     "x": -0.140168,
+     "y": 0.376106
+    },
+    "Q17005116": {
+     "region": "Mathlib.Order",
+     "x": -0.265276,
+     "y": -0.24087
+    },
+    "Q17098298": {
+     "region": "Core",
+     "x": -0.262393,
+     "y": 0.135038
+    },
+    "Q20971632": {
+     "region": "Mathlib.Algebra",
+     "x": 0.271256,
+     "y": -0.046785
+    },
+    "Q22952648": {
+     "region": "Core",
+     "x": -0.464507,
+     "y": 0.412496
+    },
+    "Q25378679": {
+     "region": "Mathlib.Algebra",
+     "x": 0.107653,
+     "y": -0.329138
+    },
+    "Q25378690": {
+     "region": "Mathlib.Order",
+     "x": -0.53054,
+     "y": -0.231941
+    },
+    "Q107710112": {
+     "region": "Core",
+     "x": -0.082303,
+     "y": 0.296179
+    },
+    "ivt": {
+     "region": "Mathlib.Order",
+     "x": -0.251143,
+     "y": -0.391591
+    },
+    "reciprocity": {
+     "region": "Mathlib.Algebra",
+     "x": 0.485883,
+     "y": -0.119658
+    },
+    "statement:FermatLastTheorem": {
+     "region": "Core",
+     "x": -0.142575,
+     "y": 0.410536
+    },
+    "statement:RiemannHypothesis": {
+     "region": "Mathlib.Algebra",
+     "x": 0.545317,
+     "y": -0.245323
+    }
+   }
+  },
+  "folder": {
+   "label": "Folder of the statement",
+   "regions": [
+    {
+     "id": "Mathlib.Analysis",
+     "label": "Analysis",
+     "count": 45,
+     "x": -0.213661,
+     "y": 0.113781,
+     "radius": 0.262529
+    },
+    {
+     "id": "Mathlib.MeasureTheory",
+     "label": "Measure theory",
+     "count": 25,
+     "x": -0.709199,
+     "y": 0.171584,
+     "radius": 0.2024
+    },
+    {
+     "id": "Mathlib.NumberTheory",
+     "label": "Number theory",
+     "count": 21,
+     "x": -0.226388,
+     "y": -0.371076,
+     "radius": 0.187707
+    },
+    {
+     "id": "Mathlib.Combinatorics",
+     "label": "Combinatorics",
+     "count": 15,
+     "x": 0.120768,
+     "y": -0.20637,
+     "radius": 0.162729
+    },
+    {
+     "id": "Mathlib.Topology",
+     "label": "Topology",
+     "count": 15,
+     "x": 0.098344,
+     "y": 0.45518,
+     "radius": 0.162729
+    },
+    {
+     "id": "Other",
+     "label": "Other",
+     "count": 15,
+     "x": 0.244444,
+     "y": 0.127742,
+     "radius": 0.162729
+    },
+    {
+     "id": "Mathlib.RingTheory",
+     "label": "Ring theory",
+     "count": 14,
+     "x": 0.102871,
+     "y": -0.563006,
+     "radius": 0.158106
+    },
+    {
+     "id": "Mathlib.Geometry",
+     "label": "Geometry",
+     "count": 13,
+     "x": -0.553026,
+     "y": -0.185758,
+     "radius": 0.153315
+    },
+    {
+     "id": "Mathlib.GroupTheory",
+     "label": "Group theory",
+     "count": 11,
+     "x": 0.476627,
+     "y": -0.121348,
+     "radius": 0.143145
+    },
+    {
+     "id": "Mathlib.Order",
+     "label": "Order",
+     "count": 9,
+     "x": 0.370219,
+     "y": 0.641898,
+     "radius": 0.132
+    },
+    {
+     "id": "Mathlib.LinearAlgebra",
+     "label": "Linear algebra",
+     "count": 8,
+     "x": 0.377038,
+     "y": -0.406931,
+     "radius": 0.125961
+    },
+    {
+     "id": "Mathlib.Data",
+     "label": "Data",
+     "count": 7,
+     "x": 0.562082,
+     "y": 0.162606,
+     "radius": 0.11953
+    },
+    {
+     "id": "Mathlib.Probability",
+     "label": "Probability",
+     "count": 6,
+     "x": -0.203596,
+     "y": 0.525108,
+     "radius": 0.112622
+    },
+    {
+     "id": "Mathlib.Computability",
+     "label": "Computability",
+     "count": 5,
+     "x": 0.415501,
+     "y": 0.37548,
+     "radius": 0.10511
+    },
+    {
+     "id": "Mathlib.FieldTheory",
+     "label": "Field theory",
+     "count": 5,
+     "x": -0.164716,
+     "y": -0.693281,
+     "radius": 0.10511
+    }
+   ],
+   "worlds": {
+    "Q11518": {
+     "region": "Mathlib.Geometry",
+     "x": -0.568481,
+     "y": -0.191119
+    },
+    "Q26708": {
+     "region": "Mathlib.Data",
+     "x": 0.563925,
+     "y": 0.225395
+    },
+    "Q132427": {
+     "region": "Mathlib.Analysis",
+     "x": -0.057968,
+     "y": 0.119184
+    },
+    "Q137164": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.753694,
+     "y": 0.164953
+    },
+    "Q154210": {
+     "region": "Mathlib.Geometry",
+     "x": -0.568726,
+     "y": -0.192101
+    },
+    "Q172298": {
+     "region": "Mathlib.RingTheory",
+     "x": 0.001023,
+     "y": -0.636125
+    },
+    "Q179208": {
+     "region": "Mathlib.GroupTheory",
+     "x": 0.416888,
+     "y": -0.015956
+    },
+    "Q179467": {
+     "region": "Mathlib.Analysis",
+     "x": -0.049282,
+     "y": 0.12144
+    },
+    "Q180345X": {
+     "region": "Mathlib.RingTheory",
+     "x": 0.059489,
+     "y": -0.474265
+    },
+    "Q180345": {
+     "region": "Mathlib.RingTheory",
+     "x": 0.061308,
+     "y": -0.473579
+    },
+    "Q182505": {
+     "region": "Mathlib.Probability",
+     "x": -0.118333,
+     "y": 0.494405
+    },
+    "Q188295": {
+     "region": "Mathlib.FieldTheory",
+     "x": -0.219696,
+     "y": -0.704117
+    },
+    "Q189136": {
+     "region": "Mathlib.Analysis",
+     "x": -0.312061,
+     "y": 0.046905
+    },
+    "Q190391": {
+     "region": "Mathlib.Probability",
+     "x": -0.250854,
+     "y": 0.505149
+    },
+    "Q190556": {
+     "region": "Mathlib.Analysis",
+     "x": -0.344736,
+     "y": 0.142598
+    },
+    "Q191693": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.732046,
+     "y": 0.156748
+    },
+    "Q192760": {
+     "region": "Mathlib.Analysis",
+     "x": -0.052363,
+     "y": 0.118469
+    },
+    "Q193286": {
+     "region": "Mathlib.Analysis",
+     "x": -0.32709,
+     "y": 0.063538
+    },
+    "Q193878": {
+     "region": "Mathlib.RingTheory",
+     "x": 0.040156,
+     "y": -0.590499
+    },
+    "Q193910": {
+     "region": "Mathlib.FieldTheory",
+     "x": -0.226691,
+     "y": -0.710633
+    },
+    "Q213603": {
+     "region": "Mathlib.Analysis",
+     "x": -0.338353,
+     "y": 0.25061
+    },
+    "Q220680": {
+     "region": "Mathlib.Topology",
+     "x": 0.016854,
+     "y": 0.461914
+    },
+    "Q226014": {
+     "region": "Other",
+     "x": 0.186961,
+     "y": 0.111873
+    },
+    "Q245098": {
+     "region": "Mathlib.Topology",
+     "x": 0.19718,
+     "y": 0.459694
+    },
+    "Q253214": {
+     "region": "Mathlib.Topology",
+     "x": 0.029343,
+     "y": 0.391234
+    },
+    "Q258374": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.774128,
+     "y": 0.187821
+    },
+    "Q276082": {
+     "region": "Mathlib.NumberTheory",
+     "x": -0.347472,
+     "y": -0.316166
+    },
+    "Q282649": {
+     "region": "Mathlib.Combinatorics",
+     "x": 0.053708,
+     "y": -0.109541
+    },
+    "Q285719": {
+     "region": "Mathlib.Geometry",
+     "x": -0.567748,
+     "y": -0.189504
+    },
+    "Q288465": {
+     "region": "Mathlib.GroupTheory",
+     "x": 0.394648,
+     "y": -0.10471
+    },
+    "Q303402": {
+     "region": "Mathlib.LinearAlgebra",
+     "x": 0.367322,
+     "y": -0.441608
+    },
+    "Q318767": {
+     "region": "Mathlib.Analysis",
+     "x": -0.321631,
+     "y": 0.074246
+    },
+    "Q338886": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.632908,
+     "y": 0.168661
+    },
+    "Q386292": {
+     "region": "Mathlib.NumberTheory",
+     "x": -0.102222,
+     "y": -0.337007
+    },
+    "Q420714": {
+     "region": "Mathlib.Computability",
+     "x": 0.496277,
+     "y": 0.355926
+    },
+    "Q422187": {
+     "region": "Mathlib.Computability",
+     "x": 0.420013,
+     "y": 0.440291
+    },
+    "Q459547": {
+     "region": "Mathlib.Geometry",
+     "x": -0.566077,
+     "y": -0.184041
+    },
+    "Q468391": {
+     "region": "Mathlib.Topology",
+     "x": 0.030853,
+     "y": 0.482359
+    },
+    "Q470877": {
+     "region": "Mathlib.Analysis",
+     "x": -0.073293,
+     "y": 0.105005
+    },
+    "Q472883": {
+     "region": "Mathlib.NumberTheory",
+     "x": -0.193465,
+     "y": -0.426711
+    },
+    "Q474881": {
+     "region": "Other",
+     "x": 0.278487,
+     "y": 0.264291
+    },
+    "Q505798": {
+     "region": "Mathlib.GroupTheory",
+     "x": 0.518622,
+     "y": -0.119705
+    },
+    "Q510197": {
+     "region": "Mathlib.Combinatorics",
+     "x": 0.100259,
+     "y": -0.218573
+    },
+    "Q530152": {
+     "region": "Mathlib.Analysis",
+     "x": -0.068389,
+     "y": 0.108578
+    },
+    "Q536640": {
+     "region": "Mathlib.Combinatorics",
+     "x": 0.121778,
+     "y": -0.221946
+    },
+    "Q537618": {
+     "region": "Mathlib.Analysis",
+     "x": -0.327666,
+     "y": 0.061528
+    },
+    "Q550402": {
+     "region": "Mathlib.NumberTheory",
+     "x": -0.102842,
+     "y": -0.343833
+    },
+    "Q570779": {
+     "region": "Mathlib.RingTheory",
+     "x": -0.0041,
+     "y": -0.591885
+    },
+    "Q576478": {
+     "region": "Mathlib.Analysis",
+     "x": -0.054921,
+     "y": 0.11584
+    },
+    "Q595466": {
+     "region": "Mathlib.Topology",
+     "x": 0.025857,
+     "y": 0.477737
+    },
+    "Q609612": {
+     "region": "Mathlib.Order",
+     "x": 0.3147,
+     "y": 0.715744
+    },
+    "Q619985": {
+     "region": "Mathlib.Data",
+     "x": 0.637878,
+     "y": 0.175604
+    },
+    "Q632546": {
+     "region": "Mathlib.NumberTheory",
+     "x": -0.190846,
+     "y": -0.412885
+    },
+    "Q642620": {
+     "region": "Mathlib.Analysis",
+     "x": -0.226419,
+     "y": 0.112469
+    },
+    "Q643826": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.635384,
+     "y": 0.166815
+    },
+    "Q656198": {
+     "region": "Other",
+     "x": 0.194614,
+     "y": 0.090272
+    },
+    "Q656645": {
+     "region": "Mathlib.RingTheory",
+     "x": 0.051107,
+     "y": -0.582116
+    },
+    "Q656772": {
+     "region": "Mathlib.LinearAlgebra",
+     "x": 0.350059,
+     "y": -0.434292
+    },
+    "Q660799": {
+     "region": "Mathlib.Analysis",
+     "x": -0.311683,
+     "y": 0.049357
+    },
+    "Q670235": {
+     "region": "Mathlib.Data",
+     "x": 0.52838,
+     "y": 0.11454
+    },
+    "Q716171": {
+     "region": "Mathlib.Combinatorics",
+     "x": 0.073823,
+     "y": -0.194558
+    },
+    "Q718875": {
+     "region": "Mathlib.Combinatorics",
+     "x": 0.133438,
+     "y": -0.269509
+    },
+    "Q720469": {
+     "region": "Mathlib.FieldTheory",
+     "x": -0.163428,
+     "y": -0.653102
+    },
+    "Q727102": {
+     "region": "Mathlib.Analysis",
+     "x": -0.329462,
+     "y": 0.063526
+    },
+    "Q739403": {
+     "region": "Mathlib.Geometry",
+     "x": -0.567043,
+     "y": -0.188191
+    },
+    "Q752375": {
+     "region": "Mathlib.Topology",
+     "x": 0.227078,
+     "y": 0.417521
+    },
+    "Q756946": {
+     "region": "Mathlib.NumberTheory",
+     "x": -0.316999,
+     "y": -0.39592
+    },
+    "Q764287": {
+     "region": "Mathlib.Combinatorics",
+     "x": 0.230801,
+     "y": -0.156019
+    },
+    "Q765987": {
+     "region": "Mathlib.Topology",
+     "x": 0.193436,
+     "y": 0.515201
+    },
+    "Q776578": {
+     "region": "Mathlib.RingTheory",
+     "x": 0.141367,
+     "y": -0.558281
+    },
+    "Q791663": {
+     "region": "Mathlib.NumberTheory",
+     "x": -0.339922,
+     "y": -0.331804
+    },
+    "Q810431": {
+     "region": "Mathlib.NumberTheory",
+     "x": -0.133822,
+     "y": -0.383603
+    },
+    "Q842953": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.720822,
+     "y": 0.156312
+    },
+    "Q848375": {
+     "region": "Mathlib.Analysis",
+     "x": -0.304348,
+     "y": 0.057086
+    },
+    "Q853067": {
+     "region": "Mathlib.NumberTheory",
+     "x": -0.315828,
+     "y": -0.388401
+    },
+    "Q859122": {
+     "region": "Mathlib.Analysis",
+     "x": -0.29569,
+     "y": 0.065816
+    },
+    "Q866116": {
+     "region": "Mathlib.Analysis",
+     "x": -0.324567,
+     "y": 0.074346
+    },
+    "Q869647": {
+     "region": "Mathlib.Order",
+     "x": 0.301508,
+     "y": 0.585259
+    },
+    "Q872088": {
+     "region": "Mathlib.Order",
+     "x": 0.306989,
+     "y": 0.56929
+    },
+    "Q877489": {
+     "region": "Mathlib.Geometry",
+     "x": -0.566137,
+     "y": -0.187583
+    },
+    "Q914517": {
+     "region": "Mathlib.NumberTheory",
+     "x": -0.29335,
+     "y": -0.425327
+    },
+    "Q931001": {
+     "region": "Mathlib.Analysis",
+     "x": -0.31439,
+     "y": 0.05688
+    },
+    "Q939927": {
+     "region": "Mathlib.Topology",
+     "x": 0.019409,
+     "y": 0.42276
+    },
+    "Q943246": {
+     "region": "Mathlib.RingTheory",
+     "x": 0.225721,
+     "y": -0.621596
+    },
+    "Q944297": {
+     "region": "Mathlib.Analysis",
+     "x": -0.320142,
+     "y": 0.072356
+    },
+    "Q967972": {
+     "region": "Mathlib.Analysis",
+     "x": -0.054199,
+     "y": 0.116478
+    },
+    "Q978688": {
+     "region": "Mathlib.LinearAlgebra",
+     "x": 0.416954,
+     "y": -0.353979
+    },
+    "Q1008566": {
+     "region": "Mathlib.Analysis",
+     "x": -0.051959,
+     "y": 0.119254
+    },
+    "Q1032886": {
+     "region": "Mathlib.Combinatorics",
+     "x": 0.235213,
+     "y": -0.124474
+    },
+    "Q1033910": {
+     "region": "Other",
+     "x": 0.359403,
+     "y": 0.144937
+    },
+    "Q1038716": {
+     "region": "Mathlib.Analysis",
+     "x": -0.223079,
+     "y": 0.059009
+    },
+    "Q1047749": {
+     "region": "Mathlib.Combinatorics",
+     "x": 0.137468,
+     "y": -0.254648
+    },
+    "Q1050203": {
+     "region": "Mathlib.Topology",
+     "x": 0.232638,
+     "y": 0.413112
+    },
+    "Q1052678": {
+     "region": "Mathlib.Topology",
+     "x": 0.017412,
+     "y": 0.46185
+    },
+    "Q1057919": {
+     "region": "Mathlib.GroupTheory",
+     "x": 0.575564,
+     "y": -0.129243
+    },
+    "Q1065257": {
+     "region": "Mathlib.Topology",
+     "x": 0.205622,
+     "y": 0.519818
+    },
+    "Q1065966": {
+     "region": "Mathlib.GroupTheory",
+     "x": 0.409618,
+     "y": -0.186218
+    },
+    "Q1067156": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.689022,
+     "y": 0.15494
+    },
+    "Q1067156X": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.740423,
+     "y": 0.158738
+    },
+    "Q1068085": {
+     "region": "Mathlib.Analysis",
+     "x": -0.316319,
+     "y": 0.070573
+    },
+    "Q1068283": {
+     "region": "Other",
+     "x": 0.236205,
+     "y": 0.072176
+    },
+    "Q1068976": {
+     "region": "Mathlib.RingTheory",
+     "x": 0.218126,
+     "y": -0.579092
+    },
+    "Q1077462": {
+     "region": "Other",
+     "x": 0.361801,
+     "y": 0.122569
+    },
+    "Q1082910": {
+     "region": "Mathlib.Combinatorics",
+     "x": 0.065894,
+     "y": -0.203196
+    },
+    "Q1097021": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.643636,
+     "y": 0.168587
+    },
+    "Q1137014": {
+     "region": "Mathlib.Topology",
+     "x": 0.222876,
+     "y": 0.42327
+    },
+    "Q1137206": {
+     "region": "Mathlib.Analysis",
+     "x": -0.26492,
+     "y": 0.055246
+    },
+    "Q1139041": {
+     "region": "Mathlib.GroupTheory",
+     "x": 0.563694,
+     "y": -0.109214
+    },
+    "Q1140119": {
+     "region": "Mathlib.Analysis",
+     "x": -0.055139,
+     "y": 0.116267
+    },
+    "Q1148215": {
+     "region": "Other",
+     "x": 0.198085,
+     "y": 0.152292
+    },
+    "Q1149022": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.644548,
+     "y": 0.163449
+    },
+    "Q1149458": {
+     "region": "Other",
+     "x": 0.309638,
+     "y": 0.05049
+    },
+    "Q1153584": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.686339,
+     "y": 0.155321
+    },
+    "Q1186808": {
+     "region": "Mathlib.Data",
+     "x": 0.644695,
+     "y": 0.110767
+    },
+    "Q1187646": {
+     "region": "Mathlib.GroupTheory",
+     "x": 0.387565,
+     "y": -0.141932
+    },
+    "Q1188392": {
+     "region": "Mathlib.Data",
+     "x": 0.56285,
+     "y": 0.214257
+    },
+    "Q1191319": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.757359,
+     "y": 0.164777
+    },
+    "Q1191709": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.742445,
+     "y": 0.159719
+    },
+    "Q1194053": {
+     "region": "Mathlib.Topology",
+     "x": 0.01468,
+     "y": 0.452729
+    },
+    "Q1217677": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.633086,
+     "y": 0.168168
+    },
+    "Q1227702": {
+     "region": "Mathlib.NumberTheory",
+     "x": -0.108142,
+     "y": -0.353729
+    },
+    "Q1227703": {
+     "region": "Mathlib.NumberTheory",
+     "x": -0.1615,
+     "y": -0.407179
+    },
+    "Q1243340": {
+     "region": "Mathlib.Analysis",
+     "x": -0.31979,
+     "y": 0.265624
+    },
+    "Q1259814": {
+     "region": "Mathlib.GroupTheory",
+     "x": 0.429748,
+     "y": -0.092406
+    },
+    "Q1306095": {
+     "region": "Mathlib.Geometry",
+     "x": -0.422073,
+     "y": -0.195508
+    },
+    "Q1346677": {
+     "region": "Mathlib.Topology",
+     "x": 0.013759,
+     "y": 0.452505
+    },
+    "Q1426292": {
+     "region": "Mathlib.Analysis",
+     "x": -0.309655,
+     "y": 0.054446
+    },
+    "Q1443036": {
+     "region": "Mathlib.Analysis",
+     "x": -0.104618,
+     "y": 0.101841
+    },
+    "Q1457052": {
+     "region": "Other",
+     "x": 0.332828,
+     "y": 0.093918
+    },
+    "Q1471282": {
+     "region": "Mathlib.Analysis",
+     "x": -0.329323,
+     "y": 0.324676
+    },
+    "Q1472120": {
+     "region": "Mathlib.Analysis",
+     "x": -0.304471,
+     "y": 0.061981
+    },
+    "Q1477053": {
+     "region": "Mathlib.Topology",
+     "x": 0.028157,
+     "y": 0.476001
+    },
+    "Q1506253": {
+     "region": "Mathlib.Data",
+     "x": 0.506441,
+     "y": 0.134441
+    },
+    "Q1535225": {
+     "region": "Other",
+     "x": 0.312373,
+     "y": 0.055224
+    },
+    "Q1551745": {
+     "region": "Mathlib.LinearAlgebra",
+     "x": 0.29961,
+     "y": -0.411213
+    },
+    "Q1566341": {
+     "region": "Mathlib.Combinatorics",
+     "x": 0.135833,
+     "y": -0.217795
+    },
+    "Q1568811": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.767984,
+     "y": 0.177566
+    },
+    "Q1632433": {
+     "region": "Mathlib.Analysis",
+     "x": -0.237817,
+     "y": 0.235735
+    },
+    "Q1727461": {
+     "region": "Mathlib.Geometry",
+     "x": -0.534441,
+     "y": -0.14094
+    },
+    "Q1752621": {
+     "region": "Mathlib.LinearAlgebra",
+     "x": 0.480965,
+     "y": -0.404315
+    },
+    "Q1766814": {
+     "region": "Mathlib.Computability",
+     "x": 0.38711,
+     "y": 0.366264
+    },
+    "Q1816952": {
+     "region": "Other",
+     "x": 0.142294,
+     "y": 0.126765
+    },
+    "Q1893717": {
+     "region": "Mathlib.Computability",
+     "x": 0.38709,
+     "y": 0.357369
+    },
+    "Q1933521": {
+     "region": "Mathlib.Computability",
+     "x": 0.387012,
+     "y": 0.357548
+    },
+    "Q1966978": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.621265,
+     "y": 0.180649
+    },
+    "Q2027347": {
+     "region": "Mathlib.Probability",
+     "x": -0.20313,
+     "y": 0.554238
+    },
+    "Q2093886": {
+     "region": "Mathlib.FieldTheory",
+     "x": -0.12298,
+     "y": -0.66731
+    },
+    "Q2096184": {
+     "region": "Mathlib.Analysis",
+     "x": -0.046797,
+     "y": 0.124497
+    },
+    "Q2226625": {
+     "region": "Mathlib.LinearAlgebra",
+     "x": 0.353266,
+     "y": -0.324807
+    },
+    "Q2226677": {
+     "region": "Mathlib.Analysis",
+     "x": -0.048937,
+     "y": 0.12331
+    },
+    "Q2226786": {
+     "region": "Mathlib.Combinatorics",
+     "x": 0.11585,
+     "y": -0.239679
+    },
+    "Q2226800": {
+     "region": "Mathlib.GroupTheory",
+     "x": 0.574466,
+     "y": -0.131424
+    },
+    "Q2226868": {
+     "region": "Mathlib.Geometry",
+     "x": -0.566731,
+     "y": -0.186949
+    },
+    "Q2266397": {
+     "region": "Mathlib.Geometry",
+     "x": -0.566116,
+     "y": -0.183516
+    },
+    "Q2267175": {
+     "region": "Mathlib.Geometry",
+     "x": -0.567487,
+     "y": -0.187581
+    },
+    "Q2275191": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.725675,
+     "y": 0.156363
+    },
+    "Q2379132": {
+     "region": "Mathlib.RingTheory",
+     "x": 0.122347,
+     "y": -0.50879
+    },
+    "Q2471737": {
+     "region": "Mathlib.Analysis",
+     "x": -0.329974,
+     "y": 0.320315
+    },
+    "Q2525646": {
+     "region": "Mathlib.Order",
+     "x": 0.479411,
+     "y": 0.655204
+    },
+    "Q2631152": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.760443,
+     "y": 0.166313
+    },
+    "Q2919401": {
+     "region": "Mathlib.NumberTheory",
+     "x": -0.222287,
+     "y": -0.443501
+    },
+    "Q3229335": {
+     "region": "Mathlib.Analysis",
+     "x": -0.054697,
+     "y": 0.116185
+    },
+    "Q3229352": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.755595,
+     "y": 0.164559
+    },
+    "Q3527102": {
+     "region": "Mathlib.Combinatorics",
+     "x": 0.138348,
+     "y": -0.270564
+    },
+    "Q3527118": {
+     "region": "Mathlib.NumberTheory",
+     "x": -0.265476,
+     "y": -0.431691
+    },
+    "Q3527166": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.755372,
+     "y": 0.165159
+    },
+    "Q3527189": {
+     "region": "Mathlib.GroupTheory",
+     "x": 0.39668,
+     "y": -0.174699
+    },
+    "Q3527205": {
+     "region": "Mathlib.LinearAlgebra",
+     "x": 0.42328,
+     "y": -0.463465
+    },
+    "Q3527215": {
+     "region": "Mathlib.Analysis",
+     "x": -0.339656,
+     "y": 0.082401
+    },
+    "Q3527217": {
+     "region": "Mathlib.Analysis",
+     "x": -0.343393,
+     "y": 0.22047
+    },
+    "Q3527219": {
+     "region": "Mathlib.RingTheory",
+     "x": 0.112074,
+     "y": -0.517463
+    },
+    "Q3527230": {
+     "region": "Mathlib.NumberTheory",
+     "x": -0.281143,
+     "y": -0.436102
+    },
+    "Q3527241": {
+     "region": "Mathlib.RingTheory",
+     "x": 0.195096,
+     "y": -0.560371
+    },
+    "Q3527250": {
+     "region": "Mathlib.Analysis",
+     "x": -0.054715,
+     "y": 0.116227
+    },
+    "Q3527263": {
+     "region": "Mathlib.Order",
+     "x": 0.359496,
+     "y": 0.68524
+    },
+    "Q3984053": {
+     "region": "Mathlib.Analysis",
+     "x": -0.049282,
+     "y": 0.12144
+    },
+    "Q4116459": {
+     "region": "Mathlib.NumberTheory",
+     "x": -0.239464,
+     "y": -0.448888
+    },
+    "Q4378868": {
+     "region": "Mathlib.Analysis",
+     "x": -0.055057,
+     "y": 0.1159
+    },
+    "Q4695203": {
+     "region": "Mathlib.Combinatorics",
+     "x": 0.150288,
+     "y": -0.256937
+    },
+    "Q4830725": {
+     "region": "Mathlib.FieldTheory",
+     "x": -0.090784,
+     "y": -0.731245
+    },
+    "Q4878586": {
+     "region": "Other",
+     "x": 0.288589,
+     "y": 0.247299
+    },
+    "Q4950096": {
+     "region": "Mathlib.Order",
+     "x": 0.313592,
+     "y": 0.725986
+    },
+    "Q4971339": {
+     "region": "Mathlib.Geometry",
+     "x": -0.567244,
+     "y": -0.190054
+    },
+    "Q513028": {
+     "region": "Mathlib.Data",
+     "x": 0.490401,
+     "y": 0.163235
+    },
+    "Q5165492": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.740307,
+     "y": 0.159046
+    },
+    "Q5171652": {
+     "region": "Mathlib.Combinatorics",
+     "x": 0.05248,
+     "y": -0.154681
+    },
+    "Q5421989": {
+     "region": "Mathlib.Geometry",
+     "x": -0.561029,
+     "y": -0.197774
+    },
+    "Q5437947": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.744798,
+     "y": 0.159178
+    },
+    "Q5445112": {
+     "region": "Mathlib.Probability",
+     "x": -0.24884,
+     "y": 0.508787
+    },
+    "Q5463860": {
+     "region": "Mathlib.GroupTheory",
+     "x": 0.575407,
+     "y": -0.129317
+    },
+    "Q5566491": {
+     "region": "Mathlib.Combinatorics",
+     "x": 0.066346,
+     "y": -0.20343
+    },
+    "Q5638886": {
+     "region": "Mathlib.RingTheory",
+     "x": 0.174004,
+     "y": -0.580313
+    },
+    "Q6783821": {
+     "region": "Mathlib.NumberTheory",
+     "x": -0.324163,
+     "y": -0.374076
+    },
+    "Q6813106": {
+     "region": "Mathlib.Analysis",
+     "x": -0.049132,
+     "y": 0.12159
+    },
+    "Q7208500": {
+     "region": "Mathlib.Probability",
+     "x": -0.230895,
+     "y": 0.531092
+    },
+    "Q7249519": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.669137,
+     "y": 0.158648
+    },
+    "Q7432915": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.71059,
+     "y": 0.351979
+    },
+    "Q7433182": {
+     "region": "Other",
+     "x": 0.173551,
+     "y": 0.110336
+    },
+    "Q7660749": {
+     "region": "Mathlib.LinearAlgebra",
+     "x": 0.324845,
+     "y": -0.421768
+    },
+    "Q7888360": {
+     "region": "Other",
+     "x": 0.147025,
+     "y": 0.144179
+    },
+    "Q9993851": {
+     "region": "Mathlib.Analysis",
+     "x": -0.289802,
+     "y": 0.049059
+    },
+    "Q11352023": {
+     "region": "Mathlib.MeasureTheory",
+     "x": -0.692967,
+     "y": 0.155129
+    },
+    "Q16251580": {
+     "region": "Mathlib.NumberTheory",
+     "x": -0.330148,
+     "y": -0.269751
+    },
+    "Q17005116": {
+     "region": "Mathlib.Order",
+     "x": 0.40771,
+     "y": 0.618849
+    },
+    "Q17098298": {
+     "region": "Mathlib.RingTheory",
+     "x": 0.04247,
+     "y": -0.607706
+    },
+    "Q20971632": {
+     "region": "Other",
+     "x": 0.144805,
+     "y": 0.129503
+    },
+    "Q22952648": {
+     "region": "Mathlib.Analysis",
+     "x": -0.312041,
+     "y": 0.097351
+    },
+    "Q25378679": {
+     "region": "Mathlib.Analysis",
+     "x": -0.315535,
+     "y": 0.05051
+    },
+    "Q25378690": {
+     "region": "Mathlib.Probability",
+     "x": -0.169522,
+     "y": 0.556978
+    },
+    "Q107710112": {
+     "region": "Mathlib.Order",
+     "x": 0.479728,
+     "y": 0.643416
+    },
+    "ivt": {
+     "region": "Mathlib.Order",
+     "x": 0.368833,
+     "y": 0.578094
+    },
+    "reciprocity": {
+     "region": "Mathlib.NumberTheory",
+     "x": -0.119749,
+     "y": -0.299074
+    },
+    "statement:FermatLastTheorem": {
+     "region": "Mathlib.NumberTheory",
+     "x": -0.254858,
+     "y": -0.207834
+    },
+    "statement:RiemannHypothesis": {
+     "region": "Mathlib.NumberTheory",
+     "x": -0.110462,
+     "y": -0.359122
+    }
+   }
+  }
+ },
+ "statement": {
+  "Q11518": {
+   "folder": "Mathlib.Geometry",
+   "rank": 142
+  },
+  "Q26708": {
+   "folder": "Mathlib.Data",
+   "rank": 38
+  },
+  "Q132427": {
+   "folder": "Mathlib.Analysis",
+   "rank": 230
+  },
+  "Q137164": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 130
+  },
+  "Q154210": {
+   "folder": "Mathlib.Geometry",
+   "rank": 133
+  },
+  "Q172298": {
+   "folder": "Mathlib.RingTheory",
+   "rank": 48
+  },
+  "Q179208": {
+   "folder": "Mathlib.GroupTheory",
+   "rank": 11
+  },
+  "Q179467": {
+   "folder": "Mathlib.Analysis",
+   "rank": 228
+  },
+  "Q180345X": {
+   "folder": "Mathlib.RingTheory",
+   "rank": 67
+  },
+  "Q180345": {
+   "folder": "Mathlib.RingTheory",
+   "rank": 66
+  },
+  "Q182505": {
+   "folder": "Mathlib.Probability",
+   "rank": 129
+  },
+  "Q188295": {
+   "folder": "Mathlib.FieldTheory",
+   "rank": 59
+  },
+  "Q189136": {
+   "folder": "Mathlib.Analysis",
+   "rank": 127
+  },
+  "Q190391": {
+   "folder": "Mathlib.Probability",
+   "rank": 223
+  },
+  "Q190556": {
+   "folder": "Mathlib.Analysis",
+   "rank": 103
+  },
+  "Q191693": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 142
+  },
+  "Q192760": {
+   "folder": "Mathlib.Analysis",
+   "rank": 221
+  },
+  "Q193286": {
+   "folder": "Mathlib.Analysis",
+   "rank": 122
+  },
+  "Q193878": {
+   "folder": "Mathlib.RingTheory",
+   "rank": 48
+  },
+  "Q193910": {
+   "folder": "Mathlib.FieldTheory",
+   "rank": 49
+  },
+  "Q213603": {
+   "folder": "Mathlib.Analysis",
+   "rank": 90
+  },
+  "Q220680": {
+   "folder": "Mathlib.Topology",
+   "rank": 106
+  },
+  "Q226014": {
+   "folder": "Mathlib.Dynamics",
+   "rank": 138
+  },
+  "Q245098": {
+   "folder": "Mathlib.Topology",
+   "rank": 39
+  },
+  "Q253214": {
+   "folder": "Mathlib.Topology",
+   "rank": 117
+  },
+  "Q258374": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 93
+  },
+  "Q276082": {
+   "folder": "Mathlib.NumberTheory",
+   "rank": 60
+  },
+  "Q282649": {
+   "folder": "Mathlib.Combinatorics",
+   "rank": 211
+  },
+  "Q285719": {
+   "folder": "Mathlib.Geometry",
+   "rank": 142
+  },
+  "Q288465": {
+   "folder": "Mathlib.GroupTheory",
+   "rank": 16
+  },
+  "Q303402": {
+   "folder": "Mathlib.LinearAlgebra",
+   "rank": 65
+  },
+  "Q318767": {
+   "folder": "Mathlib.Analysis",
+   "rank": 120
+  },
+  "Q338886": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 185
+  },
+  "Q386292": {
+   "folder": "Mathlib.NumberTheory",
+   "rank": 247
+  },
+  "Q420714": {
+   "folder": "Mathlib.Computability",
+   "rank": 163
+  },
+  "Q422187": {
+   "folder": "Mathlib.Computability",
+   "rank": 39
+  },
+  "Q459547": {
+   "folder": "Mathlib.Geometry",
+   "rank": 146
+  },
+  "Q468391": {
+   "folder": "Mathlib.Topology",
+   "rank": 104
+  },
+  "Q470877": {
+   "folder": "Mathlib.Analysis",
+   "rank": 206
+  },
+  "Q472883": {
+   "folder": "Mathlib.NumberTheory",
+   "rank": 157
+  },
+  "Q474881": {
+   "folder": "Mathlib.Logic",
+   "rank": 1
+  },
+  "Q505798": {
+   "folder": "Mathlib.GroupTheory",
+   "rank": 39
+  },
+  "Q510197": {
+   "folder": "Mathlib.Combinatorics",
+   "rank": 63
+  },
+  "Q530152": {
+   "folder": "Mathlib.Analysis",
+   "rank": 205
+  },
+  "Q536640": {
+   "folder": "Mathlib.Combinatorics",
+   "rank": 47
+  },
+  "Q537618": {
+   "folder": "Mathlib.Analysis",
+   "rank": 120
+  },
+  "Q550402": {
+   "folder": "Mathlib.NumberTheory",
+   "rank": 245
+  },
+  "Q570779": {
+   "folder": "Mathlib.RingTheory",
+   "rank": 57
+  },
+  "Q576478": {
+   "folder": "Mathlib.Analysis",
+   "rank": 216
+  },
+  "Q595466": {
+   "folder": "Mathlib.Topology",
+   "rank": 111
+  },
+  "Q609612": {
+   "folder": "Mathlib.Order",
+   "rank": 18
+  },
+  "Q619985": {
+   "folder": "Mathlib.Data",
+   "rank": 50
+  },
+  "Q632546": {
+   "folder": "Mathlib.NumberTheory",
+   "rank": 159
+  },
+  "Q642620": {
+   "folder": "Mathlib.Analysis",
+   "rank": 119
+  },
+  "Q643826": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 198
+  },
+  "Q656198": {
+   "folder": "Mathlib.RepresentationTheory",
+   "rank": 75
+  },
+  "Q656645": {
+   "folder": "Mathlib.RingTheory",
+   "rank": 72
+  },
+  "Q656772": {
+   "folder": "Mathlib.LinearAlgebra",
+   "rank": 72
+  },
+  "Q660799": {
+   "folder": "Mathlib.Analysis",
+   "rank": 128
+  },
+  "Q670235": {
+   "folder": "Mathlib.Data",
+   "rank": 43
+  },
+  "Q716171": {
+   "folder": "Mathlib.Combinatorics",
+   "rank": 95
+  },
+  "Q718875": {
+   "folder": "Mathlib.Combinatorics",
+   "rank": 49
+  },
+  "Q720469": {
+   "folder": "Mathlib.FieldTheory",
+   "rank": 91
+  },
+  "Q727102": {
+   "folder": "Mathlib.Analysis",
+   "rank": 121
+  },
+  "Q739403": {
+   "folder": "Mathlib.Geometry",
+   "rank": 143
+  },
+  "Q752375": {
+   "folder": "Mathlib.Topology",
+   "rank": 32
+  },
+  "Q756946": {
+   "folder": "Mathlib.NumberTheory",
+   "rank": 89
+  },
+  "Q764287": {
+   "folder": "Mathlib.Combinatorics",
+   "rank": 23
+  },
+  "Q765987": {
+   "folder": "Mathlib.Topology",
+   "rank": 38
+  },
+  "Q776578": {
+   "folder": "Mathlib.RingTheory",
+   "rank": 66
+  },
+  "Q791663": {
+   "folder": "Mathlib.NumberTheory",
+   "rank": 86
+  },
+  "Q810431": {
+   "folder": "Mathlib.NumberTheory",
+   "rank": 208
+  },
+  "Q842953": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 150
+  },
+  "Q848375": {
+   "folder": "Mathlib.Analysis",
+   "rank": 121
+  },
+  "Q853067": {
+   "folder": "Mathlib.NumberTheory",
+   "rank": 89
+  },
+  "Q859122": {
+   "folder": "Mathlib.Analysis",
+   "rank": 144
+  },
+  "Q866116": {
+   "folder": "Mathlib.Analysis",
+   "rank": 115
+  },
+  "Q869647": {
+   "folder": "Mathlib.Order",
+   "rank": 26
+  },
+  "Q872088": {
+   "folder": "Mathlib.Order",
+   "rank": 27
+  },
+  "Q877489": {
+   "folder": "Mathlib.Geometry",
+   "rank": 144
+  },
+  "Q914517": {
+   "folder": "Mathlib.NumberTheory",
+   "rank": 96
+  },
+  "Q931001": {
+   "folder": "Mathlib.Analysis",
+   "rank": 124
+  },
+  "Q939927": {
+   "folder": "Mathlib.Topology",
+   "rank": 120
+  },
+  "Q943246": {
+   "folder": "Mathlib.RingTheory",
+   "rank": 154
+  },
+  "Q944297": {
+   "folder": "Mathlib.Analysis",
+   "rank": 117
+  },
+  "Q967972": {
+   "folder": "Mathlib.Analysis",
+   "rank": 222
+  },
+  "Q978688": {
+   "folder": "Mathlib.LinearAlgebra",
+   "rank": 86
+  },
+  "Q1008566": {
+   "folder": "Mathlib.Analysis",
+   "rank": 223
+  },
+  "Q1032886": {
+   "folder": "Mathlib.Combinatorics",
+   "rank": 22
+  },
+  "Q1033910": {
+   "folder": "Mathlib.SetTheory",
+   "rank": 19
+  },
+  "Q1038716": {
+   "folder": "Mathlib.Analysis",
+   "rank": 139
+  },
+  "Q1047749": {
+   "folder": "Mathlib.Combinatorics",
+   "rank": 48
+  },
+  "Q1050203": {
+   "folder": "Mathlib.Topology",
+   "rank": 32
+  },
+  "Q1052678": {
+   "folder": "Mathlib.Topology",
+   "rank": 107
+  },
+  "Q1057919": {
+   "folder": "Mathlib.GroupTheory",
+   "rank": 78
+  },
+  "Q1065257": {
+   "folder": "Mathlib.Topology",
+   "rank": 26
+  },
+  "Q1065966": {
+   "folder": "Mathlib.GroupTheory",
+   "rank": 26
+  },
+  "Q1067156": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 177
+  },
+  "Q1067156X": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 148
+  },
+  "Q1068085": {
+   "folder": "Mathlib.Analysis",
+   "rank": 119
+  },
+  "Q1068283": {
+   "folder": "Mathlib.ModelTheory",
+   "rank": 64
+  },
+  "Q1068976": {
+   "folder": "Mathlib.RingTheory",
+   "rank": 94
+  },
+  "Q1077462": {
+   "folder": "Mathlib.SetTheory",
+   "rank": 29
+  },
+  "Q1082910": {
+   "folder": "Mathlib.Combinatorics",
+   "rank": 67
+  },
+  "Q1097021": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 189
+  },
+  "Q1137014": {
+   "folder": "Mathlib.Topology",
+   "rank": 33
+  },
+  "Q1137206": {
+   "folder": "Mathlib.Analysis",
+   "rank": 135
+  },
+  "Q1139041": {
+   "folder": "Mathlib.GroupTheory",
+   "rank": 64
+  },
+  "Q1140119": {
+   "folder": "Mathlib.Analysis",
+   "rank": 216
+  },
+  "Q1148215": {
+   "folder": "Mathlib.CategoryTheory",
+   "rank": 79
+  },
+  "Q1149022": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 189
+  },
+  "Q1149458": {
+   "folder": "Mathlib.ModelTheory",
+   "rank": 43
+  },
+  "Q1153584": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 183
+  },
+  "Q1186808": {
+   "folder": "Mathlib.Data",
+   "rank": 65
+  },
+  "Q1187646": {
+   "folder": "Mathlib.GroupTheory",
+   "rank": 23
+  },
+  "Q1188392": {
+   "folder": "Mathlib.Data",
+   "rank": 42
+  },
+  "Q1191319": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 141
+  },
+  "Q1191709": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 141
+  },
+  "Q1194053": {
+   "folder": "Mathlib.Topology",
+   "rank": 116
+  },
+  "Q1217677": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 193
+  },
+  "Q1227702": {
+   "folder": "Mathlib.NumberTheory",
+   "rank": 244
+  },
+  "Q1227703": {
+   "folder": "Mathlib.NumberTheory",
+   "rank": 176
+  },
+  "Q1243340": {
+   "folder": "Mathlib.Analysis",
+   "rank": 64
+  },
+  "Q1259814": {
+   "folder": "Mathlib.GroupTheory",
+   "rank": 19
+  },
+  "Q1306095": {
+   "folder": "Mathlib.Geometry",
+   "rank": 217
+  },
+  "Q1346677": {
+   "folder": "Mathlib.Topology",
+   "rank": 118
+  },
+  "Q1426292": {
+   "folder": "Mathlib.Analysis",
+   "rank": 115
+  },
+  "Q1443036": {
+   "folder": "Mathlib.Analysis",
+   "rank": 198
+  },
+  "Q1457052": {
+   "folder": "Mathlib.SetTheory",
+   "rank": 32
+  },
+  "Q1471282": {
+   "folder": "Mathlib.Analysis",
+   "rank": 64
+  },
+  "Q1472120": {
+   "folder": "Mathlib.Analysis",
+   "rank": 121
+  },
+  "Q1477053": {
+   "folder": "Mathlib.Topology",
+   "rank": 105
+  },
+  "Q1506253": {
+   "folder": "Mathlib.Data",
+   "rank": 38
+  },
+  "Q1535225": {
+   "folder": "Mathlib.ModelTheory",
+   "rank": 42
+  },
+  "Q1551745": {
+   "folder": "Mathlib.LinearAlgebra",
+   "rank": 54
+  },
+  "Q1566341": {
+   "folder": "Mathlib.Combinatorics",
+   "rank": 47
+  },
+  "Q1568811": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 104
+  },
+  "Q1632433": {
+   "folder": "Mathlib.Analysis",
+   "rank": 81
+  },
+  "Q1727461": {
+   "folder": "Mathlib.Geometry",
+   "rank": 147
+  },
+  "Q1752621": {
+   "folder": "Mathlib.LinearAlgebra",
+   "rank": 92
+  },
+  "Q1766814": {
+   "folder": "Mathlib.Computability",
+   "rank": 54
+  },
+  "Q1816952": {
+   "folder": "Mathlib.CategoryTheory",
+   "rank": 87
+  },
+  "Q1893717": {
+   "folder": "Mathlib.Computability",
+   "rank": 64
+  },
+  "Q1933521": {
+   "folder": "Mathlib.Computability",
+   "rank": 63
+  },
+  "Q1966978": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 214
+  },
+  "Q2027347": {
+   "folder": "Mathlib.Probability",
+   "rank": 222
+  },
+  "Q2093886": {
+   "folder": "Mathlib.FieldTheory",
+   "rank": 94
+  },
+  "Q2096184": {
+   "folder": "Mathlib.Analysis",
+   "rank": 230
+  },
+  "Q2226625": {
+   "folder": "Mathlib.LinearAlgebra",
+   "rank": 40
+  },
+  "Q2226677": {
+   "folder": "Mathlib.Analysis",
+   "rank": 224
+  },
+  "Q2226786": {
+   "folder": "Mathlib.Combinatorics",
+   "rank": 59
+  },
+  "Q2226800": {
+   "folder": "Mathlib.GroupTheory",
+   "rank": 85
+  },
+  "Q2226868": {
+   "folder": "Mathlib.Geometry",
+   "rank": 143
+  },
+  "Q2266397": {
+   "folder": "Mathlib.Geometry",
+   "rank": 145
+  },
+  "Q2267175": {
+   "folder": "Mathlib.Geometry",
+   "rank": 146
+  },
+  "Q2275191": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 149
+  },
+  "Q2379132": {
+   "folder": "Mathlib.RingTheory",
+   "rank": 71
+  },
+  "Q2471737": {
+   "folder": "Mathlib.Analysis",
+   "rank": 65
+  },
+  "Q2525646": {
+   "folder": "Mathlib.Order",
+   "rank": 40
+  },
+  "Q2631152": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 124
+  },
+  "Q2919401": {
+   "folder": "Mathlib.NumberTheory",
+   "rank": 150
+  },
+  "Q3229335": {
+   "folder": "Mathlib.Analysis",
+   "rank": 221
+  },
+  "Q3229352": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 120
+  },
+  "Q3527102": {
+   "folder": "Mathlib.Combinatorics",
+   "rank": 46
+  },
+  "Q3527118": {
+   "folder": "Mathlib.NumberTheory",
+   "rank": 138
+  },
+  "Q3527166": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 134
+  },
+  "Q3527189": {
+   "folder": "Mathlib.GroupTheory",
+   "rank": 25
+  },
+  "Q3527205": {
+   "folder": "Mathlib.LinearAlgebra",
+   "rank": 66
+  },
+  "Q3527215": {
+   "folder": "Mathlib.Analysis",
+   "rank": 114
+  },
+  "Q3527217": {
+   "folder": "Mathlib.Analysis",
+   "rank": 85
+  },
+  "Q3527219": {
+   "folder": "Mathlib.RingTheory",
+   "rank": 70
+  },
+  "Q3527230": {
+   "folder": "Mathlib.NumberTheory",
+   "rank": 108
+  },
+  "Q3527241": {
+   "folder": "Mathlib.RingTheory",
+   "rank": 83
+  },
+  "Q3527250": {
+   "folder": "Mathlib.Analysis",
+   "rank": 225
+  },
+  "Q3527263": {
+   "folder": "Mathlib.Order",
+   "rank": 21
+  },
+  "Q3984053": {
+   "folder": "Mathlib.Analysis",
+   "rank": 228
+  },
+  "Q4116459": {
+   "folder": "Mathlib.NumberTheory",
+   "rank": 127
+  },
+  "Q4378868": {
+   "folder": "Mathlib.Analysis",
+   "rank": 218
+  },
+  "Q4695203": {
+   "folder": "Mathlib.Combinatorics",
+   "rank": 48
+  },
+  "Q4830725": {
+   "folder": "Mathlib.FieldTheory",
+   "rank": 106
+  },
+  "Q4878586": {
+   "folder": "Mathlib.CategoryTheory",
+   "rank": 28
+  },
+  "Q4950096": {
+   "folder": "Mathlib.Order",
+   "rank": 15
+  },
+  "Q4971339": {
+   "folder": "Mathlib.Geometry",
+   "rank": 142
+  },
+  "Q513028": {
+   "folder": "Mathlib.Data",
+   "rank": 23
+  },
+  "Q5165492": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 144
+  },
+  "Q5171652": {
+   "folder": "Mathlib.Combinatorics",
+   "rank": 145
+  },
+  "Q5421989": {
+   "folder": "Mathlib.Geometry",
+   "rank": 144
+  },
+  "Q5437947": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 135
+  },
+  "Q5445112": {
+   "folder": "Mathlib.Probability",
+   "rank": 236
+  },
+  "Q5463860": {
+   "folder": "Mathlib.GroupTheory",
+   "rank": 82
+  },
+  "Q5566491": {
+   "folder": "Mathlib.Combinatorics",
+   "rank": 66
+  },
+  "Q5638886": {
+   "folder": "Mathlib.RingTheory",
+   "rank": 106
+  },
+  "Q6783821": {
+   "folder": "Mathlib.NumberTheory",
+   "rank": 74
+  },
+  "Q6813106": {
+   "folder": "Mathlib.Analysis",
+   "rank": 228
+  },
+  "Q7208500": {
+   "folder": "Mathlib.Probability",
+   "rank": 207
+  },
+  "Q7249519": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 193
+  },
+  "Q7432915": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 25
+  },
+  "Q7433182": {
+   "folder": "Mathlib.Algebra",
+   "rank": 81
+  },
+  "Q7660749": {
+   "folder": "Mathlib.LinearAlgebra",
+   "rank": 60
+  },
+  "Q7888360": {
+   "folder": "Mathlib.Algebra",
+   "rank": 101
+  },
+  "Q9993851": {
+   "folder": "Mathlib.Analysis",
+   "rank": 135
+  },
+  "Q11352023": {
+   "folder": "Mathlib.MeasureTheory",
+   "rank": 164
+  },
+  "Q16251580": {
+   "folder": "Mathlib.NumberTheory",
+   "rank": 44
+  },
+  "Q17005116": {
+   "folder": "Mathlib.Order",
+   "rank": 24
+  },
+  "Q17098298": {
+   "folder": "Mathlib.RingTheory",
+   "rank": 52
+  },
+  "Q20971632": {
+   "folder": "Mathlib.Algebra",
+   "rank": 82
+  },
+  "Q22952648": {
+   "folder": "Mathlib.Analysis",
+   "rank": 106
+  },
+  "Q25378679": {
+   "folder": "Mathlib.Analysis",
+   "rank": 127
+  },
+  "Q25378690": {
+   "folder": "Mathlib.Probability",
+   "rank": 197
+  },
+  "Q107710112": {
+   "folder": "Mathlib.Order",
+   "rank": 38
+  },
+  "ivt": {
+   "folder": "Mathlib.Order",
+   "rank": 39
+  },
+  "reciprocity": {
+   "folder": "Mathlib.NumberTheory",
+   "rank": 263
+  },
+  "statement:FermatLastTheorem": {
+   "folder": "Mathlib.NumberTheory",
+   "rank": 8
+  },
+  "statement:RiemannHypothesis": {
+   "folder": "Mathlib.NumberTheory",
+   "rank": 228
+  }
+ },
+ "inputs": {
+  "atlas_sha256_lf": "d8876a27aea258de8f99191e88f451115189852a89ccf3860841fc4428251159",
+  "catalogue_sha256_lf": "cd3b4ab39dc45d313ce20c4aed1654713a501982f334a31c2fbd94f46bece033"
+ }
+}

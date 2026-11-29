@@ -1,7 +1,8 @@
 import { atlasRoadDistance, atlasRoadInView, Simulation, gatewayCamera, position, project, projection,
   apparentScale, drawRange, fogAmount, labelScale, atlasFogAmount, atlasTilt, atlasTiltFog, ATLAS_FOG_SCALE, FOG_START }
   from "./camera.js";
-import { drawDistanceOf, saveSetting, worldDetailOf, DRAW_DISTANCES } from "../play/settings.js";
+import { atlasRegionsOf, atlasRoadsOf, drawDistanceOf, saveSetting, worldDetailOf, ATLAS_ROADS, DRAW_DISTANCES }
+  from "../play/settings.js";
 import { canUnpack, districtPalette, fullQuestion, fullSession, fullURL, fullWorldFor, streamFull, WHOLE_PROOF_NOTE } from "./full.js";
 import { atlasImpostors, markStatement, SceneCache, World, appearanceKind, conditionalText, isConditional, kindOf, loadScene, phase, roadDirection,
   LAYOUT_NAMES, LayoutTransition, layoutFor, areaName, colourFor, colourURL, referenceScenes } from "./scene.js";
@@ -1388,21 +1389,31 @@ export function worldFacts(world, { mode = "classic", colourMode = "district", f
 // The rows of the atlas's Map facts block. Positions: world/catalogue.py mds_positions (classical MDS of the Jaccard
 // distance between world closures); roads: each world's NEAREST = 4 nearest and the HUBS ivt and reciprocity, where
 // the pair has gateways and both worlds have a scene; disc radius 2 + 0.72 log2(1 + places) (AtlasFrame).
-export function atlasFacts(atlas, groups) {
+export function atlasFacts(atlas, groups, view = {}) {
   const number = value => value.toLocaleString("en");
+  const islands = view.grouping && atlas.islands?.get(view.grouping);
+  const tallest = Math.max(0, ...atlas.catalogue.map(region => region.statementRank ?? 0));
+  const shown = view.roads === undefined || view.roads === "all" ? "all are shown" : view.roads === 0 ?
+    "shown: only the roads of the selected world" :
+    `shown: each world's ${view.roads} with the most gateways (not counting IVT and Reciprocity), and every road of the selected world`;
   const positioned = atlas.catalogue.filter(region => region.position).length;
   const without = atlas.catalogue.length - positioned, stress = atlas.layout?.stress1;
   const names = groups.map(group => group.replace(/^Mathlib\./, "").replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase())
     .map(name => name === "core" ? "Core (outside Mathlib)" : capital(name));
   return [
     ["Worlds", `${number(positioned)} on the map` + (without ? `; ${number(without)} without mapped places (listed above it)` : "")],
+    ...(islands ? [["Regions", `${islands.label}: ${number(islands.regions.length)} islands` +
+      (view.grouping === "folder" ? "; folders with fewer than four worlds are gathered under Other." : ".")]] : []),
     ["Roads", `${number(atlas.roads.length)}: each world to its four nearest by the distance below, and IVT and ` +
-      "Reciprocity to every world, where the two share a gateway."],
+      `Reciprocity to every world, where the two share a gateway; ${shown}.`],
     ["Disc", "One world: a result with every Mathlib place it stands on. Size grows with the logarithm of its places."],
-    ["Position", "Classical MDS of the Jaccard distance between worlds (1 − shared places ÷ all places of the two): " +
+    ["Position", (islands ? "Inside an island: classical MDS" : "Classical MDS") +
+      " of the Jaccard distance between worlds (1 − shared places ÷ all places of the two): " +
       "worlds that stand on much the same places lie close." +
-      (Number.isFinite(stress) ? ` Two dimensions keep only part of it (stress ${stress.toFixed(2)}), so nearness is a hint.` : "") +
-      " The map is flat: no height; 3D only tilts it."],
+      (islands ? " Islands lie by the mean distance between their worlds, spread until none overlap." : "") +
+      (Number.isFinite(stress) ? ` Two dimensions keep only part of it (whole-map stress ${stress.toFixed(2)}), so nearness is a hint.` : "")],
+    ...(tallest ? [["Height", `In 3D a disc stands at the rank of its own statement in Mathlib (the tallest: ${number(tallest)}); ` +
+      "2D is the flat map seen from above."], ["Draw distance", "Only in 3D: far discs dim, and their names and roads fade."]] : []),
     ["Colour", `The group of Mathlib most of its places come from: ${names.join(", ")}; grey: none of these.`],
     ["Fog", "A triangle in fog is a statement whose proof is not in Mathlib at this pin."],
   ];
@@ -1411,7 +1422,7 @@ export function atlasFacts(atlas, groups) {
 // The Map facts block (#map-facts): on by default, the Map facts toggle shows or hides it (saved as mapFacts), and its
 // heading folds it to one line (folded at the start on a narrow map). The frame rate is aria-hidden, so it never
 // reaches a screen reader; the block itself is not live.
-function mapFacts(root, settings, remember, keyLabel, openKey, signal) {
+function mapFacts(root, settings, remember, keyLabel, openKey, signal, folded = false) {
   const $ = id => root.querySelector("#" + id);
   const box = $("map-facts"), toggle = $("facts-toggle"), fold = $("map-facts-fold"), body = $("map-facts-body");
   const list = $("map-facts-list"), name = $("map-facts-name"), rate = $("map-facts-fps"), key = $("map-facts-key");
@@ -1443,7 +1454,7 @@ function mapFacts(root, settings, remember, keyLabel, openKey, signal) {
     later();
   };
   const width = box.parentElement?.clientWidth;
-  setFold(!(width && width < 560));
+  setFold(!(folded || (width && width < 560)));
   fold.onclick = () => setFold(fold.getAttribute("aria-expanded") !== "true");
   key.textContent = keyLabel;
   key.onclick = openKey;
@@ -1506,6 +1517,7 @@ precision highp float;
 layout(location=0) in vec4 aRect;
 layout(location=1) in vec2 aTurnAndShape;
 layout(location=2) in vec4 aColour;
+layout(location=3) in float aLift;
 uniform vec2 uSize;
 uniform vec4 uTilt; // sin and cos of the pitch, eye distance in CSS pixels, 1 when the map is tilted
 out vec2 vCorner;
@@ -1516,7 +1528,8 @@ void main() {
   vCorner = vec2(float(gl_VertexID & 1), float(gl_VertexID >> 1)) * 2.0 - 1.0;
   vShape = aTurnAndShape.y;
   vColour = aColour;
-  vec2 p = vCorner * aRect.zw;
+  bool stem = aTurnAndShape.y == 5.0;
+  vec2 p = stem ? vec2(vCorner.x * aRect.z, 0.0) : vCorner * aRect.zw;
   float c = cos(aTurnAndShape.x), s = sin(aTurnAndShape.x);
   vec2 xy = aRect.xy + mat2(c, s, -s, c) * p;
   vScreen = xy;
@@ -1525,6 +1538,7 @@ void main() {
     vec2 u = xy - 0.5 * uSize;
     float q = max(uTilt.z - u.y * uTilt.x, 0.05 * uTilt.z);
     gl_Position = vec4(vec2(u.x, u.y * uTilt.y) * vec2(2.0, -2.0) / uSize, 0.0, q / uTilt.z);
+    gl_Position.y += 2.0 * aLift * (stem ? vCorner.y * 0.5 + 0.5 : 1.0) / uSize.y;
   } else {
     gl_Position = vec4(xy / uSize * vec2(2.0, -2.0) + vec2(-1.0, 1.0), 0.0, 1.0);
   }
@@ -1556,7 +1570,8 @@ void main() {
     rgb = land ? mix(rgb, haze, fog) : haze;
     alpha = land ? alpha : fog;
   } else if (vShape == 3.0 && abs(p.x) + abs(p.y) > 1.0) discard;
-  if (uFog.z > 0.0) {
+  else if (vShape == 6.0 && dot(p, p) > 1.0) discard;
+  if (uFog.z > 0.0 && vShape != 6.0) {
     vec2 u = vScreen - 0.5 * uSize;
     float d;
     if (uTilt.w > 0.0) {
@@ -1567,12 +1582,19 @@ void main() {
       vec2 offset = u / uFog.x;
       d = sqrt(1.0 + dot(offset, offset));
     }
-    alpha *= 1.0 - smoothstep(uFog.y, uFog.z, d);
+    float fade = smoothstep(uFog.y, uFog.z, d);
+    alpha *= vShape == 1.0 || vShape == 2.0 ? 1.0 - 0.6 * fade : 1.0 - fade;
     if (alpha <= 0.002) discard;
   }
   colour = vec4(rgb, alpha);
 }
 `;
+
+export const ATLAS_ISLAND_BUDGET = 64;
+
+export function atlasLift(item, scale, tilt) {
+  return (item.lift ?? 0) * scale * tilt.s;
+}
 
 class AtlasRenderer {
   constructor(canvas, signal) {
@@ -1583,13 +1605,14 @@ class AtlasRenderer {
     this.program = program(gl, atlasInstanceVertex, atlasInstanceFragment, allocate);
     this.vao = allocate("VertexArray");
     this.buffer = allocate("Buffer");
-    this.data = new Float32Array((ATLAS_BUDGET + ATLAS_POINT_BUDGET) * 10);
+    this.data = new Float32Array((ATLAS_BUDGET * 2 + ATLAS_POINT_BUDGET + ATLAS_ISLAND_BUDGET) * 11);
     gl.bindVertexArray(this.vao);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
     gl.bufferData(gl.ARRAY_BUFFER, this.data.byteLength, gl.DYNAMIC_DRAW);
-    attribute(gl, 0, 4, 10, 0);
-    attribute(gl, 1, 2, 10, 4);
-    attribute(gl, 2, 4, 10, 6);
+    attribute(gl, 0, 4, 11, 0);
+    attribute(gl, 1, 2, 11, 4);
+    attribute(gl, 2, 4, 11, 6);
+    attribute(gl, 3, 1, 11, 10);
   }
 
   theme() {
@@ -1598,7 +1621,7 @@ class AtlasRenderer {
     this.ink = rgba(css.getPropertyValue("--dim").trim());
   }
 
-  instance(x, y, w, h, turn, shape, colour, alpha) {
+  instance(x, y, w, h, turn, shape, colour, alpha, lift = 0) {
     const data = this.data;
     let i = this.offset;
     data[i++] = x;
@@ -1611,6 +1634,7 @@ class AtlasRenderer {
     data[i++] = colour[1];
     data[i++] = colour[2];
     data[i++] = alpha;
+    data[i++] = lift;
     this.offset = i;
   }
 
@@ -1622,12 +1646,24 @@ class AtlasRenderer {
       canvas.height = h;
     }
     const tx = width / 2 - x * scale, ty = height / 2 - y * scale;
+    const rise = item => tilt ? atlasLift(item, scale, tilt) : 0;
     this.offset = 0;
+    for (const island of frame.islands) {
+      const radius = island.radius * scale;
+      this.instance(island.x * scale + tx, island.y * scale + ty, radius, radius, 0, 6, this.ink, 0.1);
+    }
     for (let i = frame.count - 1; i >= 0; i--) {
       const item = frame.items[i];
       if (!item.road) continue;
       this.instance(item.x * scale + tx, item.y * scale + ty, item.length * scale / 2, item.stroke,
-        item.angle, 0, this.ink, 0.24);
+        item.angle, 0, this.ink, item.across ? 0.1 : 0.28);
+    }
+    if (tilt) {
+      for (let i = frame.count - 1; i >= 0; i--) {
+        const item = frame.items[i];
+        if (!item.region || !item.lift) continue;
+        this.instance(item.x * scale + tx, item.y * scale + ty, 0.6, 0, 0, 5, this.ink, 0.45, rise(item));
+      }
     }
     for (let i = frame.count - 1; i >= 0; i--) {
       const item = frame.items[i];
@@ -1635,7 +1671,7 @@ class AtlasRenderer {
       const shape = item.region.kind === "statement" ? 2 : 1;
       const radius = Math.max(shape === 2 ? 5 : 2, item.radius * scale);
       this.instance(item.x * scale + tx, item.y * scale + ty, radius, radius, 0, shape,
-        item.colour, item.detail && shape === 1 ? 0.24 : 0.92);
+        item.colour, item.detail && shape === 1 ? 0.24 : 0.92, rise(item));
     }
     for (let i = frame.count - 1; i >= 0; i--) {
       const point = frame.items[i];
@@ -1643,7 +1679,7 @@ class AtlasRenderer {
       const item = point.owner, size = item.level === 1 ? 4 : 2.2;
       this.instance((item.x + point.x * item.radius * 4) * scale + tx,
         (item.y + point.y * item.radius * 4) * scale + ty, size, size, 0,
-        item.level === 1 ? 3 : 4, item.colour, 0.95);
+        item.level === 1 ? 3 : 4, item.colour, 0.95, rise(item));
     }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.bindVertexArray(this.vao);
@@ -1663,14 +1699,16 @@ class AtlasRenderer {
     if (tilt) gl.uniform4f(p.uniforms.uTilt, tilt.s, tilt.c, tilt.eye, 1);
     else gl.uniform4f(p.uniforms.uTilt, 0, 0, 0, 0);
     gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.data, 0, this.offset);
-    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.offset / 10);
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.offset / 11);
   }
 }
 
 export function showAtlas(root, canvas, atlas, { signal, openWorld, settings, getHref, legacy }) {
   const $ = id => root.querySelector("#" + id);
   const renderer = new AtlasRenderer(canvas, signal);
-  const frame = new AtlasFrame(atlas);
+  const grouped = Boolean(atlas.islands);
+  const frame = new AtlasFrame(atlas, ATLAS_BUDGET, ATLAS_POINT_BUDGET, grouped ? atlasRegionsOf(settings) : null);
+  frame.showRoads(grouped ? atlasRoadsOf(settings) : "all");
   for (const item of frame.regions) item.colour = rgba(item.region.colour);
   root.querySelector(".toolbar").hidden = true;
   for (const id of ["info", "shape-key", "road-key", "status", "gates-toggle", "info-toggle"]) $(id).hidden = true;
@@ -1727,6 +1765,41 @@ export function showAtlas(root, canvas, atlas, { signal, openWorld, settings, ge
     range = next;
     redraw();
   });
+  const remember = (name, value) => {
+    settings[name] = value;
+    if (!legacy) saveSetting(name, value);
+  };
+  const regionsChoice = document.createElement("select"), roadsChoice = document.createElement("select");
+  regionsChoice.setAttribute("aria-label", "Regions");
+  roadsChoice.setAttribute("aria-label", "Roads per world");
+  for (const [key, grouping] of atlas.islands ?? []) regionsChoice.append(new Option(`Regions: ${grouping.label}`, key));
+  for (const value of ATLAS_ROADS) {
+    roadsChoice.append(new Option(value === "all" ? "Roads: all" : value === 0 ? "Roads: selected world only" :
+      `Roads: ${value} per world`, String(value)));
+  }
+  regionsChoice.hidden = roadsChoice.hidden = !grouped;
+  if (grouped) {
+    regionsChoice.value = atlasRegionsOf(settings);
+    roadsChoice.value = String(atlasRoadsOf(settings));
+  }
+  const describeAtlas = () => facts.describe("Atlas of worlds", atlasFacts(atlas, [...compassColours.keys()],
+    { grouping: frame.grouping, roads: grouped ? atlasRoadsOf(settings) : "all" }));
+  regionsChoice.onchange = () => {
+    remember("atlasRegions", regionsChoice.value);
+    frame.arrange(regionsChoice.value);
+    describeAtlas();
+    if (width && height) {
+      fit = Math.min(width / frame.mapWidth, height / frame.mapHeight) * (tilt ? 1.45 : 1);
+      reset();
+    }
+  };
+  roadsChoice.onchange = () => {
+    const value = roadsChoice.value === "all" ? "all" : Number(roadsChoice.value);
+    remember("atlasRoads", value);
+    frame.showRoads(value);
+    describeAtlas();
+    redraw();
+  };
   // 3D: the map tilts back towards a horizon; the draw distance then fades its far side.
   let tilted = settings.atlas3d !== false, tilt = null;
   const view3d = document.createElement("button");
@@ -1738,6 +1811,7 @@ export function showAtlas(root, canvas, atlas, { signal, openWorld, settings, ge
   function show3d(on) {
     tilted = on;
     view3d.setAttribute("aria-pressed", on);
+    distance.hidden = !on;
     updateTilt();
     if (width && height) refit();
     redraw();
@@ -1756,18 +1830,16 @@ export function showAtlas(root, canvas, atlas, { signal, openWorld, settings, ge
     if (!legacy) saveSetting("atlas3d", tilted);
   };
   // Map facts on the atlas: its toggle stands beside 3D (the atlas has no View menu); the block sits on the map.
-  const facts = mapFacts(root, settings, (name, value) => {
-    settings[name] = value;
-    if (!legacy) saveSetting(name, value);
-  }, "More: What the atlas shows, beside the map", () => {
+  const facts = mapFacts(root, settings, remember, "More: What the atlas shows, beside the map", () => {
     const about = $("atlas-about");
     about.scrollIntoView?.({ block: "nearest" });
     about.tabIndex = -1;
     about.focus({ preventScroll: true });
-  }, signal);
-  facts.describe("Atlas of worlds", atlasFacts(atlas, [...compassColours.keys()]));
+  }, signal, grouped);
+  describeAtlas();
   map.append($("map-facts"));
-  controls.append(form, enter, zoomIn, zoomOut, overview, view3d, $("facts-toggle"), unpositioned, distance);
+  controls.append(form, enter, zoomIn, zoomOut, overview, view3d, $("facts-toggle"), regionsChoice, roadsChoice,
+    unpositioned, distance);
   screen.prepend(controls);
   // Its frame rate: frames drawn per second, refreshed twice a second. The atlas draws only while something moves.
   let drawn = 0, counted = performance.now();
@@ -1875,8 +1947,12 @@ export function showAtlas(root, canvas, atlas, { signal, openWorld, settings, ge
   }
 
   function fogAt(px, py) {
-    return tilt ? atlasTiltFog(px - width / 2, py - height / 2, tilt, range) :
-      atlasFogAmount(px - width / 2, py - height / 2, width, height, range);
+    return tilt ? atlasTiltFog(px - width / 2, py - height / 2, tilt, range) : 0;
+  }
+
+  function discAt(item) {
+    const at = toScreen(width / 2 + (item.x - x) * scale, height / 2 + (item.y - y) * scale);
+    return at && [at[0], at[1] - (tilt ? atlasLift(item, scale, tilt) * at[2] : 0), at[2]];
   }
 
   // Region names grow as the map comes closer and fade with the draw distance.
@@ -1889,6 +1965,33 @@ export function showAtlas(root, canvas, atlas, { signal, openWorld, settings, ge
     candidates.sort((a, b) => (b.region === selected) - (a.region === selected) ||
       b.region.places - a.region.places || (a.region.id < b.region.id ? -1 : 1));
     const boxes = [];
+    for (const island of frame.islands) {
+      const key = "island:" + island.island.id;
+      let entry = nameEntries.get(key);
+      if (!entry) {
+        const element = document.createElement("span");
+        element.className = "atlas-island-name";
+        element.textContent = island.island.label;
+        names.append(element);
+        entry = { element, width: element.offsetWidth, height: element.offsetHeight, shown: 0, style: "" };
+        nameEntries.set(key, entry);
+      }
+      const at = toScreen(width / 2 + (island.x - x) * scale, height / 2 + (island.y - island.radius - y) * scale);
+      if (!at) continue;
+      const s = Math.min(1.2, Math.max(0.7, at[2])), w = entry.width * s, h = entry.height * s;
+      const left = at[0] - w / 2, top = at[1] - h;
+      if (top > height || top + h < 0 || left > width || left + w < 0) continue;
+      if (boxes.some(box => left < box[0] + box[2] + gap && box[0] < left + w + gap &&
+          top < box[1] + box[3] + gap && box[1] < top + h + gap)) continue;
+      boxes.push([left, top, w, h]);
+      entry.shown = generation;
+      const style = `${left.toFixed(1)},${top.toFixed(1)},${s.toFixed(3)}`;
+      if (style !== entry.style) {
+        entry.style = style;
+        entry.element.style.transform = `translate(${left.toFixed(1)}px,${top.toFixed(1)}px) scale(${s.toFixed(3)})`;
+      }
+      if (entry.element.style.visibility) entry.element.style.visibility = "";
+    }
     for (const item of candidates) {
       if (boxes.length >= 60) break;
       const sx = width / 2 + (item.x - x) * scale, sy = height / 2 + (item.y - y) * scale;
@@ -1906,6 +2009,7 @@ export function showAtlas(root, canvas, atlas, { signal, openWorld, settings, ge
       // In 3D a name also grows with its nearness on the tilted map.
       const at = toScreen(sx, sy + radius + 1);
       if (!at) continue;
+      if (tilt) at[1] -= atlasLift(item, scale, tilt) * at[2];
       const s = Math.min(1.15, size / base * at[2]), w = entry.width * s, h = entry.height * s;
       const left = Math.max(2, Math.min(width - w - 2, at[0] - w / 2)), top = at[1];
       if (top > height || top + h < 0 || at[0] < 0 || at[0] > width) continue;
@@ -1932,7 +2036,7 @@ export function showAtlas(root, canvas, atlas, { signal, openWorld, settings, ge
     if (!width || !height) return;
     if (animate(now)) redraw();
     frame.update(width, height, x, y, scale, previews, selected?.id, tilt && [tilt.width, tilt.height]);
-    renderer.draw(frame, width, height, x, y, scale, pixelRatio(settings), range, tilt);
+    renderer.draw(frame, width, height, x, y, scale, pixelRatio(settings), tilt ? range : Infinity, tilt);
     drawn++;
     placeNames();
     if (roadTarget) {
@@ -2030,24 +2134,22 @@ export function showAtlas(root, canvas, atlas, { signal, openWorld, settings, ge
 
   function hit(event) {
     const rect = canvas.getBoundingClientRect();
-    const flat = toFlat(event.clientX - rect.left, event.clientY - rect.top);
-    // Nothing past the draw distance (or above the horizon) can be picked.
-    if (!flat || fogAt(flat[0], flat[1]) >= 0.98) {
-      selectRegion(null);
-      return;
-    }
-    const px = (flat[0] - width / 2) / scale + x;
-    const py = (flat[1] - height / 2) / scale + y;
+    const sx = event.clientX - rect.left, sy = event.clientY - rect.top, flat = toFlat(sx, sy);
+    const roadsHere = flat && fogAt(flat[0], flat[1]) < 0.98;
+    const px = flat && (flat[0] - width / 2) / scale + x;
+    const py = flat && (flat[1] - height / 2) / scale + y;
     let road, roadDistance = (5 / scale) ** 2, region, nearest = Infinity;
     for (let i = 0; i < frame.count; i++) {
       const item = frame.items[i];
       if (item.region) {
-        const distance = (px - item.x) ** 2 + (py - item.y) ** 2;
-        if (distance < nearest && distance <= Math.max(item.radius, 6 / scale) ** 2) {
+        const at = discAt(item);
+        if (!at) continue;
+        const distance = (sx - at[0]) ** 2 + (sy - at[1]) ** 2;
+        if (distance < nearest && distance <= Math.max(item.radius * scale * at[2], 6) ** 2) {
           nearest = distance;
           region = item.region;
         }
-      } else if (item.road) {
+      } else if (item.road && roadsHere) {
         const distance = atlasRoadDistance(item.from.x - px, item.from.y - py, item.to.x - px, item.to.y - py);
         if (distance < roadDistance) {
           roadDistance = distance;
@@ -2154,6 +2256,7 @@ export function showAtlas(root, canvas, atlas, { signal, openWorld, settings, ge
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   signal.addEventListener("abort", () => themeObserver.disconnect(), { once: true });
   view3d.setAttribute("aria-pressed", tilted);
+  distance.hidden = !tilted;
   selectRegion(null);
   theme();
 }

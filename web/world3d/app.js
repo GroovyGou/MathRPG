@@ -89,13 +89,19 @@ const markup = `
           theorem of Mathlib it stands on, as Lean checked them.</p>
         <p><b>Disc size</b> grows with the number of places in the world. <b>Colour</b> shows its dominant area of
           mathematics. Worlds that stand on similar foundations lie close together.</p>
+        <p><b>Islands</b> group the worlds into regions: by the Mathlib folder of each world's own statement, or by
+          the Mathlib group most of its places come from (the Regions menu).</p>
+        <p><b>Height</b>, in 3D: a disc stands at the rank of its own statement in Mathlib, so deep results stand
+          tall. 2D is the flat map seen from above.</p>
         <p><b>Roads</b> join worlds that share declarations. Each shared declaration is a <b>gateway</b>: inside a
-          world, its ring takes you through to the same declaration in the other world.</p>
+          world, its ring takes you through to the same declaration in the other world. The map shows each world's
+          strongest roads; select a world to see all of its roads.</p>
         <p><b>Fog</b> on a disc marks a statement whose proof is not in Mathlib at this pin.</p>
         <h3>Moving</h3>
         <ul>
           <li>Drag or arrow keys to pan; wheel or + and − to zoom.</li>
-          <li>3D tilts the map towards the horizon; the draw distance sets how far you see before it fades.</li>
+          <li>3D raises each disc to its height; the draw distance (3D only) dims far discs and fades their names
+            and roads.</li>
           <li>Click a world to select it; double-click, Enter or Enter world to go in. Inside, M brings you back.</li>
         </ul>
         <p class="dim">The map is a picture of dependencies, not a proof. The Lean kernel decides what is proved.</p>
