@@ -1,4 +1,4 @@
-// The whole proof of a summit world (world/full_world.py, MR-0072): every place the world's top stands on that the
+// The whole proof of a summit world (world/full_world.py): every place the world's top stands on that the
 // summit scene leaves out, as a light layer of points without roads. The viewer adds it only when the player chose
 // "Whole proof" in the settings and said Load to the question below; in Summit mode this file is never fetched.
 //

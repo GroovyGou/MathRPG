@@ -89,7 +89,7 @@ then no test starts Lean. Without it, a Lean test runs only when `lake` and the 
 - `python3 -I -B world/test_play.py`: game shell routes, lessons, workbench and journal replays, scene templates.
   Needs Node.js. Its test `test_first_proof` runs a real Lean check and needs a working `lake build`.
 - `python3 -m unittest discover -s world -p "test_*.py"`: everything in `world/`.
-- `python3 -m unittest tools.test_notes tools.test_demo_site tools.test_public_tree`
+- `python3 -m unittest tools.test_notes tools.test_demo_site tools.test_public_tree tools.test_serve`
 - `python3 -m unittest discover -s server -p "test_*.py"` and `python3 -m unittest discover -s video -p "test_*.py"`
   (the render tests are skipped without Manim in `/opt/manim`; some server tests without pdflatex).
 - In a fresh public copy, tests skip with a reason when Lean, Manim, pdflatex, the place-text shards, the full

@@ -2,7 +2,7 @@
 
     py -3 world/topology.py ivt-cone-d6.json [out.obj] [out.svg] [out.html] [--json out.json] [--trust rank/<world>-trust.json]
 
-With `--trust` (MR-0015), the scene's places carry the trust ledger (world/trust.py `annotate`): a `ledger` field and
+With `--trust`, the scene's places carry the trust ledger (world/trust.py `annotate`): a `ledger` field and
 `assumed: true` where the place is assumed, in both the .html and the --json scene.
 
 A world's places with "stands on" form a finite partial order P (world/rank.py condenses cycles and folds plumbing).
@@ -130,7 +130,7 @@ def annotate_layouts(scene: dict, files, *, namespace_districts=False) -> None:
 
 
 def annotate_composition(scene: dict, path: Path) -> None:
-    """Embed MR-0042 counts by place name, keeping the source area and corner indices."""
+    """Embed composition counts by place name, keeping the source area and corner indices."""
     raw = path.read_bytes()
     data = json.loads(raw)
     if data.get("format") != "mathrpg-composition/1":

@@ -1,4 +1,4 @@
-# A hand-written subset in the shape of Mathlib's docs/1000.yaml (fixture for MR-0048).
+# A hand-written subset in the shape of Mathlib's docs/1000.yaml (test fixture).
 
 Q1:
   title: Binomial theorem

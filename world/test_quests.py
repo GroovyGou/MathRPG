@@ -1,4 +1,4 @@
-"""Tests for world/quests.py (MR-0054) on the hand-written fixture checkout in world/fixtures/quests/.
+"""Tests for world/quests.py on the hand-written fixture checkout in world/fixtures/quests/.
 
     python3 -I world/test_quests.py
 """

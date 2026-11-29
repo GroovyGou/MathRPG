@@ -1,4 +1,4 @@
-"""The rest of a summit world: every place the top stands on that the summit scene leaves out (MR-0072). Standard library only.
+"""The rest of a summit world: every place the top stands on that the summit scene leaves out. Standard library only.
 
     py -3 world/full_world.py RANKS EDGES LAYOUT SCENE --out topology/rh-world-full.tsv.gz --parts 3
 

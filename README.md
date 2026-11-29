@@ -55,7 +55,7 @@ run only when `lake` and the project's built Mathlib (`.lake/packages/mathlib`) 
 
 - Windows (PowerShell): `$env:MATHRPG_SKIP_LEAN = "1"`, then
   `py -3 -m unittest discover -s world -p "test_*.py"` and
-  `py -3 -m unittest tools.test_notes tools.test_demo_site tools.test_public_tree`
+  `py -3 -m unittest tools.test_notes tools.test_demo_site tools.test_public_tree tools.test_serve`
 - macOS and Linux: `MATHRPG_SKIP_LEAN=1 python3 -m unittest discover -s world -p "test_*.py"`, and the same for `tools`.
 
 Tests that need something absent are **skipped with a reason** (Lean, Manim, pdflatex, the place-text shards, the

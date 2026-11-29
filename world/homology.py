@@ -1,4 +1,4 @@
-"""Reduced Betti numbers over GF(2) of a realm's proper part (22.11.2026, MR-0006). Standard library only.
+"""Reduced Betti numbers over GF(2) of a realm's proper part (22.11.2026). Standard library only.
 
     py -3 world/homology.py ivt-cone.json [--top NAME] [--max-chains N]
     py -3 world/homology.py ivt-cone.json ivt-cone-d6.json --highest 12 --json rank/homology-ivt.json

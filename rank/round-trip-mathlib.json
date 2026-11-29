@@ -16975,5 +16975,5 @@
       "share": 0.0025
     }
   ],
-  "what": "MR-0018: round trip of every place's readable statement (Lean's default print parsed, elaborated and compared with the kernel's type; else the explicit print). See MathRank.lean, tail 'statement round trip'."
+  "what": "round trip of every place's readable statement (Lean's default print parsed, elaborated and compared with the kernel's type; else the explicit print). See MathRank.lean, tail 'statement round trip'."
 }

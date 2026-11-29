@@ -6,7 +6,7 @@
   "sources": [
     {
       "path": "world/encounters.toml",
-      "sha256": "85e88dc8ecbddc26ba634b52abdeccf7cc00ff1c9c51b2744e64409a41e7cb6c"
+      "sha256": "580306b5b84b8345f4437956b636501d3b9f178e859e7de22e3b3615ec1611d3"
     },
     {
       "path": "world/encounter.py",
@@ -14,7 +14,7 @@
     },
     {
       "path": "MathRPGLean/EpsDelta.lean",
-      "sha256": "f6f6e6f6f60ed71a9b85555265cd32d5f008f05a406e74452a83161c4b1bd448"
+      "sha256": "59311e05bfd47cc816530cc32e0b39e5aa5b909d3e7eb66a214da72c3f4db8a3"
     },
     {
       "path": "world/data/axiom-records.json",
@@ -22,7 +22,7 @@
     },
     {
       "path": "design/visual-grammar.md",
-      "sha256": "2d21c4cf2ea614de64054d0ae585aafcd1927610e2a9c9e5c54bec174752eecc"
+      "sha256": "c850d494514f472e19b1d7e943e8f7ddc6d6a3e4c8b9eb81c0a4f3d6b59c8c5a"
     }
   ],
   "spec": "mathrpg-scene/1",

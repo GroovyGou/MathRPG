@@ -1,4 +1,4 @@
-"""Place texts (MR-0016): Mathlib's docstrings and readable statements per place, in 256 lazy shards, plus our own
+"""Place texts: Mathlib's docstrings and readable statements per place, in 256 lazy shards, plus our own
 short texts per kind and for the three axioms that count as land.
 
     python3 -I world/place_texts.py export [--from LO] [--to HI] [--dir web/texts]
@@ -12,15 +12,15 @@ short texts per kind and for the three axioms that count as land.
         records what the shards were made from (toolchain, Mathlib revision) and each shard's SHA-256; with --verify,
         checks the shards on disk against the recorded manifest instead
     python3 -I world/place_texts.py round-trip [--from LO] [--to HI] [--dir web/texts] [--summary FILE] [--tally FILE]
-        MR-0018: runs `#statement_round_trip_part` for the shards LO..HI: rewrites them with each place's `roundTrip`
+        runs `#statement_round_trip_part` for the shards LO..HI: rewrites them with each place's `roundTrip`
         (ok / explicit / failed, see MathRank.lean's round-trip tail) and, when not ok, `statementExplicit`; merges
         the part's counts into rank/round-trip-mathlib.json (outcomes, kinds, top failure reasons, run time)
     python3 -I world/place_texts.py round-trip-sample --before TALLY --after TALLY [--from LO] [--to HI] [--out FILE]
-        MR-0021: compares two kept tallies (`round-trip --tally`) of the same shards, without and with the recovery of
+        compares two kept tallies (`round-trip --tally`) of the same shards, without and with the recovery of
         "metavariables left", into rank/round-trip-sample.json
 
 `export` and `round-trip` run one fresh `lake env lean` per chunk of at most `--per-process N` shards (default 4, at
-most 8; MR-0021: bounded memory per Lean process), each under a 30-minute timeout; the chunks make one part.
+most 8; bounded memory per Lean process), each under a 30-minute timeout; the chunks make one part.
 
 The shards are generated output and stay out of git (22.11.2026: Mathlib's texts outside git, ours inside).
 The manifest is in git, so the published texts can be rebuilt and proved identical: same toolchain, same Mathlib
@@ -58,7 +58,7 @@ SHARD_RE = re.compile(r"^[0-9a-f]{2}\.json$")
 MANIFEST = ROOT / "rank" / "texts-manifest.json"
 ROUND_TRIP = ROOT / "rank" / "round-trip-mathlib.json"
 
-# The draft texts (tasks/MR-0016-place-texts-export.md, "Draft texts"), copied verbatim.
+# The draft texts, copied verbatim.
 KINDS = {
     "definition": "A definition gives a name to a new object or notion. It is neither true nor false; it is useful or not.",
     "theorem": "A theorem is a statement with a proof the kernel accepted. Everything it stands on is lit below it.",
@@ -119,9 +119,9 @@ def lean_str(path: Path) -> str:
     return '"' + path.as_posix().replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-LEAN_TIMEOUT = 30 * 60  # seconds per Lean process (MR-0021: every `lake env lean` under a 30-minute timeout)
-PER_PROCESS = 4  # MR-0021: shards per Lean process by default (`--per-process`)
-MAX_PER_PROCESS = 8  # MR-0021's memory rule: never more shards than this in one Lean process
+LEAN_TIMEOUT = 30 * 60  # seconds per Lean process (every `lake env lean` under a 30-minute timeout)
+PER_PROCESS = 4  # shards per Lean process by default (`--per-process`)
+MAX_PER_PROCESS = 8  # the memory rule: never more shards than this in one Lean process
 
 
 def chunks(lo: int, hi: int, per_process: int = PER_PROCESS) -> list[tuple[int, int]]:
@@ -184,13 +184,13 @@ def read_index(out_dir: Path) -> dict:
                     "of the name",
         "entry": {"doc": "Mathlib's docstring as written, or null", "statement": "ppExpr of the type",
                   "module": "declaring module, or null",
-                  "roundTrip": "after `round-trip` (MR-0018): {outcome: ok | explicit | failed, check: syntactic | "
+                  "roundTrip": "after `round-trip`: {outcome: ok | explicit | failed, check: syntactic | "
                                "instances | reducible, +proof-holes (when a text round-tripped), +sort or +analyze "
-                               "(MR-0021: the default text left metavariables and a recovery step passed; reason "
+                               "(the default text left metavariables and a recovery step passed; reason "
                                "then still says so), reason (why the statement did not), explicitReason (why "
                                "statementExplicit did not either), explicitLength}",
                   "statementAnalyzed": "after `round-trip`, when roundTrip.check ends in +analyze: the pp.analyze "
-                                       "print, the text that was checked (MR-0021)",
+                                       "print, the text that was checked",
                   "statementExplicit": "after `round-trip`, when roundTrip.outcome is not ok: the explicit print "
                                        "(pp.explicit, pp.coercions.types, pp.proofs.withType); left out when longer "
                                        "than 2000 characters (roundTrip.explicitLength gives its length)"},
@@ -280,18 +280,18 @@ def verify(out_dir: Path, recorded: dict, root: Path = ROOT) -> list[str]:
     return problems
 
 
-# ------------------------------------------------------------------------------------------- round trip (MR-0018)
+# ------------------------------------------------------------------------------------------- round trip
 
 RT_DONE_RE = re.compile(r"round trip: (\d+) places; ok (\d+), explicit (\d+), failed (\d+); (\d+) ms")
 OUTCOMES = ("ok", "explicit", "failed")
 TOP_REASONS = 20
 EXPLICIT_CAP = 2000  # MathRank.lean's `explicitCap`: longer explicit texts are checked but not stored in a shard
-# The card rule for MR-0017 (tasks/MR-0018-statement-round-trip.md, "Do" 4), keyed by `roundTrip.outcome`.
+# The card rule, keyed by `roundTrip.outcome`.
 CARD_RULE = {
     "ok": {"show": "statement", "label": "Same as Lean's statement (checked)"},
     "explicit": {"show": "statementExplicit", "label": "the shorter form could not be checked"},
     "failed": {"show": "statementExplicit", "label": "not checked"},
-    # Proposal (MR-0021), not in the task: an ok through the analyze step checked statementAnalyzed, not statement.
+    # Proposal, not in the task: an ok through the analyze step checked statementAnalyzed, not statement.
     "ok_analyze": {"show": "statementAnalyzed", "label": "Same as Lean's statement (checked)"},
     # Proposal, not in the task: a shard has no statementExplicit when it is longer than EXPLICIT_CAP characters.
     "explicit_too_long": {"show": "statement", "label": "explicit form too long to show (roundTrip.explicitLength "
@@ -380,7 +380,7 @@ def summarise(parts: list[dict], root: Path = ROOT) -> dict:
     covered = sorted({s for p in parts for s in range(p["from"], p["to"] + 1)})
     not_ok = outcomes["explicit"] + outcomes["failed"]
     return {
-        "what": "MR-0018: round trip of every place's readable statement (Lean's default print parsed, elaborated "
+        "what": "round trip of every place's readable statement (Lean's default print parsed, elaborated "
                 "and compared with the kernel's type; else the explicit print). See MathRank.lean, tail "
                 "'statement round trip'.",
         "made_from": sources(root),
@@ -416,7 +416,7 @@ def parse_rt_done(out: str) -> dict:
 def round_trip(out_dir: Path, lo: int, hi: int, summary_path: Path, keep_tally: Path | None = None,
                per_process: int = PER_PROCESS, run=run_lean) -> dict:
     """Shards lo..hi rewritten with `roundTrip` (and `statementExplicit`); the part's tally into summary_path.
-    MR-0021: one fresh Lean process per chunk of at most per_process shards (`chunks`), so a process never holds more
+    one fresh Lean process per chunk of at most per_process shards (`chunks`), so a process never holds more
     than that; the chunks' tallies make one part, as one big run would. With keep_tally, Lean's tallies (flushed
     after every place) are kept there, chunk after chunk, to find a place that hangs."""
     t0 = time.time()
@@ -472,7 +472,7 @@ SAMPLE = ROOT / "rank" / "round-trip-sample.json"
 
 
 def sample(before: list[dict], after: list[dict], lo: int, hi: int, root: Path = ROOT) -> dict:
-    """MR-0021: rank/round-trip-sample.json from two tallies of the same shards, before and after the recovery of
+    """rank/round-trip-sample.json from two tallies of the same shards, before and after the recovery of
     "metavariables left" (MathRank.lean's `recoverMVars`): outcomes before and after, what became of every place whose
     default text left metavariables before, and the top reasons after."""
     b = {r["name"]: r for r in before}
@@ -496,7 +496,7 @@ def sample(before: list[dict], after: list[dict], lo: int, hi: int, root: Path =
     out_after = count(after)
     not_ok = out_after["explicit"] + out_after["failed"]
     return {
-        "what": "MR-0021: round trip (MR-0018) of shards lo..hi with the recovery of 'metavariables left' (the default "
+        "what": "round trip of shards lo..hi with the recovery of 'metavariables left' (the default "
                 "text elaborated against the sort of the type, then the pp.analyze print), against the same shards "
                 "without it. A sample: the 256 shards and rank/round-trip-mathlib.json are not rewritten; the full "
                 "re-run is for the host.",

@@ -75,7 +75,7 @@ def scene_without_district_display(scene):
 
 
 class Kinds(unittest.TestCase):
-    """MR-0030: `--kinds` gives every place of the 3D scene its declaration kind (world/fixtures/kinds/: a Legendre
+    """`--kinds` gives every place of the 3D scene its declaration kind (world/fixtures/kinds/: a Legendre
     district, a modular-forms district with one place missing from kinds.tsv, a Galois class and a bridge)."""
 
     def run_main(self, *extra, metric=None, use_named=False):

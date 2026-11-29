@@ -1,4 +1,4 @@
-"""MathRPG MR-0013 (22.11.2026): statement fidelity (records/design/mathrpg/raid-and-entry.md §2.3).
+"""MathRPG statement fidelity (records/design/mathrpg/raid-and-entry.md §2.3).
 
 The kernel shows that *a* statement is proved; a raid must show it is *the* statement. Standard library only.
 

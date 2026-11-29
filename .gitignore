@@ -5,20 +5,20 @@ rank/*.log
 !rank/ivt-world.tsv
 *.log
 
-# MR-0016: Mathlib place-text shards are generated output (world/place_texts.py export); rank/texts-manifest.json records them
+# Mathlib place-text shards are generated output (world/place_texts.py export); rank/texts-manifest.json records them
 /web/texts/[0-9a-f][0-9a-f].json
 /video/output/
 /video/specs-real/
 
-# MR-0049: world cones (Mathlib-derived texts, MR-0016 rule), scenes, batch list and logs are generated output
+# world cones (Mathlib-derived texts), scenes, batch list and logs are generated output
 # (world/worlds.py export / scenes); worlds/manifest.json records the cones
 /worlds/*
 !/worlds/manifest.json
 
-# MR-0034: Mathlib provenance is generated output (world/provenance.py build, about 83 MB)
+# Mathlib provenance is generated output (world/provenance.py build, about 83 MB)
 /rank/provenance-mathlib.json
 
-# MR-0080: this machine's private settings (sandbox name, private word list for tools/public_tree.py)
+# this machine's private settings (sandbox name, private word list for tools/public_tree.py)
 /local.toml
 
 # Public tree: the world pages ship with this copy (tools/public_tree.py)

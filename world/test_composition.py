@@ -1,4 +1,4 @@
-"""Tests for world/composition.py (MR-0042) on the MR-0031 fixture graph with modules (world/fixtures/composition/).
+"""Tests for world/composition.py on the fixture graph with modules (world/fixtures/composition/).
 
 The graph (a -> b: a stands on b): p -> x, y; q -> y, x; x -> z; y -> z; c3 -> c2 -> c1 -> z; d -> c2; e -> e0.
 Areas: p q x Order; y d Topology; z Core (Init); c1 c2 c3 Algebra; e e0 Data.

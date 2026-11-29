@@ -26,7 +26,7 @@
 
 ## v2.2 Shapes in the 3D world (23.11.2026)
 
-Each kind gets its own shape in the 3D world, not one sphere everywhere (MR-0029, MR-0030). Additions to §v2.1:
+Each kind gets its own shape in the 3D world, not one sphere everywhere. Additions to §v2.1:
 - **Kind from Lean only (23.11).** The kind word and the shape come only from the Lean declaration kind: `theorem` → "Theorem", small sphere; `def`, `opaque`, `inductive` → cube; `structure`, `class` → hexagonal prism; `axiom` → slab at the floor. Lean does not tell a lemma from a proposition or a theorem, and in theory they are the same thing, so the 3D world does not split them and does not guess. No "important theorem" rule.
 - **Lemma, Proposition, Corollary** stay only where an author states them: the paper view of a binding (§2 of version 1), shown as the author's word. The 3D world never infers them.
 - **Focus mode.** While a place is hovered or selected, places and roads outside its focus set fade. Roads in focus show their direction by colour and by pattern: "stands on" (down) and "used by" (up). Flow runs from the foundation to the result.

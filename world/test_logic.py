@@ -1,4 +1,4 @@
-"""Tests for MR-0047: world/logic.py on a small TSV fixture, and MathLogic.lean on hand-checked statements.
+"""Tests for world/logic.py on a small TSV fixture, and MathLogic.lean on hand-checked statements.
 
     python3 world/test_logic.py
 

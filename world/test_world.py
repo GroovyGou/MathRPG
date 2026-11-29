@@ -90,7 +90,7 @@ class Encounters(unittest.TestCase):
 
 
 class BasicTheoremsPack1(unittest.TestCase):
-    """MR-0020: each certified strategy wins on the engine's sample schedule; the sum is the ε/2 split."""
+    """each certified strategy wins on the engine's sample schedule; the sum is the ε/2 split."""
     SAMPLES = [Fraction(1, 10 ** k) * m for k in range(0, 7) for m in (1, 3, 7)] + [Fraction(5), Fraction(100)]
 
     def wins(self, enc_id):

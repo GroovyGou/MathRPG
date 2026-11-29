@@ -1,4 +1,4 @@
-"""MR-0057 tests: the session's demo, the save, the write-up and the journal, with a fake Lean runner.
+"""Tests: the session's demo, the save, the write-up and the journal, with a fake Lean runner.
 
     python3 -I -B server/test_save.py
 
@@ -35,12 +35,13 @@ def runner(payload, timeout=330):
     """A pretend Lean: `sorry` gives sorryAx, `simp` an error, anything else is accepted; the goal at the cursor is
     answered when one was asked for."""
     if payload.get("health"):
-        return 0, {"user": "mathrpg-check", "network_blocked": True, "cgroup": True,
+        return 0, {"user": "mathrpg-check", "network_blocked": True, "cgroup": True, "windows_closed": True,
                    "environments": {"mathlib": {"toolchain": "leanprover--lean4---v4.15.0", "available": True}}}
     line = payload["source"].count("\n")
+    target = payload["source"].rstrip("\n").rsplit("_root_.", 1)[1]
     proof = payload["source"].split("b + a := ", 1)[1].split("\n\n", 1)[0]
     msgs = [{"line": line, "column": 0, "end_line": line, "end_column": 1, "severity": "information",
-             "text": "'X' depends on axioms: " + ("[sorryAx]" if "sorry" in proof else "[propext]")}]
+             "text": f"'{target}' depends on axioms: " + ("[sorryAx]" if "sorry" in proof else "[propext]")}]
     if "simp" in proof:
         msgs.append({"line": 16, "column": 2, "end_line": 16, "end_column": 6, "severity": "error",
                      "text": "simp made no progress"})
@@ -295,7 +296,7 @@ class Journal(unittest.TestCase):
         url = f"http://127.0.0.1:{server.server_address[1]}"
 
         def call(method, path, body=None):
-            req = urllib.request.Request(url + path, method=method,
+            req = urllib.request.Request(url + path, method=method, headers={"Content-Type": "application/json"},
                                          data=None if body is None else json.dumps(body).encode())
             try:
                 with urllib.request.urlopen(req, timeout=30) as r:

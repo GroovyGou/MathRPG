@@ -62,7 +62,7 @@ theorem step_not_tendsto_one :
   obtain ⟨δ, hδ, hwin⟩ := h (1 / 2) (by norm_num)
   exact (step_refuter_wins δ hδ).2 (hwin _ (step_refuter_wins δ hδ).1)
 
-/-! ## Basic theorems, pack 1 (MR-0020): constant, identity, linear, sum, product.
+/-! ## Basic theorems, pack 1: constant, identity, linear, sum, product.
 Each encounter: a strategy `…Delta`, its certificate `…Delta_wins`, and the claim it proves. -/
 
 /-! ### Encounter 3: the constant `x ↦ 7` is continuous at 3. Any δ wins; the Prover answers δ = 1. -/
@@ -172,7 +172,7 @@ theorem product_continuous_at_two :
     ∀ ε > 0, ∃ δ > 0, ∀ x : ℝ, |x - 2| < δ → |x * x ^ 2 - 8| < ε :=
   fun ε hε => ⟨productDelta ε, (productDelta_wins ε hε).1, (productDelta_wins ε hε).2⟩
 
-/-! Axiom audit (MR-0020): each certificate must rest on `propext`, `Classical.choice`, `Quot.sound` only. -/
+/-! Axiom audit: each certificate must rest on `propext`, `Classical.choice`, `Quot.sound` only. -/
 #print axioms constDelta_wins
 #print axioms identityDelta_wins
 #print axioms linearDelta_wins

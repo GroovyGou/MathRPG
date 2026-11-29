@@ -6,7 +6,7 @@ depth, it lists every declaration reachable through the constants used in types 
 direct dependencies, axioms and a structural hash. Declarations at the depth limit are listed as `frontier`, their own
 dependencies are not followed.
 
-MR-0049: the pieces are functions (`coneOf`, `coneDeclarations`, `writeCone`) so that `ExportBatch.lean` exports many
+the pieces are functions (`coneOf`, `coneDeclarations`, `writeCone`) so that `ExportBatch.lean` exports many
 cones with the same rule in one process. A cone of several roots starts them all at distance 0. Used as a module:
 
   timeout 30m lake env lean -o .lake/build/lib/lean/Export.olean -i .lake/build/lib/lean/Export.ilean Export.lean

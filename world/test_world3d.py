@@ -109,7 +109,7 @@ class SceneExports(unittest.TestCase):
                                  [vector["size"], vector["shares"], vector["overlaps"]])
 
     def test_layout_flag_order_does_not_change_the_bytes(self):
-        """Integration fix (MR-0045): the scene lists layouts in the viewer's order, whatever the flag order."""
+        """Integration fix: the scene lists layouts in the viewer's order, whatever the flag order."""
         outputs = []
         for names in (("aligned", "compass", "residual", "polar"), ("polar", "residual", "compass", "aligned")):
             with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
@@ -222,7 +222,7 @@ class SceneExports(unittest.TestCase):
             fixture = ROOT / "world/fixtures/kinds"
             self.compare("reciprocity.py", [fixture / f"{name}.tsv" for name in ("edges", "ranks", "modules")], folder)
             raw = (folder / "scene.html").read_bytes().replace(b"\r\n", b"\n")
-            # MR-0044 baseline for the committed kinds fixture, exported without flags.
+            # Baseline for the committed kinds fixture, exported without flags.
             self.assertEqual(hashlib.sha256(raw).hexdigest(),
                              "dfc6fefed92dc74c659140f0261f6fbe0c47747f8f888f37f65a646da49bcc9c")
 
@@ -463,7 +463,7 @@ console.log(JSON.stringify(out));
     def test_atlas_fixture_uses_committed_worlds_and_gateways(self):
         fixture = json.loads(VECTORS.read_text(encoding="utf-8"))["atlas"]
         atlas = json.loads((ROOT / "topology/atlas.json").read_text(encoding="utf-8"))
-        main, flt, rh = atlas["environments"]          # rh: the Riemann hypothesis summit (MR-0072)
+        main, flt, rh = atlas["environments"]          # rh: the Riemann hypothesis summit
         worlds = main["worlds"] | {"flt": flt["worlds"]["flt"], "rh": rh["worlds"]["rh"]}
         for world, rank, size, _ in fixture["regions"]:
             self.assertEqual((rank, size), (worlds[world]["median_rank"], worlds[world]["places"]))

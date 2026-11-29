@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom">
-  <title type="html">ArXiv Query: hand-written fixture (MR-0035); every id, name and text here is invented</title>
+  <title type="html">ArXiv Query: hand-written fixture; every id, name and text here is invented</title>
   <opensearch:totalResults>4</opensearch:totalResults>
   <entry>
     <id>http://arxiv.org/abs/2101.00001v2</id>

@@ -1,4 +1,4 @@
-"""MR-0057: saving an accepted proof (docs/specs/writeup-1.md, log-1.md §3a, demo-1.md §1). Standard library only.
+"""saving an accepted proof (docs/specs/writeup-1.md, log-1.md §3a, demo-1.md §1). Standard library only.
 
 The provider of server/play.py, extended with the session's demo, `POST /api/save` and `GET /api/journal`:
     python3 -I -B server/save.py --data DATA [--port 8801] [--play-data play-data]
@@ -212,7 +212,7 @@ class SavingProvider(play.Provider):
         s = self.sessions.get(key)
         if s is None:
             s = self.sessions[key] = Session(q, j["_player"], self.new_session_id())
-        tail = f"#print axioms {q.name}\n"
+        tail = f"#print axioms _root_.{q.name}\n"
         text = j["_payload"]["source"][:-len(tail)]
         rec = s.recorder
         if rec.state[q.file] != text:
@@ -240,7 +240,7 @@ class SavingProvider(play.Provider):
         d.mkdir(parents=True, exist_ok=True)
         ignore = self.play_data / ".gitignore"
         if not ignore.exists():  # play-data/ is the player's, never the repository's
-            ignore.write_text("# MR-0057: the player's files (server/save.py); never committed\n*\n", encoding="utf-8")
+            ignore.write_text("# the player's files (server/save.py); never committed\n*\n", encoding="utf-8")
         return d
 
     @staticmethod

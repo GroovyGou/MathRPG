@@ -1,5 +1,5 @@
 /-
-MathRPG: the declaration kind of every place (MR-0030, 23.11.2026; visual grammar v2: one shape per kind).
+MathRPG: the declaration kind of every place (23.11.2026; visual grammar v2: one shape per kind).
 
   #place_kinds "out.tsv"
 writes one line per place, `name\tkind`, sorted by name, with a header line `name\tkind`. The places are exactly

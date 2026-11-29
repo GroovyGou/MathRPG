@@ -66,7 +66,7 @@ class Media(unittest.TestCase):
         handler = handler_type.__new__(handler_type)
         handler.path = path
         body = b"" if data is None else json.dumps(data).encode()
-        handler.headers = {"Content-Length": len(body)}
+        handler.headers = {"Content-Length": len(body), "Host": "127.0.0.1:8801", "Content-Type": "application/json"}
         handler.rfile = BytesIO(body)
         handler.wfile = BytesIO()
         statuses = []

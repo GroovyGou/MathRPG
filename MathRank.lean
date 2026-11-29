@@ -18,7 +18,7 @@ writes one line per place (name, rank, next place on a longest chain) and a summ
 writes each place's module (the districts of the map), what it rests on directly beyond the three standard
 axioms (`sorry`, `native_decide`, `trustCompiler` or another axiom such as FLT's `knownin1980s`, comma-separated,
 empty when nothing) and, fourth, its transitive axioms (what `#print axioms` lists, comma-separated, sorted).
-With names: only those places' lines (MR-0010, world/trust.py).
+With names: only those places' lines (world/trust.py).
 
   #place_edges "out.tsv" [names…]
 writes the contracted "stands on" graph: one line per place, the place and then every place it stands on directly
@@ -478,7 +478,7 @@ set_option maxHeartbeats 0 in
 #place_edges "rank/ivt-world-edges.tsv" intermediate_value_Icc
 
 /-
-Tail: statement keys for routes (MR-0005; world/routes.py). It stands *after* the commands above on purpose: the
+Tail: statement keys for routes (world/routes.py). It stands *after* the commands above on purpose: the
 summary JSON counts every constant in the environment, so definitions placed in the head would change
 `rank/ivt-world.json` ("constants", "ground"). Copied as it is to the end of MathRankAll.lean.
 
@@ -565,7 +565,7 @@ elab "#statement_keys " path:str : command => do
 end MathRank
 
 /-
-Tail: place texts (MR-0016; world/place_texts.py). After everything else for the same reason as the statement keys:
+Tail: place texts (world/place_texts.py). After everything else for the same reason as the statement keys:
 nothing above changes, so ranks and exports stay as they are. Self-contained apart from the head's roles, so
 world/place_texts.py can run it as MathRank.lean's head plus this block.
 
@@ -598,7 +598,7 @@ def textStatement (e : Expr) : MetaM String := do
   catch _ =>
     return toString e
 
-/-- The extra fields of one place's entry: `roundTrip` and `statementExplicit` (MR-0018, `#statement_round_trip`);
+/-- The extra fields of one place's entry: `roundTrip` and `statementExplicit` (`#statement_round_trip`);
 none by default. Set by the round-trip tail below, which runs after this one. -/
 abbrev Extra := Name → ConstantInfo → String → TermElabM (List (String × Json))
 
@@ -673,7 +673,7 @@ elab "#place_texts_part " dir:str lo:num hi:num : command => do
 end MathRank
 
 /-
-Tail: statement round trip (MR-0018; world/place_texts.py `round-trip`). After the place texts, which it extends;
+Tail: statement round trip (world/place_texts.py `round-trip`). After the place texts, which it extends;
 nothing above runs differently, so ranks and exports stay as they are.
 
 The statement in a shard is Lean's pretty print of the type: a view that hides implicit and instance arguments,
@@ -687,7 +687,7 @@ coercions, proofs and deep terms (`⋯`). This checks the view against the kerne
   3. compare the result with the place's type, after the outer binders' kinds (explicit, implicit, instance) agree:
      `syntactic` (equal up to bound-variable names), `instances` (equal except instance arguments, which must be
      definitionally equal unfolding instances only), `reducible` (`isDefEq` with reducible transparency);
-  3a. (MR-0021) if the text leaves metavariables, the same text against the sort of the type (`+sort`), then the
+  3a. if the text leaves metavariables, the same text against the sort of the type (`+sort`), then the
      `pp.analyze` print (`+analyze`, kept as `statementAnalyzed`), each compared as in 3; see `recoverMVars`;
   4. if that fails, print again with `pp.explicit`, `pp.coercions.types` and `pp.proofs.withType` (under the same
      budget), and round-trip that text the same way, except that an omitted proof `(⋯ : P)` is read as a hole
@@ -801,14 +801,14 @@ def rtLine (s : String) (cut : Nat) : String := Id.run do
 def msgLine (m : MessageData) : IO String := do
   return rtLine (← m.toString) 200
 
-/-- The reason the recovery steps of MR-0021 answer (see `roundTripPlace`). -/
+/-- The reason the recovery steps answer (see `roundTripPlace`). -/
 def rtMVarsLeft : String := "elaboration error: metavariables left (the text does not fix every argument)"
 
 open Meta Term in
 /-- Parse `text` as a term, elaborate it as a type in the current scope and compare it with `ci`'s type. Nothing it
 does stays: metavariables, caches and messages are restored. With `proofHoles` (the explicit text), `(⋯ : P)` is
 read as the hole `(_ : P)` (see the header). With `expected` (a sort), the text is elaborated against that sort
-instead of as some type (MR-0021's `sort` step). -/
+instead of as some type (the `sort` step). -/
 def roundTripText (text : String) (ci : ConstantInfo) (proofHoles : Bool := false) (expected : Option Expr := none) :
     TermElabM RT := do
   let text := if proofHoles then text.replace "(⋯ :" "(_ :" else text
@@ -866,7 +866,7 @@ def kindOf (env : Environment) (n : Name) : ConstantInfo → String
   | _ => "other"
 
 /-- Longest explicit text kept in a shard, in characters. The explicit print of a Mathlib statement is often long
-(shard 00: median 1.4k characters, longest 125k with proofs printed; all of them 1.7 MB against MR-0016's 1 MB per
+(shard 00: median 1.4k characters, longest 125k with proofs printed; all of them 1.7 MB against the 1 MB per
 shard). A longer one is still round-tripped in full; the shard then has only its length, `roundTrip.explicitLength`. -/
 def explicitCap : Nat := 2000
 
@@ -879,7 +879,7 @@ def printUnder (opts : Options → Options) (ci : ConstantInfo) (what : String) 
         return Except.ok (toString f))
     (fun ex => do return .error s!"timeout: printing the {what} text: {← msgLine ex.toMessageData}")
 
-/-- MR-0021: two recovery steps for a default text that leaves metavariables, tried in order before the explicit print.
+/-- two recovery steps for a default text that leaves metavariables, tried in order before the explicit print.
   `sort`: the same text, elaborated against the sort of the place's type (`Prop` for a theorem) instead of as some
     type; the shard's `statement` is then exactly the text that was checked.
   `analyze`: the type printed with `pp.analyze` (the printer adds the annotations it finds necessary to elaborate the

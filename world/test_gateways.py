@@ -1,4 +1,4 @@
-"""Tests for world/gateways.py (MR-0031) on a small fixture graph (world/fixtures/gateways/).
+"""Tests for world/gateways.py on a small fixture graph (world/fixtures/gateways/).
 
 The fixture, `a → b` meaning "a stands on b":
   diamond   p → x, y;  q → y, x;  x → z;  y → z        worlds A = {p, "District anchor"}, B = {q}

@@ -1,4 +1,4 @@
-"""Build the static demo site 'MathRPG: Army of Truth - Platonist Playground' (MR-0081). Standard library only.
+"""Build the static demo site 'MathRPG: Army of Truth - Platonist Playground'. Standard library only.
 
     py -3 -I tools/demo_site.py build --out DIR [--no-game]     build into DIR (empty or missing, outside the repository)
     py -3 -I tools/demo_site.py check DIR                       check a built folder (no external requests, no storage)

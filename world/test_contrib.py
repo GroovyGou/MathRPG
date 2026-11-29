@@ -160,7 +160,7 @@ class Corrections(unittest.TestCase):
 
 
 class Category(unittest.TestCase):
-    """The run category (log-1.md §3a, MR-0057)."""
+    """The run category (log-1.md §3a)."""
 
     def test_round_trip(self):
         log = sample()

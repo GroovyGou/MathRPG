@@ -1,4 +1,4 @@
-"""Tests for world/place_texts.py and MathRank.lean's `#place_texts` (MR-0016).
+"""Tests for world/place_texts.py and MathRank.lean's `#place_texts`.
 
     python3 -I world/test_place_texts.py
 
@@ -238,7 +238,7 @@ class RoundTripSummary(unittest.TestCase):
 
 
 class FakeLean:
-    """Stands in for `run_lean` (MR-0021): answers `#statement_round_trip_part` / `#place_texts_part` for the shards it
+    """Stands in for `run_lean`: answers `#statement_round_trip_part` / `#place_texts_part` for the shards it
     is given with a fixed tally (shard s has s % 3 + 1 places, outcomes cycling ok / explicit / failed), and records the
     shard range of every run."""
     RT = re.compile(r'#statement_round_trip_part "[^"]*" "([^"]*)" (\d+) (\d+)')
@@ -276,7 +276,7 @@ class FakeLean:
 
 
 class Chunks(unittest.TestCase):
-    """MR-0021: a part runs in chunks of at most --per-process shards, one fresh Lean process each."""
+    """a part runs in chunks of at most --per-process shards, one fresh Lean process each."""
 
     def test_split(self):
         self.assertEqual(pt.chunks(0, 9), [(0, 3), (4, 7), (8, 9)])
@@ -296,7 +296,7 @@ class Chunks(unittest.TestCase):
             self.assertEqual(fake.runs, [(0, 3), (4, 7), (8, 9)])  # 4 + 4 + 2 shards
             self.assertEqual(part["processes"], 3)
             one = FakeLean()
-            # one big run, as before MR-0021 (only a fake may hold 10 shards: chunks() refuses more than 8)
+            # one big run, as before the shards were chunked (only a fake may hold 10 shards: chunks() refuses more than 8)
             orig = pt.chunks
             pt.chunks = lambda lo, hi, per=4: [(lo, hi)]
             try:
@@ -332,7 +332,7 @@ class Chunks(unittest.TestCase):
 
 
 class Sample(unittest.TestCase):
-    """MR-0021: rank/round-trip-sample.json compares a tally without and with the recovery of metavariables left."""
+    """rank/round-trip-sample.json compares a tally without and with the recovery of metavariables left."""
 
     def row(self, name, outcome, check="", reason="", r2=""):
         return {"name": name, "kind": "theorem", "outcome": outcome, "check": check, "reason": reason,
@@ -361,7 +361,7 @@ class Sample(unittest.TestCase):
 
 @unittest.skipIf(lean_skip(), lean_skip())
 class LeanRoundTrip(unittest.TestCase):
-    """MR-0018: fixtures and the IVT world through `#statement_round_trip`."""
+    """fixtures and the IVT world through `#statement_round_trip`."""
 
     @classmethod
     def setUpClass(cls):
@@ -440,7 +440,7 @@ class LeanRoundTrip(unittest.TestCase):
         for n in RT_NAMES:
             rt = self.e[n]["roundTrip"]
             if rt["outcome"] == "ok":
-                # MR-0021: a recovery step is a suffix; the comparison before it is still one of the three
+                # a recovery step is a suffix; the comparison before it is still one of the three
                 check = rt["check"].removesuffix("+sort").removesuffix("+analyze")
                 self.assertIn(check, ("syntactic", "instances", "reducible"), n)
                 if check != rt["check"]:

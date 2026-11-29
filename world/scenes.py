@@ -1,4 +1,4 @@
-"""Scene specs for generated videos (MR-0026): `mathrpg-scene/1`, computed from Lean data and the engine. No Manim.
+"""Scene specs for generated videos: `mathrpg-scene/1`, computed from Lean data and the engine. No Manim.
 
     python3 -I world/scenes.py encounters [--out scenes]
         V1 encounter replays, one per encounter in world/encounters.toml
@@ -8,7 +8,7 @@
         validates every *.json in DIR, checks it is written canonically under <id>.json, and that every source's
         SHA-256 still matches the file on disk
 
-Principle: Lean and the engine compute, the renderer (MR-0027) only draws. Every number and text in a spec comes
+Principle: Lean and the engine compute, the renderer only draws. Every number and text in a spec comes
 from a Lean export, a shard or the encounter engine (world/encounter.py), which this module imports and calls; no
 formula is copied here. Numbers are exact rationals written as strings ("3", "-1/2"); floats are refused.
 Standard library only.
@@ -392,7 +392,7 @@ X_HALF = Q(2)                # the axes' x range: x0 ± 2 (a drawing choice; eve
 REFUTER_DELTAS = [Q(1), Q(1, 10), Q(1, 1000)]   # δs shown against a certified Refuter (a drawing choice)
 # Where the build already records `#print axioms` of the certificates, word for word or in prose.
 AXIOM_RECORDS = [
-    # Lean's output for the five pack-1 certificates, word for word (MR-0020's handover; a shipped data file, so a
+    # Lean's output for the five pack-1 certificates, word for word (the handover; a shipped data file, so a
     # public copy without the planning notes makes the same scenes)
     (ROOT / "world" / "data" / "axiom-records.json",
      re.compile(r"\"'(?P<name>[\w.]+)' depends on axioms: \[(?P<axioms>[^\]]*)\]\"")),
@@ -539,7 +539,7 @@ def encounter_scenes() -> list[dict]:
 
 # ------------------------------------------------------------------------------------------------ V0: card scenes
 
-# MR-0018's round trip, as MR-0026 states it: outcome -> (field shown, label)
+# the round trip: outcome -> (field shown, label)
 LABELS = {
     "ok": ("statement", "Lean · same as the kernel's statement (checked)"),
     "explicit": ("statementExplicit", "Lean · explicit form (the shorter form could not be checked)"),

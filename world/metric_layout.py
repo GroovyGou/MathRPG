@@ -1,4 +1,4 @@
-"""A meaning for horizontal distance (MR-0038, 23.11.2026): the Jaccard metric on closures, embedded by deterministic
+"""A meaning for horizontal distance (23.11.2026): the Jaccard metric on closures, embedded by deterministic
 MDS. Standard library only.
 
     python3 world/metric_layout.py ivt-cone.json [--json out.json] [--method auto|classical|pivot] [--pivots K]
@@ -353,7 +353,7 @@ def report(env: dict, method: str = "auto", pivots: int = DEFAULT_PIVOTS) -> dic
     return rep
 
 
-# ---------------------------------------------------------------- scene worlds (MR-0040)
+# ---------------------------------------------------------------- scene worlds
 #
 # A world here is the set of places of a 3D scene; C(x) is taken in the FULL graph of the environment (world/gateways.py
 # reads it as integer arrays), so places that share foundations outside the scene are still near. Every C(x) lies in
@@ -685,7 +685,7 @@ def scene_layout(graph, scene: dict, method: str = "auto", closures_mode: str = 
 
 def scene_main(argv: list[str]) -> int:
     import time
-    ap = argparse.ArgumentParser(prog="metric_layout.py scene", description="Jaccard layout of a scene world (MR-0040)")
+    ap = argparse.ArgumentParser(prog="metric_layout.py scene", description="Jaccard layout of a scene world")
     ap.add_argument("--edges", required=True)
     ap.add_argument("--ranks", required=True)
     ap.add_argument("--scene", required=True)

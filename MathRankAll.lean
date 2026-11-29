@@ -371,7 +371,7 @@ set_option maxHeartbeats 0 in
 #place_edges "rank/mathlib-edges.tsv"
 
 /-
-Tail: statement keys for routes (MR-0005; world/routes.py). It stands *after* the commands above on purpose: the
+Tail: statement keys for routes (world/routes.py). It stands *after* the commands above on purpose: the
 summary JSON counts every constant in the environment, so definitions placed in the head would change
 `rank/ivt-world.json` ("constants", "ground"). Copied as it is to the end of MathRankAll.lean.
 

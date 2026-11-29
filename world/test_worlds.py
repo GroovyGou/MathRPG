@@ -1,4 +1,4 @@
-"""MR-0049 tests: the batch list from a catalogue fixture, the manifest round trip, a scene from a small cone.
+"""Tests: the batch list from a catalogue fixture, the manifest round trip, a scene from a small cone.
 
     python3 -m unittest world/test_worlds.py
 

@@ -1,4 +1,4 @@
-"""The summit of a measured world as a 3D scene (MR-0072): the places above a rank, under one top. Standard library only.
+"""The summit of a measured world as a 3D scene: the places above a rank, under one top. Standard library only.
 
     py -3 world/summit_world.py RANKS EDGES TOP --out topology/rh-world-3d.json [--layout LAYOUT] [--title T]
 

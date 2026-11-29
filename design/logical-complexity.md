@@ -1,4 +1,4 @@
-# Logical complexity of statements (MR-0047)
+# Logical complexity of statements
 
 Gate (23.11.2026): evaluate this as a measure on a new axis. Do not present it as an analogy to anything else.
 This note does not make any such comparison.
@@ -72,10 +72,10 @@ errors.
 - 292,159 places, the same set as MathRank and MathKinds. 248,769 have a level: 246,777 read on their type and
   1,992 on their value. Mean n is 1.12; the median number of quantifiers is 6.
 - 166,833 levelled places (67 %) have at least one hidden leaf, so unfolding one definition could change their level.
-- **Rank.** Spearman ρ(n, MR-0030 rank) = **0.027** over 248,769 places, and 0.023 over statements only. The ranks
+- **Rank.** Spearman ρ(n, rank) = **0.027** over 248,769 places, and 0.023 over statements only. The ranks
   were recomputed in this sandbox with `#math_rank` (143 s; git-ignored `rank/mathlib.tsv`).
 - ρ(n, number of quantifiers) = 0.27.
-- **Areas (MR-0042).** Mean n ranges from 0.90 (InformationTheory) to 1.40 (Condensed). The largest areas lie
+- **Areas.** Mean n ranges from 0.90 (InformationTheory) to 1.40 (Condensed). The largest areas lie
   between 1.10 and 1.20: Topology 1.20, Probability 1.20, MeasureTheory 1.19, Order 1.17, Algebra 1.10,
   CategoryTheory 1.10, NumberTheory 1.04. The share of n ≥ 2 runs from 5 % (Core) to 18–20 % (Topology,
   MeasureTheory, Probability). Σ statements are 0.0–1.6 % in every area.

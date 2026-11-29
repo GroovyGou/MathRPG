@@ -1,6 +1,6 @@
 # mathrpg-registry/1: declarations, witnesses, results, parties and committee decisions
 
-Status: draft for review (MR-0060). It follows the decision of 23.11.2026 in `design/claiming.md`.
+Status: draft for review. It follows the decision of 23.11.2026 in `design/claiming.md`.
 - Reference implementation: `registry/core.py` (records and rules), `registry/registry.py` (server and command line) and `registry/ed25519.py` (signatures).
 - Tests: `registry/test_registry.py`.
 - Fixture: `registry/fixtures/registry-1/`, built by `registry/make_fixture.py`.
@@ -55,7 +55,7 @@ the record without `sigs`. `sigs` must hold exactly the required signers, and ev
 - `head`, `party`, `about` and `of` are hashes. `party` and `of` name the **entry hash** (§3) of an earlier record.
 - **Result kinds**:
   - `proof`, with `proof` (the proof file's hash), `demo` (the demo file's hash), `head` (the demo's `end` event hash), `closure` (§5.4) and `distances` (§5.4);
-  - `writeup` (MR-0057) and `video` (MR-0058), each with `of` (the entry hash of the proof result it explains) and `file` (the file's hash).
+  - `writeup` and `video`, each with `of` (the entry hash of the proof result it explains) and `file` (the file's hash).
 - `category` is the run category of design note D3: `human`, `ai-assisted` or `automated`.
 - **CRediT roles**, in kebab case: `conceptualization`, `data-curation`, `formal-analysis`, `funding-acquisition`, `investigation`, `methodology`, `project-administration`, `resources`, `software`, `supervision`, `validation`, `visualization`, `writing-original-draft`, `writing-review-editing`.
 - A decision's `verdict` is `reject` or `uphold`. `evidence` is a list of distinct hashes: the demo files, logs and witness chains the committee looked at. `note` is at most 280 characters.
@@ -153,7 +153,7 @@ Results are taken in file order. For each one:
 
 Credit is a view of the whole file. A later committee decision can change it, and the file shows when it did.
 
-### 5.4 Route distance (MR-0005, MR-0038)
+### 5.4 Route distance
 
 - A proof's **closure** is its dependency closure, published by its author as a JSON list of names. `closure` is `sha256` of the canonical form of the sorted, distinct list.
 - The distance between two closures A and B is the Jaccard distance in ppm, rounded down: `(|A ∪ B| - |A ∩ B|) × 1000000 // |A ∪ B|`, and 0 when both are empty.
@@ -228,7 +228,7 @@ python3 -B registry/registry.py post URL RECORD.json
 ```
 
 **Ed25519.** `registry/ed25519.py` is our own implementation of RFC 8032 §5.1, written from the RFC's mathematics in
-the standard library, so no dependency is needed (gate 1 does not apply). It is tested against RFC 8032 §7.1's
+the standard library, so no dependency is needed. It is tested against RFC 8032 §7.1's
 test vectors. Python integers are not constant-time, so it is meant for the registry's witness signatures and for
 players' keys on their own machines, not for signing where an attacker can time the signer.
 
@@ -245,4 +245,4 @@ players' keys on their own machines, not for signing where an attacker can time 
 
 - **Committees.** Who forms the pool, and what the quorum is (`design/claiming.md` §5). The fixture uses a pool of three and a quorum of two.
 - **The route threshold.** It is set by a later task, with numbers.
-- **Where our registry runs** (gate 3). Nothing in this spec depends on it: anything that can run one Python process with one writable file, or that implements §§1-6 in another language, can be a registry.
+- **Where our registry runs.** Nothing in this spec depends on it: anything that can run one Python process with one writable file, or that implements §§1-6 in another language, can be a registry.

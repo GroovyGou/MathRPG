@@ -1,4 +1,4 @@
-"""MR-0055 tests. Unit tests run anywhere; live tests need a running provider:
+"""Tests of the check provider. Unit tests run anywhere; live tests need a running provider:
 
     set MATHRPG_PLAY_URL=http://127.0.0.1:8801     (Windows; the provider runs in WSL, see server/deploy.py)
     py -3 -I -B server/test_server.py
@@ -51,7 +51,7 @@ class Rebuild(unittest.TestCase):
     def test_rebuild_is_byte_exact(self):
         q = self.q()
         body, facts = check.rebuild(q, "sorry")
-        self.assertEqual(body, q.source + f"#print axioms {q.name}\n")      # same proof: same file plus the line
+        self.assertEqual(body, q.source + f"#print axioms _root_.{q.name}\n")      # same proof: same file plus the line
         self.assertTrue(facts["statement_ok"])
         self.assertEqual(facts["axioms_line"], q.source.count("\n") + 1)
 
@@ -84,6 +84,51 @@ class Rebuild(unittest.TestCase):
     def test_crlf_proof_is_normalised(self):
         body, _ = check.rebuild(self.q(), "by\r\n  omega")
         self.assertNotIn("\r", body)
+
+
+class Hardening(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.quests = check.load_worlds(data_dir())
+
+    def q(self):
+        return self.quests["training/MathRPG.Training.add_comm'"]
+
+    def test_proofs_that_run_code_or_leave_the_declaration_are_refused(self):
+        for proof in ("by\n  trivial\n\n#eval IO.println 1", "by\n  run_tac pure ()", "by_elab pure default",
+                      "by\n  trivial\nend MathRPG.Training", "by\n  trivial\n\ntheorem x : True := trivial",
+                      "by\n  native_decide", "by\n  trivial\nnamespace Z"):
+            with self.subTest(proof=proof), self.assertRaises(check.Refused) as r:
+                check.rebuild(self.q(), proof)
+            self.assertEqual(r.exception.code, "forbidden")
+        body, _ = check.rebuild(self.q(), 'by\n  -- #eval in a comment\n  have h : "#eval" = "#eval" := rfl\n  omega')
+        self.assertTrue(body.endswith("#print axioms _root_.MathRPG.Training.add_comm'\n"))
+
+    def test_axioms_of_another_name_do_not_count(self):
+        facts = {"axioms_line": 9, "statement_ok": True, "target": "A.t"}
+        msg = {"line": 9, "column": 0, "end_line": 9, "end_column": 1, "severity": "information"}
+        _, v = check.verdict([{**msg, "text": "'B.A.t' does not depend on any axioms"}], facts)
+        self.assertFalse(v["accepted"])
+        _, v = check.verdict([{**msg, "text": "'A.t' does not depend on any axioms"}], facts)
+        self.assertTrue(v["accepted"])
+
+    def test_only_local_same_site_json_requests(self):
+        ok = {"Host": "127.0.0.1:8801", "Content-Type": "application/json"}
+        self.assertIsNone(play.local_refusal(ok, "POST"))
+        self.assertIsNone(play.local_refusal({**ok, "Origin": "http://localhost:8799"}, "POST"))
+        self.assertIsNone(play.local_refusal({"Host": "localhost:8801"}, "GET"))
+        self.assertIsNotNone(play.local_refusal({**ok, "Host": "evil.example:8801"}, "POST"))
+        self.assertIsNotNone(play.local_refusal({**ok, "Origin": "https://evil.example"}, "POST"))
+        self.assertIsNotNone(play.local_refusal({**ok, "Origin": "null"}, "POST"))
+        self.assertIsNotNone(play.local_refusal({**ok, "Sec-Fetch-Site": "cross-site"}, "POST"))
+        self.assertIsNotNone(play.local_refusal({**ok, "Content-Type": "text/plain"}, "POST"))
+        self.assertIsNotNone(play.local_refusal({}, "GET"))
+
+    def test_bad_content_length(self):
+        for value in ("-1", "x"):
+            with self.subTest(value=value), self.assertRaises(check.Refused):
+                play.content_length({"Content-Length": value})
+        self.assertEqual(play.content_length({}), 0)
 
 
 class Verdict(unittest.TestCase):
@@ -154,7 +199,7 @@ class Queue(unittest.TestCase):
 
         def runner(payload, timeout=330):
             if payload.get("health"):
-                return 0, {"user": "mathrpg-check", "network_blocked": True, "cgroup": True,
+                return 0, {"user": "mathrpg-check", "network_blocked": True, "cgroup": True, "windows_closed": True,
                            "environments": {"mathlib": {"available": True}}}
             seen.append(payload["source"].count("omega"))
             time.sleep(0.05)
@@ -180,7 +225,7 @@ class Queue(unittest.TestCase):
     def test_time_limit_and_missing_isolation(self):
         def runner(payload, timeout=330):
             if payload.get("health"):
-                return 0, {"user": "mathrpg-check", "network_blocked": True, "cgroup": True,
+                return 0, {"user": "mathrpg-check", "network_blocked": True, "cgroup": True, "windows_closed": True,
                            "environments": {"mathlib": {"available": True}}}
             return 124, {}
         p = play.Provider(data_dir(), Path(tempfile.mkdtemp()), runner)
@@ -241,7 +286,7 @@ class Live(unittest.TestCase):
 
     def test_health(self):
         _, h = api("GET", "/api/health")
-        self.assertEqual(h["isolation"], {"user": True, "network_blocked": True, "cgroup": True})
+        self.assertEqual(h["isolation"], {"user": True, "network_blocked": True, "cgroup": True, "windows_closed": True})
 
     def test_accepted_with_goal(self):
         _, q = api("GET", f"/api/quest/{self.Q}")

@@ -1,4 +1,4 @@
-"""Tests for tools/demo_site.py (MR-0081): the built site's checks and the game's storage guard. No network.
+"""Tests for tools/demo_site.py: the built site's checks and the game's storage guard. No network.
 
     py -3 -m unittest tools.test_demo_site        (from the repository root)
 """

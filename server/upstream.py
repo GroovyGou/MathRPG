@@ -1,4 +1,4 @@
-"""MR-0059: sending a proof upstream (design/game-shell.md §6, play-api-1 §8). Standard library and git only.
+"""sending a proof upstream (design/game-shell.md §6, play-api-1 §8). Standard library and git only.
 
 The saving provider of server/save.py, extended for outside projects (FLT):
     python3 -I -B server/upstream.py --data DATA [--port 8801] [--play-data play-data]

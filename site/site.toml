@@ -1,4 +1,4 @@
-# Settings of the demo site (tools/demo_site.py, MR-0081). Fill in the empty values before publishing;
+# Settings of the demo site (tools/demo_site.py). Fill in the empty values before publishing;
 # until then the pages show a visible placeholder and `tools/demo_site.py build` prints a warning.
 
 title = "MathRPG: Army of Truth – Platonist Playground"

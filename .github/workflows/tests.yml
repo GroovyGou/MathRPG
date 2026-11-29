@@ -27,4 +27,4 @@ jobs:
       - name: World tests
         run: python3 -m unittest discover -s world -p "test_*.py"
       - name: Tool tests
-        run: python3 -m unittest tools.test_notes tools.test_demo_site tools.test_public_tree
+        run: python3 -m unittest tools.test_notes tools.test_demo_site tools.test_public_tree tools.test_serve

@@ -1,4 +1,4 @@
-"""Tests for world/arxiv.py (MR-0035). No network: a hand-written Atom response stands in for arXiv's API.
+"""Tests for world/arxiv.py. No network: a hand-written Atom response stands in for arXiv's API.
 
     python3 world/test_arxiv.py
 """

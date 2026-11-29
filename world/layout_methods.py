@@ -1,4 +1,4 @@
-"""MathRPG: four ways to give the ground axes a meaning (MR-0043, 23.11.2026). Standard library only.
+"""MathRPG: four ways to give the ground axes a meaning (23.11.2026). Standard library only.
 
     python3 world/layout_methods.py compass --edges rank/mathlib-edges.tsv --ranks rank/mathlib.tsv \\
         --modules rank/mathlib-modules.tsv --out world/data/compass.json
@@ -9,7 +9,7 @@
 Height stays the rank in every method. Each method writes `<prefix><method>.json` in the `mathrpg-layout/1` form the
 viewer already reads (`places: {name: [x, z]}`, `method`, `measures` with `stress1_scaled` and `spearman`).
 
-The compass (one file for every world). The areas (MR-0042: a module's first two components, non-Mathlib = Core)
+The compass (one file for every world). The areas (a module's first two components, non-Mathlib = Core)
 that hold at least 0.5 % of all places get a direction on the circle; the rest share one direction, "other". Their
 order comes from co-occurrence in closures over all of Mathlib: areas(x) = x's area together with the areas of
 everything x stands on (one bitmask per place, propagated once through the graph); two areas co-occur in x when both
@@ -18,16 +18,16 @@ similarity's Laplacian (spectral seriation), sign fixed so the first area by nam
 Directions are evenly spaced, starting at 0 rad (east) and running counter-clockwise.
 
 The methods:
-  aligned   the MR-0040 Jaccard layout turned (and mirrored if better) so that the share-weighted centre of each
+  aligned   the Jaccard layout turned (and mirrored if better) so that the share-weighted centre of each
             area points to its compass direction as closely as possible (2D orthogonal Procrustes). Distances kept.
   compass   a place sits at the share-weighted mean of its areas' directions (radial coordinates, "RadViz"); shares
-            below 0.5 % of a place (MR-0042 lists none) add nothing. Same compass in every world.
-  residual  MDS of what rank and foundation size do not explain: d(a,b) is regressed (least squares, the MR-0040
+            below 0.5 % of a place (composition lists none) add nothing. Same compass in every world.
+  residual  MDS of what rank and foundation size do not explain: d(a,b) is regressed (least squares, the shared-foundations
             sample of pairs) on |rank(a) - rank(b)| and |log|C(a)| - log|C(b)||; MDS runs on the residuals plus the
             smallest constant that makes the computed ones non-negative.
   polar     angle = the dominant area's direction, moved inside its sector towards the second area by
             sector/2 * share2 / (share1 + share2); radius = 1 - mixedness (centre = many areas, edge = one area).
-All layouts are scaled to the classic layout's centre and p95 spread, as in MR-0040.
+All layouts are scaled to the classic layout's centre and p95 spread, as in the shared-foundations layout.
 """
 from __future__ import annotations
 

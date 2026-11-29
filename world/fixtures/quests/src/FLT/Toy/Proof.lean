@@ -1,6 +1,6 @@
 import FLT.Toy.Torsion
 
-/-! The boss (fixture for world/test_quests.py, MR-0054; not FLT's text). -/
+/-! The boss (fixture for world/test_quests.py, quest 1; not FLT's text). -/
 
 axiom knownin1980s {P : Prop} : P
 

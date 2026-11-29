@@ -1,4 +1,4 @@
-"""MR-0048 tests on a hand-made graph and a yaml in the shape of Mathlib's docs/1000.yaml."""
+"""Tests on a hand-made graph and a yaml in the shape of Mathlib's docs/1000.yaml."""
 from __future__ import annotations
 
 import importlib.util

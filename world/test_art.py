@@ -201,7 +201,7 @@ class NodeFixtureRunner(unittest.TestCase):
     def test_run_fixtures_through_node_if_installed(self):
         node = shutil.which("node")
         if node is None:
-            # Per MR-0002: if Node is absent, fixture validity tests above suffice.
+            # Per if Node is absent, fixture validity tests above suffice.
             return
         proc = subprocess.run(
             [node, str(ART_DIR / "run_fixtures.js")],

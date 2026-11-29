@@ -1,16 +1,16 @@
-"""MathRPG: what a place stands on, by Mathlib area, and the corners of a world (MR-0042, 23.11.2026).
+"""MathRPG: what a place stands on, by Mathlib area, and the corners of a world (23.11.2026).
 
     python3 world/composition.py --edges rank/mathlib-edges.tsv --ranks rank/mathlib.tsv \\
         --modules rank/mathlib-modules.tsv --scene topology/reciprocity-world-3d.html \\
         --layout topology/reciprocity-metric.json --out topology/reciprocity-composition.json
 
-For a place x, C(x) is everything x stands on, x included, in the full graph (as in MR-0040). The area of a place is
+For a place x, C(x) is everything x stands on, x included, in the full graph (as in the shared-foundations layout). The area of a place is
 its module's first two components (`Mathlib.Topology.Order.Basic` -> `Mathlib.Topology`); every module outside
 `Mathlib.*` is `Core`. Exact, from Lean's own data:
 
   composition   share_a(x) = |{y in C(x) : area(y) = a}| / |C(x)|          (the shares add up to 1)
   mixedness     normalised entropy of the shares (0 = one area, 1 = all areas of the world closure equal)
-  corner        the corners of the MR-0040 layout: extremes in 36 directions, then the largest-area triangle
+  corner        the corners of the layout: extremes in 36 directions, then the largest-area triangle
   overlap       overlap_k(x) = |C(x) & C(k)| / |C(x)|, the share of x's foundations that corner k also stands on
 
 Counts are stored, not only ratios, so every number can be checked. Standard library only.
@@ -105,7 +105,7 @@ def inside_share(points: dict[str, tuple[float, float]], tri: list[str], slack: 
 
 
 def third_axis_share(graph, places: list[int], c: dict[int, int]) -> dict:
-    """Variance share of a third MDS axis, by MR-0040's method (classical up to 1000 places, else pivot MDS with the
+    """Variance share of a third MDS axis, by the method (classical up to 1000 places, else pivot MDS with the
     same pivot rule): how much a 2D picture leaves out."""
     order = sorted(places, key=lambda i: (graph.rank[i], graph.names[i]))
     n = len(order)

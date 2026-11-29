@@ -11,7 +11,7 @@ An argument has 1–20 ordered steps. Each step supplies `tex` (the complete dis
 | `{"kind":"highlight","term":"2"}` | Highlights a fragment of the preceding expression and keeps the same `tex`. |
 | `{"kind":"pause"}` | Holds the preceding expression and displays the new caption. |
 
-For replace and highlight, the terms occur once in their respective expressions. Each isolated term must be a complete TeX fragment, with balanced groups and whole control sequences on both sides. Use the MR-0039 safe TeX field from `world/scenes.py` for expressions and terms. Each field is limited to 400 characters, and the entire spec is validated before Manim starts. The player supplies scene data only. The renderer uses preset timing for transitions and holds, and keeps the picture banner visible throughout.
+For replace and highlight, the terms occur once in their respective expressions. Each isolated term must be a complete TeX fragment, with balanced groups and whole control sequences on both sides. Use the safe TeX field from `world/scenes.py` for expressions and terms. Each field is limited to 400 characters, and the entire spec is validated before Manim starts. The player supplies scene data only. The renderer uses preset timing for transitions and holds, and keeps the picture banner visible throughout.
 
 ```json
 {

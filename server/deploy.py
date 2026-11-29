@@ -1,4 +1,4 @@
-"""MR-0055: copy the check provider and its quest data into the reference sandbox, a WSL distribution (from Windows).
+"""copy the check provider and its quest data into the reference sandbox, a WSL distribution (from Windows).
 
     py -3 -I server/deploy.py [--flt-src ..\\..\\vendor\\FLT] [--setup]
 
@@ -51,7 +51,7 @@ def pack(flt_src: Path | None) -> bytes:
                            "names": ["MathRPG.Training.add_comm'", "MathRPG.Training.le_two_mul",
                                      "MathRPG.Training.sq_nonneg'", "MathRPG.Training.mean_between"]}}
     with tarfile.open(fileobj=buf, mode="w") as tar:
-        for folder in ("server", "world", "video"):      # video: media jobs import video.render (MR-0058)
+        for folder in ("server", "world", "video"):      # video: media jobs import video.render
             for f in sorted((ROOT / folder).glob("*.py")):
                 add_bytes(tar, f"{folder}/{f.name}", f.read_bytes())
         for f in sorted((ROOT / "server" / "fixtures" / "training").rglob("*.lean")):

@@ -1,5 +1,5 @@
 /-
-MathRPG MR-0049 (24.11.2026): the cone exports of every catalogue world, in one Lean process.
+MathRPG the cone exports of every catalogue world, in one Lean process.
 
 The list `worlds/batch.tsv` is written by `world/worlds.py batch` from `topology/catalogue.json`: one line per world,
 `<file stem> TAB <root> <root> …` (the world's places, the mapped declarations). Every world gets

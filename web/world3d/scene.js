@@ -51,7 +51,7 @@ export async function atlasScene(region) {
 
 export function markStatement(scene, statement) {
   if (!statement) return scene;
-  // MR-0033 fog marks the proof at the summit. Foundation places keep their own proof status.
+  // Fog marks the proof at the summit. Foundation places keep their own proof status.
   return { ...scene, nodes: scene.nodes.map(node => node.name === statement ?
     { ...node, fog: "assumed", statementSummit: true, info: "Statement summit · proof in fog at this Mathlib pin" } :
     node) };
@@ -193,7 +193,7 @@ export function areaName(area) {
   return area.replace(/^Mathlib\./, "");
 }
 
-// Integration fix (MR-0046): a mixed fraction such as "18 412/491 %" is exact but unreadable. Show the percentage to
+// Integration fix: a mixed fraction such as "18 412/491 %" is exact but unreadable. Show the percentage to
 // one decimal and the exact counts beside it, so nothing is lost: "18.8 % (185 / 982)".
 function exactPercent(count, total) {
   return `${(100 * count / total).toFixed(1)} % (${count} / ${total})`;

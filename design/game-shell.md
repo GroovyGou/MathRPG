@@ -1,7 +1,6 @@
 # One game: the shell, the proving loop and claiming
 
-Status: draft for review (23.11.2026).
-Tasks: MR-0051 to MR-0059. After them comes the larger map: MR-0048, MR-0049 and MR-0050.
+Design note (23.11.2026). The shell, the proving loop and claiming are built; the large atlas followed them.
 
 ## 1. Why
 
@@ -30,15 +29,15 @@ One entry page, `web/play/index.html`. `tools/serve.py` prints its address. It u
 | `#/` | **Title and main menu**: Play, Learn, My work, and a settings cog in the corner | new (design step 1, 27.11) |
 | `#/learn` | **Learn**: Lessons, Encounters and Help, each with one line on what it is for | new (design step 1) |
 | `#/mywork` | **My work**: Journal and Workbench, each with one line | new (design step 1) |
-| `#/lessons`, `#/lesson/<n>` | **Lessons**: short guided steps with progress | new (MR-0053) |
-| `#/atlas` | Atlas of worlds and gateways | `world3d/atlas.js` (MR-0032) |
-| `#/world/<id>?layout=…&colour=…&place=…` | A world in 3D | `world3d` viewer (MR-0003 … MR-0046) |
+| `#/lessons`, `#/lesson/<n>` | **Lessons**: short guided steps with progress | new |
+| `#/atlas` | Atlas of worlds and gateways | `world3d/atlas.js` |
+| `#/world/<id>?layout=…&colour=…&place=…` | A world in 3D | `world3d` viewer |
 | `#/world/<id>?raid=1`, `…&quest=<name>` | A world with its **raid layer** on; a quest card in its panel | design step 2 (below) |
-| `#/encounters`, `#/encounter/<id>` | ε-δ encounters | `web/index.html`, `grammar.js` (MR-0001, MR-0020) |
-| `#/raids`, `#/raid/<world>` | Index of raids; a raid board (a raid with a map opens its world's raid layer) | `world3d/raid.js` (MR-0012) |
-| `#/quest/<world>/<name>` | **Quest card** | new (MR-0054, MR-0056) |
-| `#/workbench/<world>/<name>` | **Workbench**: editor, goals, notes, video | new (MR-0056) |
-| `#/journal` | The player's proofs, demos, write-ups and videos | `contrib.py`, `demo.py` data (MR-0057) |
+| `#/encounters`, `#/encounter/<id>` | ε-δ encounters | `web/index.html`, `grammar.js` |
+| `#/raids`, `#/raid/<world>` | Index of raids; a raid board (a raid with a map opens its world's raid layer) | `world3d/raid.js` |
+| `#/quest/<world>/<name>` | **Quest card** | new |
+| `#/workbench/<world>/<name>` | **Workbench**: editor, goals, notes, video | new |
+| `#/journal` | The player's proofs, demos, write-ups and videos | `contrib.py`, `demo.py` data |
 | `#/help`, `#/help/<topic>` | Help: words of the game, controls, symbols, kinds, fog, categories, sources | new |
 | `#/settings` | Theme, quality, draw distance, World detail, motion, frame-rate meter; Start over and Reset settings | new (World detail and Start over 28.11; World detail also in View as Whole proof) |
 
@@ -148,8 +147,8 @@ One entry page, `web/play/index.html`. `tools/serve.py` prints its address. It u
 **Atlas roads no longer vanish when zooming in** (28.11). `AtlasFrame` kept the nearest 1,536 items in one bounded heap shared by worlds, roads and the preview points of the three nearest worlds. Zoomed in, the preview points (all near the middle of the view) pushed the roads out as soon as a preview loaded: at the Pythagorean theorem, zoom ×4, 83 of the 289 roads in view were kept (and 11 of 56 worlds). Worlds and roads now have their own budget (`ATLAS_BUDGET`, 1,536; the catalogue atlas has 1,223 of them, so all fit) and preview points another (`ATLAS_POINT_BUDGET`, 1,536); a frame draws at most 3,072 instances. A road crossing the view with both ends off-screen is kept (clipped against the view, distance to the segment). Tested by `checkAtlasRoadBudget` in `renderer.js` (synthetic, run with the atlas vectors) and `test_atlas_roads_survive_loaded_previews` in `world/test_world3d.py` (the real atlas and scenes).
 
 **Rules**
-- **The viewer becomes a module.** `web/world3d/index.html` today does all its own setup. MR-0052 moves that setup into `mount(root, params)` and `unmount()`. The old page becomes a thin wrapper that calls `mount`, so old links keep working.
-- **One WebGL context.** It is kept while moving between the atlas and worlds, so the fold-in (MR-0032) works between screens.
+- **The viewer becomes a module.** `web/world3d/index.html` today does all its own setup. The shell moves that setup into `mount(root, params)` and `unmount()`. The old page becomes a thin wrapper that calls `mount`, so old links keep working.
+- **One WebGL context.** It is kept while moving between the atlas and worlds, so the fold-in works between screens.
 - **Saves are local** (browser storage, try/catch) and hold:
   - lesson progress;
   - the last screen and place;
@@ -162,15 +161,15 @@ One entry page, `web/play/index.html`. `tools/serve.py` prints its address. It u
 
 ## 3. The proving loop (the raid made playable)
 
-1. **Raid board.** It lists the quests ordered by impact (MR-0011, MR-0012).
-2. **Quest card** (MR-0054 data, MR-0056 screen):
-   - the statement as Lean writes it, and the readable form if MR-0018 checked it;
+1. **Raid board.** It lists the quests ordered by impact.
+2. **Quest card** (card data and screen):
+   - the statement as Lean writes it, and the readable form if the round trip checked it;
    - the file and line at the pinned commit;
    - the blueprint text and label, if the project's blueprint names this declaration;
    - what it may use: the ready places in its foundation;
    - what it unlocks: the places standing on it, and its place on the critical path;
    - for an outside project (FLT): that project's own link (§6), and "this is the FLT project's open work".
-3. **Workbench** (MR-0056): our own small editor; no editor library.
+3. **Workbench**: our own small editor; no editor library.
    - **Code.** The quest's file is shown with the statement locked; only the proof is edited.
    - **Lean help.** Line numbers, Lean symbol input (`\to` → `→`, from our own table), simple colouring, error marks, and the goal at the cursor.
    - **Notes.** A notes pane in LaTeX, for computations and the argument in the player's words.
@@ -182,14 +181,14 @@ One entry page, `web/play/index.html`. `tools/serve.py` prints its address. It u
    - the target has no `sorry`;
    - its axioms are within `propext`, `Classical.choice` and `Quot.sound`;
    - its statement is byte-identical to the quest's.
-5. **Saved** (MR-0057). The player declares the **run category**: Human, AI-assisted or Automated (design note D3). The server then writes:
+5. **Saved**. The player declares the **run category**: Human, AI-assisted or Automated (design note D3). The server then writes:
    - a log entry (`mathrpg-log`, hash-chained, with the category);
    - the session's demo (`mathrpg-demo/1`): edits, checks and witnesses. Keystrokes and timing are still never recorded;
    - a **LaTeX write-up** and its PDF: the statement, the player's notes, the Lean proof as a listing, and a verification appendix (Lean version, pin, axioms, hashes).
 
    The write-up says plainly: "Only the Lean proof is machine-checked; the notes are the author's text."
 6. **Journal.** The saved proof, its demo, its PDF and its videos appear in the journal and on the map: the quest's scaffolding comes down on this player's map.
-7. **Send upstream** (MR-0059): for FLT, a patch and a pull-request text the player submits themself (§6).
+7. **Send upstream**: for FLT, a patch and a pull-request text the player submits themself (§6).
 
 ## 4. The local game server and the sandbox compile
 
@@ -200,7 +199,7 @@ A small server in Python's standard library runs **on the player's own machine**
 
 Windows reaches it at `127.0.0.1`. It runs only while someone plays or tests, like `tools/serve.py`.
 
-**Lean code is code.** `#eval`, `run_cmd` and macros run arbitrary programs while a file is checked. So the compile service (MR-0055):
+**Lean code is code.** `#eval`, `run_cmd` and macros run arbitrary programs while a file is checked. So the compile service:
 - runs every check as a separate unprivileged user, `mathrpg-check`, with:
   - no network (an nft rule by user id);
   - a fresh temporary copy of the one edited file;
@@ -209,9 +208,7 @@ Windows reaches it at `127.0.0.1`. It runs only while someone plays or tests, li
 - runs one job at a time (the one-Lean-process rule), with a visible queue;
 - accepts the edited proof only. The server puts the statement back from the quest and checks its bytes.
 
-This changes the sandbox's users and its firewall, which is gate 2. MR-0055 is a draft until it is approved.
-
-**API** (fixed now, so MR-0056 can build against a fake):
+**API** (fixed first, so the screens could be built against a fake):
 
 | Route | Purpose |
 |---|---|
@@ -233,13 +230,13 @@ The game is played in the browser and players install nothing. A browser cannot 
 
 | Provider | Who runs it | Isolation |
 |---|---|---|
-| **Local helper** | a player who installs it (researchers, our own machines) | the player's own; on Windows, WSL with `mathrpg-check` as in MR-0055 |
+| **Local helper** | a player who installs it (researchers, our own machines) | the player's own; on Windows, WSL with `mathrpg-check` as in `server/setup-check-sandbox.sh` |
 | **Hosted** | not offered: the public demo runs no service of its own and takes no payment (25.11.2026) | would need per-check containers without network and quotas, and its own decision |
 | **Institutional** | a university or a class | their own servers, same program |
 
 The game lets the player choose the provider in the settings, like the registry (`design/claiming.md` §4). The check result does not depend on the provider: the same Lean, Mathlib and FLT pins give the same verdict, and anyone can repeat it.
 
-The hosted provider is the one place where Lean runs on our servers. It needs its own task: container isolation stronger than a Unix user (for example gVisor or microVMs), quotas, and abuse limits. It also needs a decision on money and hosting (gates 3 and 2). MR-0055 builds the program and the local helper first.
+The hosted provider is the one place where Lean runs on our servers. It needs its own task: container isolation stronger than a Unix user (for example gVisor or microVMs), quotas, and abuse limits. It also needs a decision on money and hosting. The program and the local helper come first.
 
 ## 5. LaTeX and Manim on command, inside the workbench
 
@@ -248,12 +245,12 @@ They run when asked, by command, inside the workbench and in the saved proof.
 - **Notes in LaTeX.**
   - The player writes LaTeX; "Typeset" renders it with TeX Live in the sandbox (no shell escape, time limit) to PDF, plus SVG pages for the preview.
   - No browser maths library is needed.
-- **Videos with Manim.** The player does not write Manim Python: that would be arbitrary code. They write or choose a **scene spec** (`mathrpg-scene/1`, MR-0026), extended in MR-0058 with an **argument scene**:
+- **Videos with Manim.** The player does not write Manim Python: that would be arbitrary code. They write or choose a **scene spec** (`mathrpg-scene/1`), extended with an **argument scene**:
   - a sequence of TeX steps;
   - each step has a caption and a transform (write, replace a term, highlight).
 
-  Ready-made scenes are also offered: the quest's card scene, and a replay of the player's proof steps from the demo. Renders run one at a time in the sandbox (MR-0027 path, TeX in MathTex from MR-0039).
-- **In the saved proof.** The write-up's `.tex` is produced on save (MR-0057), so every accepted proof has a human-readable source next to the Lean code. Videos the player made are listed in the demo's attachments by hash.
+  Ready-made scenes are also offered: the quest's card scene, and a replay of the player's proof steps from the demo. Renders run one at a time in the sandbox (the render path, TeX in MathTex).
+- **In the saved proof.** The write-up's `.tex` is produced on save, so every accepted proof has a human-readable source next to the Lean code. Videos the player made are listed in the demo's attachments by hash.
 
 ## 6. Outside projects: FLT
 
@@ -266,11 +263,11 @@ The FLT quests are open work of the FLT project (Imperial College London, Kevin 
 - **Linking to the FLT project's own issue or claim page.**
   - This needs data we do not have offline. Reading their issue list is a network fetch from GitHub, so it waits for a decision.
   - Until then the card links to the repository's issues page, not to a guessed issue.
-- **Sending a proof** (MR-0059):
+- **Sending a proof**:
   - the workbench exports a `git format-patch` against the FLT pin, plus a pull-request text (statement, what it closes, the run category, the check summary);
   - the player opens the pull request themself, under their own account;
   - the game never posts anywhere.
-  - Built in MR-0059: `POST /api/upstream/patch` (`server/upstream.py`, play-api-1 §8). The author name and email are what the player types in; the patch changes the proof only; the pull-request text is made from data and links the contributing guide.
+  - Built in `POST /api/upstream/patch` (`server/upstream.py`, play-api-1 §8). The author name and email are what the player types in; the patch changes the proof only; the pull-request text is made from data and links the contributing guide.
 - **The pin moves.** FLT changes quickly. Before a patch is offered, the server checks whether the quest still exists at the newest FLT commit we have (in a local mirror; nothing is fetched). It says so when the pin is old. The answer is one of: "still open", "closed upstream", "moved", "the patch does not apply".
 
 ## 7. Claiming
@@ -280,7 +277,7 @@ The FLT quests are open work of the FLT project (Imperial College London, Kevin 
 Real claiming needs a deep discussion and a decision first, because this is where the main output will be made.
 
 What we have:
-- the log already orders contributions by the server's witness times (`contrib.py priority`, MR-0036);
+- the log already orders contributions by the server's witness times (`contrib.py priority`);
 - demos cannot be back-dated.
 
 What we do not have:
@@ -294,8 +291,8 @@ What we do not have:
 |---|---|---|---|
 | **A. No claims, open race** | Anyone works on anything. The first accepted proof, by witness time, closes the quest. | Simple; nothing to moderate. | Duplicated effort on big quests; the second finisher feels robbed. |
 | **B. Exclusive lock with expiry** | A claim locks a quest for N days, renewed by showing progress (witnessed checks). | No duplicated work; close to assigning an issue to one person. | Squatting; needs accounts, renewals and disputes. |
-| **C. Soft presence, open race, routes count** | "Working on it" is visible (who, since when, last witnessed check), but locks nothing. The first accepted proof closes the quest. Later different proofs are recorded as **routes** (MR-0005), with their own credit. | Collaboration can start ("you are both on this, team up?"); mathematics values second proofs; nothing to squat. | Still needs accounts and a shared server to show presence. |
-| **D. Parties** | A team claims as one: one shared workbench and one demo with several members (log-1 already has members). | Real collaborative proofs; good for teaching (assignments). | Most to build; credit inside a team must be declared (CRediT roles from MR-0037). |
+| **C. Soft presence, open race, routes count** | "Working on it" is visible (who, since when, last witnessed check), but locks nothing. The first accepted proof closes the quest. Later different proofs are recorded as **routes**, with their own credit. | Collaboration can start ("you are both on this, team up?"); mathematics values second proofs; nothing to squat. | Still needs accounts and a shared server to show presence. |
+| **D. Parties** | A team claims as one: one shared workbench and one demo with several members (log-1 already has members). | Real collaborative proofs; good for teaching (assignments). | Most to build; credit inside a team must be declared (CRediT roles). |
 
 **The recommendation to discuss**
 
@@ -313,24 +310,3 @@ What we do not have:
 Until this is decided, the loop is single-player and local:
 - "claim" becomes "working on it on this device";
 - nothing is shared.
-
-## 8. Order
-
-| Step | Task | Who | Depends |
-|---|---|---|---|
-| 1 | this note, approved | maintainers | |
-| 2 | MR-0052 the shell, routes, menu, settings, help, viewer as a module | codex | |
-| 3 | MR-0054 quest card data for the FLT raid | claude | |
-| 4 | MR-0055 the local game server and sandbox compile (gate 2) | claude-desktop | |
-| 5 | MR-0056 quest card screen and the workbench editor | codex | MR-0052, MR-0054, MR-0055 (API fake until then) |
-| 6 | MR-0057 save: run category, demo, log, LaTeX write-up, journal data | claude | MR-0055 |
-| 7 | MR-0058 LaTeX and Manim on command in the workbench, argument scenes | codex | MR-0056, MR-0057 |
-| 8 | MR-0053 lessons, including a first proof on a training quest | codex | MR-0052, MR-0056 |
-| 9 | MR-0059 sending a proof upstream (FLT patch and pull-request text) | claude | MR-0057 |
-| done | MR-0051 the claiming decision (`design/claiming.md`) | maintainers, claude-desktop | |
-| any time | MR-0060 the registry protocol (`registry-1`) and a portable reference registry | claude-desktop | MR-0051 |
-| then | MR-0048 → MR-0049 → MR-0050: the large atlas, inside the shell | | MR-0052 |
-
-MR-0047 (logical complexity) is data only and can run alongside.
-
-The Borel world is deferred (23.11).

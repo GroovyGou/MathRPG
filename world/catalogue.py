@@ -1,4 +1,4 @@
-"""MR-0048: the world catalogue from Mathlib's "1000+ theorems" list, and the large atlas data.
+"""the world catalogue from Mathlib's "1000+ theorems" list, and the large atlas data.
 
     python -I world/catalogue.py --yaml 1000.yaml --ranks rank/mathlib.tsv --edges rank/mathlib-edges.tsv \
         --modules rank/mathlib-modules.tsv --kinds rank/mathlib-kinds.tsv --compass world/data/compass.json \

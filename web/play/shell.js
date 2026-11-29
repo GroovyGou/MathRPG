@@ -75,7 +75,7 @@ function raidLayerHash(id, query = new URLSearchParams()) {
   return routeHash("world", { id: raids[id].map }, next);
 }
 let atlasRequest, renderedRoute, renderedHash, frame, generation = 0;
-let pending = null;   // aborts the previous screen's requests on navigation (MR-0056)
+let pending = null;   // aborts the previous screen's requests on navigation
 let tools;            // the drawer beside the map, made once and kept while you move between worlds
 
 // The location trail at the top of every screen (design step 4). World names come from the atlas once it is loaded;

@@ -1,4 +1,4 @@
-"""The trust ledger: what "proved" means for every place on the map (MR-0010; records/design/mathrpg/raid-and-entry.md
+"""The trust ledger: what "proved" means for every place on the map (records/design/mathrpg/raid-and-entry.md
 §2.2). Standard library only.
 
     py -3 world/trust.py ledger <world> --edges E.tsv --modules M.tsv [--recheck R.json ...] [--out rank/<world>-trust.json]
@@ -17,7 +17,7 @@ A place is **land** only when three things hold:
 fourth column, the transitive axioms) and writes one entry per place: `kernel` (rechecked, failed, not rechecked),
 `axioms` (the transitive list, when the TSV has it), `assumed`, `reason` (why yes, or why no) and, for an assumed
 place, `first_assumption` (the nearest place that is itself a source: flagged, scaffolding or failed) with `steps`.
-A three-column modules TSV (before MR-0010) still works: then only the direct flags are propagated.
+A three-column modules TSV (an older format) still works: then only the direct flags are propagated.
 
 A source is a place with a direct flag, or whose own axioms go beyond the three while nothing it stands on does
 (scaffolding reached through auxiliary declarations, or the place is itself a project axiom), or whose kernel

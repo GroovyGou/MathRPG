@@ -1,4 +1,4 @@
-# The Jaccard layout: a meaning for horizontal distance (MR-0038)
+# The Jaccard layout: a meaning for horizontal distance
 
 Decision P6, 23.11.2026 (`records/design/mathrpg/provenance-and-papers.md`). Code: `world/metric_layout.py`;
 tests: `world/test_metric_layout.py`; the IVT layout and its numbers: `world/fixtures/metric/ivt-jaccard-layout.json`.
@@ -82,11 +82,11 @@ Notes on the numbers:
 * **Roads are not drawn by distance.** A road joins a place to what it stands on directly; its length on the ground
   is a consequence of the layout, not a measure.
 
-## The real worlds (MR-0040)
+## The real worlds
 
 The layouts of the two 3D scenes: `topology/ivt-metric.json` and `topology/reciprocity-metric.json` (`mathrpg-layout/1`, made by `python3 world/metric_layout.py scene …`).
 
-**Foundations** are taken in the **full** Mathlib graph (`rank/mathlib-edges.tsv`), not only inside the scene. Two Reciprocity places that both stand on groups and fields are near even though groups and fields are not in the scene. Every closure lies in the world closure `C(W)` (MR-0031); closures are exact bitsets over it.
+**Foundations** are taken in the **full** Mathlib graph (`rank/mathlib-edges.tsv`), not only inside the scene. Two Reciprocity places that both stand on groups and fields are near even though groups and fields are not in the scene. Every closure lies in the world closure `C(W)`; closures are exact bitsets over it.
 
 **Scale.** The coordinates are scaled so that their spread (95th percentile of the distance from the centre) and their centre equal the old layout's, so the camera and the labels still fit.
 
@@ -133,9 +133,9 @@ The raw stress compares `d` (0 to 1) with distances in MDS units; only the scale
 | Gauss and Jacobi sums | 34 | 0.85 | 0.84 |
 | Hecke rings | 21 | 0.65 | 0.69 |
 
-**Overlap.** On Reciprocity many places land on almost the same spot (111,765 pairs within 0.5 % of the spread, against 5,538 before). Most of them stand on nearly the same foundations, so the metric is right to put them together. They are still hard to pick one by one. A separation rule is needed before or with MR-0041; it must report the stress it adds and never move a place farther than the radius.
+**Overlap.** On Reciprocity many places land on almost the same spot (111,765 pairs within 0.5 % of the spread, against 5,538 before). Most of them stand on nearly the same foundations, so the metric is right to put them together. They are still hard to pick one by one. A separation rule is needed before the metric layout reaches the map; it must report the stress it adds and never move a place farther than the radius.
 
-## Corners and composition (MR-0042)
+## Corners and composition
 
 **Area.** Every place's area is its module's first two components (`Mathlib.Topology.Order.Basic` → `Mathlib.Topology`). Modules outside Mathlib (Init, Batteries, Lean, …) count as `Core`.
 
@@ -150,7 +150,7 @@ The raw stress compares `d` (0 to 1) with distances in MDS units; only the scale
 
 ### The corners
 
-The corners are found by the same rule as the 23.11 probe: the extremes in 36 directions of the MR-0040 layout, then the largest-area triangle.
+The corners are found by the same rule as the 23.11 probe: the extremes in 36 directions of the layout, then the largest-area triangle.
 
 | world | corner | rank | \|C\| | composition of the corner itself | its 40 nearest places | Spearman of distance to it vs log \|C\| |
 |---|---|---|---|---|---|---|
@@ -177,9 +177,9 @@ The corners are found by the same rule as the 23.11 probe: the extremes in 36 di
 - Classical MDS of gradient-like data has a known arch effect, and a third axis carries about a fifth of the three-axis variance.
 - The corners are **places that exist**. The "archetype" reading (every place as a mixture of the corners) is an interpretation. The exact statement is the overlap: the share of a place's foundations that each corner also stands on, stored per place in the composition file.
 
-## Giving the axes a meaning: four methods (MR-0043)
+## Giving the axes a meaning: four methods
 
-Distance alone fixes a layout only up to a turn and a mirror, so the ground axes of the MDS picture mean nothing by themselves. MR-0043 tries four ways to tie them to facts. Height stays the rank in all of them.
+Distance alone fixes a layout only up to a turn and a mirror, so the ground axes of the MDS picture mean nothing by themselves. We tried four ways to tie them to facts. Height stays the rank in all of them.
 
 - **Code and data.** The code is `world/layout_methods.py`. The layout files are `topology/<world>-layout-{aligned,compass,residual,polar}.json` (`mathrpg-layout/1`), and the compass is `world/data/compass.json`.
 - **Scale.** Every layout is scaled to the classic layout's centre and p95 spread.
@@ -197,22 +197,22 @@ Distance alone fixes a layout only up to a turn and a mirror, so the ground axes
 - Some neighbours are debatable, for example RepresentationTheory and AlgebraicTopology.
 - The order is reviewed before it is shown. A different order changes only this file and the layout files, not the code.
 
-### Measures (pairs: all 70,125 for IVT; the MR-0040 sample of 200,000 for Reciprocity)
+### Measures (pairs: all 70,125 for IVT; the sample of 200,000 for Reciprocity)
 
 | world | layout | Spearman vs Jaccard d | stress-1 (scaled) | crossings, adjacent ranks | near pairs (0.5 % of spread) | districts cohesive on the ground |
 |---|---|---|---|---|---|---|
-| IVT | shared foundations (MR-0040) | 0.336 | 0.474 | 641 | 184 | — |
+| IVT | shared foundations | 0.336 | 0.474 | 641 | 184 | — |
 | IVT | aligned | 0.336 | 0.474 | 510 | 184 | — |
 | IVT | **compass** | **0.445** | 0.555 | **258** | 2,660 | — |
 | IVT | residual | 0.340 | 0.438 | 772 | 113 | — |
 | IVT | **polar** | **0.463** | 0.471 | 287 | 2,722 | — |
-| Reciprocity | shared foundations (MR-0040) | **0.791** | 0.401 | 16,547 | 111,765 | 14 of 14 |
+| Reciprocity | shared foundations | **0.791** | 0.401 | 16,547 | 111,765 | 14 of 14 |
 | Reciprocity | aligned | **0.791** | 0.401 | 18,535 | 111,764 | 14 of 14 |
 | Reciprocity | compass | 0.483 | 0.485 | 19,006 | **58,049** | 13 of 14 |
 | Reciprocity | residual | 0.455 | 0.436 | **15,886** | 116,241 | 14 of 14 |
 | Reciprocity | polar | 0.533 | 0.564 | 21,325 | 245,029 | 12 of 14 |
 
-Crossings count the front view (x) only, as in MR-0040. "Aligned" turns the same picture, so only its crossings change.
+Crossings count the front view (x) only, as in the shared-foundations layout. "Aligned" turns the same picture, so only its crossings change.
 
 **Residual regression** (d on |Δrank| and |Δlog |C||):
 - IVT: coefficients 0.837 + −0.0067·|Δrank| + 0.069·|Δlog |C||, R² = 0.21.
@@ -229,7 +229,7 @@ Rank adds almost nothing once foundation size is known. Foundation size alone ex
 | residual | 48.9° | 75.8° |
 | polar | 68.3° | 46.6° |
 
-**A correction to the MR-0043 task text.** The task said the cross-world angle difference "is 0 for `compass` by construction". That holds for the directions themselves: each area has the same direction in every world. It does not hold for area centres measured from each world's own centroid. A world leans towards the areas it rests on, IVT towards Order for instance, and that lean shifts every centroid-relative angle. Measured cross-world differences of area centres (IVT − Reciprocity) for the 7 shared areas:
+**A correction to the task text.** The task said the cross-world angle difference "is 0 for `compass` by construction". That holds for the directions themselves: each area has the same direction in every world. It does not hold for area centres measured from each world's own centroid. A world leans towards the areas it rests on, IVT towards Order for instance, and that lean shifts every centroid-relative angle. Measured cross-world differences of area centres (IVT − Reciprocity) for the 7 shared areas:
 - compass: Order −9°, Topology −7°, Core 49°, Logic 71°, Data 74°, Algebra −101°, Basic 142°;
 - for the other methods the differences are larger and have no pattern.
 
@@ -242,14 +242,14 @@ The fair statement: in `compass` and `polar` the directions are the same in ever
 - **Beyond rank (residual).** It shows what depth and foundation size do not already say. On Reciprocity half of the distance is foundation size, and this view takes it out.
 - **Dominant area (polar).** The angle is the main area and the edge means "one area only". It is easy to read but crowded: places with the same main area and the same mixedness coincide (245,029 near pairs on Reciprocity).
 
-No single method wins everywhere. The viewer offers them all (MR-0044), and they are judged by eye.
+No single method wins everywhere. The viewer offers them all, and they are judged by eye.
 
-## Legend paragraph (shown by the viewer, MR-0041)
+## Legend paragraph (shown by the viewer)
 
 > Height is the rank. Distance on the ground means shared foundations: two places are close when they stand mostly on the same places of Mathlib, and far apart when they stand on mostly different ones. Left, right and depth have no meaning of their own, and two dimensions keep only the coarse picture, so a short distance is a hint, not a proof; the exact distance is in the data.
 
 ## Not yet done
 
-- **On the map.** The viewer still shows the old layouts; MR-0041 wires the metric positions and a layout switch into the scene generators and the page.
+- **On the map.** The viewer still shows the old layouts; the next step wires the metric positions and a layout switch into the scene generators and the page.
 - **Overlap.** The separation rule above is not built yet.
 - **Cycles.** The 105 cycle edges skipped in Reciprocity's closures are counted, not shown. Those few closures may miss a few places.

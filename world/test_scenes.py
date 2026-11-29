@@ -1,4 +1,4 @@
-"""Tests for world/scenes.py (MR-0026): scene specs `mathrpg-scene/1`. Standard library only, no Lean, no Manim.
+"""Tests for world/scenes.py: scene specs `mathrpg-scene/1`. Standard library only, no Lean, no Manim.
 
     python3 -I world/test_scenes.py
 """

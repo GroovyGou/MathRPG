@@ -258,7 +258,7 @@ class Commands(unittest.TestCase):
 
 
 class Recheck(unittest.TestCase):
-    """The kernel re-check after a build (MR-0015): world/trust.py `recheck` through the VM, skipped without
+    """The kernel re-check after a build: world/trust.py `recheck` through the VM, skipped without
     leanchecker."""
 
     def fake(self, found=True, exit_code=0):

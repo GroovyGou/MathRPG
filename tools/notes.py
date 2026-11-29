@@ -1,4 +1,4 @@
-"""Results as notes (design/go-live.md §8, MR-0081): check `site/notes/*/` and render them. Standard library only.
+"""Results as notes (design/go-live.md §8): check `site/notes/*/` and render them. Standard library only.
 
     py -3 -I tools/notes.py check            check every note; prints one line per note, exits 1 on a problem
     py -3 -I tools/notes.py list             the notes, newest first

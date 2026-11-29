@@ -1,4 +1,4 @@
-"""MR-0034 tests for world/provenance.py, on a small git repository built in a temporary directory.
+"""Tests for world/provenance.py, on a small git repository built in a temporary directory.
 
     python3 -I world/test_provenance.py
 """

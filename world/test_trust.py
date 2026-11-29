@@ -1,4 +1,4 @@
-"""Tests for world/trust.py and MathRank.lean's `#place_modules` (MR-0010): the ledger on a fixture with one `sorry`,
+"""Tests for world/trust.py and MathRank.lean's `#place_modules`: the ledger on a fixture with one `sorry`,
 one `native_decide` and one clean theorem, propagation and its reasons, the kernel re-check record, the scene
 annotation, the transitive axioms against the IVT cone export, and zero assumed places in Mathlib.
 

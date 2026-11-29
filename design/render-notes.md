@@ -27,7 +27,7 @@ The prototype is a Canvas 2D page that does everything on the CPU, every frame. 
 
 ## Recommendation
 
-Keep the Canvas viewer as the reference and the test page. Build the game view on **WebGL2 with no framework** (our dependency rule), or on a small permissive library after its `THIRD_PARTY.md` row. Rendering is in MR-0001's area (Codex), so this should be a separate task, "MR-0003: WebGL renderer for the 3D world", with these acceptance tests:
+Keep the Canvas viewer as the reference and the test page. Build the game view on **WebGL2 with no framework** (our dependency rule), or on a small permissive library after its `THIRD_PARTY.md` row. Rendering is in the area (Codex), so this should be a separate task, "WebGL renderer for the 3D world", with these acceptance tests:
 - no world state depends on the camera (a test like the one above, for lights and walking);
 - a fixed time step;
 - 60 fps on the Reciprocity world (7,000 places, about 50,000 roads) with flow on;

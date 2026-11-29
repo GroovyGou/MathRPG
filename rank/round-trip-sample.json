@@ -451,5 +451,5 @@
       "share": 0.0039
     }
   ],
-  "what": "MR-0021: round trip (MR-0018) of shards lo..hi with the recovery of 'metavariables left' (the default text elaborated against the sort of the type, then the pp.analyze print), against the same shards without it. A sample: the 256 shards and rank/round-trip-mathlib.json are not rewritten; the full re-run is for the host."
+  "what": "round trip of shards lo..hi with the recovery of 'metavariables left' (the default text elaborated against the sort of the type, then the pp.analyze print), against the same shards without it. A sample: the 256 shards and rank/round-trip-mathlib.json are not rewritten; the full re-run is for the host."
 }

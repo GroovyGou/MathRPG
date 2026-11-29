@@ -1,4 +1,4 @@
-"""Tests for world/metric_layout.py (MR-0038): the Jaccard metric on closures and its deterministic MDS layout.
+"""Tests for world/metric_layout.py: the Jaccard metric on closures and its deterministic MDS layout.
 
     python3 world/test_metric_layout.py
 """
@@ -167,7 +167,7 @@ def write_graph(tmp: Path, down: dict, ranks: dict) -> tuple[Path, Path]:
 
 
 class SceneWorlds(unittest.TestCase):
-    """MR-0040: layouts of scene worlds over the full graph (the MR-0031 fixture graph)."""
+    """layouts of scene worlds over the full graph (the fixture graph)."""
 
     def setUp(self):
         self.graph = ml.gateways.Graph(GFIX / "ranks.tsv", GFIX / "edges.tsv")

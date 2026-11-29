@@ -1,4 +1,4 @@
-"""Tests for tools/notes.py and the site's note pages (MR-0081). Temporary folders only; no network.
+"""Tests for tools/notes.py and the site's note pages. Temporary folders only; no network.
 
     py -3 -m unittest tools.test_notes        (from the repository root)
 """

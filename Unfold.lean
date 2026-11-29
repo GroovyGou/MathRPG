@@ -1,5 +1,5 @@
 /-
-MathRPG MR-0013 (22.11.2026): statement fidelity. Unfold one statement down to Mathlib's definitions
+MathRPG statement fidelity. Unfold one statement down to Mathlib's definitions
 (records/design/mathrpg/raid-and-entry.md §2.3), so that a reader can audit it and `world/fidelity.py goal` can match a
 claim against a goal constant by name and by hash.
 

@@ -23,7 +23,7 @@
   "entry": {
     "doc": "Mathlib's docstring as written, or null",
     "module": "declaring module, or null",
-    "roundTrip": "after `round-trip` (MR-0018): {outcome: ok | explicit | failed, check: syntactic | instances | reducible, +proof-holes (when a text round-tripped), reason (why the statement did not), explicitReason (why statementExplicit did not either), explicitLength}",
+    "roundTrip": "after `round-trip`: {outcome: ok | explicit | failed, check: syntactic | instances | reducible, +proof-holes (when a text round-tripped), reason (why the statement did not), explicitReason (why statementExplicit did not either), explicitLength}",
     "statement": "ppExpr of the type",
     "statementExplicit": "after `round-trip`, when roundTrip.outcome is not ok: the explicit print (pp.explicit, pp.coercions.types, pp.proofs.withType); left out when longer than 2000 characters (roundTrip.explicitLength gives its length)"
   },

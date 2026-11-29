@@ -1,4 +1,4 @@
-"""MathRPG: the logical level (Σn / Πn, as Lean writes the statement) of every place, summarised (MR-0047, 23.11.2026).
+"""MathRPG: the logical level (Σn / Πn, as Lean writes the statement) of every place, summarised (23.11.2026).
 
     timeout 30m lake env lean -o .lake/build/lib/lean/MathLogic.olean -i .lake/build/lib/lean/MathLogic.ilean MathLogic.lean
     python3 world/logic.py --tsv rank/mathlib-logic.tsv [--ranks rank/mathlib.tsv] [--scene] --out rank/mathlib-logic.json
@@ -7,11 +7,11 @@ The TSV comes from MathLogic.lean (`#place_logic`; columns name, kind, n, quanti
 module). This file writes:
 
   counts        places per level (`Π2`, `Σ1`, `0`, `-` for no level, `?` for an error), per source, mixed and hidden
-  areas         the level distribution per Mathlib area (MR-0042: a module's first two components, else `Core`)
-  rank          Spearman's rho of the level n against the MR-0030 rank, when --ranks is given (else `null`)
+  areas         the level distribution per Mathlib area (a module's first two components, else `Core`)
+  rank          Spearman's rho of the level n against the rank, when --ranks is given (else `null`)
   examples      names per level (the shortest names, ties by name: easy to read, the same on every run)
   scenes        with --scene: the IVT and Reciprocity worlds' places, their levels, and the Spearman correlation of n
-                with the MR-0040 metric layout's and the MR-0043 layouts' x and y, with rank and with closure size
+                with the metric layout's and the layouts' x and y, with rank and with closure size
 
 The level is a syntactic measure (design/logical-complexity.md): it reads the statement as written, never unfolds a
 definition, and is no claim about the statement's least possible level. Standard library only.
@@ -154,7 +154,7 @@ def summarise(rows: list[dict], ranks: dict[str, int] | None) -> dict:
 
 
 def scene_report(by_name: dict[str, dict], topo: Path, log=print) -> dict:
-    """The levels of a world's places and their correlation with its layouts (MR-0040 metric, MR-0043 layouts)."""
+    """The levels of a world's places and their correlation with its layouts (the shared-foundations metric and the layout methods)."""
     out = {}
     for key, world in SCENES.items():
         rec: dict = {"world": world}

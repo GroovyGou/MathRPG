@@ -1,11 +1,11 @@
-"""Quest cards for a raid (MR-0054; design/game-shell.md §3, §6). Standard library only.
+"""Quest cards for a raid (design/game-shell.md §3, §6). Standard library only.
 
     python3 -I world/quests.py rank/raid-flt.json rank/flt.tsv rank/flt-edges.tsv rank/flt-modules.tsv \
         --dominion flt --src ~/dominions/flt/src [--texts DIR] [--blueprint DIR] --out topology/flt-quests.json
 
-One record per quest of the raid board (MR-0011, `world/raid.py`), format `mathrpg-quests/1`:
+One record per quest of the raid board (`world/raid.py`), format `mathrpg-quests/1`:
 
-* `name`, `module`, `file`, `line_start`/`line_end` of the declaration in the pinned checkout's source (MR-0009). The
+* `name`, `module`, `file`, `line_start`/`line_end` of the declaration in the pinned checkout's source. The
   declaration starts at its docstring, attributes or a one-line `set_option … in` / `open … in` prefix, and ends at its
   last code character before the next command;
 * `statement_lean`: the exact source text from the declaration keyword to `:=` (included), `statement_sha256` over its
@@ -14,8 +14,8 @@ One record per quest of the raid board (MR-0011, `world/raid.py`), format `mathr
   `where`; for an `axiom` it is the whole declaration and there is no proof;
 * `proof_lean`: the exact text after `:=` (or from `where` / the first `|`), `proof_has_sorry`; both spans give 1-based
   lines, 0-based columns in code points (as Lean reports them) and UTF-8 byte offsets into the LF text;
-* `readable`: the MR-0016 statement and its MR-0018 round-trip mark from a texts folder (`--texts`), or null;
-* `blueprint`: the blueprint node whose `\\lean{}` names the declaration (read with MR-0007's `latex_import.parse`),
+* `readable`: the statement and its round-trip mark from a texts folder (`--texts`), or null;
+* `blueprint`: the blueprint node whose `\\lean{}` names the declaration (read with the `latex_import.parse`),
   or null. Never guessed: only an exact name in `\\lean{}` counts;
 * `may_use`: the 20 nearest places of the quest's foundation that are ready (stand on no `sorry` and no extra axiom),
   nearest first, then by rank (highest first), then by name. For orientation only;
@@ -431,7 +431,7 @@ def blueprint_for(index: dict[str, list[dict]], name: str) -> dict | None:
 
 
 def readable_for(texts: Path | None, name: str) -> dict | None:
-    """MR-0016's statement and MR-0018's mark for `name`, shown by place_texts.CARD_RULE; None without data."""
+    """the statement and the mark for `name`, shown by place_texts.CARD_RULE; None without data."""
     if texts is None:
         return None
     shard = texts / f"{place_texts.shard_of(name)}.json"
@@ -593,7 +593,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--dominions", type=Path, default=dominion.DOMINIONS, help=argparse.SUPPRESS)
     ap.add_argument("--third-party", type=Path, default=dominion.THIRD_PARTY, help=argparse.SUPPRESS)
     ap.add_argument("--src", type=Path, required=True, help="the dominion's checkout at the pin")
-    ap.add_argument("--texts", type=Path, help="MR-0016 shards with MR-0018 marks for the dominion (optional)")
+    ap.add_argument("--texts", type=Path, help="place-text shards with round-trip marks for the dominion (optional)")
     ap.add_argument("--blueprint", type=Path, help="blueprint .tex folder (default: <src>/blueprint/src)")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)

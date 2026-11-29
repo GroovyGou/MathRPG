@@ -1,4 +1,4 @@
-"""MathRPG MR-0034: Mathlib provenance, layer B ("what a source says, with the source"), offline.
+"""MathRPG Mathlib provenance, layer B ("what a source says, with the source"), offline.
 
 For every place of MathRank.lean (the lines of rank/mathlib-ranges.tsv, written by MathRanges.lean) this records
 what the Mathlib checkout in .lake/packages/mathlib says about it, and nothing else:

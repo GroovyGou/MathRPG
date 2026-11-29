@@ -1,4 +1,4 @@
-"""MathRPG: gateways between worlds (MR-0031, 23.11.2026; records/design/mathrpg/atlas.md, the atlas proposal).
+"""MathRPG: gateways between worlds (23.11.2026; records/design/mathrpg/atlas.md, the atlas proposal).
 
 A world is a set of places W (the `nodes` of its 3D scene, or the closure of one declaration). In the full graph of one
 Lean environment (`#place_edges`: a place, then the places it stands on; `#math_rank`: a place, its rank, its chain):

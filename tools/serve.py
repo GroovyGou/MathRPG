@@ -6,7 +6,7 @@
 next to a new one and the viewer fails to start. This server sends `Cache-Control: no-store` with every file. It
 listens on 127.0.0.1 only and serves this repository's folder. Standard library only.
 
-Requests under /api/ are forwarded to the check provider (play-api-1, MR-0055), by default the one in the
+Requests under /api/ are forwarded to the check provider (play-api-1), by default the one in the
 reference sandbox (a WSL distribution) at http://127.0.0.1:8801 (start it as server/deploy.py says). Without a running
 provider those requests answer 503 `provider_offline`; everything else works.
 """
@@ -19,8 +19,36 @@ import json
 import urllib.error
 import urllib.request
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
+HIDDEN = {"local.toml"}
+
+
+def local_refusal(headers, method: str) -> str | None:
+    try:
+        host = urlsplit("//" + (headers.get("Host") or "")).hostname
+        origin = headers.get("Origin")
+        origin_host = urlsplit(origin).hostname if origin is not None else None
+    except ValueError:
+        return "bad host or origin"
+    if host not in LOCAL_HOSTS:
+        return "only requests to 127.0.0.1 or localhost are served"
+    if origin is not None and origin_host not in LOCAL_HOSTS:
+        return "requests from other sites are refused"
+    if (headers.get("Sec-Fetch-Site") or "") == "cross-site":
+        return "requests from other sites are refused"
+    if method == "POST" and (headers.get("Content-Type") or "").split(";")[0].strip().lower() != "application/json":
+        return "the body must be sent as application/json"
+    return None
+
+
+def hidden(path: str) -> bool:
+    parts = [p for p in unquote(urlsplit(path).path).replace("\\", "/").split("/") if p]
+    return any(p.startswith(".") or p in HIDDEN for p in parts)
 
 
 class NoStoreHandler(http.server.SimpleHTTPRequestHandler):
@@ -30,8 +58,31 @@ class NoStoreHandler(http.server.SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()
 
+    def _refuse(self, status: int, error: str, detail: str) -> None:
+        data = json.dumps({"api": "play-api-1", "error": error, "detail": detail}).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _allowed(self, method: str) -> bool:
+        reason = local_refusal(self.headers, method)
+        if reason is not None:
+            self._refuse(403, "forbidden_origin", reason)
+            return False
+        if hidden(self.path):
+            self.send_error(404)
+            return False
+        return True
+
     def _forward(self, method: str) -> None:
-        n = int(self.headers.get("Content-Length") or 0)
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            n = -1
+        if n < 0:
+            return self._refuse(400, "bad_request", "bad Content-Length")
         body = self.rfile.read(n) if n else None
         req = urllib.request.Request(self.provider + self.path, data=body, method=method,
                                      headers={"Content-Type": "application/json"})
@@ -51,16 +102,27 @@ class NoStoreHandler(http.server.SimpleHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
+        if not self._allowed("GET"):
+            return None
         if self.path.startswith("/api/"):
             return self._forward("GET")
         return super().do_GET()
 
+    def do_HEAD(self):
+        if not self._allowed("HEAD"):
+            return None
+        return super().do_HEAD()
+
     def do_POST(self):
+        if not self._allowed("POST"):
+            return None
         if self.path.startswith("/api/"):
             return self._forward("POST")
         self.send_error(405)
 
     def do_DELETE(self):
+        if not self._allowed("DELETE"):
+            return None
         if self.path.startswith("/api/"):
             return self._forward("DELETE")
         self.send_error(405)

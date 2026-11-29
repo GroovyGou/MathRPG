@@ -93,7 +93,7 @@ class Board(unittest.TestCase):
 
 
 class QuestCards(unittest.TestCase):
-    """MR-0054: `--quests` embeds the card fields; without it the output is unchanged."""
+    """`--quests` embeds the card fields; without it the output is unchanged."""
     CARDS = {"format": "mathrpg-quests/1", "quests": [
         {"name": "Q1", "file": "M/Q1.lean", "line_start": 3, "line_end": 5, "statement_lean": "theorem Q1 : P :=",
          "statement_sha256": "ab", "blueprint": {"label": "thm:q1"}, "may_use": []}]}

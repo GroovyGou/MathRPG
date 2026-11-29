@@ -1,4 +1,4 @@
-"""Tests for statement fidelity (MR-0013): the goal check, binding language V8 (audits), and #unfold_statement.
+"""Tests for statement fidelity: the goal check, binding language V8 (audits), and #unfold_statement.
 
     py -3 world/test_fidelity.py
 

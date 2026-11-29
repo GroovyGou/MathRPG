@@ -174,8 +174,8 @@ def wrap(text: str, width: int) -> list[str]:
 # --- bindings (§3.1, §24; spec: records/design/mathrpg/binding-language.md, version 1) ------------------------------
 VOCABULARY = {
     None: {"binding", "root", "world", "informal", "condition", "road", "infrastructure", "scenery",
-           "goal", "audit",   # V8 (MR-0013): V8 checks their keys, V1 only admits the two tables
-           "paper", "fog"},   # V9 (MR-0007): an author's paper and its untagged statements
+           "goal", "audit",   # V8: V8 checks their keys, V1 only admits the two tables
+           "paper", "fog"},   # V9: an author's paper and its untagged statements
     "goal": {"lean", "allow_unfolded"},
     "audit": {"auditor", "date", "reading", "verdict", "depth", "type_hash"},
     "world": {"title", "epithet"},
@@ -184,7 +184,7 @@ VOCABULARY = {
     "road": {"lean", "role"},
     "infrastructure": {"prefixes", "regions"},
     "scenery": {"label"},
-    # V9 (MR-0007, 22.11): environments imported from an author's paper, and the statements it leaves untagged
+    # V9 (22.11): environments imported from an author's paper, and the statements it leaves untagged
     "paper": {"label", "kind", "title", "statement", "lean", "uses", "proof", "leanok"},
     "fog": {"label"},
 }
@@ -298,7 +298,7 @@ def check_binding(env: dict, binding: dict, pins: dict | None = None) -> list[st
     return problems + check_audits(env, binding)
 
 
-# --- V8: the goal and its audits (MR-0013; design/binding-language.md §V8) ----------------------------------------
+# --- V8: the goal and its audits (design/binding-language.md §V8) ----------------------------------------
 VERDICTS = ("faithful", "not faithful", "unclear")
 
 

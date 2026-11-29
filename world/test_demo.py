@@ -187,7 +187,7 @@ VERDICT = {"compiles": True, "sorry": False, "axioms": ["propext"], "axioms_know
 
 
 def checked_session():
-    """A session with check events (MR-0057): a failed check, an edit, an accepted check with a goal."""
+    """A session with check events: a failed check, an edit, an accepted check with a goal."""
     r = dm.Recorder("check-session", "fixture-member", {mf.PATH: mf.START})
     r.check(mf.PATH, "done", dict(VERDICT, compiles=False, axioms=["sorryAx"], sorry=True, accepted=False))
     r.witness("2026-11-23T10:00:00Z")

@@ -1,6 +1,6 @@
 # mathrpg-writeup/1: saving an accepted proof, and its write-up
 
-Status: draft for review (MR-0057, 23.11.2026).
+Status: draft for review (23.11.2026).
 - Reference implementation: `server/save.py` (the check provider of `server/play.py` with saving added).
 - Tests: `server/test_save.py`.
 - Design: `design/game-shell.md` §3 step 5 and §5. Formats: `log-1.md` (§3a, the run category), `demo-1.md` (the
@@ -53,7 +53,7 @@ Contents, in order:
 1. **Title**: the quest's Lean name; **author**: the member id; **date**: the log entry's server time.
 2. The sentence **"Only the Lean proof is machine-checked."**, followed by: the statement as typeset and the notes
    are text written by people, and nothing checks that they agree with the Lean proof.
-3. **Statement**: the blueprint's LaTeX when the quest card has a blueprint node (MR-0054), then the Lean statement as
+3. **Statement**: the blueprint's LaTeX when the quest card has a blueprint node, then the Lean statement as
    a listing; otherwise the Lean statement as a listing only.
 4. **Notes by the author**: the notes, as their LaTeX, unchanged; or "The author left no notes."
 5. **The Lean proof**: the declaration as checked (statement and proof) as a listing.

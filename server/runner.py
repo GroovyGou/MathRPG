@@ -1,4 +1,4 @@
-"""MR-0055: runs one Lean check as the unprivileged user `mathrpg-check` (installed as
+"""runs one Lean check as the unprivileged user `mathrpg-check` (installed as
 /usr/local/lib/mathrpg-check/runner.py, started only by /usr/local/sbin/mathrpg-check-run).
 
 stdin: {"env": "<name>", "source": "<file text>", "cursor": {"line": n, "column": n} | null}
@@ -192,6 +192,16 @@ def check(job: dict) -> dict:
         shutil.rmtree(work, ignore_errors=True)
 
 
+def windows_closed() -> bool:
+    if any(os.path.exists(f"/proc/sys/fs/binfmt_misc/{n}") for n in ("WSLInterop", "WSLInterop-late")):
+        return False
+    try:
+        with open("/proc/mounts", encoding="utf-8") as fh:
+            return "aname=drvfs" not in fh.read()
+    except OSError:
+        return False
+
+
 def health() -> dict:
     """What this process can see of its own isolation: run as the check user, inside the wrapper."""
     def blocked(host, port) -> bool:
@@ -215,7 +225,8 @@ def health() -> dict:
     import pwd
     return {"user": pwd.getpwuid(os.getuid()).pw_name,
             "network_blocked": blocked("1.1.1.1", 53) and blocked("127.0.0.1", 22) and blocked("10.255.255.254", 53),
-            "cgroup": cg.endswith("/mathrpg-check"), "environments": envs}
+            "cgroup": re.search(r"/mathrpg-check(?:/job-\d+)?$", cg) is not None, "windows_closed": windows_closed(),
+            "environments": envs}
 
 
 def main() -> int:

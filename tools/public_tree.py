@@ -1,4 +1,4 @@
-"""Copy the reviewed public tree of this repository into an empty folder outside it (MR-0080). Standard library only.
+"""Copy the reviewed public tree of this repository into an empty folder outside it. Standard library only.
 
     py -3 -I tools/public_tree.py check                 scan what would be copied; copies nothing
     py -3 -I tools/public_tree.py copy --out DIR        copy into DIR (must be empty or missing, outside the repository)
@@ -48,9 +48,9 @@ ALLOW = [
 ]
 # Checked first: a DENY match wins over ALLOW. Each rule has a reason that the manifest prints.
 DENY = [
-    (".*/*", "hidden folder: studio state, or CI workflows not reviewed yet (go-live §7)"),
-    ("tasks/*", "internal planning notes (MR-0080)"),
-    ("design/go-live.md", "internal plan with legal open points (go-live §6)"),
+    (".*/*", "hidden folder (studio state or unreviewed workflows)"),
+    ("tasks/*", "internal planning notes"),
+    ("design/go-live.md", "internal plan"),
     ("*vendor/*", "vendor copies"),
     (".lake/*", "build output"),
     ("*.log", "logs"),

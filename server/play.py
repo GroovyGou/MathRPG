@@ -1,4 +1,4 @@
-"""MR-0055: the check provider (play-api-1), reference server. Standard library only.
+"""the check provider (play-api-1), reference server. Standard library only.
 
 Runs as the user `agent` in the reference sandbox (a WSL distribution), on 127.0.0.1 only:
     python3 -I -B server/play.py --data DATA [--port 8801]
@@ -57,16 +57,18 @@ class Provider:
         state.mkdir(parents=True, exist_ok=True)
         self.witness_file = state / "witnesses.jsonl"
         self._health = None
+        self._health_at = 0.0
         threading.Thread(target=self._work, daemon=True).start()
 
     # ------------------------------------------------------------------------------------------------- health
     def health(self, fresh: bool = False) -> dict:
-        if self._health is None or fresh:
+        stale = time.monotonic() - self._health_at > HEALTH_SECONDS
+        if self._health is None or (fresh and stale):
             code, h = self.runner({"health": True}, 60)
-            self._health = h
+            self._health, self._health_at = h, time.monotonic()
         h = self._health
         iso = {"user": h.get("user") == "mathrpg-check", "network_blocked": bool(h.get("network_blocked")),
-               "cgroup": bool(h.get("cgroup"))}
+               "cgroup": bool(h.get("cgroup")), "windows_closed": bool(h.get("windows_closed"))}
         return {"isolation": iso, "environments": h.get("environments", {}), "queue": len(self.order),
                 "error": h.get("error")}
 
@@ -179,6 +181,39 @@ class Provider:
         return rec
 
 
+HEALTH_SECONDS = 30
+LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
+
+
+def local_refusal(headers, method: str) -> str | None:
+    from urllib.parse import urlsplit
+    try:
+        host = urlsplit("//" + (headers.get("Host") or "")).hostname
+        origin = headers.get("Origin")
+        origin_host = urlsplit(origin).hostname if origin is not None else None
+    except ValueError:
+        return "bad host or origin"
+    if host not in LOCAL_HOSTS:
+        return "only requests to 127.0.0.1 or localhost are served"
+    if origin is not None and origin_host not in LOCAL_HOSTS:
+        return "requests from other sites are refused"
+    if (headers.get("Sec-Fetch-Site") or "") == "cross-site":
+        return "requests from other sites are refused"
+    if method == "POST" and (headers.get("Content-Type") or "").split(";")[0].strip().lower() != "application/json":
+        return "the body must be sent as application/json"
+    return None
+
+
+def content_length(headers) -> int:
+    try:
+        n = int(headers.get("Content-Length") or 0)
+    except ValueError:
+        raise check.Refused(400, "bad_request", "bad Content-Length")
+    if n < 0:
+        raise check.Refused(400, "bad_request", "bad Content-Length")
+    return n
+
+
 def make_handler(provider: Provider):
     class Handler(BaseHTTPRequestHandler):
         server_version = "mathrpg-play/1"
@@ -196,7 +231,7 @@ def make_handler(provider: Provider):
             self.wfile.write(data)
 
         def _body(self) -> dict:
-            n = int(self.headers.get("Content-Length") or 0)
+            n = content_length(self.headers)
             if n > MAX_BODY:
                 raise check.Refused(413, "too_large", "request body too large")
             try:
@@ -233,19 +268,25 @@ def make_handler(provider: Provider):
                 if method == "POST" and path == "/api/witness":
                     return self._send(200, provider.witness(self._body()))
                 if method == "POST" and path in ("/api/notes/render", "/api/video", "/api/save"):
-                    return self._send(501, {"error": "not_implemented", "detail": "MR-0057 and MR-0058"})
+                    return self._send(501, {"error": "not_implemented", "detail": "needs the provider with saving (server/save.py)"})
                 return self._send(404, {"error": "not_found", "detail": path})
             except check.Refused as r:
                 return self._send(r.status, {"error": r.code, "detail": r.detail})
 
+        def _guarded(self, method: str) -> None:
+            reason = local_refusal(self.headers, method)
+            if reason is not None:
+                return self._send(403, {"error": "forbidden_origin", "detail": reason})
+            return self._route(method)
+
         def do_GET(self):
-            self._route("GET")
+            self._guarded("GET")
 
         def do_POST(self):
-            self._route("POST")
+            self._guarded("POST")
 
         def do_DELETE(self):
-            self._route("DELETE")
+            self._guarded("DELETE")
     return Handler
 
 

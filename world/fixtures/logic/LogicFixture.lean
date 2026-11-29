@@ -1,5 +1,5 @@
 /-
-MathRPG MR-0047: statements whose logical level is known by hand, checked against MathLogic.lean's reading.
+MathRPG statements whose logical level is known by hand, checked against MathLogic.lean's reading.
 
   timeout 30m lake env lean world/fixtures/logic/LogicFixture.lean
 (needs .lake/build/lib/lean/MathLogic.olean, see MathLogic.lean). Every `#logic_expect` prints `logic ok …` or

@@ -83,7 +83,7 @@ def load_build():
 
 
 class TrustLedger(unittest.TestCase):
-    """web/build.py applies the trust ledger (MR-0015). data.js is captured, never rewritten by the test."""
+    """web/build.py applies the trust ledger. data.js is captured, never rewritten by the test."""
 
     def run_build(self, argv):
         writes = {}

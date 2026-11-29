@@ -46,7 +46,7 @@ strategy = "step_refuter"
 says = "ε = 1/2, then answer any δ with x = −δ/2"
 lean_certificate = "MathRPG.EpsDelta.step_refuter_wins"
 
-# Basic theorems, pack 1 (MR-0020): constant, identity, linear, sum (the ε/2 split), product.
+# Basic theorems, pack 1: constant, identity, linear, sum (the ε/2 split), product.
 
 [[encounter]]
 id = "constant"

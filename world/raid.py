@@ -1,7 +1,7 @@
-"""The raid board: one target theorem's realm cut into quests (MR-0011; raid-and-entry.md §2.4). Standard library only.
+"""The raid board: one target theorem's realm cut into quests (raid-and-entry.md §2.4). Standard library only.
 
     py -3 world/raid.py rank/flt.tsv rank/flt-edges.tsv rank/flt-modules.tsv --target PNat.pow_add_pow_ne_pow --json rank/raid-flt.json
-        [--quests topology/flt-quests.json]   (MR-0054: each quest row gains `card`; without it the output is unchanged)
+        [--quests topology/flt-quests.json]   (each quest row gains `card`; without it the output is unchanged)
 
 The inputs come from FLTRank.lean (or MathRank.lean): `#math_rank` (name, rank), `#place_edges` (stands on) and
 `#place_modules` (name, module, direct flags: `sorry` and `axiom:<name>`, comma-separated).
@@ -116,7 +116,7 @@ CARD_FIELDS = ("file", "line_start", "line_end", "statement_lean", "statement_sh
 
 
 def embed_cards(res: dict, cards: dict) -> dict:
-    """MR-0054: each quest row gains `card`, the quest card fields the board shows (`mathrpg-quests/1`, world/quests.py:
+    """each quest row gains `card`, the quest card fields the board shows (`mathrpg-quests/1`, world/quests.py:
     the statement as Lean writes it, its hash, file and lines, and the blueprint label), or null for a quest the cards
     file does not have. Name and impact are the row's own."""
     by = {c["name"]: c for c in cards.get("quests", [])}

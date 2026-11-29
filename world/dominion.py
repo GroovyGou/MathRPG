@@ -1,4 +1,4 @@
-"""Dominions: outside Lean projects, pinned, built in the agent VM and measured like FLT (MR-0009). Standard library only.
+"""Dominions: outside Lean projects, pinned, built in the agent VM and measured like FLT. Standard library only.
 
     py -3 world/dominion.py plan <name>                       what will be downloaded and built; runs nothing
     py -3 world/dominion.py build <name> [--distro D] [--user U] [--out DIR] [--in-vm]
@@ -14,7 +14,7 @@ The script clones at the pinned commit, runs `lake exe cache get` and `lake buil
 MathRank.lean's head (rank, edges, modules). Only the four exported TSV and JSON files are copied back; a built tree is
 never copied out. `--in-vm` runs the same script directly, for a caller that already is inside the VM (Linux only).
 
-After a successful build, the kernel re-check (MR-0015, world/trust.py `recheck`) replays each of the dominion's own
+After a successful build, the kernel re-check (world/trust.py `recheck`) replays each of the dominion's own
 imports with `leanchecker` (bundled with the Lean toolchain) in the built tree, in the VM: `--recheck fresh` (default,
 every import replayed from scratch), `quick` (the module and those below it) or `none`. trust.py runs on this side; each
 command it makes reaches the VM through a second fixed script (`VM_EXEC_SCRIPT`), the module names as arguments. When

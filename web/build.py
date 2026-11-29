@@ -7,7 +7,7 @@ The page itself (web/index.html) holds no mathematics of its own: everything it 
 and the build refuses to write it unless laws L2-L5, the binding check and the encounter check all pass.
 It also writes the Python engine vectors and the fixed visual grammar vectors for the page's self-test.
 
-The trust ledger (MR-0015; world/trust.py `ledger`, default file rank/ivt-trust.json when it exists) is applied with
+The trust ledger (world/trust.py `ledger`, default file rank/ivt-trust.json when it exists) is applied with
 trust.py's `annotate`: every entity found in it gets `ledger` (kernel, axioms, reason, ...) and `assumed: true` when
 it is assumed; `data.trust` names the file and its counts (null without a ledger).
 """
@@ -53,7 +53,7 @@ def vectors(engine, spec: dict) -> list[dict]:
         out.append({"test": "show", "value": frac(value), "text": engine.show(value)})
     out.append({"test": "delta", "eps": "1/10", "delta": frac(engine.square_delta(Q(1, 10)))})
     out.append({"test": "delta", "eps": "10/1", "delta": frac(engine.square_delta(Q(10)))})
-    for name, strategy in engine.STRATEGIES.items():      # every certified Prover strategy, page = engine (MR-0020)
+    for name, strategy in engine.STRATEGIES.items():      # every certified Prover strategy, page = engine
         if strategy["side"] == "Prover":
             for eps in values:
                 out.append({"test": "strategy", "strategy": name, "eps": frac(eps), "delta": frac(strategy["delta"](eps))})

@@ -1,5 +1,5 @@
 #!/bin/sh
-# MR-0055: install a read-only Lean environment for the check provider. Run as root:
+# install a read-only Lean environment for the check provider. Run as root:
 #   sh install-env.sh <name> <lake project with built packages> <toolchain folder>
 # It copies the toolchain, every package's built library (.lake/packages/*/.lake/build/lib/lean) and the project's own
 # (.lake/build/lib/lean, as `_project`) to

@@ -1,4 +1,4 @@
-"""Routes: statements proved more than once in a library, and the rank of each route (MR-0005, 22.11.2026).
+"""Routes: statements proved more than once in a library, and the rank of each route (22.11.2026).
 Standard library only.
 
     py -3 -I world/routes.py rank/mathlib-keys.tsv rank/mathlib.tsv [out.json]

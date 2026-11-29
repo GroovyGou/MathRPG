@@ -19,7 +19,7 @@ writes one line per place (name, rank, next place on a longest chain) and a summ
 writes each place's module (the districts of the map), what it rests on directly beyond the three standard
 axioms (`sorry`, `native_decide`, `trustCompiler` or another axiom such as FLT's `knownin1980s`, comma-separated,
 empty when nothing) and, fourth, its transitive axioms (what `#print axioms` lists, comma-separated, sorted).
-With names: only those places' lines (MR-0010, world/trust.py).
+With names: only those places' lines (world/trust.py).
 
   #place_edges "out.tsv" [names…]
 writes the contracted "stands on" graph: one line per place, the place and then every place it stands on directly

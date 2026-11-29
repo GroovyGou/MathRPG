@@ -1,4 +1,4 @@
-"""Tests for tools/public_tree.py (MR-0080). No network; temporary folders only.
+"""Tests for tools/public_tree.py. No network; temporary folders only.
 
     py -3 -m unittest tools.test_public_tree        (from the repository root)
 """
@@ -37,7 +37,7 @@ class Classify(unittest.TestCase):
                      "worlds/manifest.json", "LICENSE", "NOTICE", "site/notes/x/data.json", "tools/notes.py",
                      "ivt-cone.json", "ivt-cone-d6.json", "rank/mathlib-axioms.tsv.gz", "world/data/axiom-records.json"]:
             self.assertTrue(pt.classify(path)[0], path)
-        for path, why in [(".studio/team.json", "studio"), ("tasks/MR-0080-public-repo.md", "planning"),
+        for path, why in [(".studio/team.json", "studio"), ("tasks/T-0080-public-repo.md", "planning"),
                           (".github/workflows/x.yml", "workflows"), ("rank/mathlib.tsv", "rank tables"),
                           ("world/build.log", "logs"), ("local.toml", "private"),
                           ("design/go-live.md", "internal plan"), ("x/vendor/FLT/a.lean", "vendor"),
@@ -209,17 +209,17 @@ class PlanAndCopy(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             t = Path(t)
             root = make_repo(t, {
-                "world/reads.py": b'P = ROOT / "tasks" / "MR-0001-plan.md"\n',
+                "world/reads.py": b'P = ROOT / "tasks" / "T-0001-plan.md"\n',
                 "web/reads.js": b"fetch(`../local.toml`);\n",
-                "world/mentions.py": b"# the texts were drafted in tasks/MR-0001-plan.md\nx = 'local'\n",
-                "world/test_x.py": b'T = ROOT / "tasks" / "MR-0001-plan.md"\n',          # tests guard their reads
-                "tasks/MR-0001-plan.md": b"plan\n", "local.toml": b"\n"})
-            files = ["world/reads.py", "web/reads.js", "world/mentions.py", "world/test_x.py", "tasks/MR-0001-plan.md",
+                "world/mentions.py": b"# the texts were drafted in tasks/T-0001-plan.md\nx = 'local'\n",
+                "world/test_x.py": b'T = ROOT / "tasks" / "T-0001-plan.md"\n',          # tests guard their reads
+                "tasks/T-0001-plan.md": b"plan\n", "local.toml": b"\n"})
+            files = ["world/reads.py", "web/reads.js", "world/mentions.py", "world/test_x.py", "tasks/T-0001-plan.md",
                      "local.toml"]
             plan = pt.plan(root, files=files, words=([], []), generated=[])
             found = sorted((f.path, f.line, f.text) for f in pt.referenced_exclusions(plan, root))
             self.assertEqual(found, [("web/reads.js", 1, "local.toml (local.toml)"),
-                                     ("world/reads.py", 1, "MR-0001-plan.md (tasks/MR-0001-plan.md)")])
+                                     ("world/reads.py", 1, "T-0001-plan.md (tasks/T-0001-plan.md)")])
 
 
 @unittest.skipUnless(shutil.which("git") and (pt.ROOT / ".git").exists(),

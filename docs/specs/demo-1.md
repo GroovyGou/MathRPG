@@ -1,6 +1,6 @@
 # mathrpg-demo/1: demo files
 
-Status: draft for review (MR-0036). Decisions P1 and P5 (23.11.2026). Reference implementation:
+Status: draft for review. Decisions P1 and P5 (23.11.2026). Reference implementation:
 `world/demo.py`; tests: `world/test_demo.py`; fixture: `world/fixtures/demo/`.
 
 A demo is the engine's own record of one working session. The idea comes from speedrun demos (`.dem` files in
@@ -21,11 +21,11 @@ because the server timestamps its chain heads while the session runs, it cannot 
 
 Every event also has `seq` (0, 1, 2 …), `prev` and `hash` (§2).
 
-**Version note (MR-0057, 23.11.2026): the `check` event.** The workbench's sessions are recorded by the check provider
+**Version note (23.11.2026): the `check` event.** The workbench's sessions are recorded by the check provider
 (`server/save.py`): for each check job that finishes, an `edit` of the quest's file when the checked file differs from
 the last one (the diff of the proof span), then one `check` event, then a server witness of the new head. A cancelled
 job checked nothing and is not recorded. The format name stays `mathrpg-demo/1`: demos without `check` events are
-unchanged; a verifier from before MR-0057 rejects a demo that has them as an unknown event type. A `check` event
+unchanged; an older verifier rejects a demo that has them as an unknown event type. A `check` event
 holds the goal by hash only; the verdict's fields are the provider's.
 
 **Not recorded, by design:** keystrokes, typing rhythm or any other timing pattern, mouse movement, the screen,

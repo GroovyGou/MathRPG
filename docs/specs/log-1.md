@@ -1,6 +1,6 @@
 # mathrpg-log/1: the contribution log
 
-Status: draft for review (MR-0036). Decisions P1 and P5 (23.11.2026). Reference implementation:
+Status: draft for review. Decisions P1 and P5 (23.11.2026). Reference implementation:
 `world/contrib.py`; tests: `world/test_contrib.py`.
 
 The log answers one question: **who contributed what, on top of what, and how**. It does not change play, and it is
@@ -28,7 +28,7 @@ separate from the map (atlas §5, "Credit follows F6 and stays separate from pla
 | `kind` | string | `route`, `fog`, `audit`, `replicate` (the F6 kinds), or `correction` (§5) |
 | `at` | string | **server** time, UTC, `YYYY-MM-DDTHH:MM:SSZ`; set by the server on append, never by the client |
 | `prev` | hash | hash of the previous entry (genesis for `seq` 0) |
-| `category` | string | optional, not on corrections: the declared run category, §3a (added in MR-0057) |
+| `category` | string | optional, not on corrections: the declared run category, §3a (added later) |
 | `corrects` | hash | only on `correction` entries: the entry being corrected |
 | `fix` | object | only on `correction` entries, see §5 |
 | `hash` | hash | hash of this entry (§1) |
@@ -50,9 +50,9 @@ statement), `audit` auditing, `replicate` replicating.
 `human` and `ai-declared` are **declarations**: the log records them and does not check them. Only `ai-recorded`
 with a `demo` is backed by a record, and even then only for what passed through our tools (see demo-1.md §6).
 
-## 3a. `category`: the run category (design note D3, MR-0057)
+## 3a. `category`: the run category (design note D3)
 
-Version note: added on 23.11.2026 (MR-0057). The format stays `mathrpg-log/1`: entries written before the field
+Version note: added on 23.11.2026. The format stays `mathrpg-log/1`: entries written before the field
 existed have no `category` and stay valid, with the same hashes.
 
 | `category` | Meaning |

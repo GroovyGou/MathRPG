@@ -1,5 +1,5 @@
 /-
-MathRPG MR-0034: where every place of MathRank.lean stands in the source (layer B of the provenance design,
+MathRPG where every place of MathRank.lean stands in the source (layer B of the provenance design,
 records/design/mathrpg/provenance-and-papers.md).
 
 The places are MathRank's own: this file imports MathRank and calls its `roleOf`, it does not repeat the role rules.

@@ -1,4 +1,4 @@
-"""MR-0055: the pure part of a check (play-api-1 §2-3): quests, the rebuilt file, refusals and the verdict.
+"""the pure part of a check (play-api-1 §2-3): quests, the rebuilt file, refusals and the verdict.
 
 No process is started here; `server/play.py` runs the jobs and `server/runner.py` talks to Lean in the sandbox.
 Standard library only. Sources are LF-normalised before anything is measured, as in world/quests.py.
@@ -23,7 +23,14 @@ NAME = re.compile(r"[A-Za-z0-9_'.À-῿⁰-⯿]+")      # Lean names as they occ
 ENV = re.compile(r"[a-z0-9][a-z0-9-]{0,31}")
 # Constructs that can switch checking off (play-api-1 §2). Matched on the proof's code, comments and strings masked.
 FORBIDDEN = [(re.compile(r"\bset_option\s+debug\."), "set_option debug.*"),
-             (re.compile(r"skipKernelTC"), "skipKernelTC")]
+             (re.compile(r"skipKernelTC"), "skipKernelTC"),
+             (re.compile(r"#[A-Za-z_]"), "a # command"),
+             (re.compile(r"(?<![\w.'])(?:run_cmd|run_elab|run_meta|run_tac|by_elab|elab|elab_rules|macro|macro_rules|syntax|"
+                         r"declare_syntax_cat|initialize|builtin_initialize|notation|infix|infixl|infixr|prefix|postfix|"
+                         r"namespace|section|end|theorem|lemma|def|abbrev|axiom|opaque|structure|class|inductive|"
+                         r"instance|example|mutual|attribute|export|universe|variable|unsafe|implemented_by|extern|"
+                         r"native_decide|unsafeBaseIO|unsafeIO|unsafePerformIO|unsafeEIO)(?![\w'])"),
+              "a command or code that runs during checking")]
 # Lean puts single quotes around the printed name, which can itself contain apostrophes.
 AXIOMS_LINE = re.compile(
     r"^'(?P<name>[^\r\n]+?)' (?:depends on axioms: \[(?P<list>[^\]]*)\]|does not depend on any axioms)\s*\Z"
@@ -127,7 +134,7 @@ def rebuild(q: Quest, proof: str) -> tuple[str, dict]:
     if not body.endswith("\n"):
         body += "\n"
     axioms_line = body.count("\n") + 1                     # 1-based line of the appended command
-    body += f"#print axioms {q.name}\n"
+    body += f"#print axioms _root_.{q.name}\n"
     # The statement bytes are unchanged by construction; recorded so the verdict states it, not assumes it.
     ok = body.encode("utf-8")[s["byte_start"]:s["byte_end"]].decode("utf-8") == statement
     return body, {"axioms_line": axioms_line, "statement_ok": ok, "target": q.name}
@@ -139,7 +146,7 @@ def verdict(messages: list[dict], facts: dict) -> tuple[list[dict], dict]:
     for msg in messages:
         if msg.get("line") == facts["axioms_line"]:
             m = AXIOMS_LINE.match(msg.get("text", ""))
-            if m and msg.get("severity") == "information":
+            if m and msg.get("severity") == "information" and facts.get("target") in (None, m.group("name")):
                 known = True
                 axioms = sorted(a.strip() for a in (m.group("list") or "").split(",") if a.strip())
             elif msg.get("severity") == "error":

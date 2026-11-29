@@ -1,5 +1,5 @@
 /-
-MathRPG: the logical complexity of every place's statement as Lean writes it (MR-0047, 23.11.2026), evaluated as a
+MathRPG: the logical complexity of every place's statement as Lean writes it (23.11.2026), evaluated as a
 candidate axis of the map. Syntactic only: no definition is unfolded (design/logical-complexity.md).
 
   #place_logic "out.tsv"

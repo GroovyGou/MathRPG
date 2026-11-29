@@ -1,4 +1,4 @@
-{"root": "fixture", "style": {"title": "Small scene (MR-0040 fixture)"},
+{"root": "fixture", "style": {"title": "Small scene (test fixture)"},
  "nodes": [
   {"name": "p", "rank": 2, "x": 0.0, "y": 2, "z": 0.0, "group": "one"},
   {"name": "q", "rank": 2, "x": 4.0, "y": 2, "z": 0.0, "group": "one"},

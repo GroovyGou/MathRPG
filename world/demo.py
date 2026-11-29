@@ -28,7 +28,7 @@ EVENT_FIELDS = {
     "tactic": {"path", "decl", "tactic", "ok", "before", "after", "message"},
     "encounter": {"encounter", "move", "state"},
     "ai": {"tool", "model", "version", "prompt", "response"},
-    "check": {"path", "file", "state", "verdict", "goal"},     # demo-1.md §1, added in MR-0057
+    "check": {"path", "file", "state", "verdict", "goal"},     # demo-1.md §1
     "end": {"files"},
 }
 CHECK_STATES = ("done", "failed")

@@ -1,4 +1,4 @@
-"""Tests for world/layout_methods.py (MR-0043).
+"""Tests for world/layout_methods.py.
 
     python3 world/test_layout_methods.py
 """

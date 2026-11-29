@@ -1,4 +1,4 @@
-"""MathRPG: arXiv metadata for the papers the worlds cite (MR-0035, 23.11.2026; decision P3 in
+"""MathRPG: arXiv metadata for the papers the worlds cite (23.11.2026; decision P3 in
 records/design/mathrpg/provenance-and-papers.md). Standard library only.
 
     python3 world/arxiv.py fetch --bib PATH [--bib PATH …] [--provenance rank/provenance-mathlib.json]
@@ -6,7 +6,7 @@ records/design/mathrpg/provenance-and-papers.md). Standard library only.
     python3 world/arxiv.py ids   --bib PATH … [--provenance …]          (list the ids, fetch nothing)
 
 Ids come from bib entries (eprint fields, arXiv URLs, `arXiv:` text, arXiv's DOI 10.48550/arXiv.<id>; the same
-rules as world/provenance.py's `cite`) and from MR-0034's per-file `cites`. A version (`v2`) is kept when the source
+rules as world/provenance.py's `cite`) and from the per-file `cites`. A version (`v2`) is kept when the source
 gives one, and that version is what is fetched.
 
 Fetching uses arXiv's public API (export.arxiv.org/api/query, Atom XML): at most one request every 3 s, at most 50

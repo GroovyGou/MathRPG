@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 /-!
 # Training quests
 
-Small statements with known proofs, written for MathRPG (MR-0055, MR-0053). Each one is closed by replacing `sorry`.
+Small statements with known proofs, written for MathRPG. Each one is closed by replacing `sorry`.
 They are the provider's training world; nothing here is copied from another project.
 -/
 

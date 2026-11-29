@@ -1,4 +1,4 @@
-"""MR-0059 tests: the upstream patch, the pull-request text and the four freshness outcomes, on a fixture git
+"""Tests: the upstream patch, the pull-request text and the four freshness outcomes, on a fixture git
 repository made in a temporary folder (the FLT sources are not needed) and a fake Lean runner.
 
     python3 -I -B server/test_upstream.py
@@ -122,7 +122,7 @@ def data_dir(mirror: Path, pin: str, ref: str = "HEAD") -> Path:
 def runner(payload, timeout=330):
     """A pretend Lean: a file with `sorry` in its code depends on sorryAx, anything else on propext only."""
     if payload.get("health"):
-        return 0, {"user": "mathrpg-check", "network_blocked": True, "cgroup": True,
+        return 0, {"user": "mathrpg-check", "network_blocked": True, "cgroup": True, "windows_closed": True,
                    "environments": {"flt": {"toolchain": "leanprover/lean4:v4.15.0", "available": True}}}
     line = payload["source"].count("\n")
     body = payload["source"].rsplit("#print axioms", 1)[0].split("-/", 1)[1]        # after the doc comment
@@ -368,7 +368,7 @@ class Freshness(Base):
         url = f"http://127.0.0.1:{server.server_address[1]}"
 
         def call(path, body):
-            req = urllib.request.Request(url + path, method="POST", data=json.dumps(body).encode())
+            req = urllib.request.Request(url + path, method="POST", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
             try:
                 with urllib.request.urlopen(req, timeout=30) as r:
                     return r.status, json.loads(r.read())

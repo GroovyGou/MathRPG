@@ -3,14 +3,14 @@ in Mathlib (21.11.2026; playing-mathematics/README.md Q5). Standard library only
 
     py -3 world/reciprocity.py rank/mathlib-edges.tsv rank/mathlib.tsv rank/mathlib-modules.tsv [out.json] [out.svg] [out.html] [--json scene.json] [--trust rank/mathlib-trust.json]
 
-With `--trust` (MR-0015), the 3D scene's places carry the trust ledger (world/trust.py `annotate`: `ledger`, and
+With `--trust`, the 3D scene's places carry the trust ledger (world/trust.py `annotate`: `ledger`, and
 `assumed: true` where assumed), and the report gets a `trust` summary.
 
-With `--kinds rank/mathlib-kinds.tsv` (MR-0030; written by MathKinds.lean), every place of the 3D scene gets its
+With `--kinds rank/mathlib-kinds.tsv` (written by MathKinds.lean), every place of the 3D scene gets its
 declaration `kind` (theorem, def, opaque, inductive, structure, class, axiom); a place missing from the file gets
 none, and the run prints how many were missing. Without the flag the output is unchanged.
 
-With `--fog rank/raid-flt.json` (MR-0033), raid quests seed fog and their users carry the distinct quests they need.
+With `--fog rank/raid-flt.json`, raid quests seed fog and their users carry the distinct quests they need.
 
 The inputs come from MathRank.lean: `#place_edges` (stands on), `#math_rank` (ranks), `#place_modules` (modules).
 A district is a set of Mathlib modules (a prefix such as Mathlib.NumberTheory.ModularForms). For each district:
@@ -330,7 +330,7 @@ def read_kinds(path) -> dict[str, str]:
 
 
 def annotate_kinds(scene: dict, kinds: dict[str, str]) -> tuple[int, int]:
-    """Give every place of the scene its declaration `kind` (MR-0030; the viewer draws one shape per kind). The
+    """Give every place of the scene its declaration `kind` (the viewer draws one shape per kind). The
     district anchors are not places and are left alone. A place missing from ``kinds`` gets no `kind`: nothing is
     guessed. Returns (annotated, missing)."""
     done = missing = 0

@@ -1,4 +1,4 @@
-# The large atlas: 222 worlds from the 1000+ theorems list (MR-0048)
+# The large atlas: 222 worlds from the 1000+ theorems list
 
 Data: `topology/catalogue.json` (`mathrpg-catalogue/1`) and `topology/atlas-large.json` (`mathrpg-atlas/2`), built by `world/catalogue.py` on 24.11.2026.
 
@@ -80,13 +80,13 @@ Algebra dominates because Mathlib's analysis and number theory stand on its alge
 - **IVT's nearest worlds:** Extreme value (0.53), Tychonoff (0.54), Heine–Cantor (0.54).
 - **Reciprocity's nearest worlds:** Prime number theorem (0.43), Dirichlet's theorem (0.47), Dirichlet's unit theorem (0.51), then RiemannHypothesis (0.59).
 
-**Gateways** (MR-0031 definition, the first 10 listed per pair) are computed for 1,009 pairs:
+**Gateways** (the definition, the first 10 listed per pair) are computed for 1,009 pairs:
 - each world's 4 nearest;
 - every pair with IVT or Reciprocity.
 
 **Positions.** Classical MDS of the world distances, with height = median rank.
 - **Stress-1 is 0.757: two dimensions do not hold this metric.** Most worlds share the same algebraic base, so the distances are compressed and many worlds are almost equally far apart.
-- What this means for MR-0050:
+- What this means for the atlas:
   - the atlas positions are an overview only;
   - travel should follow the gateway graph, not the plane;
   - "nearest worlds" should be read from the pairs, not from the picture.
@@ -111,11 +111,11 @@ Algebra dominates because Mathlib's analysis and number theory stand on its alge
 
 **What follows:**
 1. The hypothesis cannot be confirmed with these worlds; there is only one federation to compare.
-2. It can be refuted. If, after MR-0049 builds a scene for each catalogue world, the layout methods (metric, compass, residual, polar) still disagree on which is best **among cones**, then the world type is not the reason.
-3. The test, to be run after MR-0049: the MR-0043 measures for every catalogue scene, grouped by tops = 1 versus more.
+2. It can be refuted. If, once every catalogue world has a scene, the layout methods (metric, compass, residual, polar) still disagree on which is best **among cones**, then the world type is not the reason.
+3. The test, to be run after the measures for every catalogue scene, grouped by tops = 1 versus more.
 
 ## 6. Limits
 
-- **One environment.** The FLT dominion is a different environment and is not in this atlas. The MR-0031 atlas (`topology/atlas.json`) keeps it.
+- **One environment.** The FLT dominion is a different environment and is not in this atlas. The first atlas (`topology/atlas.json`) keeps it.
 - **Sampled nestedness** (16 places per world). Its sample is fixed, so it is deterministic.
 - **The core is not ranked.** Worlds that live in Lean's core look tiny.

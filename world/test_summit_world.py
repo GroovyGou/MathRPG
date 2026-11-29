@@ -1,4 +1,4 @@
-"""Tests for world/summit_world.py (MR-0072): the summit scene from cut-down rank and edge files."""
+"""Tests for world/summit_world.py: the summit scene from cut-down rank and edge files."""
 from __future__ import annotations
 
 import gzip

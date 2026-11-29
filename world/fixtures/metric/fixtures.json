@@ -1,5 +1,5 @@
 {
- "about": "MR-0038 fixtures for world/test_metric_layout.py. 'diamond': a small order (name -> what it stands on directly) with known Jaccard distances. 'planar': points in the plane; their Euclidean distances are exactly planar, so MDS must reach stress about 0.",
+ "about": "Fixtures for world/test_metric_layout.py. 'diamond': a small order (name -> what it stands on directly) with known Jaccard distances. 'planar': points in the plane; their Euclidean distances are exactly planar, so MDS must reach stress about 0.",
  "diamond": {
   "down": {"d": [], "e": [], "l1": ["d"], "l2": ["d"], "m": ["e"], "t": ["l1", "l2"]},
   "ranks": {"d": 0, "e": 0, "l1": 1, "l2": 1, "m": 1, "t": 2},

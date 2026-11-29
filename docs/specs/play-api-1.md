@@ -1,6 +1,6 @@
 # play-api-1: the check provider's API
 
-Status: draft (MR-0055, 23.11.2026).
+Status: draft (23.11.2026).
 - Reference server: `server/play.py`.
 - Tests: `server/test_server.py`.
 - Design: `design/game-shell.md` §4 and §4a.
@@ -17,7 +17,7 @@ All bodies are UTF-8 JSON. Every response carries `"api": "play-api-1"`. Errors 
 ## 1. Quests
 
 `GET /api/quests` → `{"quests": [{"world", "name", "keyword", "file", "line_start", "line_end", "statement_lean", "statement_sha256", "proof_lean", "environment", "available"}]}`
-- A quest record is the MR-0054 card (`mathrpg-quests/1`) plus two fields:
+- A quest record is the card (`mathrpg-quests/1`) plus two fields:
   - `environment`: the name of the Lean environment the quest is checked in;
   - `available`: whether this provider has that environment installed.
 - A quest is addressed as `<world>/<name>`, for example `training/MathRPG.Training.add_comm` or `flt/FLT.Bosses.B4_proof`.
@@ -32,7 +32,7 @@ All bodies are UTF-8 JSON. Every response carries `"api": "play-api-1"`. Errors 
 
 **It refuses before queuing:**
 - `400 statement_changed`: the bytes of the statement span no longer hash to `statement_sha256`. This happens when the provider's source differs from the card;
-- `400 forbidden`: the proof contains a construct that can switch off checking. In this version that is `set_option` with any `debug.` option, and `skipKernelTC`;
+- `400 forbidden`: the proof contains a construct that can switch off checking or run code while Lean checks it: `set_option` with any `debug.` option, `skipKernelTC`, any `#` command (`#eval`, `#print`, …), the commands that run or define code or syntax (`run_cmd`, `run_tac`, `run_elab`, `run_meta`, `by_elab`, `elab`, `macro`, `syntax`, `notation` and the like, `initialize`), new declarations or scopes (`theorem`, `def`, `instance`, `namespace`, `section`, `end`, …), and `unsafe`, `implemented_by`, `extern` and `native_decide`. Comments and strings are not searched. The proof can only be a proof of the quest's statement;
 - `413 too_large`: the proof is over 200,000 bytes;
 - `503 environment_missing`: the quest's environment is not installed on this provider;
 - `429 queue_full`: more than 20 jobs are waiting.
@@ -78,18 +78,25 @@ A check runs **code from the proof**, because Lean runs `#eval`, `run_cmd` and m
 - run it in a fresh, private temporary directory, deleted afterwards;
 - make the Lean environment read-only;
 - set a time limit, a memory limit and a process limit;
+- give the check no way out of the sandbox: in WSL, no Windows drives (`[automount] enabled = false`) and no Windows programs (`[interop] enabled = false`, and the `WSLInterop` handler unregistered);
+- end every process a check started when the check ends;
 - refuse to run when its isolation is not in place (**fail closed**).
+
+The provider and `tools/serve.py` answer only requests addressed to `127.0.0.1` or `localhost`, refuse requests from other sites (their `Origin` or `Sec-Fetch-Site`), and accept a body only as `application/json`. A web page the player visits cannot start a check or read a journal.
+
+The verdict reads the axioms of the quest's own name only: the provider appends `#print axioms _root_.<name>` and ignores an answer about any other name.
 
 The reference provider in the reference sandbox (a WSL distribution) does this with:
 - the user `mathrpg-check`;
 - the nft table `inet mathrpg_check`;
-- the cgroup `/sys/fs/cgroup/mathrpg-check` (memory, processes);
+- the cgroup `/sys/fs/cgroup/mathrpg-check` (memory, processes), with one child cgroup per check, killed when it ends;
+- a check of `/proc/mounts` and `binfmt_misc` before every check (no Windows drive, no interop);
 - `timeout` and `prlimit`;
 - `setpriv` with `no_new_privs` (`server/setup-check-sandbox.sh`).
 
-**What this version does not check yet: the kernel.** A proof that changes the elaborator (for example with a custom `elab`) could in principle add a declaration the kernel never saw. MR-0010's independent kernel re-check of the target is the planned remedy; until then, an accepted verdict means "accepted by Lean on this provider".
+**What this version does not check yet: the kernel.** A proof that changes the elaborator (for example with a custom `elab`) could in principle add a declaration the kernel never saw. the independent kernel re-check of the target is the planned remedy; until then, an accepted verdict means "accepted by Lean on this provider".
 
-## 5. Notes and videos (MR-0058)
+## 5. Notes and videos
 
 The saving provider (`server/save.py`) serves both routes and uses the check queue from §3. The provider needs the repository's `video` renderer alongside its `server` and `world` modules.
 
@@ -111,7 +118,7 @@ A local helper's witness proves nothing to anyone else. Only a registry's witnes
 
 The game shows it in the settings.
 
-## 8. Sending a proof upstream (MR-0059)
+## 8. Sending a proof upstream
 
 Reference: `server/upstream.py` (on top of `server/save.py`); tests: `server/test_upstream.py`. Design: `design/game-shell.md` §6.
 

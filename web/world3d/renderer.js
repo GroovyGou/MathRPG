@@ -1562,7 +1562,7 @@ void main() {
   if (vShape == 1.0 || vShape == 4.0) {
     if (dot(p, p) > 1.0) discard;
   } else if (vShape == 2.0) {
-    // Statement closure is the land. The proof uses MR-0033's grey-blue fog gradient.
+    // Statement closure is the land. The proof uses the grey-blue fog gradient.
     bool land = p.y > -0.62 && p.y < 0.75 && abs(p.x) < (p.y + 0.62) * 0.68;
     float fog = (1.0 - smoothstep(0.0, 0.67, length(p - vec2(0.0, -0.53)))) * 0.60;
     if (!land && fog <= 0.0) discard;

@@ -3,7 +3,7 @@
 The authoritative spec of the binding language is `records/design/mathrpg/binding-language.md` in the records. That
 file is not in this repository, so this copy is partial. §1 summarises the checks V1–V7 **as the code has them**
 (`world/world.py` `check_binding`, `world/encounter.py` `check_bindings`); where this summary and the records
-disagree, the records win. §2 adds **V8** (MR-0013, 22.11.2026). V1–V7 are unchanged; V8 only reads the two new
+disagree, the records win. §2 adds **V8** (22.11.2026). V1–V7 are unchanged; V8 only reads the two new
 tables, so every binding without them is checked exactly as before.
 
 ## 1. V1–V7 (summary, from the code)
@@ -69,4 +69,4 @@ binding file, and refuses (writing nothing) an audit that breaks V8.
 A goal is **audited** when V8 holds and **two different persons** say `faithful`. One audit, any number of audits by
 one person, or `unclear` / `not faithful` verdicts never make a goal audited. `fidelity.py status` prints the state
 and lists the dissenting auditors; a dissent next to two `faithful` audits is shown but does not undo them (this
-follows the definition above; see the MR-0013 handover, Follow-ups).
+follows the definition above; see the handover, Follow-ups).
