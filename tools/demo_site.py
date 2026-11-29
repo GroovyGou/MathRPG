@@ -168,6 +168,9 @@ def first_paragraph(body: str, limit: int = 200) -> str:
     text = " ".join(html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).split())
     if len(text) <= limit:
         return text
+    end = text.rfind(". ", 0, limit)
+    if end >= 80:
+        return text[:end + 1]
     cut = text[:limit].rsplit(" ", 1)[0].rstrip(",;:")
     return cut + "…"
 

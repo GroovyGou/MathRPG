@@ -200,6 +200,10 @@ class PlanAndCopy(unittest.TestCase):
             # Only world pages can be generated candidates.
             odd = pt.plan(root, files=tracked, words=([], []), generated=["worlds/Q1.cone.json"])
             self.assertEqual(odd.excluded, [("worlds/Q1.cone.json", "generated, but not a world page")])
+            (root / "worlds" / "Q2-world-3d.html").write_bytes(b"<p>two</p>\n")
+            public = pt.plan(root, files=tracked + ["worlds/Q2-world-3d.html"], words=([], []))
+            self.assertIn("worlds/Q2-world-3d.html", public.generated)
+            self.assertNotIn("worlds/Q2-world-3d.html", [p for p, _ in public.excluded])
 
     def test_references_to_excluded_files_are_found(self):
         with tempfile.TemporaryDirectory() as t:

@@ -273,9 +273,9 @@ def plan(root: Path = ROOT, files: list[str] | None = None, max_bytes: int = MAX
     if generated is None:
         generated, result.missing = world_pages(root)
     candidates = tracked(root) if files is None else sorted(files)
-    extra = set(generated) - set(candidates)
-    for path in sorted(set(candidates) | extra):
-        if path in extra:
+    pages = set(generated)
+    for path in sorted(set(candidates) | pages):
+        if path in pages:
             keep, reason = (True, "generated") if WORLD_PAGE.match(path) else (False, "generated, but not a world page")
         else:
             keep, reason = classify(path)
@@ -292,7 +292,7 @@ def plan(root: Path = ROOT, files: list[str] | None = None, max_bytes: int = MAX
             continue
         result.findings.extend(scan_bytes(path, source.read_bytes(), infra_words, user_names))
         result.copy.append(path)
-        if path in extra:
+        if path in pages:
             result.generated.append(path)
     return result
 

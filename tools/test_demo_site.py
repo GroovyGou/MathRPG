@@ -95,5 +95,51 @@ class Game(unittest.TestCase):
         self.assertEqual(st.page_name("about", "tr"), "tr/about.html")
 
 
+
+class Discovery(unittest.TestCase):
+    CFG = {"title": "T", "site_url": "https://example.org/"}
+
+    def test_public_paths_drop_index_and_html(self):
+        self.assertEqual(st.public_path("index.html"), "/")
+        self.assertEqual(st.public_path("tr/index.html"), "/tr/")
+        self.assertEqual(st.public_path("tr/about.html"), "/tr/about")
+        self.assertEqual(st.public_path("notes/x/tr.html"), "/notes/x/tr")
+
+    def test_first_paragraph_is_plain_and_short(self):
+        self.assertEqual(st.first_paragraph("<h1>H</h1><p>A <b>bold</b> &amp; plain.</p><p>B</p>"), "A bold & plain.")
+        long = "<p>" + "First sentence is long enough to keep on its own here, and then some more words. " * 3 + "</p>"
+        text = st.first_paragraph(long)
+        self.assertTrue(text.endswith(".") and len(text) <= 200)
+        self.assertEqual(st.first_paragraph("<div>no paragraph</div>"), "")
+
+    def test_social_tags_need_a_site_url(self):
+        self.assertEqual(st.social_tags({"title": "T"}, "en", "index.html", "tr/index.html", "T", "d"), "")
+        tags = st.social_tags(self.CFG, "tr", "tr/about.html", "about.html", "About · T", "d & e")
+        self.assertIn('<link rel="canonical" href="https://example.org/tr/about">', tags)
+        self.assertIn('hreflang="en" href="https://example.org/about"', tags)
+        self.assertIn('og:image" content="https://example.org/assets/social-preview.png"', tags)
+        self.assertIn('og:description" content="d &amp; e"', tags)
+        self.assertNotIn("http://", tags)
+
+    def test_sitemap_lists_clean_urls(self):
+        xml = st.sitemap(self.CFG, ["index.html", "tr/about.html"])
+        self.assertIn("<loc>https://example.org/</loc>", xml)
+        self.assertIn("<loc>https://example.org/tr/about</loc>", xml)
+        self.assertTrue(xml.startswith('<?xml version="1.0" encoding="UTF-8"?>'))
+
+    def test_built_pages_carry_tags_and_pass_the_check(self):
+        out = Path(tempfile.mkdtemp()) / "site"
+        atexit.register(shutil.rmtree, out.parent, True)
+        cfg = dict(st.settings(), site_url="https://example.org")
+        st.build(out, game=False, cfg=cfg)
+        index = (out / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<meta name="description"', index)
+        self.assertIn('og:url" content="https://example.org/"', index)
+        self.assertIn("Sitemap: https://example.org/sitemap.xml", (out / "robots.txt").read_text(encoding="utf-8"))
+        self.assertIn("<loc>https://example.org/privacy</loc>", (out / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertTrue((out / "assets" / "social-preview.png").is_file())
+        self.assertEqual(st.check(out), [])
+
+
 if __name__ == "__main__":
     unittest.main()

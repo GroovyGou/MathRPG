@@ -14,3 +14,8 @@ server/fixtures/** text eol=lf
 topology/catalogue.json text eol=lf
 topology/atlas-large.json text eol=lf
 world/fixtures/catalogue/** text eol=lf
+
+site/notes/**/*.json text eol=lf
+site/notes/**/*.txt text eol=lf
+site/notes/**/*.md text eol=lf
+site/notes/**/*.log text eol=lf
