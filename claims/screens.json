@@ -14,6 +14,7 @@
   "rank/external-analytic-detour.json": {"use": "claim", "where": "C-0023"},
   "rank/external-proof-mining.json": {"use": "claim", "where": "C-0026"},
   "rank/external-reverse-maths.json": {"use": "claim", "where": "C-0021, C-0022"},
+  "rank/selftune-axioms.json": {"use": "claim", "where": "C-0029, C-0030, C-0031, C-0032"},
   "rank/flt.json": {"use": "screen", "where": "#/help"},
   "rank/fractal-mathlib.json": {"use": "planned", "where": "MR-0093", "why": "a measurement no screen shows yet"},
   "rank/homology-ivt.json": {"use": "planned", "where": "MR-0093", "why": "a measurement no screen shows yet"},

@@ -1,0 +1,39 @@
+{
+ "format": "mathrpg-lean-axioms/1",
+ "file": "selftune/SelfTune.lean",
+ "toolchain": "leanprover/lean4:v4.36.0",
+ "theorems": {
+  "SelfTune.reaches_cycle": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SelfTune.flip_eq_fog": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SelfTune.stops_iff_fog_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SelfTune.price_of_consistency": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SelfTune.fog_floor": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SelfTune.accuracy_bound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "standard_only": true,
+ "sorry": false
+}

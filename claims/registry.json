@@ -806,6 +806,124 @@
    ],
    "command": "py -3 -I world/concept_corridors.py",
    "since": "2026-12-01"
+  },
+  {
+   "id": "C-0029",
+   "kind": "Lean-checked",
+   "status": "proved",
+   "text": "Any map of a finite set into itself reaches a cycle from every start: there are n and k > 0 with f^k(f^n x) = f^n x. A self-tuning loop run at a fixed numeric precision is such a map, so it ends in a fixed point or a cycle.",
+   "text_tr": "Sonlu bir kümeden kendisine giden her dönüşüm, her başlangıçtan bir döngüye ulaşır: f^k(f^n x) = f^n x olacak biçimde n ve k > 0 vardır. Sabit sayısal hassasiyette çalışan bir kendini ayarlama döngüsü böyle bir dönüşümdür; bu yüzden ya sabit bir noktada ya da bir döngüde biter.",
+   "detail": "Our own Lean file selftune/SelfTune.lean, checked against this project's Mathlib; #print axioms lists only the three standard axioms. It formalises part of our notes on a network trained towards its own description (under review). Theorem SelfTune.reaches_cycle. Elementary (pigeonhole); recorded as a lemma, not as a new result.",
+   "detail_tr": "Kendi Lean dosyamız selftune/SelfTune.lean, bu projenin Mathlib'ine karşı denetlendi; #print axioms yalnızca üç standart aksiyomu listeler. Kendi açıklamasına doğru eğitilen bir ağ hakkındaki notlarımızın bir kısmını formalleştirir (incelemede). Teorem SelfTune.reaches_cycle. Temel bir sonuç (güvercin yuvası); yeni bir sonuç olarak değil, lemma olarak kaydedildi.",
+   "evidence": {
+    "file": "rank/selftune-axioms.json",
+    "path": [
+     "theorems",
+     "SelfTune.reaches_cycle"
+    ]
+   },
+   "value": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "command": "py -3 -I tools/lean_axioms.py selftune/SelfTune.lean --out rank/selftune-axioms.json",
+   "since": "2026-12-01"
+  },
+  {
+   "id": "C-0030",
+   "kind": "Lean-checked",
+   "status": "proved",
+   "text": "Exact case only: if a network is trained until its answers equal the answers of its own description, the share of answers that change in that step equals the share on which answers and description disagreed before, and the loop stops exactly when that disagreement is 0.",
+   "text_tr": "Yalnızca tam durum: bir ağ, cevapları kendi açıklamasının cevaplarına eşit olana kadar eğitilirse, o adımda değişen cevapların payı, önceden cevaplarla açıklamanın ayrıştığı paya eşittir; döngü tam olarak bu ayrışma 0 olduğunda durur.",
+   "detail": "Our own Lean file selftune/SelfTune.lean, checked against this project's Mathlib; #print axioms lists only the three standard axioms. It formalises part of our notes on a network trained towards its own description (under review). Theorems SelfTune.flip_eq_fog and SelfTune.stops_iff_fog_zero. Elementary; the measured runs train only approximately, where the equality holds only as a measured trend.",
+   "detail_tr": "Kendi Lean dosyamız selftune/SelfTune.lean, bu projenin Mathlib'ine karşı denetlendi; #print axioms yalnızca üç standart aksiyomu listeler. Kendi açıklamasına doğru eğitilen bir ağ hakkındaki notlarımızın bir kısmını formalleştirir (incelemede). Teoremler SelfTune.flip_eq_fog ve SelfTune.stops_iff_fog_zero. Temel bir sonuç; ölçülen koşular yalnızca yaklaşık eğitir, orada eşitlik yalnızca ölçülmüş bir eğilim olarak geçerlidir.",
+   "evidence": {
+    "file": "rank/selftune-axioms.json",
+    "paths": [
+     [
+      "theorems",
+      "SelfTune.flip_eq_fog"
+     ],
+     [
+      "theorems",
+      "SelfTune.stops_iff_fog_zero"
+     ]
+    ]
+   },
+   "value": [
+    [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   ],
+   "command": "py -3 -I tools/lean_axioms.py selftune/SelfTune.lean --out rank/selftune-axioms.json",
+   "since": "2026-12-01"
+  },
+  {
+   "id": "C-0031",
+   "kind": "Lean-checked",
+   "status": "proved",
+   "text": "The price of self-consistency, as a corollary: if a run ends at answers inside a set R of self-consistent answer functions, its answers changed on at least the share that separates the starting answers from the nearest member of R.",
+   "text_tr": "Kendi kendiyle tutarlı olmanın bedeli, bir sonuç olarak: bir koşu, kendi kendiyle tutarlı cevap fonksiyonlarından oluşan bir R kümesinin içinde biterse, cevapları en az, başlangıç cevaplarını R'nin en yakın elemanından ayıran pay kadar değişmiştir.",
+   "detail": "Our own Lean file selftune/SelfTune.lean, checked against this project's Mathlib; #print axioms lists only the three standard axioms. It formalises part of our notes on a network trained towards its own description (under review). Theorems SelfTune.price_of_consistency and SelfTune.fog_floor. In Lean the bound is a one-line infimum argument; the content lies in which set R the notes take, which Lean does not check.",
+   "detail_tr": "Kendi Lean dosyamız selftune/SelfTune.lean, bu projenin Mathlib'ine karşı denetlendi; #print axioms yalnızca üç standart aksiyomu listeler. Kendi açıklamasına doğru eğitilen bir ağ hakkındaki notlarımızın bir kısmını formalleştirir (incelemede). Teoremler SelfTune.price_of_consistency ve SelfTune.fog_floor. Lean'de sınır tek satırlık bir infimum argümanıdır; içerik, notların hangi R kümesini aldığındadır ve bunu Lean denetlemez.",
+   "evidence": {
+    "file": "rank/selftune-axioms.json",
+    "paths": [
+     [
+      "theorems",
+      "SelfTune.price_of_consistency"
+     ],
+     [
+      "theorems",
+      "SelfTune.fog_floor"
+     ]
+    ]
+   },
+   "value": [
+    [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   ],
+   "command": "py -3 -I tools/lean_axioms.py selftune/SelfTune.lean --out rank/selftune-axioms.json",
+   "since": "2026-12-01"
+  },
+  {
+   "id": "C-0032",
+   "kind": "Lean-checked",
+   "status": "proved",
+   "text": "If a predictor's payoff falls short of the best action's payoff by Δ, with payoffs between 0 and M and weights summing to 1, the predictor agrees with the best action on at most a weighted share 1 − Δ/M.",
+   "text_tr": "Bir tahmincinin getirisi en iyi eylemin getirisinin Δ kadar altında kalıyorsa (getiriler 0 ile M arasında, ağırlıkların toplamı 1), tahminci en iyi eylemle en fazla 1 − Δ/M ağırlıklı payda uyuşur.",
+   "detail": "Our own Lean file selftune/SelfTune.lean, checked against this project's Mathlib; #print axioms lists only the three standard axioms. It formalises part of our notes on a network trained towards its own description (under review). Theorem SelfTune.accuracy_bound. Elementary; recorded as a lemma.",
+   "detail_tr": "Kendi Lean dosyamız selftune/SelfTune.lean, bu projenin Mathlib'ine karşı denetlendi; #print axioms yalnızca üç standart aksiyomu listeler. Kendi açıklamasına doğru eğitilen bir ağ hakkındaki notlarımızın bir kısmını formalleştirir (incelemede). Teorem SelfTune.accuracy_bound. Temel bir sonuç; lemma olarak kaydedildi.",
+   "evidence": {
+    "file": "rank/selftune-axioms.json",
+    "path": [
+     "theorems",
+     "SelfTune.accuracy_bound"
+    ]
+   },
+   "value": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "command": "py -3 -I tools/lean_axioms.py selftune/SelfTune.lean --out rank/selftune-axioms.json",
+   "since": "2026-12-01"
   }
  ]
 }
