@@ -1,0 +1,14 @@
+{
+ "format": "mathlib-lite/1",
+ "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+ "worlds": 213,
+ "places": 56161,
+ "of_places": 295010,
+ "edges": 6762110,
+ "of_edges": 34449362,
+ "sha256": {
+  "mathlib-lite.tsv.xz": "6eb5dcf75eee1af1b3a116af749b70ebb2ce752b14230a93e764ec9017ed5f83",
+  "mathlib-lite-edges.tsv.xz": "cdd44d9f54ba0d1b0bb3186f08ab5c54f2fc8064b1ce96580678605d07851224",
+  "mathlib-lite-modules.tsv.xz": "66c4352654254bfd92ea1bf9fd1be71daa098d0317f964ab4d0af3dc3b96f67a"
+ }
+}

@@ -1,7 +1,7 @@
 # Playing Mathematics
 
 *From the classroom to the crisis of mathematical practice.*
-*The manifesto of MathRPG: Army of Truth. Draft 2, 22 November 2026, revised 28 November 2026. Part of an experimental proposal to the Lean community; features marked "planned" do not exist yet.*
+*The manifesto of MathRPG: Army of Truth. Draft 2, 22 November 2026, revised 28 and 30 November 2026. Part of an experimental proposal to the Lean community; features marked "planned" do not exist yet.*
 
 > Mathematics (the romantic era) is dead, and we have killed it.
 
@@ -347,6 +347,16 @@ A game earns its place in mathematics only if mathematicians get something from 
 - Later, with specialists: proof mining (Kohlenbach), which extracts explicit bounds from classical proofs, as raids on chosen theorems.
 
 **What we do not offer.** Measurements of the library's shape, such as the topology of a realm, are true facts about the library. We do not yet know what they say about mathematics, and we will not suggest more than we know.
+
+**What the game is.** MathRPG is a laboratory of thought that tests abstract claims about mathematics against the formal record:
+- the Lean kernel decides what is proved;
+- measurements say in which precise senses a claim holds;
+- the game marks openly which words remain interpretation.
+
+The claims it tests are about formal libraries of mathematics, not about mathematics itself. We think this dependence is in the nature of the work, not a defect:
+- **A shared record.** Before formal libraries there was no shared, checkable record of mathematical objects, and so no firm ground for any view of how they exist outside us. A library compressed into a small checking core is such a record, and it is the first thing we can interpret with numbers instead of impressions.
+- **A natural limit.** The laboratory's limits are formal too, and that is a natural limit: what a formal system cannot say about itself, the laboratory cannot say either.
+- **What stays outside it.** Why people define objects the way they do. People can always explain one theory through many different toy models, and they always could. Two definitions that say the same thing in different words turn the question into a search for a map between them. Choosing a name before a definition is already a compression, and mathematicians follow a certain taste for definitions, much as bees follow a scent. The laboratory measures where such choices lead; why we make them stays a reading, and we label it so.
 
 ### 19. What we do not claim
 

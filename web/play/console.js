@@ -1,3 +1,6 @@
+import { contributionLines, loadContribution } from "./contribution.js";
+import { auditLinesFor, loadAudit } from "../world3d/statement-audit.js";
+
 export const MAX_LINE = 200;
 export const MAX_WORDS = 8;
 export const MAX_OUTPUT = 300;
@@ -12,9 +15,13 @@ export const LAB_TOOLS = Object.freeze({
   aphorism: ["py -3 -I world/aphorism_lab.py --out rank/aphorism-lab.json", "frame invariance of the aphorism cards"],
   contextual: ["py -3 -I world/contextual_lab.py --out rank/aphorism-contextual.json", "the contextual scenario"],
   meme: ["py -3 -I world/meme_lab.py --out rank/meme-lab.json", "memes and harder claims, measured"],
+  spec: ["py -3 -I world/aphorism_spec.py run aphorisms/examples/chain-spine-toy.toml", "test your own aphorism (a TOML file) on Mathlib or a toy model"],
+  claims: ["py -3 -I tools/claims.py check", "recompute every public claim from its evidence"],
+  screens: ["py -3 -I tools/screen_audit.py", "check that every data file reaches a screen, a claim, a tool or a task"],
   audit: ["py -3 -I world/proof_audit.py audit FILE.lean --refs REFS.json", "axioms, sorry and statement checks of a proof"],
   recheck: ["py -3 -I world/recheck.py status", "which leanchecker records still match the built files"],
   heights: ["py -3 -I world/world_heights.py measure", "the Height line of every world"],
+  contrib: ["py -3 -I world/contribution.py table --help", "reused vs new places of your own project (docs/contribution-report.md)"],
   rank: ["lake env lean MathRank.lean", "ranks and roads from Lean (needs Lean and Mathlib)"],
   serve: ["py -3 -I tools/serve.py", "play this copy locally"],
   site: ["py -3 -I tools/demo_site.py build --out <empty folder outside the repository>", "build the demo site"],
@@ -120,6 +127,32 @@ export const commands = Object.freeze({
       return rows?.length ? rows.map(([term, text]) => `  ${term}: ${text}`)
         : ["Map facts belong to a map: open the atlas or a world first."];
     },
+  },
+  anatomy: {
+    usage: "anatomy [place]", about: "print the proof anatomy of this world, or of one of its places",
+    more: ["It counts the places a top stands on by rank band and folder, and names where each folder comes in.",
+      "The Proof anatomy tab in the Key and the place cards show the same."],
+    run(args, ctx) {
+      const lines = ctx.anatomy?.(args.join(" ") || null);
+      return lines?.length ? lines : ["The proof anatomy belongs to a world: open a world first."];
+    },
+  },
+  contribution: {
+    usage: "contribution [bands|chain]", about: "print the contribution report of the Riemann hypothesis world",
+    more: ["It counts reused places (Mathlib and Core) and the project's own, working or not used by the target,",
+      "new definitions and lemmas, the share of new places per rank band, and the load-bearing new places."],
+    async run([part], ctx) {
+      const which = ["bands", "chain"].includes(part?.toLowerCase()) ? part.toLowerCase() : null;
+      try {
+        return contributionLines(await (ctx.contribution?.() ?? loadContribution()), which);
+      } catch {
+        return ["The contribution report is not in this copy of the game (rank/contribution-rh.json)."];
+      }
+    },
+  },
+  statement: {
+    usage: "statement [place|level|rh]", about: "print the statement audit of a place, of a level such as Π2, or of the Riemann hypothesis formalisation",
+    async run(args) { return auditLinesFor(args.join(" "), await loadAudit()); },
   },
   camera: {
     usage: "camera orbit|roam", about: "switch the camera on a world's map",

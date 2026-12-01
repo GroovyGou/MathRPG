@@ -29,18 +29,19 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import notes as nt  # noqa: E402
+import claims as cl
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 BRAND = ROOT / "web" / "art" / "brand"
 LANGS = ("en", "tr")
-PAGES = ["index", "play", "notes", "records", "manifesto", "copy", "about", "privacy"]
+PAGES = ["index", "play", "notes", "claims", "records", "manifesto", "copy", "about", "privacy"]
 NAV = {
-    "en": {"index": "Home", "play": "Play", "notes": "Results", "records": "Records", "manifesto": "Manifesto",
+    "en": {"index": "Home", "play": "Play", "notes": "Results", "claims": "Claims", "records": "Records", "manifesto": "Manifesto",
            "copy": "Copy it", "about": "About", "privacy": "Privacy", "other": "Türkçe",
            "skip": "Skip to the text", "studio": "A Groove Studies game.", "foot": "Experimental, not released; licences are drafts. No cookies, no "
            "tracking, nothing stored.", "missing": "[to be filled in before publishing]"},
-    "tr": {"index": "Ana sayfa", "play": "Oyna", "notes": "Sonuçlar", "records": "Rekorlar", "manifesto": "Manifesto",
+    "tr": {"index": "Ana sayfa", "play": "Oyna", "notes": "Sonuçlar", "claims": "İddialar", "records": "Rekorlar", "manifesto": "Manifesto",
            "copy": "Kopyala", "about": "Hakkında", "privacy": "Gizlilik", "other": "English",
            "skip": "Metne geç", "studio": "Bir Groove Studies oyunu.", "foot": "Deneysel, yayımlanmadı; lisanslar taslak. Çerez yok, izleme "
            "yok, hiçbir şey saklanmıyor.", "missing": "[yayımlamadan önce doldurulacak]"},
@@ -66,7 +67,8 @@ HOSTS = {
     },
 }
 GAME_FILES = ["rank/flt.json", "rank/raid-flt.json", "rank/raid-masullo.json", "rank/raid-rh.json", "rank/aphorism-lab.json",
-              "rank/meme-lab.json", "rank/texts-manifest.json", "worlds/manifest.json",
+              "rank/meme-lab.json", "rank/anatomy-worlds.json", "rank/anatomy-rh.json", "rank/contribution-rh.json", "rank/statement-audit.json", "rank/statement-forms.json", "rank/texts-manifest.json", "worlds/manifest.json",
+              "claims/registry.json", "claims/conjectures.json",
               "LICENSE", "LICENSE-CC-BY", "NOTICE", "THIRD_PARTY.md",
               "docs/how-the-game-works.md"]                     # linked from the game's Help ("How the game works")
 GAME_TREES = [("web", ("*",)), ("topology", ("*",)), ("worlds", ("*-world-3d.html",))]
@@ -230,6 +232,12 @@ def content(page: str, lang: str, cfg: dict) -> tuple[str, str]:
     return title, nt.markdown(text)
 
 
+def claims_body(lang: str) -> str:
+    data = cl.load()
+    body = nt.markdown(data["novelty"] if lang == "en" else data["novelty_tr"]) + nt.markdown(cl.markdown(data, lang))
+    return body + nt.markdown(cl.markdown_conjectures(cl.load_conjectures(), lang))
+
+
 def wrap_tables(body: str) -> str:
     return body.replace("<table>", '<div class="scroll"><table>').replace("<table class=\"facts\">",
             '<div class="scroll"><table class="facts">').replace("</table>", "</table></div>")
@@ -287,6 +295,8 @@ def build_pages(out: Path, cfg: dict, notes: list[nt.Note]) -> list[str]:
                 body += notes_list(notes, lang, this)
             elif page == "records":
                 body += records_table(notes, lang, this)
+            elif page == "claims":
+                body += claims_body(lang)
             elif page == "index":
                 body = body.replace("<p>{{latest}}</p>", notes_list(notes[:3], lang, this))
             elif page == "manifesto" and lang == "tr":
@@ -364,6 +374,9 @@ def build(out: Path, game: bool = True, cfg: dict | None = None) -> list[str]:
     if out.exists() and (not out.is_dir() or any(out.iterdir())):
         raise SystemExit(f"refused: {out} is not an empty folder")
     notes = nt.load_all()
+    claim_problems = cl.check(cl.load()) + cl.check_conjectures(cl.load_conjectures())
+    if claim_problems:
+        raise SystemExit("refused: claims/registry.json does not match its evidence:\n" + "\n".join(claim_problems))
     out.mkdir(parents=True, exist_ok=True)
     written = []
     for f in sorted((SITE / "assets").iterdir()):

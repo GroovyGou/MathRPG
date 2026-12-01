@@ -7,6 +7,7 @@ import { gameViewerHash, learn, legacyPage, mapScreens, menu, mywork, parseRoute
 import { clearProgress, readSave, resetSettings, showSettings, writeSave } from "./settings.js";
 import { topics } from "./help.js";
 import { showStories } from "./stories.js";
+import { showClaims } from "./claims.js";
 import { el, linkRaidQuests, showPanelQuest, showQuest, usePlayStyles } from "./quest.js";
 import { showWorkbench } from "./workbench/index.js";
 import { renderScratch } from "./workbench/scratch.js";
@@ -802,6 +803,7 @@ function openScreen(route, visit) {
     case "raids":
     case "raid": return void openRaid(route, visit);
     case "stories": return void showStories(card("Aphorisms and frames"), { signal: pending.signal });
+    case "claims": return void showClaims(card("Claims"), { signal: pending.signal });
     case "help":
     case "helpTopic": return help(route);
     case "quest": return void showQuest(card("Quest card"), route.args, { signal: pending.signal });
@@ -846,6 +848,11 @@ const gameConsole = mountConsole(document, {
     if (!box || !isViewer(renderedRoute)) return null;
     const terms = [...box.querySelectorAll("dt")];
     return terms.map(dt => [dt.textContent, dt.nextElementSibling?.textContent ?? ""]);
+  },
+  anatomy: place => {
+    const panel = document.getElementById("info-anatomy");
+    if (!panel?.anatomyLines || renderedRoute?.name !== "world") return null;
+    return panel.anatomyLines(place);
   },
   camera: mode => {
     const button = document.getElementById(mode);

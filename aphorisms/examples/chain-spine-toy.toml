@@ -1,0 +1,11 @@
+text = "The longest chain is the spine of the proof."
+note = "The lab's A3 on a toy: the share of a world's places on its longest chain or one step from it."
+model = "toy-groups.toml"
+contexts = "worlds"
+statistic = "share"
+x = "near_chain"
+threshold = 0.5
+
+[frames]
+cut = ["all", 2]
+tie = ["small", "large"]

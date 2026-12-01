@@ -1,0 +1,811 @@
+{
+ "format": "mathrpg-claims/1",
+ "about": "Every public claim of the project, with its kind (docs/how-the-game-works.md, 'Six kinds of statement'), its status, the file and key its value comes from, and the command that reproduces it. tools/claims.py check recomputes every value from its evidence. The site's Claims page and the game's Claims screen are drawn from this file.",
+ "novelty": "Every part of the method is known. Frames are multiverse analysis, specification curves and vibration of effects (Steegen et al. 2016; Simonsohn, Simmons and Nelson 2020; Patel et al. 2015). Translations are convergent validity and triangulation (Campbell and Fiske 1959; Munafò and Davey Smith 2018). The holds / fails / undecided verdict is supervaluation (Fine 1975). Typed evidence and claim registries exist too (the Evidence and Conclusion Ontology, nanopublications, micropublications, assurance cases). A scan of about 25 searches on 01.12.2026 found no system that combines all of these. Two parts looked uncommon: Condorcet 3-cycles used to measure disagreement between translations of one claim, and one vocabulary of claim kinds spanning Lean proofs and empirical data. That is a finding of a limited search, not a proof of novelty.",
+ "novelty_tr": "Yöntemin her parçası biliniyor. Çerçeveler multiverse analizi, specification curve ve 'vibration of effects' yaklaşımlarıdır (Steegen ve arkadaşları 2016; Simonsohn, Simmons ve Nelson 2020; Patel ve arkadaşları 2015). Çeviriler yakınsak geçerlilik ve üçgenlemedir (Campbell ve Fiske 1959; Munafò ve Davey Smith 2018). Tutar / tutmaz / karar verilemez hükmü süpervalüasyondur (Fine 1975). Türlendirilmiş kanıt ve iddia kayıtları da vardır (Evidence and Conclusion Ontology, nanopublication, micropublication, güvence vakaları). 01.12.2026'da yaklaşık 25 aramalık bir tarama bunların hepsini birleştiren bir sistem bulmadı. İki parça az rastlanır göründü: tek bir iddianın çevirileri arasındaki ayrışmayı ölçmek için Condorcet 3-döngülerinin kullanılması, ve Lean ispatlarını ve deneysel veriyi kapsayan tek bir iddia türleri sözlüğü. Bu, sınırlı bir taramanın bulgusudur, yenilik ispatı değildir.",
+ "claims": [
+  {
+   "id": "C-0001",
+   "kind": "computed",
+   "status": "holds",
+   "text": "Height on the map is the rank.",
+   "text_tr": "Haritadaki yükseklik rank'tir.",
+   "detail": "Invariance (verdict the same in every frame) and universality (holds in the game's frame), over 213 worlds.",
+   "detail_tr": "Değişmezlik (hüküm her çerçevede aynı) ve evrensellik (oyunun çerçevesinde tutar), 213 dünyada.",
+   "evidence": {
+    "file": "rank/aphorism-lab.json",
+    "paths": [
+     [
+      "A4",
+      "summary",
+      "at",
+      "invariance"
+     ],
+     [
+      "A4",
+      "summary",
+      "at",
+      "universality"
+     ]
+    ]
+   },
+   "value": [
+    0.9859,
+    0.9953
+   ],
+   "command": "py -3 -I world/aphorism_lab.py --out rank/aphorism-lab.json",
+   "since": "2026-11-28",
+   "also_on": [
+    "#/stories"
+   ]
+  },
+  {
+   "id": "C-0002",
+   "kind": "computed",
+   "status": "fails",
+   "text": "The longest chain is the spine of the proof.",
+   "text_tr": "En uzun zincir ispatın omurgasıdır.",
+   "detail": "It fails in about 95 % of worlds, and that failure is mostly frame-invariant (invariance, universality).",
+   "detail_tr": "Dünyaların yaklaşık %95'inde tutmaz ve bu sonuç çoğunlukla çerçeveden bağımsızdır (değişmezlik, evrensellik).",
+   "evidence": {
+    "file": "rank/aphorism-lab.json",
+    "paths": [
+     [
+      "A3",
+      "summary",
+      "at",
+      "invariance"
+     ],
+     [
+      "A3",
+      "summary",
+      "at",
+      "universality"
+     ]
+    ]
+   },
+   "value": [
+    0.8263,
+    0.0516
+   ],
+   "command": "py -3 -I world/aphorism_lab.py --out rank/aphorism-lab.json",
+   "since": "2026-11-28",
+   "also_on": [
+    "#/stories"
+   ]
+  },
+  {
+   "id": "C-0003",
+   "kind": "computed",
+   "status": "fails",
+   "text": "The route you find is the depth.",
+   "text_tr": "Bulduğun yol derinliktir.",
+   "detail": "A found route almost never has the rank's length (invariance, universality).",
+   "detail_tr": "Bulunan bir yol neredeyse hiçbir zaman rank uzunluğunda değildir (değişmezlik, evrensellik).",
+   "evidence": {
+    "file": "rank/aphorism-lab.json",
+    "paths": [
+     [
+      "A7",
+      "summary",
+      "at",
+      "invariance"
+     ],
+     [
+      "A7",
+      "summary",
+      "at",
+      "universality"
+     ]
+    ]
+   },
+   "value": [
+    0.9953,
+    0.0047
+   ],
+   "command": "py -3 -I world/aphorism_lab.py --out rank/aphorism-lab.json",
+   "since": "2026-11-28",
+   "also_on": [
+    "#/stories"
+   ]
+  },
+  {
+   "id": "C-0004",
+   "kind": "computed",
+   "status": "holds",
+   "text": "Near on the map means similar foundations (distance in the plane).",
+   "text_tr": "Haritada yakın olmak benzer temellere sahip olmak demektir (düzlemdeki uzaklık).",
+   "detail": "Spearman correlation between map distance and the Jaccard distance of foundations, the same under all 24 rotations and reflections.",
+   "detail_tr": "Harita uzaklığı ile temellerin Jaccard uzaklığı arasındaki Spearman korelasyonu; 24 döndürme ve yansımanın hepsinde aynı.",
+   "evidence": {
+    "file": "rank/aphorism-lab.json",
+    "path": [
+     "A1",
+     "frames",
+     "rotate 0",
+     "plane"
+    ]
+   },
+   "value": 0.6635319449097832,
+   "command": "py -3 -I world/aphorism_lab.py --out rank/aphorism-lab.json",
+   "since": "2026-11-28",
+   "also_on": [
+    "#/stories"
+   ]
+  },
+  {
+   "id": "C-0005",
+   "kind": "frame",
+   "status": "frame-dependent",
+   "text": "Further left on the map means different foundations.",
+   "text_tr": "Haritada daha solda olmak farklı temeller demektir.",
+   "detail": "Left-right position is a frame: turning the map changes the verdict (invariance 0).",
+   "detail_tr": "Sol-sağ konum bir çerçevedir: haritayı döndürmek hükmü değiştirir (değişmezlik 0).",
+   "evidence": {
+    "file": "rank/aphorism-lab.json",
+    "path": [
+     "A1",
+     "summary",
+     "left-right",
+     "at",
+     "invariance"
+    ]
+   },
+   "value": 0.0,
+   "command": "py -3 -I world/aphorism_lab.py --out rank/aphorism-lab.json",
+   "since": "2026-11-28",
+   "also_on": [
+    "#/stories"
+   ]
+  },
+  {
+   "id": "C-0006",
+   "kind": "computed",
+   "status": "holds",
+   "text": "Deeper results stand on more.",
+   "text_tr": "Daha derin sonuçlar daha çok şeye dayanır.",
+   "detail": "Rank against closure size, in every cone cut (invariance, universality).",
+   "detail_tr": "Rank ile kapanış büyüklüğü, her koni kesiminde (değişmezlik, evrensellik).",
+   "evidence": {
+    "file": "rank/aphorism-lab.json",
+    "paths": [
+     [
+      "A2",
+      "summary",
+      "at",
+      "invariance"
+     ],
+     [
+      "A2",
+      "summary",
+      "at",
+      "universality"
+     ]
+    ]
+   },
+   "value": [
+    1.0,
+    1.0
+   ],
+   "command": "py -3 -I world/aphorism_lab.py --out rank/aphorism-lab.json",
+   "since": "2026-11-28",
+   "also_on": [
+    "#/stories"
+   ]
+  },
+  {
+   "id": "C-0007",
+   "kind": "frame",
+   "status": "frame-dependent",
+   "text": "Platonist in theory, intuitionist in practice: most of a world's foundations are constructive.",
+   "text_tr": "Teoride Platonist, pratikte sezgici: bir dünyanın temellerinin çoğu yapıcıdır.",
+   "detail": "Per world it mostly holds (universality), but the verdict depends on which axioms count as non-constructive (invariance), and over all of Mathlib it fails. It measures use, not need, and counts every place equally.",
+   "detail_tr": "Dünya başına çoğunlukla tutar (evrensellik), ama hüküm hangi aksiyomların yapıcı olmayan sayıldığına bağlıdır (değişmezlik); Mathlib'in tamamında tutmaz. Kullanımı ölçer, ihtiyacı değil, ve her yeri eşit sayar.",
+   "evidence": {
+    "file": "rank/aphorism-lab.json",
+    "paths": [
+     [
+      "A5",
+      "summary",
+      "worlds",
+      "at",
+      "invariance"
+     ],
+     [
+      "A5",
+      "summary",
+      "worlds",
+      "at",
+      "universality"
+     ],
+     [
+      "A5",
+      "summary",
+      "mathlib",
+      "at",
+      "universality"
+     ]
+    ]
+   },
+   "value": [
+    0.3099,
+    0.7981,
+    0.0
+   ],
+   "command": "py -3 -I world/aphorism_lab.py --out rank/aphorism-lab.json",
+   "since": "2026-11-28",
+   "also_on": [
+    "#/stories"
+   ]
+  },
+  {
+   "id": "C-0008",
+   "kind": "translation",
+   "status": "measured",
+   "text": "'Which of two results is deeper?' has translations that disagree.",
+   "text_tr": "'İki sonuçtan hangisi daha derin?' sorusunun çevirileri birbiriyle ayrışır.",
+   "detail": "Rank, closure size and height on the world's own map: the share of pairs ordered oppositely, and 3-cycles of the majority order among 1,587,986 triples.",
+   "detail_tr": "Rank, kapanış büyüklüğü ve dünyanın kendi haritasındaki yükseklik: zıt sıralanan çiftlerin payı ve 1.587.986 üçlüde çoğunluk sırasının 3-döngüleri.",
+   "evidence": {
+    "file": "rank/aphorism-lab.json",
+    "paths": [
+     [
+      "contradiction",
+      "disagreeing_share"
+     ],
+     [
+      "contradiction",
+      "majority_3_cycles"
+     ]
+    ]
+   },
+   "value": [
+    0.1937,
+    1859
+   ],
+   "command": "py -3 -I world/aphorism_lab.py --out rank/aphorism-lab.json",
+   "since": "2026-11-28",
+   "also_on": [
+    "#/stories"
+   ]
+  },
+  {
+   "id": "C-0009",
+   "kind": "translation",
+   "status": "measured",
+   "text": "'Which two results are near?' is not a clear question.",
+   "text_tr": "'Hangi iki sonuç yakın?' net bir soru değildir.",
+   "detail": "Its three translations (closure distance, rank up to the meet, module distance) disagree on this share of pairs.",
+   "detail_tr": "Üç çevirisi (kapanış uzaklığı, buluşma noktasına kadar rank, modül uzaklığı) çiftlerin bu payında ayrışır.",
+   "evidence": {
+    "file": "rank/aphorism-lab.json",
+    "path": [
+     "contradiction_near",
+     "disagreeing_share"
+    ]
+   },
+   "value": 0.6695,
+   "command": "py -3 -I world/aphorism_lab.py --out rank/aphorism-lab.json",
+   "since": "2026-11-28",
+   "also_on": [
+    "#/stories"
+   ]
+  },
+  {
+   "id": "C-0010",
+   "kind": "computed",
+   "status": "measured",
+   "text": "Read in Mathlib's whole closure, the cut-and-tie-break scenario has no contextuality.",
+   "text_tr": "Mathlib'in tüm kapanışında okunduğunda, kesim ve eşitlik bozma senaryosunda bağlamsallık yoktur.",
+   "detail": "Contextual fraction (Abramsky, Barbosa and Mansfield 2017) of the CHSH-shaped scenario.",
+   "detail_tr": "CHSH biçimli senaryonun bağlamsal kesri (Abramsky, Barbosa ve Mansfield 2017).",
+   "evidence": {
+    "file": "rank/aphorism-contextual.json",
+    "path": [
+     "versions",
+     "mathlib",
+     "lab",
+     "CF"
+    ]
+   },
+   "value": 0.0,
+   "command": "py -3 -I world/contextual_lab.py --out rank/aphorism-contextual.json",
+   "since": "2026-11-28"
+  },
+  {
+   "id": "C-0011",
+   "kind": "computed",
+   "status": "measured",
+   "text": "Read on the map, the frame dependence is all signalling, not contextuality.",
+   "text_tr": "Haritada okunduğunda, çerçeve bağımlılığının tamamı sinyalleşmedir, bağlamsallık değil.",
+   "detail": "The contextual fraction equals the signalling bound, and Contextuality-by-Default finds no contextuality.",
+   "detail_tr": "Bağlamsal kesir sinyal sınırına eşittir ve Contextuality-by-Default bağlamsallık bulmaz.",
+   "evidence": {
+    "file": "rank/aphorism-contextual.json",
+    "paths": [
+     [
+      "versions",
+      "on map",
+      "lab",
+      "CF"
+     ],
+     [
+      "versions",
+      "on map",
+      "lab",
+      "signalling_max"
+     ],
+     [
+      "versions",
+      "on map",
+      "lab",
+      "cbd",
+      "contextual"
+     ]
+    ]
+   },
+   "value": [
+    0.5539906103286385,
+    0.5539906103286385,
+    false
+   ],
+   "command": "py -3 -I world/contextual_lab.py --out rank/aphorism-contextual.json",
+   "since": "2026-11-28"
+  },
+  {
+   "id": "C-0012",
+   "kind": "computed",
+   "status": "measured",
+   "text": "Most of Mathlib's statements are Π1: universal, with no alternation.",
+   "text_tr": "Mathlib ifadelerinin çoğu Π1'dir: evrensel ve değişimsiz.",
+   "detail": "Share of the 251,412 statements with a level. The level is syntactic: it reads the statement as written and unfolds nothing.",
+   "detail_tr": "Düzeyi olan 251.412 ifade içindeki pay. Düzey sözdizimseldir: ifadeyi yazıldığı gibi okur, hiçbir şeyi açmaz.",
+   "evidence": {
+    "file": "rank/mathlib-logic.json",
+    "path": [
+     "counts",
+     1,
+     1
+    ],
+    "divide_by": [
+     "levelled"
+    ]
+   },
+   "value": 0.8553808091896966,
+   "tolerance": 1e-09,
+   "command": "py -3 -I world/logic.py --tsv rank/mathlib-logic.tsv --ranks rank/mathlib.tsv --scene --out rank/mathlib-logic.json",
+   "since": "2026-11-23"
+  },
+  {
+   "id": "C-0013",
+   "kind": "computed",
+   "status": "measured",
+   "text": "About a third of Mathlib's statements quantify over functions or sets.",
+   "text_tr": "Mathlib ifadelerinin yaklaşık üçte biri fonksiyonlar ya da kümeler üzerinde nicelik içerir.",
+   "detail": "A lower bound: structures that carry a set or a function (Subgroup, Measure) count as objects. By area it runs from 4 % (algebraic topology) to 44 % (analysis).",
+   "detail_tr": "Bir alt sınırdır: içinde küme ya da fonksiyon taşıyan yapılar (Subgroup, Measure) nesne sayılır. Alanlara göre %4 (cebirsel topoloji) ile %44 (analiz) arasında değişir.",
+   "evidence": {
+    "file": "rank/mathlib-logic.json",
+    "path": [
+     "domains",
+     "share_with_fun_or_set_quantifier"
+    ]
+   },
+   "value": 0.322578,
+   "command": "lake env lean MathLogic.lean, then py -3 -I world/logic.py --tsv rank/mathlib-logic.tsv --ranks rank/mathlib.tsv --scene --out rank/mathlib-logic.json",
+   "since": "2026-11-30"
+  },
+  {
+   "id": "C-0014",
+   "kind": "computed",
+   "status": "measured",
+   "text": "A statement's logical level does not follow its rank.",
+   "text_tr": "Bir ifadenin mantık düzeyi onun rank'ini izlemez.",
+   "detail": "Spearman correlation of the level n with the rank, over 251,412 places.",
+   "detail_tr": "Düzey n ile rank arasındaki Spearman korelasyonu, 251.412 yerde.",
+   "evidence": {
+    "file": "rank/mathlib-logic.json",
+    "path": [
+     "rank",
+     "spearman_n_vs_rank"
+    ]
+   },
+   "value": 0.027712,
+   "command": "py -3 -I world/logic.py --tsv rank/mathlib-logic.tsv --ranks rank/mathlib.tsv --scene --out rank/mathlib-logic.json",
+   "since": "2026-11-23"
+  },
+  {
+   "id": "C-0015",
+   "kind": "computed",
+   "status": "holds",
+   "text": "In Mathlib, analysis places rest on Classical.choice far more often than algebra places.",
+   "text_tr": "Mathlib'de analiz yerleri, cebir yerlerine göre çok daha sık Classical.choice'a dayanır.",
+   "detail": "Per world, the share resting on choice among Mathlib.Analysis places minus that among Mathlib.Algebra places (median over the 112 worlds with both), and the invariance over three cut frames. This is about how Mathlib is built (its reals are classical), not about analysis.",
+   "detail_tr": "Dünya başına, Mathlib.Analysis yerleri içinde seçime dayananların payı eksi Mathlib.Algebra yerlerindeki pay (ikisini de içeren 112 dünyanın medyanı) ve üç kesim çerçevesindeki değişmezlik. Bu, analiz hakkında değil, Mathlib'in nasıl kurulduğu hakkındadır (gerçel sayıları klasiktir).",
+   "evidence": {
+    "file": "rank/spec-choice-analysis-mathlib.json",
+    "paths": [
+     [
+      "reference_values",
+      "median"
+     ],
+     [
+      "summary",
+      "at",
+      "invariance"
+     ]
+    ]
+   },
+   "value": [
+    0.725877,
+    1.0
+   ],
+   "command": "py -3 -I world/aphorism_spec.py run aphorisms/examples/choice-analysis-mathlib.toml --out rank/spec-choice-analysis-mathlib.json",
+   "since": "2026-11-30"
+  },
+  {
+   "id": "C-0016",
+   "kind": "translation",
+   "status": "measured",
+   "text": "Three translations of 'deeper' read at the tops of 213 worlds disagree on about one pair in seven.",
+   "text_tr": "'Daha derin' kavramının 213 dünyanın tepesinde okunan üç çevirisi, yaklaşık her yedi çiftten birinde ayrışır.",
+   "detail": "Rank in Mathlib, closure in the 6-step view, and rank in the 6-step view: the share of pairs ordered oppositely, and the 3-cycles of the majority order.",
+   "detail_tr": "Mathlib'deki rank, 6 adımlık görünümdeki kapanış ve 6 adımlık görünümdeki rank: zıt sıralanan çiftlerin payı ve çoğunluk sırasının 3-döngüleri.",
+   "evidence": {
+    "file": "rank/spec-deeper-translations-mathlib.json",
+    "paths": [
+     [
+      "translations",
+      "disagreeing_share"
+     ],
+     [
+      "translations",
+      "majority_3_cycles"
+     ]
+    ]
+   },
+   "value": [
+    0.1462,
+    1064
+   ],
+   "command": "py -3 -I world/aphorism_spec.py run aphorisms/examples/deeper-translations-mathlib.toml --out rank/spec-deeper-translations-mathlib.json",
+   "since": "2026-11-30"
+  },
+  {
+   "id": "C-0017",
+   "kind": "computed",
+   "status": "measured",
+   "text": "The 213 worlds stand on 56,161 of Mathlib's 295,010 places.",
+   "text_tr": "213 dünya, Mathlib'in 295.010 yerinden 56.161'ine dayanır.",
+   "evidence": {
+    "file": "rank/mathlib-lite.json",
+    "paths": [
+     [
+      "places"
+     ],
+     [
+      "of_places"
+     ]
+    ]
+   },
+   "value": [
+    56161,
+    295010
+   ],
+   "command": "py -3 -I world/aphorism_spec.py pack --lite rank",
+   "since": "2026-11-30"
+  },
+  {
+   "id": "C-0018",
+   "kind": "Lean-checked",
+   "status": "proved",
+   "text": "The Riemann hypothesis formalisation proves riemannHypothesis on the three standard axioms only.",
+   "text_tr": "Riemann hipotezi formalizasyonu riemannHypothesis'i yalnızca üç standart aksiyomla ispatlar.",
+   "detail": "#print axioms on the main pin. Lean checked the proof; we only ran the check and record its output.",
+   "detail_tr": "Ana pin üzerinde #print axioms. İspatı Lean denetledi; biz yalnızca denetimi çalıştırıp çıktısını kaydettik.",
+   "evidence": {
+    "file": "site/notes/2026-11-25-rh-main-build/data.json",
+    "path": [
+     "results",
+     "axioms"
+    ]
+   },
+   "value": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "command": "lake env lean MathRank.lean (in a checkout of the formalisation; see the note)",
+   "since": "2026-11-25"
+  },
+  {
+   "id": "C-0019",
+   "kind": "computed",
+   "status": "measured",
+   "text": "riemannHypothesis stands at rank 344 (rank rule v1).",
+   "text_tr": "riemannHypothesis 344. rank'te durur (rank kuralı v1).",
+   "evidence": {
+    "file": "site/notes/2026-11-25-rh-main-rank/data.json",
+    "path": [
+     "results",
+     "rank"
+    ]
+   },
+   "value": 344,
+   "command": "lake env lean MathRank.lean (in a checkout of the formalisation; see the note)",
+   "since": "2026-11-25"
+  },
+  {
+   "id": "C-0020",
+   "kind": "computed",
+   "status": "measured",
+   "text": "Fermat's Last Theorem in the FLT project stands at rank 249 (rank rule v1), with 3 open sorry places at that pin.",
+   "text_tr": "FLT projesinde Fermat'nın Son Teoremi 249. rank'te durur (rank kuralı v1); o pin'de 3 açık sorry yeri vardır.",
+   "evidence": {
+    "file": "site/notes/2026-11-21-flt-rank/data.json",
+    "paths": [
+     [
+      "results",
+      "rank"
+     ],
+     [
+      "results",
+      "open_sorry_places"
+     ]
+    ]
+   },
+   "value": [
+    249,
+    3
+   ],
+   "command": "lake env lean MathRank.lean (in a checkout of the project; see the note)",
+   "since": "2026-11-21"
+  },
+  {
+   "id": "C-0021",
+   "kind": "computed",
+   "status": "undecided",
+   "text": "External test 1 (reverse mathematics, registered before the run): across 23 classical theorems with known strength (RCA0 to Pi11-CA0), the rank of their Mathlib proofs does not order them by strength. Spearman is -0.16 with a 95% interval of -0.54 to 0.27, so the primary prediction is undecided; it holds in none of the 12 alternative translations. Rank and closure size follow Mathlib's generality more than logical strength.",
+   "text_tr": "Dış test 1 (ters matematik, çalıştırmadan önce kaydedildi): gücü bilinen 23 klasik teoremde (RCA0'dan Pi11-CA0'a) Mathlib ispatlarının rank'i onları güce göre sıralamaz. Spearman -0.16, %95 aralık -0.54 ile 0.27; ana tahmin karar verilemez çıktı ve 12 alternatif çevirinin hiçbirinde tutmadı. Rank ve kapanış büyüklüğü mantıksal güçten çok Mathlib'in genelliğini izliyor.",
+   "evidence": {
+    "file": "rank/external-reverse-maths.json",
+    "paths": [
+     [
+      "registered",
+      "verdict"
+     ],
+     [
+      "registered",
+      "primary",
+      "P1",
+      "rho"
+     ]
+    ]
+   },
+   "value": [
+    "undecided",
+    -0.15823224186682283
+   ],
+   "command": "py -3 -I world/external_test.py",
+   "since": "2026-12-01"
+  },
+  {
+   "id": "C-0022",
+   "kind": "computed",
+   "status": "holds",
+   "text": "In the same registered test, the number of quantifiers over functions, sequences and sets in a theorem's statement (fun_n) does rise with its reverse-mathematics strength: Spearman 0.50, 95% interval 0.07 to 0.77 (n = 22). The number of quantifier alternations does not (-0.07). This was prediction P3, registered before the run; it is a secondary prediction and its interval is wide.",
+   "text_tr": "Aynı kayıtlı testte, bir teoremin ifadesindeki fonksiyon, dizi ve küme niceleyicisi sayısı (fun_n) ters matematik gücüyle birlikte artıyor: Spearman 0.50, %95 aralık 0.07 ile 0.77 (n = 22). Niceleyici değişim sayısı artmıyor (-0.07). Bu, çalıştırmadan önce kaydedilen P3 tahminiydi; ikincil bir tahmin ve aralığı geniş.",
+   "evidence": {
+    "file": "rank/external-reverse-maths.json",
+    "paths": [
+     [
+      "registered",
+      "P3"
+     ],
+     [
+      "registered",
+      "primary",
+      "P3",
+      "rho"
+     ]
+    ]
+   },
+   "value": [
+    "holds",
+    0.5010974877347839
+   ],
+   "command": "py -3 -I world/external_test.py",
+   "since": "2026-12-01"
+  },
+  {
+   "id": "C-0023",
+   "kind": "computed",
+   "status": "fails",
+   "text": "External test 2 (analytic detour, rule registered before the run): corridors were defined as analytic places that every route from Mathlib's foundations to a statement must pass through. Mathlib has none. Of 4,421 arithmetic statements, 1,262 have proofs that reach analysis, and not one has such a corridor, the two analytic controls (Dirichlet's theorem and quadratic reciprocity) included. The prediction (1 to 5 corridors per control) fails: in a library with this many foundation places, this kind of dominator is empty, so the measure cannot locate a detour.",
+   "text_tr": "Dış test 2 (analitik sapma, kural çalıştırmadan önce kaydedildi): koridor, Mathlib'in temellerinden bir ifadeye giden her yolun geçmek zorunda olduğu analitik yer olarak tanımlanmıştı. Mathlib'de böyle bir yer yok. 4.421 aritmetik ifadenin 1.262'sinin ispatı analize uğruyor; hiçbirinde böyle bir koridor yok, iki analitik kontrol (Dirichlet teoremi ve karesel karşılıklılık) dahil. Tahmin (kontrol başına 1-5 koridor) tutmaz: bu kadar çok temel yeri olan bir kütüphanede bu tür dominatör boş kalıyor, yani ölçü sapmanın yerini gösteremiyor.",
+   "evidence": {
+    "file": "rank/external-analytic-detour.json",
+    "paths": [
+     [
+      "verdict"
+     ],
+     [
+      "with_detour"
+     ],
+     [
+      "with_corridor"
+     ]
+    ]
+   },
+   "value": [
+    "fails",
+    1262,
+    0
+   ],
+   "command": "py -3 -I world/dominators.py",
+   "since": "2026-12-01"
+  },
+  {
+   "id": "C-0024",
+   "kind": "computed",
+   "status": "fails",
+   "text": "External test 2b (statement-side corridors, rule registered before the run): Q1 predicted that every control with an elementary proof whose Mathlib proof touches analysis does so through at least one gate. It fails on Pell's equation: Mathlib's proof reaches analysis through 2 doors with no common gate. Bertrand's postulate meets it: all of its analysis comes in through bertrand_main_inequality.",
+   "text_tr": "Dış test 2b (ifade tarafındaki koridorlar, kural çalıştırmadan önce kaydedildi): Q1, Mathlib ispatı analize uğrayan elemanter ispatlı her kontrolün bunu en az bir kapıdan yapacağını öngörüyordu. Pell denkleminde tutmuyor: Mathlib'in ispatı analize ortak kapısı olmayan 2 kapıdan giriyor. Bertrand postulatı tahmine uyuyor: tüm analizi bertrand_main_inequality'den giriyor.",
+   "evidence": {
+    "file": "rank/external-analytic-detour-2b.json",
+    "paths": [
+     [
+      "verdict"
+     ],
+     [
+      "Q1"
+     ],
+     [
+      "controls",
+      "Nat.exists_prime_lt_and_le_two_mul",
+      "corridors"
+     ]
+    ]
+   },
+   "value": [
+    "fails",
+    "fails",
+    [
+     "Nat.exists_prime_lt_and_le_two_mul_eventually",
+     "bertrand_main_inequality"
+    ]
+   ],
+   "command": "py -3 -I world/dominators.py 2b",
+   "since": "2026-12-01"
+  },
+  {
+   "id": "C-0025",
+   "kind": "computed",
+   "status": "holds",
+   "text": "In the same registered test (Q2), arithmetic statements whose proof closure is less than 5% analytic usually reach analysis through a gate (62% of 29), and those at 30% or more rarely do (16% of 19). The 95% interval of the difference lies above 0. Incidental use of analysis is gated; heavy use is spread out.",
+   "text_tr": "Aynı kayıtlı testte (Q2), ispat kapanışının %5'ten azı analitik olan aritmetik ifadeler analize çoğunlukla bir kapıdan giriyor (29'un %62'si); %30 ve üzeri olanlar nadiren (19'un %16'sı). Farkın %95 aralığı 0'ın üstünde. Analizin yan kullanımı bir kapıdan geçiyor; yoğun kullanımı dağınık.",
+   "evidence": {
+    "file": "rank/external-analytic-detour-2b.json",
+    "paths": [
+     [
+      "Q2"
+     ],
+     [
+      "Q2_low",
+      "with_corridor"
+     ],
+     [
+      "Q2_high",
+      "with_corridor"
+     ]
+    ]
+   },
+   "value": [
+    "holds",
+    0.6206896551724138,
+    0.15789473684210525
+   ],
+   "command": "py -3 -I world/dominators.py 2b",
+   "since": "2026-12-01"
+  },
+  {
+   "id": "C-0026",
+   "kind": "computed",
+   "status": "undecided",
+   "text": "External test 3 (proof mining, rule registered before the literature list, one recorded change on the first half): the logical form that proof-mining metatheorems need (∀∃ content, at most one alternation over functions and sets, in analysis or probability) fits 50% of the 6 held-out mined theorems and 82% of all 44,300 universal statements in the same Mathlib folders. The 95% interval of the difference is -0.72 to 0.08, so the result is undecided. The form does not single out the mined theorems: in Mathlib it covers most of analysis, which is what the metatheorems' breadth leads one to expect.",
+   "text_tr": "Dış test 3 (ispat madenciliği; kural literatür listesinden önce kaydedildi, ilk yarıda tek kayıtlı değişiklik yapıldı): ispat madenciliği metateoremlerinin istediği mantıksal biçim (∀∃ içeriği, fonksiyon ve kümeler üzerinde en fazla bir değişim, analiz ya da olasılıkta) ayrılmış 6 madenciliği yapılmış teoremin %50'sine, aynı Mathlib klasörlerindeki 44.300 evrensel ifadenin ise %82'sine uyuyor. Farkın %95 aralığı -0.72 ile 0.08; sonuç karar verilemez. Biçim madenciliği yapılmış teoremleri ayırt etmiyor: Mathlib'de analizin çoğunu kapsıyor, ki metateoremlerin genişliği de bunu bekletir.",
+   "evidence": {
+    "file": "rank/external-proof-mining.json",
+    "paths": [
+     [
+      "R1"
+     ],
+     [
+      "p_mined"
+     ],
+     [
+      "p_base"
+     ],
+     [
+      "n_base"
+     ]
+    ]
+   },
+   "value": [
+    "undecided",
+    0.5,
+    0.8231151241534989,
+    44300
+   ],
+   "command": "py -3 -I world/mining_test.py",
+   "since": "2026-12-01"
+  },
+  {
+   "id": "C-0027",
+   "kind": "computed",
+   "status": "fails",
+   "text": "External test 2c (corridors counted by concept, rule registered before the run): the analytic doors of a statement were merged by their Mathlib module, after Pell's two doors in test 2b turned out to be one idea, the square root. Pell then has one gate, but it motivated the test and was not scored. Of 14 new controls with elementary proofs, 2 reach analysis: the second supplement of quadratic reciprocity has gates, and Fermat's Last Theorem for n = 3 has none (572 doors in 165 modules). Q1 fails. Counting by namespace gives the same result.",
+   "text_tr": "Dış test 2c (koridorlar kavram düzeyinde sayıldı, kural çalıştırmadan önce kaydedildi): test 2b'de Pell'in iki kapısı tek bir fikir, karekök çıkınca bir ifadenin analitik kapıları Mathlib modülüne göre birleştirildi. Pell'in artık bir kapısı var, ama testi o doğurduğu için sayılmadı. Elemanter ispatlı 14 yeni kontrolün 2'si analize uğruyor: karesel karşılıklılığın ikinci eki kapılı, n = 3 için Fermat'nın Son Teoremi kapısız (165 modülde 572 kapı). Q1 tutmuyor. Ad alanına göre saymak aynı sonucu veriyor.",
+   "evidence": {
+    "file": "rank/external-analytic-detour-2c.json",
+    "paths": [
+     [
+      "verdict"
+     ],
+     [
+      "Q1"
+     ],
+     [
+      "frame_dependent"
+     ],
+     [
+      "reported_not_scored",
+      "Pell.exists_of_not_isSquare",
+      "module",
+      "corridors"
+     ]
+    ]
+   },
+   "value": [
+    "fails",
+    "fails",
+    false,
+    [
+     "concept:Mathlib.Analysis.Real.Sqrt"
+    ]
+   ],
+   "command": "py -3 -I world/concept_corridors.py",
+   "since": "2026-12-01"
+  },
+  {
+   "id": "C-0028",
+   "kind": "computed",
+   "status": "holds",
+   "text": "In the same registered test (Q2), with doors merged by module, arithmetic statements whose proof closure is less than 5% analytic reach analysis through a gate in 72% of 29 cases, and those at 30% or more in 16% of 19. The 95% interval of the difference lies above 0. Merging by concept gates more of the light users (62% in test 2b) and none of the heavy ones.",
+   "text_tr": "Aynı kayıtlı testte (Q2), kapılar modüle göre birleştirildiğinde ispat kapanışının %5'ten azı analitik olan aritmetik ifadeler analize 29 durumun %72'sinde bir kapıdan giriyor, %30 ve üzeri olanlar 19'un %16'sında. Farkın %95 aralığı 0'ın üstünde. Kavrama göre birleştirmek hafif kullananların daha çoğunu kapılı yapıyor (test 2b'de %62), yoğun kullananların hiçbirini.",
+   "evidence": {
+    "file": "rank/external-analytic-detour-2c.json",
+    "paths": [
+     [
+      "Q2"
+     ],
+     [
+      "Q2_low",
+      "with_corridor"
+     ],
+     [
+      "Q2_high",
+      "with_corridor"
+     ]
+    ]
+   },
+   "value": [
+    "holds",
+    0.7241379310344828,
+    0.15789473684210525
+   ],
+   "command": "py -3 -I world/concept_corridors.py",
+   "since": "2026-12-01"
+  }
+ ]
+}

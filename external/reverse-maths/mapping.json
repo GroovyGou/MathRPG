@@ -1,0 +1,43 @@
+{
+ "format": "mathrpg-external/1",
+ "test": "reverse-maths",
+ "status": "locked 01.12.2026 - approved as drafted. The five \"to check\" rows could not be confirmed against SOSOA before the run, so the registered run leaves them out (MR-0097 Do 3); the run with all 28 is reported as a sensitivity check",
+ "about": "Classical theorems whose reverse-mathematics strength is known (Simpson, Subsystems of Second Order Arithmetic, 2nd ed., 2009), each mapped to the Mathlib place that states it. Levels: 0 RCA0, 1 WKL0, 2 ACA0, 3 ATR0, 4 Pi11-CA0. Every name was checked to exist in rank/mathlib.tsv (Mathlib fc4f59e5) by its first column only; no measure of these places was read before this file was written.",
+ "levels": ["RCA0", "WKL0", "ACA0", "ATR0", "Pi11-CA0"],
+ "chapters": {"RCA0": "SOSOA ch. II", "WKL0": "SOSOA ch. IV", "ACA0": "SOSOA ch. III", "ATR0": "SOSOA ch. V", "Pi11-CA0": "SOSOA ch. VI"},
+ "theorems": [
+  {"id": "R01", "theorem": "Intermediate value theorem", "level": "RCA0", "mathlib": "intermediate_value_Icc", "alternatives": ["intermediate_value_Icc'"], "confidence": "textbook", "scored": true},
+  {"id": "R02", "theorem": "Mean value theorem", "level": "RCA0", "mathlib": "exists_deriv_eq_slope", "alternatives": [], "confidence": "textbook", "scored": true},
+  {"id": "R03", "theorem": "Fundamental theorem of algebra", "level": "RCA0", "mathlib": "Complex.exists_root", "alternatives": [], "confidence": "textbook", "scored": true},
+  {"id": "R04", "theorem": "Baire category theorem (complete separable metric spaces)", "level": "RCA0", "mathlib": "dense_iInter_of_isOpen", "alternatives": ["BaireSpace.of_completelyPseudoMetrizable"], "confidence": "textbook", "scored": true, "translation": "Mathlib states it for any Baire space; the completeness-implies-Baire step is the alternative"},
+  {"id": "R05", "theorem": "Uniform boundedness (Banach-Steinhaus), separable Banach spaces", "level": "RCA0", "mathlib": "banach_steinhaus", "alternatives": [], "confidence": "textbook", "scored": true},
+  {"id": "R06", "theorem": "Infinitely many primes", "level": "RCA0", "mathlib": "Nat.exists_infinite_primes", "alternatives": ["Nat.Primes.infinite"], "confidence": "textbook", "scored": true, "translation": "an arithmetic anchor; provable far below RCA0"},
+  {"id": "R07", "theorem": "Tietze extension theorem", "level": "RCA0", "mathlib": "ContinuousMap.exists_extension", "alternatives": ["BoundedContinuousFunction.exists_extension_forall_mem_Icc_of_isClosedEmbedding"], "confidence": "to check", "scored": true},
+  {"id": "R08", "theorem": "Weierstrass approximation theorem", "level": "RCA0", "mathlib": "polynomialFunctions_closure_eq_top", "alternatives": ["exists_polynomial_near_continuousMap"], "confidence": "to check", "scored": true},
+  {"id": "R09", "theorem": "Picard-Lindeloef (Lipschitz ODE existence)", "level": "RCA0", "mathlib": "IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt", "alternatives": ["IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt₀"], "confidence": "to check", "scored": true},
+  {"id": "R10", "theorem": "Open mapping theorem, separable Banach spaces", "level": "RCA0", "mathlib": "ContinuousLinearMap.isOpenMap", "alternatives": ["ContinuousLinearMap.exists_approx_preimage_norm_le"], "confidence": "to check", "scored": true},
+  {"id": "W01", "theorem": "Heine-Borel: [0,1] is compact", "level": "WKL0", "mathlib": "ConditionallyCompleteLinearOrder.isCompact_Icc", "alternatives": ["Metric.isCompact_of_isClosed_isBounded"], "confidence": "textbook", "scored": true},
+  {"id": "W02", "theorem": "A continuous function on [0,1] is uniformly continuous", "level": "WKL0", "mathlib": "IsCompact.uniformContinuousOn_of_continuous", "alternatives": ["CompactSpace.uniformContinuous_of_continuous"], "confidence": "textbook", "scored": true},
+  {"id": "W03", "theorem": "A continuous function on [0,1] attains its maximum", "level": "WKL0", "mathlib": "IsCompact.exists_isMaxOn", "alternatives": ["IsCompact.exists_isMinOn"], "confidence": "textbook", "scored": true},
+  {"id": "W04", "theorem": "Hahn-Banach, separable Banach spaces", "level": "WKL0", "mathlib": "exists_extension_norm_eq", "alternatives": [], "confidence": "textbook", "scored": true},
+  {"id": "W05", "theorem": "Compactness theorem of first-order logic (countable languages)", "level": "WKL0", "mathlib": "FirstOrder.Language.Theory.isSatisfiable_iff_isFinitelySatisfiable", "alternatives": [], "confidence": "textbook", "scored": true},
+  {"id": "W06", "theorem": "A continuous function on [0,1] is Riemann integrable", "level": "WKL0", "mathlib": "Continuous.intervalIntegrable", "alternatives": ["ContinuousOn.intervalIntegrable"], "confidence": "textbook", "scored": true, "translation": "Mathlib's interval integral is Lebesgue's; integrability there is a weaker translation of Riemann integrability"},
+  {"id": "A01", "theorem": "Bolzano-Weierstrass", "level": "ACA0", "mathlib": "tendsto_subseq_of_bounded", "alternatives": ["IsCompact.tendsto_subseq"], "confidence": "textbook", "scored": true},
+  {"id": "A02", "theorem": "Sequential compactness of [0,1]", "level": "ACA0", "mathlib": "IsCompact.tendsto_subseq", "alternatives": ["tendsto_subseq_of_bounded"], "confidence": "textbook", "scored": true},
+  {"id": "A03", "theorem": "A bounded monotone sequence of reals converges", "level": "ACA0", "mathlib": "tendsto_atTop_ciSup", "alternatives": [], "confidence": "textbook", "scored": true},
+  {"id": "A04", "theorem": "A bounded sequence of reals has a least upper bound", "level": "ACA0", "mathlib": "Real.exists_isLUB", "alternatives": [], "confidence": "textbook", "scored": true, "translation": "Mathlib states it for bounded nonempty sets of reals, not sequences"},
+  {"id": "A05", "theorem": "Every countable vector space has a basis", "level": "ACA0", "mathlib": "Module.Basis.exists_basis", "alternatives": ["Module.Basis.ofVectorSpace"], "confidence": "textbook", "scored": true, "translation": "Mathlib proves it for every vector space, by Zorn"},
+  {"id": "A06", "theorem": "Every countable commutative ring has a maximal ideal", "level": "ACA0", "mathlib": "Ideal.exists_le_maximal", "alternatives": ["Ideal.exists_maximal"], "confidence": "textbook", "scored": true, "translation": "Mathlib proves it for every ring, by Zorn"},
+  {"id": "A07", "theorem": "Arzela-Ascoli", "level": "ACA0", "mathlib": "BoundedContinuousFunction.arzela_ascoli", "alternatives": [], "confidence": "textbook", "scored": true},
+  {"id": "T01", "theorem": "Perfect set theorem for closed sets", "level": "ATR0", "mathlib": "exists_perfect_nonempty_of_isClosed_of_not_countable", "alternatives": [], "confidence": "textbook", "scored": true},
+  {"id": "T02", "theorem": "Comparability of countable well-orderings", "level": "ATR0", "mathlib": "InitialSeg.total", "alternatives": [], "confidence": "textbook", "scored": true, "translation": "Mathlib states it for all well-orders"},
+  {"id": "T03", "theorem": "Lusin separation theorem for analytic sets", "level": "ATR0", "mathlib": "MeasureTheory.AnalyticSet.measurablySeparable", "alternatives": [], "confidence": "textbook", "scored": true},
+  {"id": "T04", "theorem": "Lusin-Souslin: a continuous injective image of a Borel set is Borel", "level": "ATR0", "mathlib": "MeasurableSet.image_of_continuousOn_injOn", "alternatives": ["MeasureTheory.measurableSet_range_of_continuous_injective"], "confidence": "to check", "scored": true},
+  {"id": "P01", "theorem": "Cantor-Bendixson theorem for closed sets", "level": "Pi11-CA0", "mathlib": "exists_countable_union_perfect_of_isClosed", "alternatives": ["CantorBendixson.perfect_perfectKernel"], "confidence": "textbook", "scored": true}
+ ],
+ "unscored": [
+  {"id": "U01", "theorem": "Hindman's theorem", "mathlib": "Hindman.exists_FP_of_large", "why": "its exact strength is an open problem (between ACA0 and ACA0+); the run prints the measures and a placement, which is a guess, not a test"},
+  {"id": "U02", "theorem": "Hilbert basis theorem", "mathlib": "Polynomial.isNoetherianRing", "why": "equivalent to the well-ordering of omega^omega (Simpson 1988), outside the five systems"},
+  {"id": "U03", "theorem": "Every countable commutative ring has a prime ideal", "mathlib": "Ideal.exists_le_maximal", "why": "WKL0 in reverse mathematics, but Mathlib obtains prime ideals from maximal ideals, so its only Mathlib proof is the ACA0 one: a known case where one proof per theorem cannot see the weaker route"}
+ ]
+}

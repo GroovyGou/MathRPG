@@ -71,6 +71,23 @@ class Summary(unittest.TestCase):
         self.assertEqual(self.doc["examples"]["Π1"], ["A.pi1", "D.pi1", "B.mixed"])
         self.assertEqual(self.doc["examples"]["-"], ["C"])
 
+    def test_domain_summary(self):
+        rows = [
+            {"name": "a", "kind": "Π", "n": "1", "quantifiers": "1", "hidden": "0", "mixed": "0", "source": "type",
+             "module": "Mathlib.Analysis.X", "q_fun": "1", "q_type": "0", "fun_kind": "Π", "fun_n": "1"},
+            {"name": "b", "kind": "Π", "n": "2", "quantifiers": "3", "hidden": "1", "mixed": "0", "source": "type",
+             "module": "Mathlib.Algebra.Y", "q_fun": "0", "q_type": "2", "fun_kind": "0", "fun_n": "0"},
+        ]
+        for r in rows:
+            r["label"] = logic.level_label(r["kind"], r["n"])
+            r["level"] = int(r["n"])
+            r["fun_label"] = logic.level_label(r["fun_kind"], r["fun_n"])
+        d = logic.domain_summary(rows)
+        self.assertEqual(d["share_with_fun_or_set_quantifier"], 0.5)
+        self.assertEqual(d["share_with_type_or_instance_binder"], 0.5)
+        self.assertEqual(dict(map(tuple, d["fun_counts"])), {"0": 1, "Π1": 1})
+        self.assertIsNone(logic.summarise(self.rows, None)["domains"])
+
     def test_header_checked(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "bad.tsv"

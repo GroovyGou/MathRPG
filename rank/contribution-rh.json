@@ -1,0 +1,1468 @@
+{
+ "format": "mathrpg-contribution/1",
+ "model": "rh",
+ "tops": [
+  "riemannHypothesis"
+ ],
+ "top_rank": 344,
+ "width": 10,
+ "places": 1010172,
+ "closure": 780705,
+ "sides": {
+  "Mathlib": {
+   "places": 282799,
+   "in_closure": 102936
+  },
+  "Core": {
+   "places": 11920,
+   "in_closure": 2832
+  },
+  "own": {
+   "places": 715453,
+   "in_closure": 674937
+  }
+ },
+ "own": {
+  "places": 715453,
+  "working": 674937,
+  "unused": 40516,
+  "share_working": 0.9434,
+  "share_of_closure": 0.8645,
+  "unused_tops": null,
+  "unused_without_roads": 39858
+ },
+ "kinds": {
+  "working": {
+   "definition": 142809,
+   "lemma": 532128
+  },
+  "unused": {
+   "definition": 11963,
+   "lemma": 28553
+  },
+  "reused": {
+   "definition": 19346,
+   "lemma": 86422
+  },
+  "own_kinds": [
+   [
+    "theorem",
+    532128,
+    28553
+   ],
+   [
+    "def",
+    137383,
+    11005
+   ],
+   [
+    "structure",
+    5326,
+    941
+   ],
+   [
+    "inductive",
+    69,
+    13
+   ],
+   [
+    "class",
+    31,
+    4
+   ]
+  ]
+ },
+ "users": {
+  "working": [
+   [
+    "1",
+    338269
+   ],
+   [
+    "2-9",
+    269316
+   ],
+   [
+    "10-99",
+    59806
+   ],
+   [
+    "100+",
+    7545
+   ]
+  ],
+  "reused": [
+   [
+    "1",
+    31060
+   ],
+   [
+    "2-9",
+    39288
+   ],
+   [
+    "10-99",
+    20808
+   ],
+   [
+    "100+",
+    14612
+   ]
+  ]
+ },
+ "bands": [
+  {
+   "band": [
+    0,
+    9
+   ],
+   "places": 26386,
+   "own": 7030,
+   "own_definitions": 3713,
+   "own_lemmas": 3317,
+   "unused": 1734,
+   "load_bearing": 0,
+   "share_own": 0.2664
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "places": 33095,
+   "own": 12661,
+   "own_definitions": 4544,
+   "own_lemmas": 8117,
+   "unused": 1040,
+   "load_bearing": 0,
+   "share_own": 0.3826
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "places": 28834,
+   "own": 15371,
+   "own_definitions": 3440,
+   "own_lemmas": 11931,
+   "unused": 854,
+   "load_bearing": 0,
+   "share_own": 0.5331
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "places": 25065,
+   "own": 15617,
+   "own_definitions": 2909,
+   "own_lemmas": 12708,
+   "unused": 655,
+   "load_bearing": 0,
+   "share_own": 0.6231
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "places": 24269,
+   "own": 16802,
+   "own_definitions": 3629,
+   "own_lemmas": 13173,
+   "unused": 1014,
+   "load_bearing": 2,
+   "share_own": 0.6923
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "places": 30919,
+   "own": 26295,
+   "own_definitions": 7764,
+   "own_lemmas": 18531,
+   "unused": 1347,
+   "load_bearing": 2,
+   "share_own": 0.8504
+  },
+  {
+   "band": [
+    60,
+    69
+   ],
+   "places": 66329,
+   "own": 62097,
+   "own_definitions": 12341,
+   "own_lemmas": 49756,
+   "unused": 3605,
+   "load_bearing": 1,
+   "share_own": 0.9362
+  },
+  {
+   "band": [
+    70,
+    79
+   ],
+   "places": 43147,
+   "own": 39958,
+   "own_definitions": 8007,
+   "own_lemmas": 31951,
+   "unused": 2413,
+   "load_bearing": 0,
+   "share_own": 0.9261
+  },
+  {
+   "band": [
+    80,
+    89
+   ],
+   "places": 84507,
+   "own": 80309,
+   "own_definitions": 18121,
+   "own_lemmas": 62188,
+   "unused": 4355,
+   "load_bearing": 1,
+   "share_own": 0.9503
+  },
+  {
+   "band": [
+    90,
+    99
+   ],
+   "places": 36086,
+   "own": 34578,
+   "own_definitions": 7109,
+   "own_lemmas": 27469,
+   "unused": 2456,
+   "load_bearing": 4,
+   "share_own": 0.9582
+  },
+  {
+   "band": [
+    100,
+    109
+   ],
+   "places": 23383,
+   "own": 20385,
+   "own_definitions": 3375,
+   "own_lemmas": 17010,
+   "unused": 1148,
+   "load_bearing": 0,
+   "share_own": 0.8718
+  },
+  {
+   "band": [
+    110,
+    119
+   ],
+   "places": 59981,
+   "own": 55983,
+   "own_definitions": 11420,
+   "own_lemmas": 44563,
+   "unused": 3269,
+   "load_bearing": 0,
+   "share_own": 0.9333
+  },
+  {
+   "band": [
+    120,
+    129
+   ],
+   "places": 23752,
+   "own": 21420,
+   "own_definitions": 3663,
+   "own_lemmas": 17757,
+   "unused": 1187,
+   "load_bearing": 0,
+   "share_own": 0.9018
+  },
+  {
+   "band": [
+    130,
+    139
+   ],
+   "places": 14162,
+   "own": 12392,
+   "own_definitions": 2899,
+   "own_lemmas": 9493,
+   "unused": 1017,
+   "load_bearing": 0,
+   "share_own": 0.875
+  },
+  {
+   "band": [
+    140,
+    149
+   ],
+   "places": 14838,
+   "own": 12969,
+   "own_definitions": 2023,
+   "own_lemmas": 10946,
+   "unused": 640,
+   "load_bearing": 4,
+   "share_own": 0.874
+  },
+  {
+   "band": [
+    150,
+    159
+   ],
+   "places": 13788,
+   "own": 12696,
+   "own_definitions": 2131,
+   "own_lemmas": 10565,
+   "unused": 881,
+   "load_bearing": 0,
+   "share_own": 0.9208
+  },
+  {
+   "band": [
+    160,
+    169
+   ],
+   "places": 9402,
+   "own": 8850,
+   "own_definitions": 1571,
+   "own_lemmas": 7279,
+   "unused": 741,
+   "load_bearing": 1,
+   "share_own": 0.9413
+  },
+  {
+   "band": [
+    170,
+    179
+   ],
+   "places": 25173,
+   "own": 24507,
+   "own_definitions": 7008,
+   "own_lemmas": 17499,
+   "unused": 1228,
+   "load_bearing": 0,
+   "share_own": 0.9735
+  },
+  {
+   "band": [
+    180,
+    189
+   ],
+   "places": 13427,
+   "own": 12818,
+   "own_definitions": 2808,
+   "own_lemmas": 10010,
+   "unused": 614,
+   "load_bearing": 0,
+   "share_own": 0.9546
+  },
+  {
+   "band": [
+    190,
+    199
+   ],
+   "places": 6217,
+   "own": 5844,
+   "own_definitions": 559,
+   "own_lemmas": 5285,
+   "unused": 193,
+   "load_bearing": 0,
+   "share_own": 0.94
+  },
+  {
+   "band": [
+    200,
+    209
+   ],
+   "places": 8293,
+   "own": 7957,
+   "own_definitions": 1479,
+   "own_lemmas": 6478,
+   "unused": 449,
+   "load_bearing": 0,
+   "share_own": 0.9595
+  },
+  {
+   "band": [
+    210,
+    219
+   ],
+   "places": 5837,
+   "own": 5561,
+   "own_definitions": 592,
+   "own_lemmas": 4969,
+   "unused": 261,
+   "load_bearing": 0,
+   "share_own": 0.9527
+  },
+  {
+   "band": [
+    220,
+    229
+   ],
+   "places": 16605,
+   "own": 16072,
+   "own_definitions": 1352,
+   "own_lemmas": 14720,
+   "unused": 766,
+   "load_bearing": 6,
+   "share_own": 0.9679
+  },
+  {
+   "band": [
+    230,
+    239
+   ],
+   "places": 74805,
+   "own": 74562,
+   "own_definitions": 18063,
+   "own_lemmas": 56499,
+   "unused": 4697,
+   "load_bearing": 15,
+   "share_own": 0.9968
+  },
+  {
+   "band": [
+    240,
+    249
+   ],
+   "places": 41145,
+   "own": 41006,
+   "own_definitions": 7547,
+   "own_lemmas": 33459,
+   "unused": 2410,
+   "load_bearing": 10,
+   "share_own": 0.9966
+  },
+  {
+   "band": [
+    250,
+    259
+   ],
+   "places": 16685,
+   "own": 16627,
+   "own_definitions": 2980,
+   "own_lemmas": 13647,
+   "unused": 880,
+   "load_bearing": 10,
+   "share_own": 0.9965
+  },
+  {
+   "band": [
+    260,
+    269
+   ],
+   "places": 7023,
+   "own": 7018,
+   "own_definitions": 1219,
+   "own_lemmas": 5799,
+   "unused": 413,
+   "load_bearing": 10,
+   "share_own": 0.9993
+  },
+  {
+   "band": [
+    270,
+    279
+   ],
+   "places": 4547,
+   "own": 4547,
+   "own_definitions": 478,
+   "own_lemmas": 4069,
+   "unused": 190,
+   "load_bearing": 10,
+   "share_own": 1.0
+  },
+  {
+   "band": [
+    280,
+    289
+   ],
+   "places": 1588,
+   "own": 1588,
+   "own_definitions": 45,
+   "own_lemmas": 1543,
+   "unused": 32,
+   "load_bearing": 10,
+   "share_own": 1.0
+  },
+  {
+   "band": [
+    290,
+    299
+   ],
+   "places": 526,
+   "own": 526,
+   "own_definitions": 12,
+   "own_lemmas": 514,
+   "unused": 10,
+   "load_bearing": 10,
+   "share_own": 1.0
+  },
+  {
+   "band": [
+    300,
+    309
+   ],
+   "places": 390,
+   "own": 390,
+   "own_definitions": 7,
+   "own_lemmas": 383,
+   "unused": 10,
+   "load_bearing": 10,
+   "share_own": 1.0
+  },
+  {
+   "band": [
+    310,
+    319
+   ],
+   "places": 387,
+   "own": 387,
+   "own_definitions": 1,
+   "own_lemmas": 386,
+   "unused": 3,
+   "load_bearing": 10,
+   "share_own": 1.0
+  },
+  {
+   "band": [
+    320,
+    329
+   ],
+   "places": 90,
+   "own": 90,
+   "own_definitions": 0,
+   "own_lemmas": 90,
+   "unused": 1,
+   "load_bearing": 10,
+   "share_own": 1.0
+  },
+  {
+   "band": [
+    330,
+    339
+   ],
+   "places": 18,
+   "own": 18,
+   "own_definitions": 0,
+   "own_lemmas": 18,
+   "unused": 0,
+   "load_bearing": 10,
+   "share_own": 1.0
+  },
+  {
+   "band": [
+    340,
+    349
+   ],
+   "places": 6,
+   "own": 6,
+   "own_definitions": 0,
+   "own_lemmas": 6,
+   "unused": 3,
+   "load_bearing": 5,
+   "share_own": 1.0
+  }
+ ],
+ "folders": [
+  {
+   "folder": "RH project: Development",
+   "working": 432980,
+   "unused": 26569,
+   "definitions": 86510,
+   "lemmas": 373039
+  },
+  {
+   "folder": "RH project: other modules",
+   "working": 195292,
+   "unused": 11326,
+   "definitions": 56807,
+   "lemmas": 149811
+  },
+  {
+   "folder": "RH project: GroundTheory",
+   "working": 46663,
+   "unused": 2618,
+   "definitions": 11455,
+   "lemmas": 37826
+  },
+  {
+   "folder": "RH project: Main",
+   "working": 2,
+   "unused": 3,
+   "definitions": 0,
+   "lemmas": 5
+  }
+ ],
+ "chain": {
+  "places": 345,
+  "own": 121,
+  "own_places": [
+   [
+    344,
+    "riemannHypothesis",
+    "theorem",
+    0
+   ],
+   [
+    343,
+    "LFunction_ne_zero_of_half_lt_re",
+    "theorem",
+    1
+   ],
+   [
+    342,
+    "UpperTheory.FinalTheorems.everyCharacter",
+    "theorem",
+    1
+   ],
+   [
+    341,
+    "UpperTheory.FinalTheorems.everyCharacter_of_row",
+    "theorem",
+    1
+   ],
+   [
+    340,
+    "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+    "theorem",
+    1
+   ],
+   [
+    339,
+    "UpperTheory.LiteratureTheorems.published_results_eigen",
+    "theorem",
+    1
+   ],
+   [
+    338,
+    "UpperTheory.LiteratureTheorems.literature_nonexistence",
+    "theorem",
+    1
+   ],
+   [
+    337,
+    "UpperTheory.LiteratureTheorems.literature_cohomology",
+    "theorem",
+    1
+   ],
+   [
+    336,
+    "UpperTheory.LiteratureTheorems.greenberg_wiles_of_literature",
+    "theorem",
+    1
+   ],
+   [
+    335,
+    "UpperTheory.LiteratureTheorems.global_euler_char_of_literature",
+    "theorem",
+    2
+   ],
+   [
+    334,
+    "PositivityTheory.Lit1.GEN.globalEulerChar_full",
+    "theorem",
+    2
+   ],
+   [
+    333,
+    "PositivityTheory.Lit1.GEN.globalEulerChar_of_lemmaX",
+    "theorem",
+    1
+   ],
+   [
+    332,
+    "PositivityTheory.Lit1.GEN.ratioOne_of_lemmaX",
+    "theorem",
+    1
+   ],
+   [
+    331,
+    "PositivityTheory.Lit1.GEN.W_assemble.ratioOneKilled_of_lemmaX",
+    "theorem",
+    1
+   ],
+   [
+    330,
+    "PositivityTheory.Lit1.GEN.W_assemble.ratio_eq_one_of_coprime_cyclic'",
+    "theorem",
+    1
+   ],
+   [
+    329,
+    "PositivityTheory.Lit1.GEN.W_killed_b.ratio_coind_cyclic",
+    "theorem",
+    1
+   ],
+   [
+    328,
+    "PositivityTheory.Lit1.GEN.W_killed_b.ratio_coind_stage_pow",
+    "theorem",
+    1
+   ],
+   [
+    327,
+    "PositivityTheory.Lit1.GEN.W_killed_b.isMultiplicativeOn_ratio_coind",
+    "theorem",
+    1
+   ],
+   [
+    326,
+    "PositivityTheory.Lit1.GEN.W_killed_b.ratio_shortExact_prime_card",
+    "theorem",
+    1
+   ],
+   [
+    325,
+    "PositivityTheory.Lit1.GEN.W_multl.ratio_shortExact_l",
+    "theorem",
+    3
+   ],
+   [
+    324,
+    "GroundTheory.ProfCoh.bijective_gsRealRes",
+    "theorem",
+    1
+   ],
+   [
+    323,
+    "GroundTheory.ProfCoh.injective_gsRealRes_three",
+    "theorem",
+    1
+   ],
+   [
+    322,
+    "GroundTheory.ProfCoh.gsTatePoitouTateHypotheses",
+    "theorem",
+    1
+   ],
+   [
+    321,
+    "GroundTheory.ProfCoh.gsEvenTatePoitouTateHypotheses",
+    "theorem",
+    1
+   ],
+   [
+    320,
+    "GroundTheory.ProfCoh.bijective_tateCompactDualityMap_gs_of_even",
+    "theorem",
+    1
+   ],
+   [
+    319,
+    "GroundTheory.ProfCoh.exists_tateCompactDualityHypotheses_gs_of_even",
+    "theorem",
+    1
+   ],
+   [
+    318,
+    "GroundTheory.ProfCoh.bijective_tateCompactDualityMap_coind_gs_of_even",
+    "theorem",
+    1
+   ],
+   [
+    317,
+    "GroundTheory.ProfCoh.gsTauBijective_of_le",
+    "theorem",
+    1
+   ],
+   [
+    316,
+    "GroundTheory.ProfCoh.gsTauBijective_gsOpenSubgroup",
+    "theorem",
+    1
+   ],
+   [
+    315,
+    "GroundTheory.ProfCoh.gsLevelBijective_gsCompactInv",
+    "theorem",
+    1
+   ],
+   [
+    314,
+    "GroundTheory.ProfCoh.bijective_gsCompactInv_of_duality",
+    "theorem",
+    1
+   ],
+   [
+    313,
+    "GroundTheory.ProfCoh.bijective_gs_compactZmodDualityMap_of_duality",
+    "theorem",
+    2
+   ],
+   [
+    312,
+    "GroundTheory.ProfCoh.poitouTate_duality_gs",
+    "theorem",
+    2
+   ],
+   [
+    311,
+    "GroundTheory.ProfCoh.gsBaseCase",
+    "theorem",
+    5
+   ],
+   [
+    310,
+    "GroundTheory.ProfCoh.exists_compactDualityHypotheses_gs",
+    "theorem",
+    1
+   ],
+   [
+    309,
+    "GroundTheory.ProfCoh.gsPairingInput",
+    "theorem",
+    1
+   ],
+   [
+    308,
+    "GroundTheory.ProfCoh.gsCompactInv_ker_left",
+    "theorem",
+    1
+   ],
+   [
+    307,
+    "GroundTheory.ProfCoh.gsCompactInv_gsCupClass",
+    "theorem",
+    2
+   ],
+   [
+    306,
+    "GroundTheory.ProfCoh.zmodToQZ_gsCompactInv_gsCupClass",
+    "theorem",
+    1
+   ],
+   [
+    305,
+    "GroundTheory.ProfCoh.sum_localInvU_eq_neg_divChar",
+    "theorem",
+    1
+   ],
+   [
+    304,
+    "GroundTheory.ProfCoh.placeInv_gsLocalRes_of_bock",
+    "theorem",
+    1
+   ],
+   [
+    303,
+    "GroundTheory.ProfCoh.brauerInvZ_galCupClass_decompHomS",
+    "theorem",
+    2
+   ],
+   [
+    302,
+    "GroundTheory.ProfCoh.charEquiv_finiteEmbedding",
+    "theorem",
+    1
+   ],
+   [
+    301,
+    "GroundTheory.ProfCoh.charEquiv_mk_eq",
+    "theorem",
+    1
+   ],
+   [
+    300,
+    "GroundTheory.ProfCoh.precompPos_charEquiv",
+    "theorem",
+    1
+   ],
+   [
+    299,
+    "GroundTheory.ProfCoh.charEquiv",
+    "def",
+    15
+   ],
+   [
+    298,
+    "GroundTheory.ProfCoh.charEquivPos",
+    "def",
+    2
+   ],
+   [
+    297,
+    "GroundTheory.ProfCoh.charToSIdelePosHom_bijective",
+    "theorem",
+    1
+   ],
+   [
+    296,
+    "GroundTheory.ProfCoh.charToSIdelePosHom_injective",
+    "theorem",
+    1
+   ],
+   [
+    295,
+    "GroundTheory.ProfCoh.charToSIdelePosHom",
+    "def",
+    4
+   ],
+   [
+    294,
+    "GroundTheory.ProfCoh.charToSIdelePos_mk_eq",
+    "theorem",
+    4
+   ],
+   [
+    293,
+    "GroundTheory.ProfCoh.charToSIdelePos_mk",
+    "theorem",
+    1
+   ],
+   [
+    292,
+    "GroundTheory.ProfCoh.charToSIdelePos",
+    "def",
+    7
+   ],
+   [
+    291,
+    "GroundTheory.ProfCoh.sIdeleSubgroupPos_le_ker",
+    "theorem",
+    1
+   ],
+   [
+    290,
+    "GroundTheory.Global.restrictAb_artinMap",
+    "theorem",
+    8
+   ],
+   [
+    289,
+    "GroundTheory.Global.artinMap",
+    "def",
+    37
+   ],
+   [
+    288,
+    "GroundTheory.Global.exists_restrictAb_eq_reciprocityMap",
+    "theorem",
+    2
+   ],
+   [
+    287,
+    "GroundTheory.Global.restrictAb_eq_reciprocityMap_of_le",
+    "theorem",
+    1
+   ],
+   [
+    286,
+    "GroundTheory.Global.reciprocityMap_apply_of_le",
+    "theorem",
+    1
+   ],
+   [
+    285,
+    "GroundTheory.Global.reciprocityMap_mk",
+    "theorem",
+    13
+   ],
+   [
+    284,
+    "GroundTheory.Global.reciprocityMap",
+    "def",
+    37
+   ],
+   [
+    283,
+    "GroundTheory.Global.diagonal_range_le_ker_ideleSymbol",
+    "theorem",
+    3
+   ],
+   [
+    282,
+    "GroundTheory.Global.ideleSymbol_diagonal",
+    "theorem",
+    2
+   ],
+   [
+    281,
+    "GroundTheory.Global.ideleSymbol_diagonal_and_ker_le",
+    "theorem",
+    2
+   ],
+   [
+    280,
+    "GroundTheory.Global.IdeleClassLimit.ker_ideleSymbol",
+    "theorem",
+    1
+   ],
+   [
+    279,
+    "GroundTheory.Global.IdeleClassLimit.ker_classSymbol",
+    "theorem",
+    1
+   ],
+   [
+    278,
+    "GroundTheory.Global.IdeleClassLimit.abstractSymbol_eq_classSymbol",
+    "theorem",
+    1
+   ],
+   [
+    277,
+    "GroundTheory.Global.IdeleClassLimit.classSymbol",
+    "def",
+    3
+   ],
+   [
+    276,
+    "GroundTheory.Global.IdeleClassLimit.range_diagonal_le_ker_ideleSymbol",
+    "theorem",
+    2
+   ],
+   [
+    275,
+    "GroundTheory.Global.IdeleClassLimit.ideleSymbol_diagonal",
+    "theorem",
+    2
+   ],
+   [
+    274,
+    "GroundTheory.Global.IdeleClassLimit.abstractSymbol_mk",
+    "theorem",
+    2
+   ],
+   [
+    273,
+    "GroundTheory.Global.IdeleClassLimit.abstractSymbol_mk_infiniteEmbedding",
+    "theorem",
+    1
+   ],
+   [
+    272,
+    "GroundTheory.Global.IdeleClassLimit.abstractSymbol_mk_infiniteEmbedding_of_isReal",
+    "theorem",
+    1
+   ],
+   [
+    271,
+    "GroundTheory.Global.IdeleClassLimit.abstractSymbol_mk_infiniteEmbedding_comap",
+    "theorem",
+    1
+   ],
+   [
+    270,
+    "GroundTheory.Global.IdeleClassLimit.abstractSymbol_mk_of_natCard_le_two",
+    "theorem",
+    1
+   ],
+   [
+    269,
+    "GroundTheory.Global.IdeleClassLimit.ideleSymbol_eq_one_of_abstractSymbol_eq_one",
+    "theorem",
+    1
+   ],
+   [
+    268,
+    "GroundTheory.Global.IdeleClassLimit.exists_eq_ideleClassNorm_of_abstractSymbol_eq_one",
+    "theorem",
+    1
+   ],
+   [
+    267,
+    "GroundTheory.Global.IdeleClassLimit.abstractSymbol_apply",
+    "theorem",
+    6
+   ],
+   [
+    266,
+    "GroundTheory.Global.IdeleClassLimit.abstractSymbol",
+    "def",
+    23
+   ],
+   [
+    265,
+    "GroundTheory.Global.IdeleClassLimit.reciprocityEquiv",
+    "def",
+    8
+   ],
+   [
+    264,
+    "GroundTheory.Global.IdeleClassLimit.classFieldTheory",
+    "def",
+    5
+   ],
+   [
+    263,
+    "GroundTheory.Global.IdeleClassLimit.range_val_comp_norm",
+    "theorem",
+    1
+   ],
+   [
+    262,
+    "GroundTheory.Global.IdeleClassLimit.range_val",
+    "theorem",
+    1
+   ],
+   [
+    261,
+    "GroundTheory.Global.IdeleClassLimit.val_surjective",
+    "theorem",
+    3
+   ],
+   [
+    260,
+    "GroundTheory.Global.IdeleClassLimit.range_cycDegree_comp_cycSymbol_rationals",
+    "theorem",
+    1
+   ],
+   [
+    259,
+    "GroundTheory.Global.CyclotomicSymbol.map_cycDegree_range_cycSymbol",
+    "theorem",
+    2
+   ],
+   [
+    258,
+    "GroundTheory.Global.CyclotomicSymbol.range_cycSymbol",
+    "theorem",
+    1
+   ],
+   [
+    257,
+    "GroundTheory.Global.CyclotomicSymbol.exists_cycSymbol_eq",
+    "theorem",
+    1
+   ],
+   [
+    256,
+    "GroundTheory.Global.CyclotomicSymbol.exists_ideleSymbol_eq_restrictNormal",
+    "theorem",
+    1
+   ],
+   [
+    255,
+    "GroundTheory.Global.ideleSymbol_surjective",
+    "theorem",
+    3
+   ],
+   [
+    254,
+    "GroundTheory.Global.finrank_eq_one_of_ideleSymbol_eq_one",
+    "theorem",
+    1
+   ],
+   [
+    253,
+    "GroundTheory.Global.firstInequality",
+    "theorem",
+    4
+   ],
+   [
+    252,
+    "GroundTheory.Global.finrank_le_index_range_ideleClassNorm",
+    "theorem",
+    2
+   ],
+   [
+    251,
+    "GroundTheory.Global.index_range_ideleClassNorm",
+    "theorem",
+    2
+   ],
+   [
+    250,
+    "GroundTheory.Global.natCard_cycTateZero_ideleClassGroup",
+    "theorem",
+    2
+   ],
+   [
+    249,
+    "GroundTheory.Global.ideleClassToCycTateZero_surjective",
+    "theorem",
+    1
+   ],
+   [
+    248,
+    "GroundTheory.Global.ideleClassToCycTateZero_apply",
+    "theorem",
+    2
+   ],
+   [
+    247,
+    "GroundTheory.Global.ideleClassToCycTateZero",
+    "def",
+    4
+   ],
+   [
+    246,
+    "GroundTheory.Global.smul_ideleClassMap",
+    "theorem",
+    5
+   ],
+   [
+    245,
+    "GroundTheory.Global.smul_mk",
+    "theorem",
+    6
+   ],
+   [
+    244,
+    "GroundTheory.Global.ideleClassAut",
+    "def",
+    45
+   ],
+   [
+    243,
+    "GroundTheory.Global.ideleClassEquiv_refl",
+    "theorem",
+    3
+   ],
+   [
+    242,
+    "GroundTheory.Global.ideleClassEquiv_mk",
+    "theorem",
+    6
+   ],
+   [
+    241,
+    "GroundTheory.Global.ideleClassEquiv",
+    "def",
+    22
+   ],
+   [
+    240,
+    "GroundTheory.Global.map_range_diagonal",
+    "theorem",
+    3
+   ],
+   [
+    239,
+    "GroundTheory.Global.ideleEquiv_diagonal",
+    "theorem",
+    2
+   ],
+   [
+    238,
+    "GroundTheory.Global.ideleEquiv",
+    "def",
+    33
+   ],
+   [
+    237,
+    "GroundTheory.Global.AdeleBaseChange.continuous_adeleRingEquiv",
+    "theorem",
+    6
+   ],
+   [
+    236,
+    "GroundTheory.Global.AdeleBaseChange.isModuleTopology_adeleRing",
+    "theorem",
+    9
+   ],
+   [
+    235,
+    "GroundTheory.Global.AdeleBaseChange.adeleTensorHomeomorph",
+    "def",
+    2
+   ],
+   [
+    234,
+    "GroundTheory.Global.AdeleBaseChange.adeleTensorEquiv_symm_apply",
+    "theorem",
+    2
+   ],
+   [
+    233,
+    "GroundTheory.Global.AdeleBaseChange.adeleTensorEquiv_sum_coord",
+    "theorem",
+    2
+   ],
+   [
+    232,
+    "GroundTheory.Global.AdeleBaseChange.adeleTensorEquiv_tmul",
+    "theorem",
+    23
+   ],
+   [
+    231,
+    "GroundTheory.Global.InfinitePlace.tensorInfiniteAdeleRingEquiv_tmul'",
+    "theorem",
+    9
+   ],
+   [
+    230,
+    "GroundTheory.Global.InfinitePlace.tensorInfiniteAdeleRingEquiv_tmul",
+    "theorem",
+    2
+   ],
+   [
+    229,
+    "GroundTheory.Global.InfinitePlace.tensorInfiniteAdeleRingEquiv",
+    "def",
+    14
+   ],
+   [
+    228,
+    "GroundTheory.Global.InfinitePlace.tensorPiEquivLeft",
+    "def",
+    3
+   ],
+   [
+    227,
+    "GroundTheory.Global.InfinitePlace.tensorPiEquiv",
+    "def",
+    18
+   ],
+   [
+    226,
+    "GroundTheory.Global.InfinitePlace.tensorPiHom_bijective",
+    "theorem",
+    1
+   ],
+   [
+    225,
+    "GroundTheory.Global.InfinitePlace.finrank_piPlacesOver",
+    "theorem",
+    1
+   ],
+   [
+    224,
+    "GroundTheory.Global.InfinitePlace.sum_finrank_completion",
+    "theorem",
+    4
+   ]
+  ]
+ },
+ "most_used": [
+  {
+   "rank": 232,
+   "users": 93521,
+   "kind": "structure",
+   "on_chain": false
+  },
+  {
+   "rank": 42,
+   "users": 87602,
+   "kind": "structure",
+   "on_chain": false
+  },
+  {
+   "rank": 148,
+   "users": 77345,
+   "kind": "structure",
+   "on_chain": false
+  },
+  {
+   "rank": 41,
+   "users": 76464,
+   "kind": "structure",
+   "on_chain": false
+  },
+  {
+   "rank": 143,
+   "users": 74787,
+   "kind": "structure",
+   "on_chain": false
+  },
+  {
+   "rank": 147,
+   "users": 74494,
+   "kind": "structure",
+   "on_chain": false
+  },
+  {
+   "rank": 144,
+   "users": 48431,
+   "kind": "def",
+   "on_chain": false
+  },
+  {
+   "rank": 96,
+   "users": 48293,
+   "kind": "def",
+   "on_chain": false
+  },
+  {
+   "rank": 161,
+   "users": 43028,
+   "kind": "structure",
+   "on_chain": false
+  },
+  {
+   "rank": 82,
+   "users": 42902,
+   "kind": "structure",
+   "on_chain": false
+  },
+  {
+   "rank": 231,
+   "users": 41251,
+   "kind": "def",
+   "on_chain": false
+  },
+  {
+   "rank": 56,
+   "users": 37284,
+   "kind": "def",
+   "on_chain": false
+  },
+  {
+   "rank": 233,
+   "users": 26190,
+   "kind": "def",
+   "on_chain": false
+  },
+  {
+   "rank": 98,
+   "users": 25676,
+   "kind": "structure",
+   "on_chain": false
+  },
+  {
+   "rank": 97,
+   "users": 23936,
+   "kind": "def",
+   "on_chain": false
+  },
+  {
+   "rank": 233,
+   "users": 23696,
+   "kind": "def",
+   "on_chain": false
+  },
+  {
+   "rank": 56,
+   "users": 22299,
+   "kind": "structure",
+   "on_chain": false
+  },
+  {
+   "rank": 96,
+   "users": 21891,
+   "kind": "structure",
+   "on_chain": false
+  },
+  {
+   "rank": 234,
+   "users": 20876,
+   "kind": "def",
+   "on_chain": false
+  },
+  {
+   "rank": 61,
+   "users": 20823,
+   "kind": "def",
+   "on_chain": false
+  }
+ ],
+ "most_used_not_named": 20,
+ "load_bearing": {
+  "places": 141,
+  "on_chain": 121,
+  "most_used": 20,
+  "both": 0,
+  "kinds": {
+   "definition": 38,
+   "lemma": 103
+  }
+ },
+ "names_rule": "only places of the longest chain are named; the project's other places are counted, not named; own folders are named only for module parts that hold a chain place (Development, GroundTheory, Main), the rest counted together",
+ "exact": true,
+ "seconds": 221
+}

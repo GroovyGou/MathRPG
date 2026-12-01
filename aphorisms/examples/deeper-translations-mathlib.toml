@@ -1,0 +1,8 @@
+text = "Deeper results stand on more."
+note = "Three translations of deeper, read at each world's top: the rank in Mathlib, and the closure and the rank counted inside the 6-step view a world page shows."
+kind = "translations"
+model = "mathlib"
+measures = ["rank", "closure", "rank_in_view"]
+
+[frames]
+cut = [6]

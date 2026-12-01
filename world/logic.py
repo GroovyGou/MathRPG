@@ -76,6 +76,8 @@ def read_tsv(path) -> list[dict]:
             r = dict(zip(header, parts + [""] * (len(header) - len(parts))))
             r["label"] = level_label(r["kind"], r["n"])
             r["level"] = int(r["n"]) if r["n"] else None
+            if "fun_kind" in r:
+                r["fun_label"] = level_label(r["fun_kind"], r["fun_n"]) if r["fun_kind"] else None
             rows.append(r)
     return rows
 
@@ -135,6 +137,7 @@ def summarise(rows: list[dict], ranks: dict[str, int] | None) -> dict:
         }
     n_values = [r["level"] for r in levelled]
     q_values = sorted(int(r["quantifiers"]) for r in levelled)
+    domains = domain_summary(levelled) if levelled and "fun_label" in levelled[0] else None
     return {
         "places": len(rows),
         "levelled": len(levelled),
@@ -147,9 +150,34 @@ def summarise(rows: list[dict], ranks: dict[str, int] | None) -> dict:
         "spearman_n_vs_quantifiers": round(ml.spearman(n_values, [int(r["quantifiers"]) for r in levelled]), 6)
         if levelled else None,
         "areas": area_rows,
+        "domains": domains,
         "rank": rank,
         "examples": {k: sorted(v, key=lambda s: (len(s), s))[:EXAMPLES]
                      for k, v in sorted(examples.items(), key=lambda kv: label_order(kv[0]))},
+    }
+
+
+def domain_summary(levelled: list[dict]) -> dict:
+    fun_counts: dict[str, int] = {}
+    by_area: dict[str, list[int]] = {}
+    with_fun = with_type = 0
+    for r in levelled:
+        label = r["fun_label"] or "0"
+        fun_counts[label] = fun_counts.get(label, 0) + 1
+        f = int(r["q_fun"] or 0) > 0
+        with_fun += f
+        with_type += int(r["q_type"] or 0) > 0
+        a = by_area.setdefault(comp.area_of(r["module"]) if r["module"] else "Core", [0, 0])
+        a[0] += 1
+        a[1] += f
+    n = len(levelled)
+    return {
+        "levelled": n,
+        "fun_counts": sorted_counts(fun_counts),
+        "share_with_fun_or_set_quantifier": round(with_fun / n, 6),
+        "share_with_type_or_instance_binder": round(with_type / n, 6),
+        "areas": [{"area": a, "levelled": v[0], "share_with_fun_or_set_quantifier": round(v[1] / v[0], 6)}
+                  for a, v in sorted(by_area.items())],
     }
 
 

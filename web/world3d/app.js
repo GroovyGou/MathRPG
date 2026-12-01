@@ -165,6 +165,7 @@ const markup = `
       <button role="tab" id="info-tab-world" aria-controls="info-world" aria-selected="true">This world</button>
       <button role="tab" id="info-tab-layout" aria-controls="info-layout" aria-selected="false" tabindex="-1">Layout</button>
       <button role="tab" id="info-tab-keys" aria-controls="info-keys" aria-selected="false" tabindex="-1">Controls</button>
+      <button role="tab" id="info-tab-anatomy" aria-controls="info-anatomy" aria-selected="false" tabindex="-1" title="Which areas the proof uses at which depth, and where each comes in">Proof anatomy</button>
     </div>
     <div id="info-world" role="tabpanel" aria-labelledby="info-tab-world">
       <dl id="world-metrics"></dl>
@@ -173,6 +174,9 @@ const markup = `
     </div>
     <div id="info-layout" role="tabpanel" aria-labelledby="info-tab-layout" hidden>
       <div id="explanation"></div>
+    </div>
+    <div id="info-anatomy" role="tabpanel" aria-labelledby="info-tab-anatomy" hidden>
+      <div id="anatomy-body"><p class="dim">Loading the proof anatomy…</p></div>
     </div>
     <div id="info-keys" role="tabpanel" aria-labelledby="info-tab-keys" hidden>
       <ul class="dim">

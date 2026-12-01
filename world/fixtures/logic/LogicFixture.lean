@@ -83,4 +83,22 @@ def Unbounded (f : ℕ → ℕ) : Prop := ∀ b : ℕ, ∃ n : ℕ, b < f n
 axiom unbounded_succ : Unbounded Nat.succ
 #logic_expect LogicFixture.unbounded_succ "0" 0 1
 
+axiom fun_forall : ∀ f : ℕ → ℕ, ∃ n : ℕ, f n = 0
+#logic_domain_expect LogicFixture.fun_forall 1 0 "Π" 1
+
+axiom set_exists : ∃ s : Set ℕ, ∀ n : ℕ, n ∈ s
+#logic_domain_expect LogicFixture.set_exists 1 0 "Σ" 1
+
+axiom fun_alternate : ∀ f : ℕ → ℕ, ∃ g : ℕ → ℕ, ∀ n : ℕ, g (f n) = n
+#logic_domain_expect LogicFixture.fun_alternate 2 0 "Π" 2
+
+axiom filter_forall : ∀ F : Filter ℕ, F = F
+#logic_domain_expect LogicFixture.filter_forall 1 0 "Π" 1
+
+#logic_domain_expect LogicFixture.group_binders 0 2 "0" 0
+#logic_domain_expect LogicFixture.forall_exists 0 0 "0" 0
+#logic_domain_expect LogicFixture.continuous_comp 1 0 "Π" 1
+#logic_domain_expect LogicFixture.eps_delta 0 0 "0" 0
+#logic_domain_expect LogicFixture.Unbounded 0 0 "0" 0
+
 end LogicFixture

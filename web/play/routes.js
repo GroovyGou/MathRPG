@@ -7,6 +7,7 @@ export const routes = Object.freeze({
   "/raids": ["raids", "../world3d/raid.js"],
   "/raid/:world": ["raid", "../world3d/raid.js"],
   "/stories": ["stories", "./stories.js"],
+  "/claims": ["claims", "./claims.js"],
   "/help": ["help", "./help.js"],
   "/help/:topic": ["helpTopic", "./help.js"],
   "/settings": ["settings", "./settings.js"],
@@ -32,6 +33,7 @@ export const learn = Object.freeze([
   ["Lessons", "#/lessons", "Six short guided steps, from moving on the map to checking your first proof."],
   ["Encounters", "#/encounters", "ε–δ games: play the Prover or the Refuter, and see which side Lean says wins."],
   ["Aphorisms and frames", "#/stories", "Short claims about mathematics, measured: which survive a change of frame."],
+  ["Claims", "#/claims", "Every public claim of the project: its kind, its status, its evidence and the command that reproduces it."],
   ["Help", "#/help", "How the game works, controls, shapes and colours, fog, gateways, run categories and sources."],
 ]);
 export const mywork = Object.freeze([
@@ -140,6 +142,7 @@ export function trail(route, labels = {}) {
     case "encounters": parts = [menuPart, learnPart, part("Encounters")]; break;
     case "encounter": parts = [menuPart, learnPart, part("Encounters", "#/encounters"), part(args.id)]; break;
     case "stories": parts = [menuPart, learnPart, part("Aphorisms and frames")]; break;
+    case "claims": parts = [menuPart, learnPart, part("Claims")]; break;
     case "help": parts = [menuPart, learnPart, part("Help")]; break;
     case "helpTopic": parts = [menuPart, learnPart, part("Help", "#/help"), part(labels.help?.[args.topic] ?? args.topic)];
       break;

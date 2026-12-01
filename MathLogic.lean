@@ -4,7 +4,7 @@ candidate axis of the map. Syntactic only: no definition is unfolded (design/log
 
   #place_logic "out.tsv"
 writes one line per place, sorted by name, with a header line:
-  name  kind  n  quantifiers  hidden  mixed  source  module
+  name  kind  n  quantifiers  hidden  mixed  source  module  q_fun  q_type  fun_kind  fun_n
 The places are exactly those of MathRank.lean (`MathRank.roleOf … == .place`): this file imports MathRank and calls
 its role rules, it does not repeat them.
 
@@ -62,10 +62,13 @@ structure Lv where
   q : Nat := 0
   h : Nat := 0
   err : Nat := 0
+  qf : Nat := 0
+  qt : Nat := 0
   deriving Inhabited
 
 def Lv.join (a b : Lv) : Lv :=
-  { s := max a.s b.s, p := max a.p b.p, q := a.q + b.q, h := a.h + b.h, err := a.err + b.err }
+  { s := max a.s b.s, p := max a.p b.p, q := a.q + b.q, h := a.h + b.h, err := a.err + b.err,
+    qf := a.qf + b.qf, qt := a.qt + b.qt }
 
 /-- Put a universal quantifier in front: every path now starts with a universal block. -/
 def Lv.univ (a : Lv) : Lv := { a with p := max a.p (max (a.s + 1) 1), s := 0, q := a.q + 1 }
@@ -93,57 +96,87 @@ def hidesQuantifiers (env : Environment) (c : Name) : Bool :=
 def isPropSafe (e : Expr) : MetaM (Bool × Nat) := do
   try return (← isProp e, 0) catch _ => return (false, 1)
 
+inductive Dom where
+  | obj
+  | func
+  | type
+  deriving BEq, Inhabited
+
+def domainOf (d : Expr) : MetaM Dom := do
+  let d := d.consumeMData
+  if d.isSort then return .type
+  if d.isForall then return .func
+  match d.getAppFn.consumeMData with
+  | .const c _ =>
+    if c == ``Set || c == ``Filter then return .func
+  | _ => pure ()
+  let cls ← try isClass? d catch _ => pure none
+  if cls.isSome then return .type
+  return .obj
+
+def Lv.tag (a : Lv) (dom : Dom) : Lv :=
+  match dom with
+  | .func => { a with qf := a.qf + 1 }
+  | .type => { a with qt := a.qt + 1 }
+  | .obj => a
+
+def Lv.quant (body : Lv) (pos univ : Bool) (dom : Dom) (funOnly : Bool) : Lv :=
+  if funOnly && dom != .func then body
+  else ((if pos == univ then body.univ else body.exist).tag dom)
+
 /-- The reading of the task's definition (header of this file). `pos`: the polarity. -/
-partial def readFormula (env : Environment) (pos : Bool) (e : Expr) : MetaM Lv := do
+partial def readFormula (env : Environment) (pos : Bool) (e : Expr) (funOnly : Bool := false) : MetaM Lv := do
   let e := e.consumeMData
   match e with
   | .forallE n d b bi =>
     let (dProp, err) ← isPropSafe d
-    let body ← withLocalDecl n bi d fun x => readFormula env pos (b.instantiate1 x)
+    let body ← withLocalDecl n bi d fun x => readFormula env pos (b.instantiate1 x) funOnly
     if dProp then
-      let hyp ← readFormula env (!pos) d
+      let hyp ← readFormula env (!pos) d funOnly
       return { hyp.join body with err := hyp.err + body.err + err }
     else
-      let r := if pos then body.univ else body.exist
+      let dom ← domainOf d
+      let r := body.quant pos true dom funOnly
       return { r with err := r.err + err }
   | _ =>
     let args := e.getAppArgs
     match e.getAppFn.consumeMData with
     | .const c _ =>
       if c == ``Not && args.size == 1 then
-        readFormula env (!pos) args[0]!
+        readFormula env (!pos) args[0]! funOnly
       else if (c == ``Exists || c == ``ExistsUnique) && args.size == 2 then
         let α := args[0]!
         let body ← match args[1]!.consumeMData with
-          | .lam n d b bi => withLocalDecl n bi d fun x => readFormula env pos (b.instantiate1 x)
-          | p => withLocalDeclD `x α fun x => readFormula env pos (mkApp p x)
+          | .lam n d b bi => withLocalDecl n bi d fun x => readFormula env pos (b.instantiate1 x) funOnly
+          | p => withLocalDeclD `x α fun x => readFormula env pos (mkApp p x) funOnly
         let (aProp, err) ← isPropSafe α
         if aProp then
-          let lhs ← readFormula env pos α
+          let lhs ← readFormula env pos α funOnly
           return { lhs.join body with err := lhs.err + body.err + err }
         else
-          let r := if pos then body.exist else body.univ
+          let dom ← domainOf α
+          let r := body.quant pos false dom funOnly
           return { r with err := r.err + err }
       else if (c == ``And || c == ``Or) && args.size == 2 then
-        return (← readFormula env pos args[0]!).join (← readFormula env pos args[1]!)
+        return (← readFormula env pos args[0]! funOnly).join (← readFormula env pos args[1]! funOnly)
       else if c == ``Iff && args.size == 2 then
         -- both sides in both polarities for the level; the counts once per side (each binder and leaf is one)
         let a := args[0]!
         let b := args[1]!
-        let (ap, an, bp, bn) := (← readFormula env pos a, ← readFormula env (!pos) a,
-          ← readFormula env pos b, ← readFormula env (!pos) b)
+        let (ap, an, bp, bn) := (← readFormula env pos a funOnly, ← readFormula env (!pos) a funOnly,
+          ← readFormula env pos b funOnly, ← readFormula env (!pos) b funOnly)
         let r := (ap.join an).join (bp.join bn)
-        return { r with q := ap.q + bp.q, h := ap.h + bp.h }
+        return { r with q := ap.q + bp.q, h := ap.h + bp.h, qf := ap.qf + bp.qf, qt := ap.qt + bp.qt }
       else
         return { h := if hidesQuantifiers env c then 1 else 0 }
     | _ => return {}
 
 /-- What a constant is read on: its type (a statement), its value (a Prop-valued predicate) or nothing. -/
-def readPlace (env : Environment) (ci : ConstantInfo) : MetaM (String × Lv) := do
+def readPlace (env : Environment) (ci : ConstantInfo) (funOnly : Bool := false) : MetaM (String × Lv) := do
   let atType : MetaM (String × Lv) := do
     let (tProp, err) ← isPropSafe ci.type
     if err > 0 then return ("error", { err })
-    if tProp then return ("type", ← readFormula env true ci.type)
+    if tProp then return ("type", ← readFormula env true ci.type funOnly)
     return ("none", {})
   match ci with
   | .thmInfo _ | .axiomInfo _ | .opaqueInfo _ => atType
@@ -152,7 +185,7 @@ def readPlace (env : Environment) (ci : ConstantInfo) : MetaM (String × Lv) := 
     if r.1 != "none" then return r
     if !d.type.getForallBody.isProp then return ("none", {})
     -- a predicate: read the formula it is defined as, under its parameters' `fun`s (not unfolded further)
-    let lv ← lambdaTelescope d.value fun _ body => readFormula env true body
+    let lv ← lambdaTelescope d.value fun _ body => readFormula env true body funOnly
     return ("value", lv)
   | _ => return ("none", {})
 
@@ -165,9 +198,12 @@ def logicRow (env : Environment) (n : Name) (ci : ConstantInfo) : CoreM (String 
     | none => ""
   if src == "none" || src == "error" then
     let k := if src == "error" then "?" else "-"
-    return (k, s!"{k}\t\t\t\t\t{src}\t{modName}")
+    return (k, s!"{k}\t\t\t\t\t{src}\t{modName}\t\t\t\t")
+  let (_, fl) ← try (readPlace env ci true).run' catch _ => pure ("error", ({ err := 1 } : Lv))
+  let (fk, flvl, _) := fl.level
   let (k, lvl, mixed) := lv.level
-  return (if k == "0" then "0" else s!"{k}{lvl}", s!"{k}\t{lvl}\t{lv.q}\t{lv.h}\t{if mixed then 1 else 0}\t{src}\t{modName}")
+  return (if k == "0" then "0" else s!"{k}{lvl}",
+    s!"{k}\t{lvl}\t{lv.q}\t{lv.h}\t{if mixed then 1 else 0}\t{src}\t{modName}\t{lv.qf}\t{lv.qt}\t{fk}\t{flvl}")
 
 /-- `VmHWM` and `RssAnon` of this process, from /proc/self/status (empty when not on Linux). -/
 def memoryLine : IO String := do
@@ -189,7 +225,7 @@ def runLogic (path : String) : CommandElabM Unit := do
   let (places, _) ← (job.run {} : IO _)
   let places := places.qsort (fun a b => a.1.toString < b.1.toString)
   let h ← IO.FS.Handle.mk path .write
-  h.putStrLn "name\tkind\tn\tquantifiers\thidden\tmixed\tsource\tmodule"
+  h.putStrLn "name\tkind\tn\tquantifiers\thidden\tmixed\tsource\tmodule\tq_fun\tq_type\tfun_kind\tfun_n"
   let mut count : Std.HashMap String Nat := {}
   for (n, ci) in places do
     let (lvl, row) ← liftCoreM (logicRow env n ci)
@@ -214,6 +250,18 @@ elab "#logic_expect " id:ident kind:str lvl:num hid:num : command => do
   let ok := k == kind.getString && got == lvl.getNat && lv.err == 0 && lv.h == hid.getNat
   let lab (k : String) (v : Nat) : String := if k == "0" then "0" else s!"{k}{v}"
   let msg := m!"{n}: {lab k got} hidden {lv.h} (source {src}, quantifiers {lv.q}, mixed {mixed}); expected {lab kind.getString lvl.getNat} hidden {hid.getNat}"
+  if ok then logInfo m!"logic ok {msg}" else logError m!"logic FAIL {msg}"
+
+elab "#logic_domain_expect " id:ident qf:num qt:num kind:str lvl:num : command => do
+  let env ← getEnv
+  let n := id.getId
+  let some ci := env.find? n | throwError "unknown constant {n}"
+  let (_, lv) ← liftCoreM ((readPlace env ci).run')
+  let (_, fl) ← liftCoreM ((readPlace env ci true).run')
+  let (k, got, _) := fl.level
+  let ok := lv.qf == qf.getNat && lv.qt == qt.getNat && k == kind.getString && got == lvl.getNat && lv.err == 0
+  let lab (k : String) (v : Nat) : String := if k == "0" then "0" else s!"{k}{v}"
+  let msg := m!"{n}: functions or sets {lv.qf}, types {lv.qt}, level over functions or sets {lab k got}; expected {qf.getNat}, {qt.getNat}, {lab kind.getString lvl.getNat}"
   if ok then logInfo m!"logic ok {msg}" else logError m!"logic FAIL {msg}"
 
 end MathRank

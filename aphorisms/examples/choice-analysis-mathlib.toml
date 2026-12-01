@@ -1,0 +1,11 @@
+text = "Analysis rests on Classical.choice more than algebra does."
+note = "Share of places resting on choice among Mathlib.Analysis places minus the same share among Mathlib.Algebra places, per world."
+model = "mathlib"
+statistic = "share"
+x = "choice"
+among = "folder:Mathlib.Analysis"
+versus = "folder:Mathlib.Algebra"
+threshold = 0.0
+
+[frames]
+cut = ["all", 6, 3]

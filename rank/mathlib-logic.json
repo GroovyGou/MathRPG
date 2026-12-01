@@ -1248,6 +1248,188 @@
   ]
  ],
  "definition": "Read the statement with polarity (positive at the top). forall x : A with A not a Prop is a universal quantifier; with A a Prop it is an implication (A read with the polarity flipped). Exists and ExistsUnique are existential quantifiers; Not P and P -> False flip the polarity; And, Or pass through; Iff is two implications. Under negative polarity a universal counts as existential and the reverse. Everything else is a leaf; no definition is unfolded. Level: the largest number of alternating quantifier blocks along a path from the top to a leaf, with that path's outermost kind (Pi universal, Sigma existential, 0 none). Prop-valued defs are read on their own formula (source value); data, types and structures get no level.",
+ "domains": {
+  "areas": [
+   {
+    "area": "Core",
+    "levelled": 9299,
+    "share_with_fun_or_set_quantifier": 0.157866
+   },
+   {
+    "area": "Mathlib.Algebra",
+    "levelled": 42495,
+    "share_with_fun_or_set_quantifier": 0.201035
+   },
+   {
+    "area": "Mathlib.AlgebraicGeometry",
+    "levelled": 4044,
+    "share_with_fun_or_set_quantifier": 0.222305
+   },
+   {
+    "area": "Mathlib.AlgebraicTopology",
+    "levelled": 3030,
+    "share_with_fun_or_set_quantifier": 0.042904
+   },
+   {
+    "area": "Mathlib.Analysis",
+    "levelled": 25745,
+    "share_with_fun_or_set_quantifier": 0.439153
+   },
+   {
+    "area": "Mathlib.Basic",
+    "levelled": 2101,
+    "share_with_fun_or_set_quantifier": 0.262732
+   },
+   {
+    "area": "Mathlib.CategoryTheory",
+    "levelled": 28208,
+    "share_with_fun_or_set_quantifier": 0.085295
+   },
+   {
+    "area": "Mathlib.Combinatorics",
+    "levelled": 6855,
+    "share_with_fun_or_set_quantifier": 0.308388
+   },
+   {
+    "area": "Mathlib.Computability",
+    "levelled": 1264,
+    "share_with_fun_or_set_quantifier": 0.41693
+   },
+   {
+    "area": "Mathlib.Condensed",
+    "levelled": 146,
+    "share_with_fun_or_set_quantifier": 0.280822
+   },
+   {
+    "area": "Mathlib.Control",
+    "levelled": 259,
+    "share_with_fun_or_set_quantifier": 0.930502
+   },
+   {
+    "area": "Mathlib.Data",
+    "levelled": 18424,
+    "share_with_fun_or_set_quantifier": 0.444095
+   },
+   {
+    "area": "Mathlib.Dynamics",
+    "levelled": 839,
+    "share_with_fun_or_set_quantifier": 0.690107
+   },
+   {
+    "area": "Mathlib.FieldTheory",
+    "levelled": 2367,
+    "share_with_fun_or_set_quantifier": 0.082383
+   },
+   {
+    "area": "Mathlib.Geometry",
+    "levelled": 5527,
+    "share_with_fun_or_set_quantifier": 0.413787
+   },
+   {
+    "area": "Mathlib.GroupTheory",
+    "levelled": 7314,
+    "share_with_fun_or_set_quantifier": 0.191961
+   },
+   {
+    "area": "Mathlib.InformationTheory",
+    "levelled": 124,
+    "share_with_fun_or_set_quantifier": 0.524194
+   },
+   {
+    "area": "Mathlib.LinearAlgebra",
+    "levelled": 10535,
+    "share_with_fun_or_set_quantifier": 0.251827
+   },
+   {
+    "area": "Mathlib.Logic",
+    "levelled": 1803,
+    "share_with_fun_or_set_quantifier": 0.605103
+   },
+   {
+    "area": "Mathlib.MeasureTheory",
+    "levelled": 11401,
+    "share_with_fun_or_set_quantifier": 0.728182
+   },
+   {
+    "area": "Mathlib.ModelTheory",
+    "levelled": 1152,
+    "share_with_fun_or_set_quantifier": 0.385417
+   },
+   {
+    "area": "Mathlib.NumberTheory",
+    "levelled": 6052,
+    "share_with_fun_or_set_quantifier": 0.131857
+   },
+   {
+    "area": "Mathlib.Order",
+    "levelled": 16198,
+    "share_with_fun_or_set_quantifier": 0.506853
+   },
+   {
+    "area": "Mathlib.Probability",
+    "levelled": 3767,
+    "share_with_fun_or_set_quantifier": 0.738519
+   },
+   {
+    "area": "Mathlib.RepresentationTheory",
+    "levelled": 1416,
+    "share_with_fun_or_set_quantifier": 0.067797
+   },
+   {
+    "area": "Mathlib.RingTheory",
+    "levelled": 15908,
+    "share_with_fun_or_set_quantifier": 0.135592
+   },
+   {
+    "area": "Mathlib.SetTheory",
+    "levelled": 2754,
+    "share_with_fun_or_set_quantifier": 0.250182
+   },
+   {
+    "area": "Mathlib.Tactic",
+    "levelled": 481,
+    "share_with_fun_or_set_quantifier": 0.378378
+   },
+   {
+    "area": "Mathlib.Topology",
+    "levelled": 21904,
+    "share_with_fun_or_set_quantifier": 0.582405
+   }
+  ],
+  "fun_counts": [
+   [
+    "0",
+    170312
+   ],
+   [
+    "Π1",
+    77812
+   ],
+   [
+    "Σ1",
+    565
+   ],
+   [
+    "Π2",
+    2536
+   ],
+   [
+    "Σ2",
+    26
+   ],
+   [
+    "Π3",
+    155
+   ],
+   [
+    "Π4",
+    6
+   ]
+  ],
+  "levelled": 251412,
+  "share_with_fun_or_set_quantifier": 0.322578,
+  "share_with_type_or_instance_binder": 0.855707
+ },
  "examples": {
   "-": [
    "Ab",
@@ -1356,7 +1538,7 @@
   },
   "tsv": {
    "file": "mathlib-logic.tsv",
-   "sha256": "63124ea94ac976804ef48ce6252b0224528c0efa553afc87aec2cd1e6d12d55a"
+   "sha256": "a358dda665286b26c30ad2aabf321b8bd8621058e8a0c75c8c3911fe108ac11b"
   }
  },
  "levelled": 251412,
@@ -1493,7 +1675,7 @@
    "levelled": 5817,
    "not_in_tsv": [],
    "places": 7043,
-   "spearman_n_vs_closure_size": -0.053012,
+   "spearman_n_vs_closure_size": -0.052893,
    "spearman_n_vs_layout": {
     "layout-aligned": {
      "x": 0.046499,
@@ -1516,7 +1698,7 @@
      "y": -0.044022
     }
    },
-   "spearman_n_vs_rank": -0.059822,
+   "spearman_n_vs_rank": -0.058911,
    "top": [
     "Padic.complete'",
     "Padic.complete''",

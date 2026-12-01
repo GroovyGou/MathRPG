@@ -1,0 +1,27 @@
+name = "toy groups"
+note = "A hand-drawn toy: a few facts of finite group theory and what each one uses. Not taken from Mathlib."
+
+[places]
+Set = []
+Nat = []
+Fintype = { uses = ["Set", "Nat"], folder = "Data" }
+card = { uses = ["Fintype", "Nat"], folder = "Data" }
+Group = { uses = ["Set"], folder = "Algebra" }
+Subgroup = { uses = ["Group", "Set"], folder = "Algebra" }
+Coset = { uses = ["Subgroup"], folder = "Algebra" }
+cosets_partition = { uses = ["Coset", "Set"], folder = "Algebra" }
+card_coset = { uses = ["Coset", "card"], axioms = ["Classical.choice"], folder = "Algebra" }
+lagrange = { uses = ["cosets_partition", "card_coset", "card"], folder = "Algebra" }
+orderOf = { uses = ["Group", "Nat"], folder = "Algebra" }
+zpowers = { uses = ["Subgroup", "orderOf"], folder = "Algebra" }
+orderOf_dvd_card = { uses = ["lagrange", "zpowers"], folder = "Algebra" }
+fermat_little = { uses = ["orderOf_dvd_card", "ZMod_units"], folder = "NumberTheory" }
+ZMod = { uses = ["Nat"], folder = "Data" }
+ZMod_units = { uses = ["ZMod", "Group", "card"], folder = "Data" }
+sylow_exists = { uses = ["lagrange", "card", "Coset"], axioms = ["Classical.choice"], folder = "GroupTheory" }
+
+[worlds]
+lagrange = "lagrange"
+fermat = "fermat_little"
+sylow = "sylow_exists"
+order = "orderOf_dvd_card"

@@ -45,6 +45,7 @@ quests, raids, frames and invariants; what the kernel decides and what the game 
 | Path | What | Language |
 |---|---|---|
 | `*.lean`, `MathRPGLean/` | rank commands (`#math_rank`, `#place_edges`, `#place_modules`), the encounters' Lean claims and certificates | Lean 4 |
+| `aphorisms/`, `world/aphorism_spec.py` | aphorism specs and toy models; run `py -3 -I world/aphorism_spec.py run <spec>`; format in `docs/aphorism-specs.md` | TOML, Python |
 | `world/` | turns Lean exports into worlds, maps, raid boards and trust ledgers; most tests live here (`world/test_*.py`) | Python 3.11+, standard library only |
 | `web/play/` | the game shell (one page, hash routes in `routes.js`): menu, lessons, raids, quest cards, workbench, journal, help, settings | browser JavaScript modules, no build step |
 | `web/play/workbench/` | `editor.js` (our Lean editor), `lean.js` (Lean tokens, symbol abbreviations), `tex.js` (our LaTeX → MathML preview), `scene.js` + `scene-templates.js` (argument scenes for Manim), `media.js`, `scratch.js`, `provider.js` (talks to the check provider) | JavaScript |

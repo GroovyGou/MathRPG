@@ -1,0 +1,1124 @@
+{
+ "format": "mathrpg-aphorism-spec/1",
+ "spec": {
+  "text": "Analysis rests on Classical.choice more than algebra does.",
+  "note": "Share of places resting on choice among Mathlib.Analysis places minus the same share among Mathlib.Algebra places, per world.",
+  "model": "mathlib",
+  "statistic": "share",
+  "x": "choice",
+  "among": "folder:Mathlib.Analysis",
+  "versus": "folder:Mathlib.Algebra",
+  "threshold": 0.0,
+  "frames": {
+   "cut": [
+    "all",
+    6,
+    3
+   ]
+  }
+ },
+ "model": {
+  "label": "mathlib",
+  "places": 295010
+ },
+ "notes": [],
+ "contexts": 213,
+ "frames": [
+  "cut all, tie small",
+  "cut 6, tie small",
+  "cut 3, tie small"
+ ],
+ "reference_frame": "cut all, tie small",
+ "threshold": 0.0,
+ "summary": {
+  "at": {
+   "contexts": 112,
+   "invariance": 1.0,
+   "universality": 1.0
+  },
+  "minus": {
+   "contexts": 112,
+   "invariance": 1.0,
+   "universality": 1.0
+  },
+  "plus": {
+   "contexts": 112,
+   "invariance": 1.0,
+   "universality": 1.0
+  }
+ },
+ "reference_values": {
+  "n": 112,
+  "min": 0.466459,
+  "median": 0.725877,
+  "max": 0.795863
+ },
+ "per_context": {
+  "Q1008566": {
+   "cut all, tie small": 0.586646,
+   "cut 6, tie small": 0.614817,
+   "cut 3, tie small": 0.643537
+  },
+  "Q1032886": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1033910": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1038716": {
+   "cut all, tie small": 0.711276,
+   "cut 6, tie small": 0.757524,
+   "cut 3, tie small": 0.774319
+  },
+  "Q1047749": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1050203": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1052678": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1057919": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1065257": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1065966": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1067156": {
+   "cut all, tie small": 0.726344,
+   "cut 6, tie small": 0.765432,
+   "cut 3, tie small": 0.780427
+  },
+  "Q1067156X": {
+   "cut all, tie small": 0.733977,
+   "cut 6, tie small": 0.747253,
+   "cut 3, tie small": null
+  },
+  "Q1068085": {
+   "cut all, tie small": 0.749842,
+   "cut 6, tie small": 0.760408,
+   "cut 3, tie small": 0.789866
+  },
+  "Q1068283": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1068976": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q107710112": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1077462": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1082910": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1097021": {
+   "cut all, tie small": 0.626434,
+   "cut 6, tie small": 0.706879,
+   "cut 3, tie small": 0.668421
+  },
+  "Q11352023": {
+   "cut all, tie small": 0.713801,
+   "cut 6, tie small": 0.731191,
+   "cut 3, tie small": 0.743873
+  },
+  "Q1137014": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1137206": {
+   "cut all, tie small": 0.697291,
+   "cut 6, tie small": 0.712622,
+   "cut 3, tie small": 0.747426
+  },
+  "Q1139041": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1140119": {
+   "cut all, tie small": 0.633147,
+   "cut 6, tie small": 0.759961,
+   "cut 3, tie small": 0.776374
+  },
+  "Q1148215": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1149022": {
+   "cut all, tie small": 0.647354,
+   "cut 6, tie small": 0.755854,
+   "cut 3, tie small": 0.769082
+  },
+  "Q1149458": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q11518": {
+   "cut all, tie small": 0.760842,
+   "cut 6, tie small": 0.760769,
+   "cut 3, tie small": 0.741023
+  },
+  "Q1153584": {
+   "cut all, tie small": 0.735007,
+   "cut 6, tie small": 0.740376,
+   "cut 3, tie small": null
+  },
+  "Q1186808": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1187646": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1188392": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1191319": {
+   "cut all, tie small": 0.743375,
+   "cut 6, tie small": 0.748405,
+   "cut 3, tie small": null
+  },
+  "Q1191709": {
+   "cut all, tie small": 0.735192,
+   "cut 6, tie small": 0.73742,
+   "cut 3, tie small": 0.743902
+  },
+  "Q1194053": {
+   "cut all, tie small": 0.763246,
+   "cut 6, tie small": 0.732908,
+   "cut 3, tie small": 0.742816
+  },
+  "Q1217677": {
+   "cut all, tie small": 0.634719,
+   "cut 6, tie small": 0.723949,
+   "cut 3, tie small": 0.728706
+  },
+  "Q1227702": {
+   "cut all, tie small": 0.54641,
+   "cut 6, tie small": 0.686283,
+   "cut 3, tie small": 0.819218
+  },
+  "Q1227703": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1243340": {
+   "cut all, tie small": 0.704629,
+   "cut 6, tie small": 0.715587,
+   "cut 3, tie small": 0.700535
+  },
+  "Q1259814": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1306095": {
+   "cut all, tie small": 0.63395,
+   "cut 6, tie small": 0.746908,
+   "cut 3, tie small": 0.740795
+  },
+  "Q132427": {
+   "cut all, tie small": 0.622885,
+   "cut 6, tie small": 0.762,
+   "cut 3, tie small": 0.764097
+  },
+  "Q1346677": {
+   "cut all, tie small": 0.76292,
+   "cut 6, tie small": 0.735268,
+   "cut 3, tie small": 0.751049
+  },
+  "Q137164": {
+   "cut all, tie small": 0.737787,
+   "cut 6, tie small": 0.745731,
+   "cut 3, tie small": 0.759162
+  },
+  "Q1426292": {
+   "cut all, tie small": 0.754859,
+   "cut 6, tie small": 0.759622,
+   "cut 3, tie small": 0.759788
+  },
+  "Q1443036": {
+   "cut all, tie small": 0.629037,
+   "cut 6, tie small": 0.762272,
+   "cut 3, tie small": 0.785143
+  },
+  "Q1457052": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1471282": {
+   "cut all, tie small": 0.676014,
+   "cut 6, tie small": 0.680974,
+   "cut 3, tie small": 0.648785
+  },
+  "Q1472120": {
+   "cut all, tie small": 0.759863,
+   "cut 6, tie small": 0.780348,
+   "cut 3, tie small": 0.766631
+  },
+  "Q1477053": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1506253": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1535225": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q154210": {
+   "cut all, tie small": 0.760583,
+   "cut 6, tie small": 0.756774,
+   "cut 3, tie small": 0.730346
+  },
+  "Q1551745": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1566341": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1568811": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q16251580": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1632433": {
+   "cut all, tie small": 0.466459,
+   "cut 6, tie small": 0.64097,
+   "cut 3, tie small": 0.64375
+  },
+  "Q17005116": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q17098298": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q172298": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1727461": {
+   "cut all, tie small": 0.713276,
+   "cut 6, tie small": 0.697775,
+   "cut 3, tie small": 0.653439
+  },
+  "Q1752621": {
+   "cut all, tie small": 0.668675,
+   "cut 6, tie small": 0.791149,
+   "cut 3, tie small": 0.804718
+  },
+  "Q1766814": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q179208": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q179467": {
+   "cut all, tie small": 0.63073,
+   "cut 6, tie small": 0.756935,
+   "cut 3, tie small": 0.765824
+  },
+  "Q180345": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q180345X": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1816952": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q182505": {
+   "cut all, tie small": 0.743754,
+   "cut 6, tie small": 0.747116,
+   "cut 3, tie small": null
+  },
+  "Q188295": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q189136": {
+   "cut all, tie small": 0.777139,
+   "cut 6, tie small": 0.766136,
+   "cut 3, tie small": 0.756868
+  },
+  "Q1893717": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q190391": {
+   "cut all, tie small": 0.613807,
+   "cut 6, tie small": 0.741129,
+   "cut 3, tie small": 0.765696
+  },
+  "Q190556": {
+   "cut all, tie small": 0.750113,
+   "cut 6, tie small": 0.742481,
+   "cut 3, tie small": 0.753651
+  },
+  "Q191693": {
+   "cut all, tie small": 0.731065,
+   "cut 6, tie small": 0.739528,
+   "cut 3, tie small": null
+  },
+  "Q192760": {
+   "cut all, tie small": 0.5982,
+   "cut 6, tie small": 0.660632,
+   "cut 3, tie small": 0.704071
+  },
+  "Q193286": {
+   "cut all, tie small": 0.770572,
+   "cut 6, tie small": 0.769003,
+   "cut 3, tie small": 0.74259
+  },
+  "Q1933521": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q193878": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q193910": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q1966978": {
+   "cut all, tie small": 0.616253,
+   "cut 6, tie small": 0.750469,
+   "cut 3, tie small": 0.781321
+  },
+  "Q2027347": {
+   "cut all, tie small": 0.648318,
+   "cut 6, tie small": 0.760447,
+   "cut 3, tie small": 0.751937
+  },
+  "Q2093886": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q2096184": {
+   "cut all, tie small": 0.632325,
+   "cut 6, tie small": 0.752509,
+   "cut 3, tie small": 0.782369
+  },
+  "Q20971632": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q213603": {
+   "cut all, tie small": 0.795863,
+   "cut 6, tie small": 0.788718,
+   "cut 3, tie small": 0.791878
+  },
+  "Q220680": {
+   "cut all, tie small": 0.74239,
+   "cut 6, tie small": 0.733696,
+   "cut 3, tie small": 0.740028
+  },
+  "Q2226625": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q2226677": {
+   "cut all, tie small": 0.565891,
+   "cut 6, tie small": 0.648622,
+   "cut 3, tie small": 0.684548
+  },
+  "Q2226786": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q2226800": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q2226868": {
+   "cut all, tie small": 0.760198,
+   "cut 6, tie small": 0.757174,
+   "cut 3, tie small": 0.713144
+  },
+  "Q226014": {
+   "cut all, tie small": 0.737634,
+   "cut 6, tie small": 0.749057,
+   "cut 3, tie small": null
+  },
+  "Q2266397": {
+   "cut all, tie small": 0.760186,
+   "cut 6, tie small": 0.751671,
+   "cut 3, tie small": 0.643645
+  },
+  "Q2267175": {
+   "cut all, tie small": 0.768489,
+   "cut 6, tie small": 0.765861,
+   "cut 3, tie small": 0.721771
+  },
+  "Q2275191": {
+   "cut all, tie small": 0.728867,
+   "cut 6, tie small": 0.747906,
+   "cut 3, tie small": null
+  },
+  "Q22952648": {
+   "cut all, tie small": 0.734724,
+   "cut 6, tie small": 0.74851,
+   "cut 3, tie small": 0.75
+  },
+  "Q2379132": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q245098": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q2471737": {
+   "cut all, tie small": 0.698087,
+   "cut 6, tie small": 0.689513,
+   "cut 3, tie small": 0.696316
+  },
+  "Q2525646": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q253214": {
+   "cut all, tie small": 0.667998,
+   "cut 6, tie small": 0.746697,
+   "cut 3, tie small": 0.781962
+  },
+  "Q25378679": {
+   "cut all, tie small": 0.774883,
+   "cut 6, tie small": 0.771117,
+   "cut 3, tie small": 0.787431
+  },
+  "Q25378690": {
+   "cut all, tie small": 0.72541,
+   "cut 6, tie small": 0.743399,
+   "cut 3, tie small": null
+  },
+  "Q258374": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q2631152": {
+   "cut all, tie small": 0.736029,
+   "cut 6, tie small": 0.737561,
+   "cut 3, tie small": 0.753623
+  },
+  "Q26708": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q276082": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q282649": {
+   "cut all, tie small": 0.619367,
+   "cut 6, tie small": 0.727713,
+   "cut 3, tie small": 0.735499
+  },
+  "Q285719": {
+   "cut all, tie small": 0.765988,
+   "cut 6, tie small": 0.768443,
+   "cut 3, tie small": 0.739782
+  },
+  "Q288465": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q2919401": {
+   "cut all, tie small": 0.732334,
+   "cut 6, tie small": 0.714955,
+   "cut 3, tie small": 0.720919
+  },
+  "Q303402": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q318767": {
+   "cut all, tie small": 0.762613,
+   "cut 6, tie small": 0.755469,
+   "cut 3, tie small": 0.776078
+  },
+  "Q3229335": {
+   "cut all, tie small": 0.635617,
+   "cut 6, tie small": 0.776058,
+   "cut 3, tie small": 0.763559
+  },
+  "Q3229352": {
+   "cut all, tie small": 0.735294,
+   "cut 6, tie small": 0.73133,
+   "cut 3, tie small": null
+  },
+  "Q338886": {
+   "cut all, tie small": 0.643215,
+   "cut 6, tie small": 0.722197,
+   "cut 3, tie small": 0.750148
+  },
+  "Q3527102": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q3527118": {
+   "cut all, tie small": 0.705374,
+   "cut 6, tie small": 0.718117,
+   "cut 3, tie small": 0.788162
+  },
+  "Q3527166": {
+   "cut all, tie small": 0.743729,
+   "cut 6, tie small": 0.753191,
+   "cut 3, tie small": null
+  },
+  "Q3527189": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q3527205": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q3527215": {
+   "cut all, tie small": 0.744647,
+   "cut 6, tie small": 0.735613,
+   "cut 3, tie small": 0.716834
+  },
+  "Q3527217": {
+   "cut all, tie small": 0.789194,
+   "cut 6, tie small": 0.780412,
+   "cut 3, tie small": 0.804428
+  },
+  "Q3527219": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q3527230": {
+   "cut all, tie small": 0.645458,
+   "cut 6, tie small": 0.722252,
+   "cut 3, tie small": 0.76884
+  },
+  "Q3527241": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q3527250": {
+   "cut all, tie small": 0.635822,
+   "cut 6, tie small": 0.768143,
+   "cut 3, tie small": 0.762894
+  },
+  "Q3527263": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q386292": {
+   "cut all, tie small": 0.546937,
+   "cut 6, tie small": 0.741294,
+   "cut 3, tie small": 0.758509
+  },
+  "Q3984053": {
+   "cut all, tie small": 0.63073,
+   "cut 6, tie small": 0.756935,
+   "cut 3, tie small": 0.765824
+  },
+  "Q4116459": {
+   "cut all, tie small": 0.640903,
+   "cut 6, tie small": 0.745678,
+   "cut 3, tie small": 0.798857
+  },
+  "Q420714": {
+   "cut all, tie small": 0.700417,
+   "cut 6, tie small": 0.74023,
+   "cut 3, tie small": 0.759768
+  },
+  "Q422187": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q4378868": {
+   "cut all, tie small": 0.635186,
+   "cut 6, tie small": 0.770957,
+   "cut 3, tie small": 0.768535
+  },
+  "Q459547": {
+   "cut all, tie small": 0.75985,
+   "cut 6, tie small": 0.750584,
+   "cut 3, tie small": 0.66797
+  },
+  "Q468391": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q4695203": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q470877": {
+   "cut all, tie small": 0.629148,
+   "cut 6, tie small": 0.758762,
+   "cut 3, tie small": 0.742443
+  },
+  "Q472883": {
+   "cut all, tie small": 0.55277,
+   "cut 6, tie small": 0.751604,
+   "cut 3, tie small": null
+  },
+  "Q474881": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q4830725": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q4878586": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q4950096": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q4971339": {
+   "cut all, tie small": 0.771152,
+   "cut 6, tie small": 0.769403,
+   "cut 3, tie small": 0.748635
+  },
+  "Q505798": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q510197": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q513028": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q5165492": {
+   "cut all, tie small": 0.735274,
+   "cut 6, tie small": 0.741727,
+   "cut 3, tie small": null
+  },
+  "Q5171652": {
+   "cut all, tie small": 0.740992,
+   "cut 6, tie small": 0.751192,
+   "cut 3, tie small": null
+  },
+  "Q530152": {
+   "cut all, tie small": 0.626817,
+   "cut 6, tie small": 0.775205,
+   "cut 3, tie small": 0.773608
+  },
+  "Q536640": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q537618": {
+   "cut all, tie small": 0.781641,
+   "cut 6, tie small": 0.768657,
+   "cut 3, tie small": 0.783333
+  },
+  "Q5421989": {
+   "cut all, tie small": 0.760142,
+   "cut 6, tie small": 0.763875,
+   "cut 3, tie small": 0.669282
+  },
+  "Q5437947": {
+   "cut all, tie small": 0.735007,
+   "cut 6, tie small": 0.741121,
+   "cut 3, tie small": null
+  },
+  "Q5445112": {
+   "cut all, tie small": 0.620112,
+   "cut 6, tie small": 0.733375,
+   "cut 3, tie small": 0.744345
+  },
+  "Q5463860": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q550402": {
+   "cut all, tie small": 0.551644,
+   "cut 6, tie small": 0.748011,
+   "cut 3, tie small": 0.734307
+  },
+  "Q5566491": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q5638886": {
+   "cut all, tie small": 0.721311,
+   "cut 6, tie small": 0.754484,
+   "cut 3, tie small": 0.775769
+  },
+  "Q570779": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q576478": {
+   "cut all, tie small": 0.635501,
+   "cut 6, tie small": 0.765795,
+   "cut 3, tie small": 0.765997
+  },
+  "Q595466": {
+   "cut all, tie small": 0.774956,
+   "cut 6, tie small": 0.764398,
+   "cut 3, tie small": 0.762208
+  },
+  "Q609612": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q619985": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q632546": {
+   "cut all, tie small": 0.688041,
+   "cut 6, tie small": 0.602517,
+   "cut 3, tie small": null
+  },
+  "Q642620": {
+   "cut all, tie small": 0.472344,
+   "cut 6, tie small": 0.466791,
+   "cut 3, tie small": 0.383054
+  },
+  "Q643826": {
+   "cut all, tie small": 0.651049,
+   "cut 6, tie small": 0.755054,
+   "cut 3, tie small": 0.744303
+  },
+  "Q656198": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q656645": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q656772": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q660799": {
+   "cut all, tie small": 0.756492,
+   "cut 6, tie small": 0.723983,
+   "cut 3, tie small": 0.681886
+  },
+  "Q670235": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q6783821": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q6813106": {
+   "cut all, tie small": 0.630822,
+   "cut 6, tie small": 0.754264,
+   "cut 3, tie small": 0.78008
+  },
+  "Q716171": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q718875": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q720469": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q7208500": {
+   "cut all, tie small": 0.625982,
+   "cut 6, tie small": 0.759137,
+   "cut 3, tie small": 0.766926
+  },
+  "Q7249519": {
+   "cut all, tie small": 0.718844,
+   "cut 6, tie small": 0.75543,
+   "cut 3, tie small": 0.739927
+  },
+  "Q727102": {
+   "cut all, tie small": 0.770572,
+   "cut 6, tie small": 0.769971,
+   "cut 3, tie small": 0.772569
+  },
+  "Q739403": {
+   "cut all, tie small": 0.763925,
+   "cut 6, tie small": 0.749639,
+   "cut 3, tie small": 0.738165
+  },
+  "Q7432915": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q7433182": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q752375": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q756946": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q764287": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q765987": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q7660749": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q776578": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q7888360": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q791663": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q810431": {
+   "cut all, tie small": 0.6185,
+   "cut 6, tie small": 0.72305,
+   "cut 3, tie small": 0.751032
+  },
+  "Q842953": {
+   "cut all, tie small": 0.733496,
+   "cut 6, tie small": 0.744501,
+   "cut 3, tie small": 0.750633
+  },
+  "Q848375": {
+   "cut all, tie small": 0.751781,
+   "cut 6, tie small": 0.764487,
+   "cut 3, tie small": 0.765487
+  },
+  "Q853067": {
+   "cut all, tie small": 0.755408,
+   "cut 6, tie small": 0.744585,
+   "cut 3, tie small": 0.757412
+  },
+  "Q859122": {
+   "cut all, tie small": 0.753837,
+   "cut 6, tie small": 0.758933,
+   "cut 3, tie small": 0.754197
+  },
+  "Q866116": {
+   "cut all, tie small": 0.780303,
+   "cut 6, tie small": 0.783706,
+   "cut 3, tie small": 0.778857
+  },
+  "Q869647": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q872088": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q877489": {
+   "cut all, tie small": 0.771849,
+   "cut 6, tie small": 0.774452,
+   "cut 3, tie small": 0.760306
+  },
+  "Q914517": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "Q931001": {
+   "cut all, tie small": 0.762636,
+   "cut 6, tie small": 0.766481,
+   "cut 3, tie small": 0.762946
+  },
+  "Q939927": {
+   "cut all, tie small": 0.605806,
+   "cut 6, tie small": 0.749808,
+   "cut 3, tie small": 0.765306
+  },
+  "Q943246": {
+   "cut all, tie small": 0.551085,
+   "cut 6, tie small": 0.651652,
+   "cut 3, tie small": 0.745946
+  },
+  "Q944297": {
+   "cut all, tie small": 0.740741,
+   "cut 6, tie small": 0.734007,
+   "cut 3, tie small": 0.752547
+  },
+  "Q967972": {
+   "cut all, tie small": 0.632687,
+   "cut 6, tie small": 0.75383,
+   "cut 3, tie small": 0.763711
+  },
+  "Q978688": {
+   "cut all, tie small": 0.784946,
+   "cut 6, tie small": 0.785199,
+   "cut 3, tie small": 0.781382
+  },
+  "Q9993851": {
+   "cut all, tie small": 0.754625,
+   "cut 6, tie small": 0.763002,
+   "cut 3, tie small": 0.767231
+  },
+  "ivt": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "statement:FermatLastTheorem": {
+   "cut all, tie small": null,
+   "cut 6, tie small": null,
+   "cut 3, tie small": null
+  },
+  "statement:RiemannHypothesis": {
+   "cut all, tie small": 0.616654,
+   "cut 6, tie small": 0.779894,
+   "cut 3, tie small": 0.809633
+  }
+ },
+ "seconds": 8.208
+}

@@ -1,0 +1,1116 @@
+{
+ "format": "mathrpg-aphorism-spec/1",
+ "spec": {
+  "text": "Deeper results stand on more.",
+  "note": "Three translations of deeper, read at each world's top: the rank in Mathlib, and the closure and the rank counted inside the 6-step view a world page shows.",
+  "kind": "translations",
+  "model": "mathlib",
+  "measures": [
+   "rank",
+   "closure",
+   "rank_in_view"
+  ],
+  "frames": {
+   "cut": [
+    6
+   ]
+  }
+ },
+ "model": {
+  "label": "mathlib",
+  "places": 295010
+ },
+ "notes": [],
+ "contexts": 213,
+ "frames": [
+  "cut 6, tie small"
+ ],
+ "reference_frame": "cut 6, tie small",
+ "units": "the tops of the worlds",
+ "translations": {
+  "readings": [
+   "rank",
+   "closure",
+   "rank_in_view"
+  ],
+  "worlds": 213,
+  "pairs": 22578,
+  "disagreeing_pairs": 3302,
+  "disagreeing_share": 0.1462,
+  "majority_3_cycles": 1064,
+  "triples": 1587986,
+  "spearman": {
+   "rank~closure": 0.922650579996968,
+   "rank~rank_in_view": 0.951111071949627,
+   "closure~rank_in_view": 0.9433865966914717
+  }
+ },
+ "values": {
+  "Q1008566": {
+   "rank": 223.0,
+   "closure": 6576.0,
+   "rank_in_view": 113.0
+  },
+  "Q1032886": {
+   "rank": 22.0,
+   "closure": 392.0,
+   "rank_in_view": 20.0
+  },
+  "Q1033910": {
+   "rank": 19.0,
+   "closure": 308.0,
+   "rank_in_view": 19.0
+  },
+  "Q1038716": {
+   "rank": 139.0,
+   "closure": 4578.0,
+   "rank_in_view": 106.0
+  },
+  "Q1047749": {
+   "rank": 48.0,
+   "closure": 1816.0,
+   "rank_in_view": 40.0
+  },
+  "Q1050203": {
+   "rank": 32.0,
+   "closure": 287.0,
+   "rank_in_view": 24.0
+  },
+  "Q1052678": {
+   "rank": 44.0,
+   "closure": 684.0,
+   "rank_in_view": 27.0
+  },
+  "Q1057919": {
+   "rank": 73.0,
+   "closure": 2194.0,
+   "rank_in_view": 40.0
+  },
+  "Q1065257": {
+   "rank": 26.0,
+   "closure": 520.0,
+   "rank_in_view": 23.0
+  },
+  "Q1065966": {
+   "rank": 25.0,
+   "closure": 499.0,
+   "rank_in_view": 24.0
+  },
+  "Q1067156": {
+   "rank": 177.0,
+   "closure": 6154.0,
+   "rank_in_view": 124.0
+  },
+  "Q1067156X": {
+   "rank": 147.0,
+   "closure": 4461.0,
+   "rank_in_view": 104.0
+  },
+  "Q1068085": {
+   "rank": 119.0,
+   "closure": 4001.0,
+   "rank_in_view": 100.0
+  },
+  "Q1068283": {
+   "rank": 64.0,
+   "closure": 1765.0,
+   "rank_in_view": 39.0
+  },
+  "Q1068976": {
+   "rank": 94.0,
+   "closure": 4079.0,
+   "rank_in_view": 61.0
+  },
+  "Q107710112": {
+   "rank": 38.0,
+   "closure": 681.0,
+   "rank_in_view": 24.0
+  },
+  "Q1077462": {
+   "rank": 29.0,
+   "closure": 391.0,
+   "rank_in_view": 23.0
+  },
+  "Q1082910": {
+   "rank": 67.0,
+   "closure": 2957.0,
+   "rank_in_view": 47.0
+  },
+  "Q1097021": {
+   "rank": 189.0,
+   "closure": 6688.0,
+   "rank_in_view": 123.0
+  },
+  "Q11352023": {
+   "rank": 164.0,
+   "closure": 6052.0,
+   "rank_in_view": 121.0
+  },
+  "Q1137014": {
+   "rank": 33.0,
+   "closure": 465.0,
+   "rank_in_view": 24.0
+  },
+  "Q1137206": {
+   "rank": 135.0,
+   "closure": 5364.0,
+   "rank_in_view": 113.0
+  },
+  "Q1139041": {
+   "rank": 64.0,
+   "closure": 1496.0,
+   "rank_in_view": 31.0
+  },
+  "Q1140119": {
+   "rank": 216.0,
+   "closure": 6566.0,
+   "rank_in_view": 123.0
+  },
+  "Q1148215": {
+   "rank": 79.0,
+   "closure": 5478.0,
+   "rank_in_view": 50.0
+  },
+  "Q1149022": {
+   "rank": 189.0,
+   "closure": 7717.0,
+   "rank_in_view": 146.0
+  },
+  "Q1149458": {
+   "rank": 43.0,
+   "closure": 683.0,
+   "rank_in_view": 26.0
+  },
+  "Q11518": {
+   "rank": 142.0,
+   "closure": 3747.0,
+   "rank_in_view": 118.0
+  },
+  "Q1153584": {
+   "rank": 134.0,
+   "closure": 4941.0,
+   "rank_in_view": 99.0
+  },
+  "Q1186808": {
+   "rank": 65.0,
+   "closure": 1087.0,
+   "rank_in_view": 30.0
+  },
+  "Q1187646": {
+   "rank": 23.0,
+   "closure": 338.0,
+   "rank_in_view": 22.0
+  },
+  "Q1188392": {
+   "rank": 42.0,
+   "closure": 817.0,
+   "rank_in_view": 35.0
+  },
+  "Q1191319": {
+   "rank": 141.0,
+   "closure": 4356.0,
+   "rank_in_view": 109.0
+  },
+  "Q1191709": {
+   "rank": 141.0,
+   "closure": 4936.0,
+   "rank_in_view": 104.0
+  },
+  "Q1194053": {
+   "rank": 116.0,
+   "closure": 4234.0,
+   "rank_in_view": 107.0
+  },
+  "Q1217677": {
+   "rank": 193.0,
+   "closure": 7923.0,
+   "rank_in_view": 124.0
+  },
+  "Q1227702": {
+   "rank": 244.0,
+   "closure": 8123.0,
+   "rank_in_view": 120.0
+  },
+  "Q1227703": {
+   "rank": 81.0,
+   "closure": 2488.0,
+   "rank_in_view": 76.0
+  },
+  "Q1243340": {
+   "rank": 64.0,
+   "closure": 2091.0,
+   "rank_in_view": 50.0
+  },
+  "Q1259814": {
+   "rank": 19.0,
+   "closure": 672.0,
+   "rank_in_view": 18.0
+  },
+  "Q1306095": {
+   "rank": 217.0,
+   "closure": 9874.0,
+   "rank_in_view": 150.0
+  },
+  "Q132427": {
+   "rank": 230.0,
+   "closure": 6617.0,
+   "rank_in_view": 117.0
+  },
+  "Q1346677": {
+   "rank": 118.0,
+   "closure": 4515.0,
+   "rank_in_view": 105.0
+  },
+  "Q137164": {
+   "rank": 130.0,
+   "closure": 4441.0,
+   "rank_in_view": 104.0
+  },
+  "Q1426292": {
+   "rank": 115.0,
+   "closure": 5271.0,
+   "rank_in_view": 109.0
+  },
+  "Q1443036": {
+   "rank": 198.0,
+   "closure": 8557.0,
+   "rank_in_view": 156.0
+  },
+  "Q1457052": {
+   "rank": 32.0,
+   "closure": 488.0,
+   "rank_in_view": 25.0
+  },
+  "Q1471282": {
+   "rank": 64.0,
+   "closure": 1529.0,
+   "rank_in_view": 47.0
+  },
+  "Q1472120": {
+   "rank": 121.0,
+   "closure": 4389.0,
+   "rank_in_view": 109.0
+  },
+  "Q1477053": {
+   "rank": 105.0,
+   "closure": 3772.0,
+   "rank_in_view": 96.0
+  },
+  "Q1506253": {
+   "rank": 38.0,
+   "closure": 530.0,
+   "rank_in_view": 24.0
+  },
+  "Q1535225": {
+   "rank": 42.0,
+   "closure": 495.0,
+   "rank_in_view": 27.0
+  },
+  "Q154210": {
+   "rank": 133.0,
+   "closure": 3612.0,
+   "rank_in_view": 112.0
+  },
+  "Q1551745": {
+   "rank": 54.0,
+   "closure": 292.0,
+   "rank_in_view": 21.0
+  },
+  "Q1566341": {
+   "rank": 47.0,
+   "closure": 985.0,
+   "rank_in_view": 29.0
+  },
+  "Q1568811": {
+   "rank": 104.0,
+   "closure": 4064.0,
+   "rank_in_view": 97.0
+  },
+  "Q16251580": {
+   "rank": 44.0,
+   "closure": 1454.0,
+   "rank_in_view": 35.0
+  },
+  "Q1632433": {
+   "rank": 81.0,
+   "closure": 3026.0,
+   "rank_in_view": 56.0
+  },
+  "Q17005116": {
+   "rank": 24.0,
+   "closure": 522.0,
+   "rank_in_view": 21.0
+  },
+  "Q17098298": {
+   "rank": 52.0,
+   "closure": 1498.0,
+   "rank_in_view": 28.0
+  },
+  "Q172298": {
+   "rank": 48.0,
+   "closure": 931.0,
+   "rank_in_view": 24.0
+  },
+  "Q1727461": {
+   "rank": 147.0,
+   "closure": 4415.0,
+   "rank_in_view": 111.0
+  },
+  "Q1752621": {
+   "rank": 92.0,
+   "closure": 3841.0,
+   "rank_in_view": 84.0
+  },
+  "Q1766814": {
+   "rank": 54.0,
+   "closure": 1061.0,
+   "rank_in_view": 42.0
+  },
+  "Q179208": {
+   "rank": 11.0,
+   "closure": 162.0,
+   "rank_in_view": 11.0
+  },
+  "Q179467": {
+   "rank": 228.0,
+   "closure": 7887.0,
+   "rank_in_view": 149.0
+  },
+  "Q180345": {
+   "rank": 66.0,
+   "closure": 1816.0,
+   "rank_in_view": 51.0
+  },
+  "Q180345X": {
+   "rank": 67.0,
+   "closure": 1873.0,
+   "rank_in_view": 50.0
+  },
+  "Q1816952": {
+   "rank": 87.0,
+   "closure": 3312.0,
+   "rank_in_view": 48.0
+  },
+  "Q182505": {
+   "rank": 129.0,
+   "closure": 4245.0,
+   "rank_in_view": 104.0
+  },
+  "Q188295": {
+   "rank": 59.0,
+   "closure": 2075.0,
+   "rank_in_view": 51.0
+  },
+  "Q189136": {
+   "rank": 126.0,
+   "closure": 4320.0,
+   "rank_in_view": 111.0
+  },
+  "Q1893717": {
+   "rank": 64.0,
+   "closure": 1341.0,
+   "rank_in_view": 53.0
+  },
+  "Q190391": {
+   "rank": 223.0,
+   "closure": 9334.0,
+   "rank_in_view": 148.0
+  },
+  "Q190556": {
+   "rank": 103.0,
+   "closure": 3204.0,
+   "rank_in_view": 96.0
+  },
+  "Q191693": {
+   "rank": 142.0,
+   "closure": 6514.0,
+   "rank_in_view": 127.0
+  },
+  "Q192760": {
+   "rank": 221.0,
+   "closure": 6409.0,
+   "rank_in_view": 112.0
+  },
+  "Q193286": {
+   "rank": 122.0,
+   "closure": 3529.0,
+   "rank_in_view": 94.0
+  },
+  "Q1933521": {
+   "rank": 63.0,
+   "closure": 1340.0,
+   "rank_in_view": 52.0
+  },
+  "Q193878": {
+   "rank": 48.0,
+   "closure": 1316.0,
+   "rank_in_view": 27.0
+  },
+  "Q193910": {
+   "rank": 49.0,
+   "closure": 1543.0,
+   "rank_in_view": 38.0
+  },
+  "Q1966978": {
+   "rank": 214.0,
+   "closure": 9148.0,
+   "rank_in_view": 152.0
+  },
+  "Q2027347": {
+   "rank": 222.0,
+   "closure": 6365.0,
+   "rank_in_view": 133.0
+  },
+  "Q2093886": {
+   "rank": 94.0,
+   "closure": 4219.0,
+   "rank_in_view": 65.0
+  },
+  "Q2096184": {
+   "rank": 230.0,
+   "closure": 9483.0,
+   "rank_in_view": 151.0
+  },
+  "Q20971632": {
+   "rank": 82.0,
+   "closure": 4801.0,
+   "rank_in_view": 54.0
+  },
+  "Q213603": {
+   "rank": 90.0,
+   "closure": 2668.0,
+   "rank_in_view": 83.0
+  },
+  "Q220680": {
+   "rank": 106.0,
+   "closure": 4142.0,
+   "rank_in_view": 100.0
+  },
+  "Q2226625": {
+   "rank": 40.0,
+   "closure": 1039.0,
+   "rank_in_view": 28.0
+  },
+  "Q2226677": {
+   "rank": 224.0,
+   "closure": 7854.0,
+   "rank_in_view": 112.0
+  },
+  "Q2226786": {
+   "rank": 59.0,
+   "closure": 1995.0,
+   "rank_in_view": 52.0
+  },
+  "Q2226800": {
+   "rank": 85.0,
+   "closure": 2349.0,
+   "rank_in_view": 42.0
+  },
+  "Q2226868": {
+   "rank": 143.0,
+   "closure": 3965.0,
+   "rank_in_view": 116.0
+  },
+  "Q226014": {
+   "rank": 138.0,
+   "closure": 4001.0,
+   "rank_in_view": 103.0
+  },
+  "Q2266397": {
+   "rank": 145.0,
+   "closure": 4056.0,
+   "rank_in_view": 114.0
+  },
+  "Q2267175": {
+   "rank": 146.0,
+   "closure": 3636.0,
+   "rank_in_view": 109.0
+  },
+  "Q2275191": {
+   "rank": 149.0,
+   "closure": 5378.0,
+   "rank_in_view": 119.0
+  },
+  "Q22952648": {
+   "rank": 106.0,
+   "closure": 3171.0,
+   "rank_in_view": 84.0
+  },
+  "Q2379132": {
+   "rank": 30.0,
+   "closure": 574.0,
+   "rank_in_view": 25.0
+  },
+  "Q245098": {
+   "rank": 39.0,
+   "closure": 604.0,
+   "rank_in_view": 26.0
+  },
+  "Q2471737": {
+   "rank": 65.0,
+   "closure": 1762.0,
+   "rank_in_view": 51.0
+  },
+  "Q2525646": {
+   "rank": 40.0,
+   "closure": 1082.0,
+   "rank_in_view": 38.0
+  },
+  "Q253214": {
+   "rank": 117.0,
+   "closure": 6608.0,
+   "rank_in_view": 107.0
+  },
+  "Q25378679": {
+   "rank": 126.0,
+   "closure": 3871.0,
+   "rank_in_view": 102.0
+  },
+  "Q25378690": {
+   "rank": 197.0,
+   "closure": 5935.0,
+   "rank_in_view": 129.0
+  },
+  "Q258374": {
+   "rank": 93.0,
+   "closure": 2894.0,
+   "rank_in_view": 81.0
+  },
+  "Q2631152": {
+   "rank": 123.0,
+   "closure": 4347.0,
+   "rank_in_view": 93.0
+  },
+  "Q26708": {
+   "rank": 38.0,
+   "closure": 629.0,
+   "rank_in_view": 25.0
+  },
+  "Q276082": {
+   "rank": 60.0,
+   "closure": 2029.0,
+   "rank_in_view": 54.0
+  },
+  "Q282649": {
+   "rank": 211.0,
+   "closure": 5268.0,
+   "rank_in_view": 105.0
+  },
+  "Q285719": {
+   "rank": 142.0,
+   "closure": 3956.0,
+   "rank_in_view": 115.0
+  },
+  "Q288465": {
+   "rank": 16.0,
+   "closure": 203.0,
+   "rank_in_view": 15.0
+  },
+  "Q2919401": {
+   "rank": 150.0,
+   "closure": 4837.0,
+   "rank_in_view": 118.0
+  },
+  "Q303402": {
+   "rank": 65.0,
+   "closure": 1176.0,
+   "rank_in_view": 29.0
+  },
+  "Q318767": {
+   "rank": 119.0,
+   "closure": 4575.0,
+   "rank_in_view": 101.0
+  },
+  "Q3229335": {
+   "rank": 221.0,
+   "closure": 5265.0,
+   "rank_in_view": 113.0
+  },
+  "Q3229352": {
+   "rank": 120.0,
+   "closure": 5119.0,
+   "rank_in_view": 109.0
+  },
+  "Q338886": {
+   "rank": 185.0,
+   "closure": 10878.0,
+   "rank_in_view": 146.0
+  },
+  "Q3527102": {
+   "rank": 46.0,
+   "closure": 1847.0,
+   "rank_in_view": 44.0
+  },
+  "Q3527118": {
+   "rank": 138.0,
+   "closure": 6358.0,
+   "rank_in_view": 130.0
+  },
+  "Q3527166": {
+   "rank": 134.0,
+   "closure": 4698.0,
+   "rank_in_view": 108.0
+  },
+  "Q3527189": {
+   "rank": 25.0,
+   "closure": 499.0,
+   "rank_in_view": 24.0
+  },
+  "Q3527205": {
+   "rank": 66.0,
+   "closure": 1670.0,
+   "rank_in_view": 37.0
+  },
+  "Q3527215": {
+   "rank": 114.0,
+   "closure": 4596.0,
+   "rank_in_view": 107.0
+  },
+  "Q3527217": {
+   "rank": 85.0,
+   "closure": 2504.0,
+   "rank_in_view": 78.0
+  },
+  "Q3527219": {
+   "rank": 70.0,
+   "closure": 3019.0,
+   "rank_in_view": 57.0
+  },
+  "Q3527230": {
+   "rank": 108.0,
+   "closure": 6185.0,
+   "rank_in_view": 106.0
+  },
+  "Q3527241": {
+   "rank": 83.0,
+   "closure": 3289.0,
+   "rank_in_view": 34.0
+  },
+  "Q3527250": {
+   "rank": 225.0,
+   "closure": 5306.0,
+   "rank_in_view": 119.0
+  },
+  "Q3527263": {
+   "rank": 21.0,
+   "closure": 279.0,
+   "rank_in_view": 21.0
+  },
+  "Q386292": {
+   "rank": 247.0,
+   "closure": 4517.0,
+   "rank_in_view": 112.0
+  },
+  "Q3984053": {
+   "rank": 228.0,
+   "closure": 7887.0,
+   "rank_in_view": 149.0
+  },
+  "Q4116459": {
+   "rank": 127.0,
+   "closure": 5428.0,
+   "rank_in_view": 112.0
+  },
+  "Q420714": {
+   "rank": 163.0,
+   "closure": 5079.0,
+   "rank_in_view": 119.0
+  },
+  "Q422187": {
+   "rank": 39.0,
+   "closure": 232.0,
+   "rank_in_view": 23.0
+  },
+  "Q4378868": {
+   "rank": 218.0,
+   "closure": 6602.0,
+   "rank_in_view": 120.0
+  },
+  "Q459547": {
+   "rank": 146.0,
+   "closure": 4073.0,
+   "rank_in_view": 115.0
+  },
+  "Q468391": {
+   "rank": 103.0,
+   "closure": 3376.0,
+   "rank_in_view": 96.0
+  },
+  "Q4695203": {
+   "rank": 48.0,
+   "closure": 1336.0,
+   "rank_in_view": 28.0
+  },
+  "Q470877": {
+   "rank": 206.0,
+   "closure": 5646.0,
+   "rank_in_view": 119.0
+  },
+  "Q472883": {
+   "rank": 154.0,
+   "closure": 3195.0,
+   "rank_in_view": 85.0
+  },
+  "Q474881": {
+   "rank": 1.0,
+   "closure": 3.0,
+   "rank_in_view": 1.0
+  },
+  "Q4830725": {
+   "rank": 106.0,
+   "closure": 4771.0,
+   "rank_in_view": 65.0
+  },
+  "Q4878586": {
+   "rank": 28.0,
+   "closure": 333.0,
+   "rank_in_view": 28.0
+  },
+  "Q4950096": {
+   "rank": 15.0,
+   "closure": 95.0,
+   "rank_in_view": 15.0
+  },
+  "Q4971339": {
+   "rank": 142.0,
+   "closure": 3869.0,
+   "rank_in_view": 115.0
+  },
+  "Q505798": {
+   "rank": 39.0,
+   "closure": 1282.0,
+   "rank_in_view": 31.0
+  },
+  "Q510197": {
+   "rank": 63.0,
+   "closure": 3102.0,
+   "rank_in_view": 52.0
+  },
+  "Q513028": {
+   "rank": 23.0,
+   "closure": 379.0,
+   "rank_in_view": 22.0
+  },
+  "Q5165492": {
+   "rank": 144.0,
+   "closure": 5964.0,
+   "rank_in_view": 120.0
+  },
+  "Q5171652": {
+   "rank": 145.0,
+   "closure": 3811.0,
+   "rank_in_view": 86.0
+  },
+  "Q530152": {
+   "rank": 205.0,
+   "closure": 6949.0,
+   "rank_in_view": 124.0
+  },
+  "Q536640": {
+   "rank": 44.0,
+   "closure": 1003.0,
+   "rank_in_view": 25.0
+  },
+  "Q537618": {
+   "rank": 120.0,
+   "closure": 4413.0,
+   "rank_in_view": 102.0
+  },
+  "Q5421989": {
+   "rank": 144.0,
+   "closure": 4321.0,
+   "rank_in_view": 118.0
+  },
+  "Q5437947": {
+   "rank": 135.0,
+   "closure": 4518.0,
+   "rank_in_view": 97.0
+  },
+  "Q5445112": {
+   "rank": 236.0,
+   "closure": 10283.0,
+   "rank_in_view": 162.0
+  },
+  "Q5463860": {
+   "rank": 82.0,
+   "closure": 1793.0,
+   "rank_in_view": 41.0
+  },
+  "Q550402": {
+   "rank": 245.0,
+   "closure": 6138.0,
+   "rank_in_view": 121.0
+  },
+  "Q5566491": {
+   "rank": 66.0,
+   "closure": 3377.0,
+   "rank_in_view": 48.0
+  },
+  "Q5638886": {
+   "rank": 106.0,
+   "closure": 5021.0,
+   "rank_in_view": 100.0
+  },
+  "Q570779": {
+   "rank": 57.0,
+   "closure": 822.0,
+   "rank_in_view": 29.0
+  },
+  "Q576478": {
+   "rank": 216.0,
+   "closure": 5544.0,
+   "rank_in_view": 114.0
+  },
+  "Q595466": {
+   "rank": 111.0,
+   "closure": 3491.0,
+   "rank_in_view": 99.0
+  },
+  "Q609612": {
+   "rank": 18.0,
+   "closure": 150.0,
+   "rank_in_view": 18.0
+  },
+  "Q619985": {
+   "rank": 50.0,
+   "closure": 1373.0,
+   "rank_in_view": 36.0
+  },
+  "Q632546": {
+   "rank": 159.0,
+   "closure": 2371.0,
+   "rank_in_view": 88.0
+  },
+  "Q642620": {
+   "rank": 119.0,
+   "closure": 3805.0,
+   "rank_in_view": 102.0
+  },
+  "Q643826": {
+   "rank": 198.0,
+   "closure": 6574.0,
+   "rank_in_view": 114.0
+  },
+  "Q656198": {
+   "rank": 75.0,
+   "closure": 2388.0,
+   "rank_in_view": 59.0
+  },
+  "Q656645": {
+   "rank": 72.0,
+   "closure": 1799.0,
+   "rank_in_view": 37.0
+  },
+  "Q656772": {
+   "rank": 72.0,
+   "closure": 2297.0,
+   "rank_in_view": 46.0
+  },
+  "Q660799": {
+   "rank": 128.0,
+   "closure": 3834.0,
+   "rank_in_view": 102.0
+  },
+  "Q670235": {
+   "rank": 5.0,
+   "closure": 26.0,
+   "rank_in_view": 5.0
+  },
+  "Q6783821": {
+   "rank": 74.0,
+   "closure": 3110.0,
+   "rank_in_view": 49.0
+  },
+  "Q6813106": {
+   "rank": 228.0,
+   "closure": 9559.0,
+   "rank_in_view": 164.0
+  },
+  "Q716171": {
+   "rank": 95.0,
+   "closure": 2807.0,
+   "rank_in_view": 58.0
+  },
+  "Q718875": {
+   "rank": 49.0,
+   "closure": 1868.0,
+   "rank_in_view": 43.0
+  },
+  "Q720469": {
+   "rank": 91.0,
+   "closure": 2648.0,
+   "rank_in_view": 49.0
+  },
+  "Q7208500": {
+   "rank": 207.0,
+   "closure": 5255.0,
+   "rank_in_view": 111.0
+  },
+  "Q7249519": {
+   "rank": 192.0,
+   "closure": 7109.0,
+   "rank_in_view": 135.0
+  },
+  "Q727102": {
+   "rank": 121.0,
+   "closure": 3618.0,
+   "rank_in_view": 101.0
+  },
+  "Q739403": {
+   "rank": 143.0,
+   "closure": 3861.0,
+   "rank_in_view": 114.0
+  },
+  "Q7432915": {
+   "rank": 25.0,
+   "closure": 438.0,
+   "rank_in_view": 24.0
+  },
+  "Q7433182": {
+   "rank": 81.0,
+   "closure": 3771.0,
+   "rank_in_view": 75.0
+  },
+  "Q752375": {
+   "rank": 32.0,
+   "closure": 466.0,
+   "rank_in_view": 25.0
+  },
+  "Q756946": {
+   "rank": 89.0,
+   "closure": 2314.0,
+   "rank_in_view": 62.0
+  },
+  "Q764287": {
+   "rank": 23.0,
+   "closure": 666.0,
+   "rank_in_view": 21.0
+  },
+  "Q765987": {
+   "rank": 38.0,
+   "closure": 657.0,
+   "rank_in_view": 27.0
+  },
+  "Q7660749": {
+   "rank": 60.0,
+   "closure": 1359.0,
+   "rank_in_view": 33.0
+  },
+  "Q776578": {
+   "rank": 65.0,
+   "closure": 2812.0,
+   "rank_in_view": 49.0
+  },
+  "Q7888360": {
+   "rank": 101.0,
+   "closure": 3991.0,
+   "rank_in_view": 56.0
+  },
+  "Q791663": {
+   "rank": 81.0,
+   "closure": 2303.0,
+   "rank_in_view": 76.0
+  },
+  "Q810431": {
+   "rank": 208.0,
+   "closure": 5254.0,
+   "rank_in_view": 113.0
+  },
+  "Q842953": {
+   "rank": 150.0,
+   "closure": 5507.0,
+   "rank_in_view": 127.0
+  },
+  "Q848375": {
+   "rank": 121.0,
+   "closure": 5041.0,
+   "rank_in_view": 111.0
+  },
+  "Q853067": {
+   "rank": 89.0,
+   "closure": 3670.0,
+   "rank_in_view": 84.0
+  },
+  "Q859122": {
+   "rank": 144.0,
+   "closure": 4424.0,
+   "rank_in_view": 113.0
+  },
+  "Q866116": {
+   "rank": 115.0,
+   "closure": 4738.0,
+   "rank_in_view": 105.0
+  },
+  "Q869647": {
+   "rank": 26.0,
+   "closure": 198.0,
+   "rank_in_view": 20.0
+  },
+  "Q872088": {
+   "rank": 27.0,
+   "closure": 314.0,
+   "rank_in_view": 21.0
+  },
+  "Q877489": {
+   "rank": 144.0,
+   "closure": 3853.0,
+   "rank_in_view": 111.0
+  },
+  "Q914517": {
+   "rank": 96.0,
+   "closure": 3036.0,
+   "rank_in_view": 87.0
+  },
+  "Q931001": {
+   "rank": 124.0,
+   "closure": 4860.0,
+   "rank_in_view": 109.0
+  },
+  "Q939927": {
+   "rank": 120.0,
+   "closure": 4836.0,
+   "rank_in_view": 105.0
+  },
+  "Q943246": {
+   "rank": 154.0,
+   "closure": 6837.0,
+   "rank_in_view": 121.0
+  },
+  "Q944297": {
+   "rank": 117.0,
+   "closure": 4445.0,
+   "rank_in_view": 106.0
+  },
+  "Q967972": {
+   "rank": 222.0,
+   "closure": 6277.0,
+   "rank_in_view": 120.0
+  },
+  "Q978688": {
+   "rank": 86.0,
+   "closure": 3003.0,
+   "rank_in_view": 79.0
+  },
+  "Q9993851": {
+   "rank": 135.0,
+   "closure": 5198.0,
+   "rank_in_view": 121.0
+  },
+  "ivt": {
+   "rank": 39.0,
+   "closure": 604.0,
+   "rank_in_view": 26.0
+  },
+  "statement:FermatLastTheorem": {
+   "rank": 8.0,
+   "closure": 59.0,
+   "rank_in_view": 8.0
+  },
+  "statement:RiemannHypothesis": {
+   "rank": 228.0,
+   "closure": 3466.0,
+   "rank_in_view": 104.0
+  }
+ },
+ "seconds": 13.53
+}

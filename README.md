@@ -38,6 +38,7 @@ Help › How the game works in the game).
 
 | Folder | What |
 |---|---|
+| `aphorisms/` | aphorism specs: claims about mathematics written as TOML files, and toy models to try them on (`docs/aphorism-specs.md`) |
 | `*.lean`, `MathRPGLean/` | the rank commands (`#math_rank`, `#place_edges`, `#place_modules`) and the game's Lean side |
 | `world/` | Python tools (standard library only) that turn Lean exports into worlds, maps, raid boards and trust ledgers; each has tests |
 | `web/` | the game: static pages, no build step (`web/play/` is the game shell) |

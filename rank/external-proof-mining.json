@@ -1,0 +1,99 @@
+{
+ "format": "mathrpg-external-result/1",
+ "test": "proof-mining",
+ "rule": "external/proof-mining/rule.md",
+ "literature": "external/proof-mining/literature.json",
+ "seed": 20261201,
+ "first_half": [
+  {
+   "id": "L13",
+   "theorem": "Borel-Cantelli lemmas",
+   "place": "MeasureTheory.measure_limsup_atTop_eq_zero",
+   "fits": true
+  },
+  {
+   "id": "L02",
+   "theorem": "Mean ergodic theorem for uniformly convex Banach spaces",
+   "place": "LinearMap.tendsto_birkhoffAverage_of_ker_subset_closure",
+   "fits": true
+  },
+  {
+   "id": "L12",
+   "theorem": "Dominated convergence theorem and Egorov",
+   "place": "MeasureTheory.tendsto_integral_of_dominated_convergence",
+   "fits": true
+  },
+  {
+   "id": "L11",
+   "theorem": "Infinite pigeonhole principle (finitary form)",
+   "place": "Finite.exists_infinite_fiber",
+   "fits": false
+  },
+  {
+   "id": "L01",
+   "theorem": "von Neumann mean ergodic theorem (Hilbert space)",
+   "place": "ContinuousLinearMap.tendsto_birkhoffAverage_orthogonalProjection",
+   "fits": true
+  },
+  {
+   "id": "L15",
+   "theorem": "Supermartingale convergence (Robbins-Siegmund, Doob)",
+   "place": "MeasureTheory.Submartingale.ae_tendsto_limitProcess",
+   "fits": true
+  },
+  {
+   "id": "L16",
+   "theorem": "Abel's theorem and its Tauberian converse",
+   "place": "Complex.tendsto_tsum_powerSeries_nhdsWithin_stolzSet",
+   "fits": true
+  }
+ ],
+ "held_out": [
+  {
+   "id": "L14",
+   "theorem": "Strong law of large numbers (Etemadi)",
+   "place": "ProbabilityTheory.strong_law_ae",
+   "fits": true
+  },
+  {
+   "id": "L18",
+   "theorem": "Dini's theorem",
+   "place": "Monotone.tendstoLocallyUniformly_of_forall_tendsto",
+   "fits": false
+  },
+  {
+   "id": "L09",
+   "theorem": "Monotone convergence principle",
+   "place": "tendsto_atTop_ciSup",
+   "fits": false
+  },
+  {
+   "id": "L10",
+   "theorem": "Bolzano-Weierstrass",
+   "place": "tendsto_subseq_of_bounded",
+   "fits": false
+  },
+  {
+   "id": "L07",
+   "theorem": "Kirk's fixed point theorem for asymptotic contractions",
+   "place": "ContractingWith.tendsto_iterate_fixedPoint",
+   "fits": true
+  },
+  {
+   "id": "L08",
+   "theorem": "Fixed points of generalized contractive maps (Rakotch, Edelstein, Kincses-Totik)",
+   "place": "ContractingWith.apriori_edist_iterate_efixedPoint_le",
+   "fits": true
+  }
+ ],
+ "p_mined": 0.5,
+ "n_mined": 6,
+ "p_base": 0.8231151241534989,
+ "n_base": 44300,
+ "difference_ci": [
+  -0.7232068755739203,
+  0.07697662726692261
+ ],
+ "R1": "undecided",
+ "verdict": "undecided"
+}

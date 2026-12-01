@@ -168,6 +168,15 @@
   #world-metrics dt { font-weight:700; }
   #world-metrics dd { margin:0; }
   #explanation p { margin:0 0 6px; }
+  #info-tabs { flex-wrap:wrap; }
+  #info-anatomy { max-height:40vh; overflow:auto; }
+  .anatomy p { margin:0 0 6px; }
+  .anatomy table { border-collapse:collapse; width:100%; font-size:.92em; margin:4px 0 6px; }
+  .anatomy th, .anatomy td { text-align:left; vertical-align:top; padding:1px 6px 1px 0; border-bottom:1px solid var(--line); }
+  .anatomy th:nth-child(2), .anatomy td:nth-child(2) { text-align:right; }
+  .anatomy td:last-child { overflow-wrap:anywhere; }
+  .anatomy details ul { margin:4px 0; padding-left:16px; }
+  .anatomy-card summary { cursor:pointer; }
   @media (max-width:640px) {
     .tool-group + .tool-group { border-left:0; padding-left:0; }
     .group-name { display:none; }

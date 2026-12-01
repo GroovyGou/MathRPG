@@ -124,3 +124,36 @@ errors.
 - If it is ever used more strongly, the next step would be a variant that unfolds a fixed, short list of Mathlib's
   quantifier-hiding definitions (`Continuous`, `Tendsto`, `≤` on sets, …). That variant is not part of this task and
   changes what the number means.
+
+## 5. Quantifier domains (30.11.2026)
+
+**Why.** The level counts blocks, whatever the quantifiers range over. To speak of statements about functions and sets as different from statements about numbers, which is the distinction behind the arithmetical and analytical hierarchies, each quantifier now also records its **domain**. `MathLogic.lean` writes four more columns.
+
+**The domains.** Each is decided syntactically, on the binder's type, with nothing unfolded:
+- `func`: the type is a function type (`ℕ → ℝ`, a predicate `α → Prop`), `Set _` or `Filter _`.
+- `type`: the type is a universe (`Type*`) or a class instance (`[Group α]`).
+- `obj`: everything else. Numbers and points are here, but so are **structures that carry a set or a function** (`Subgroup G`, `Measure α`, `ℝ` itself). The count of `func` is therefore a lower bound on quantification over sets and functions.
+
+**The columns:**
+- `q_fun` and `q_type`: how many quantifiers range over `func` and over `type`.
+- `fun_kind` and `fun_n`: the level when only the `func` quantifiers count. The other quantifiers are transparent, so this is the number of alternations among quantifiers over functions and sets.
+
+**Fixture.** Nine hand-checked cases in `world/fixtures/logic/LogicFixture.lean` (`#logic_domain_expect`): `∀ f, ∃ n` gives 1 and Π1; `∃ s : Set ℕ, ∀ n` gives Σ1; `∀ f, ∃ g, ∀ n` gives Π2; group binders give 0 functions and 2 types; ε-δ gives 0. All pass, and so do the 17 earlier cases. The earlier seven columns are unchanged for all 295,010 places.
+
+**Numbers** (Mathlib at the pin, rank rule v2, 30.11):
+
+| | All of Mathlib | Reciprocity world (closure of `legendreSym.quadratic_reciprocity`, 16,217 places) | IVT world (1,012) |
+|---|---:|---:|---:|
+| statements with a level | 251,412 | 13,264 | 846 |
+| with a quantifier over functions or sets | 32.3 % | 27.0 % | 54.9 % |
+| level over functions or sets: 0 / Π1 / Π2 / Σ1 | 67.7 / 31.0 / 1.0 / 0.2 % | 73.0 / 26.0 / 0.7 / 0.2 % | 45.2 / 51.3 / 3.3 / 0.1 % |
+| mean hidden leaves | 1.67 | 1.40 | 1.44 |
+
+By area, the share of statements with a quantifier over functions or sets runs from 4.3 % (AlgebraicTopology) and 8.5 % (CategoryTheory) to 20.1 % (Algebra) and 43.9 % (Analysis) (`rank/mathlib-logic.json`, `domains`).
+
+- **Quadratic reciprocity itself:** Π1, no quantifier over functions or sets, 5 hidden leaves.
+- **The places of its world with the most alternations over sets:**
+  - Zorn's lemma (`zorn_subset`: Π4 over sets);
+  - the uniformity and Cauchy lemmas under the reals (`cauchy_iff`, `Filter.hasBasis_self`: Π3).
+
+  The statement is arithmetic, but what it stands on includes order theory and the completion of ℚ. This is computed, and syntactic. It says how Mathlib proves the theorem, not which proofs exist.

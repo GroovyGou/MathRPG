@@ -21,5 +21,10 @@ rank/*.log
 # this machine's private settings (sandbox name, private word list for tools/public_tree.py)
 /local.toml
 
+# full Mathlib tables downloaded from a release (docs/aphorism-specs.md); the lite ones are tracked
+/rank/mathlib.tsv.xz
+/rank/mathlib-edges.tsv.xz
+/rank/mathlib-modules.tsv.xz
+
 # Public tree: the world pages ship with this copy (tools/public_tree.py)
 !/worlds/*-world-3d.html

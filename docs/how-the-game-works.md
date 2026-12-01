@@ -77,6 +77,27 @@ The title screen has **Play** (the atlas; after a visit it says "Continue" and r
 - **Whole-proof mode.** A world with a whole-proof file (today only the Riemann hypothesis) can add every place its
   top stands on as small dim points without roads: 765,870 places, an 11.4 MB download, loaded only after you say
   Load (View › Whole proof, or World detail in Settings).
+- **Proof anatomy.** Which areas a proof uses at which depth, and where each comes in. Key › Proof anatomy (on every
+  world page) takes the world's top places and everything they stand on, cuts it into **blocks**: a band of ranks
+  (10 ranks by default) times a **folder** (the place's module, shortened: `Mathlib.Algebra`; `Core` for Lean, Std,
+  Batteries and the other dependencies; for FLT its own modules the same way: `FLT.AutomorphicForm`). For each folder it gives
+  its places, its lowest and highest rank, its fullest band, and its **entry points**: the places outside the folder
+  that use it directly, lowest rank first. "By band" lists the largest folders of each band. The band width is a
+  frame, so the panel says whether the order of the main folders (1 % of the places or more, ordered by their fullest
+  band) stays the same with bands of 5 and of 20. The numbers are exact and come from `rank/anatomy-worlds.json`
+  (Mathlib's tables) and, for the Riemann hypothesis, `rank/anatomy-rh.json`: there each place's folder is its real
+  module in the formalisation; Mathlib folders are named, the project's own modules only for the parts that hold a
+  place of the longest chain, and its other places are counted, never named. A place card has its own Proof anatomy,
+  counted inside the map only (the places drawn there, with the place's district as its folder). The console command
+  `anatomy [place]` prints the same. Made by `world/anatomy.py` (`toy`, `place`, `worlds`, `table`).
+- **Statement audit.** A place card's Statement audit gives the place's form as Lean writes it (Πn or Σn, hidden
+  leaves, quantifiers over functions or sets), its percentile in Mathlib and in its area, and what could refute or
+  prove it. On the Riemann hypothesis map it adds the formalisation's distribution against Mathlib's; only the
+  longest chain's places are named. Made by `world/statement_audit.py`; the console command
+  `statement [place|level|rh]` prints the same.
+- **Contribution report.** For the Riemann hypothesis world: reused places (Mathlib and Core) against the project's
+  own, working or not used by the target, new definitions and lemmas, the share of new places per rank band and the
+  load-bearing new places (`docs/contribution-report.md`). The console command `contribution [bands|chain]` prints it.
 - **Raids.** The FLT raid board shows open quests on the FLT map; Raids lists the raids, including boards without a
   world. A quest card loads the statement to prove from the check provider and opens it in the workbench; without
   a provider it says that no provider answered.
@@ -103,9 +124,11 @@ The title screen has **Play** (the atlas; after a visit it says "Continue" and r
   majority merge is what fails). Every number on a card comes from `rank/aphorism-lab.json`, made by
   `world/aphorism_lab.py`. The cards use the words of the table in "Six kinds of statement" above: a
   translation is a measurable version of a claim, a frame a presentation choice, and a reading only an interpretation.
+  Your own claim can be tested the same way without writing code: a short TOML file, on Mathlib or on a graph you draw
+  yourself (`docs/aphorism-specs.md`).
 - **Console.** The key left of 1 (or Settings › Open the console) opens a command line on every screen. It runs only
   the commands in `web/play/console.js`: `help`, `open <screen>`, `go <world>`, `find <text>`, `where`, `facts`,
-  `camera orbit|roam`, `draw <distance>`, `view 2d|3d`, `regions folder|group`, `roads <count>|all`, `lab [tool]`, `history`, `clear`. Nothing typed is evaluated
+  `camera orbit|roam`, `draw <distance>`, `view 2d|3d`, `regions folder|group`, `roads <count>|all`, `anatomy [place]`, `statement [place|level|rh]`, `contribution [bands|chain]`, `lab [tool]`, `history`, `clear`. Nothing typed is evaluated
   as code. `lab` prints the local command for a lab tool, for your own terminal or AI assistant; it runs nothing.
 - **Help** and **Settings**: controls, shapes and colours, fog, gateways, layouts, run categories (Human,
   AI-assisted, Automated: who did the work; Lean checks it in every category) and sources.

@@ -10,6 +10,8 @@ import * as shader from "./shaders.js";
 import { buildIndex, createSearch, wireSearch } from "./search.js";
 import { buildRaid, loadRaid, showRaid } from "./raid.js";
 import { checkTextVectors, hoverText, showPlaceTexts } from "./texts.js";
+import { anatomyLines, anatomyNote, anatomyView, loadWorldAnatomy, mapAnatomy } from "./anatomy.js";
+import { attachAudit } from "./statement-audit.js";
 import { AtlasFrame, ATLAS_BUDGET, ATLAS_POINT_BUDGET, atlasLOD, compassColours, atlasLayout, atlasRoadButton, atlasRoadDescription, atlasURL, gatewayRoute, gatewayScene, loadAtlas, loadLegacyAtlas, sceneWorld, searchWorlds } from "./atlas.js";
 
 const placeAddress = node => node.address ?? node.name;
@@ -2416,6 +2418,7 @@ export async function start(root, canvas, { embedded, address, atlas, signal, ge
     destinations.hidden = !byDestination.size;
     showLayout();
     describeMetrics();
+    void describeAnatomy();
     $("gates-toggle").hidden = !byDestination.size;
     $("gate-key").hidden ||= renderer.showGates === false;
     const path = $("world-path");
@@ -2460,6 +2463,43 @@ export async function start(root, canvas, { embedded, address, atlas, signal, ge
       return [term, detail];
     }));
   }
+  let anatomyRequest = 0, worldAnatomy = null;
+  async function describeAnatomy() {
+    const request = ++anatomyRequest, body = $("anatomy-body");
+    worldAnatomy = null;
+    body.replaceChildren();
+    const loading = document.createElement("p");
+    loading.className = "dim";
+    loading.textContent = "Loading the proof anatomy…";
+    body.append(loading);
+    const exact = await loadWorldAnatomy(worldId);
+    if (signal.aborted || request !== anatomyRequest) return;
+    const data = exact ?? mapAnatomy(world);
+    worldAnatomy = { data, exact: Boolean(exact), note: anatomyNote(exact, exact ? "world" : "map") };
+    body.replaceChildren(anatomyView(document, data, worldAnatomy.note));
+  }
+  function placeAnatomy(id) {
+    const exact = worldAnatomy?.exact && worldAnatomy.data.tops.length === 1 && worldAnatomy.data.tops[0] === nodes[id].name;
+    return exact ? worldAnatomy : { data: mapAnatomy(world, [id]), note: anatomyNote(null, "map") };
+  }
+  function anatomyCard(box, id) {
+    const details = box.querySelector(".anatomy-card");
+    if (!details) return;
+    details.addEventListener("toggle", () => {
+      if (!details.open || details.dataset.done) return;
+      details.dataset.done = "1";
+      const { data, note } = placeAnatomy(id);
+      details.append(anatomyView(document, data, note));
+    });
+  }
+  $("info-anatomy").anatomyLines = place => {
+    if (!place) return worldAnatomy ? anatomyLines(worldAnatomy.data, worldAnatomy.note) :
+      ["The proof anatomy is still loading. Try again in a moment."];
+    const id = nodes.findIndex(node => node.name === place && !node.gateway);
+    if (id < 0) return [`${place}: ${UNKNOWN_PLACE}.`];
+    const { data, note } = placeAnatomy(id);
+    return anatomyLines(data, note);
+  };
   const roadKeys = $("road-key").querySelectorAll("i");
   function updateRoadKey() {
     ["down", "up", "chain"].forEach((direction, i) => {
@@ -2788,10 +2828,14 @@ export async function start(root, canvas, { embedded, address, atlas, signal, ge
       : `rank ${n.rank}. Nothing further to enter here: this is ground.`;
     ground.innerHTML = `<h2 id="ground-title">${esc(n.name)}</h2><p class="dim">${kindOf(n)} · ${esc(description)}</p>` +
       '<div class="place-texts"></div>' +
+      '<details class="anatomy-card"><summary>Proof anatomy</summary></details>' +
+      '<details class="audit-card"><summary>Statement audit</summary></details>' +
       (enc ? `<p>An encounter is bound to this place.</p><a href="${esc(encounterHref(href))}">play the encounter</a>` :
         "<p>No encounter is bound to this place yet. The game screen opens here once one is written.</p>") +
       '<form method="dialog"><button>close</button></form>';
     if (!ground.open) ground.showModal();
+    anatomyCard(ground, nodes.indexOf(n));
+    attachAudit(ground, n.name, worldId);
     loadCard(ground, n);
   }
 
@@ -3046,7 +3090,9 @@ export async function start(root, canvas, { embedded, address, atlas, signal, ge
       `<p class="dim">rank ${places.ranks[i]} · ${esc(places.district(i))}</p>` +
       `<p>Whole-proof place: roads not loaded. The whole proof brings each place's name, rank and position only; ` +
       "select a place of the summit to follow its roads.</p>" +
+      '<details class="audit-card"><summary>Statement audit</summary></details>' +
       '<button data-mode="close">close</button>';
+    attachAudit(box, places.name(i), worldId);
     box.hidden = false;
     box.querySelector("button").onclick = () => {
       select(-1);
@@ -3130,6 +3176,8 @@ export async function start(root, canvas, { embedded, address, atlas, signal, ge
       (n.gateway ? `<p>${esc(n.info)} <button data-mode="travel">Go through</button></p>` : "") +
       foundationPanel(world.composition, n) +
       '<div class="place-texts"></div>' +
+      '<details class="anatomy-card"><summary>Proof anatomy</summary></details>' +
+      '<details class="audit-card"><summary>Statement audit</summary></details>' +
       (isConditional(n) ? `<p>${conditionalText(n)}</p><ul>${(n.unproved || [])
         .map(name => `<li>${esc(name)}</li>`).join("")}</ul>` : "") +
       '<div class="neighbours"></div>' +
@@ -3150,6 +3198,8 @@ export async function start(root, canvas, { embedded, address, atlas, signal, ge
       };
       if (button.dataset.mode === focus) button.focus();
     }
+    anatomyCard(box, id);
+    attachAudit(box, n.name, worldId);
     const neighbours = box.querySelector(".neighbours");
     for (const [direction, title] of [["down", "Stands on"], ["up", "Used by"]]) {
       const heading = document.createElement("h3"), list = document.createElement("ul");

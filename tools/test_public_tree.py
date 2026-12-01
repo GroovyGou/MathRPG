@@ -94,6 +94,15 @@ class Scan(unittest.TestCase):
     def test_emails(self):
         self.assertEqual(self.kinds(b"write to someone" + b"@university.edu"), ["e-mail address"])
 
+    def test_xz_files_are_scanned_inside(self):
+        import lzma
+        data = lzma.compress(b"name\tMathlib.X\nwrite to someone" + b"@university.edu\n")
+        self.assertIn("e-mail address", [f.kind for f in pt.scan_bytes("rank/t.tsv.xz", data)])
+        self.assertEqual([f.kind for f in pt.scan_bytes("rank/t.tsv.xz", b"not xz")], ["unreadable archive"])
+        self.assertTrue(pt.classify("rank/mathlib-lite-edges.tsv.xz")[0])
+        self.assertTrue(pt.classify("aphorisms/examples/toy-groups.toml")[0])
+        self.assertFalse(pt.classify("rank/mathlib-edges.tsv.xz")[0])
+
     def test_private_words_come_from_the_local_list(self):
         self.assertEqual(self.kinds(f"the {WORD.title()} VM".encode()), [])                 # no list: not scanned
         self.assertEqual(self.kinds(f"the {WORD.title()} VM".encode(), words=[WORD]), ["private infrastructure name"])
@@ -237,7 +246,10 @@ class RealTree(unittest.TestCase):
 
     def test_the_real_tree_passes(self):
         plan = self.plan
-        self.assertEqual(plan.missing, [], "every world in worlds/manifest.json has its page")
+        if plan.generated:
+            self.assertEqual(plan.missing, [], "every world in worlds/manifest.json has its page")
+        else:
+            self.assertTrue(plan.missing, "no world page is built in this copy, so every manifest world is missing")
         self.assertTrue(all(pt.WORLD_PAGE.match(p) for p in plan.generated))
         self.assertFalse(any(p.endswith(".cone.json") for p in plan.copy))
         self.assertEqual(plan.too_large, [])

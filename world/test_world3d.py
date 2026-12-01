@@ -352,6 +352,8 @@ console.log(`Atlas self-test replay passed (${checks} checks; ${vectors.largeAtl
             print(result.stdout.strip())
 
     def test_atlas_roads_survive_loaded_previews(self):
+        if len(list((ROOT / "worlds").glob("*-world-3d.html"))) < 200:
+            self.skipTest("the world pages are not built in this copy (git ignores them; the public copy ships them)")
         # 28.11: zooming in on the real atlas made roads vanish. The preview points of the nearby worlds shared one
         # bounded heap with the roads and, being nearer the middle of the view, pushed them out (Pythagorean theorem,
         # zoom x4: 83 of 289 roads kept). Now every road and world in view stays, with the real scenes as previews.

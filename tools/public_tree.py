@@ -28,6 +28,7 @@ import argparse
 import fnmatch
 import gzip
 import hashlib
+import lzma
 import json
 import re
 import shutil
@@ -43,7 +44,7 @@ MAX_BYTES = 5 * 1024 * 1024
 ALLOW = [
     "*.lean", "ivt-cone*.json", "MathRPGLean/*", "lakefile.toml", "lake-manifest.json", "lean-toolchain",
     "README.md", "SECURITY.md", "CONTRIBUTING.md", "CITATION.cff", ".github/workflows/tests.yml", "AGENTS.md", "CLAUDE.md", ".claude/skills/*", "THIRD_PARTY.md", "LICENSE", "LICENSE-CC-BY", "NOTICE", "ROADMAP.md", ".gitignore", ".gitattributes",
-    "design/*", "docs/*", "dominions/*", "landmarks/*", "rank/*.json", "rank/RULES.md", "rank/mathlib-data-places.txt", "rank/ivt-world.tsv", "rank/mathlib-axioms.tsv.gz", "registry/*",
+    "design/*", "docs/*", "dominions/*", "landmarks/*", "rank/*.json", "rank/RULES.md", "rank/mathlib-data-places.txt", "rank/ivt-world.tsv", "rank/mathlib-axioms.tsv.gz", "rank/mathlib-lite.tsv.xz", "rank/mathlib-lite-edges.tsv.xz", "rank/mathlib-lite-modules.tsv.xz", "aphorisms/*", "claims/*", "external/*", "registry/*",
     "scenes/*", "server/*", "site/*", "tools/*", "topology/*", "video/*", "web/*", "world/*", "worlds/manifest.json",
 ]
 # Checked first: a DENY match wins over ALLOW. Each rule has a reason that the manifest prints.
@@ -59,6 +60,7 @@ DENY = [
     ("*__pycache__/*", "bytecode"),
     ("*_tmp.py", "one-off leftover script"),
     ("site/dist/*", "built site"),
+    ("external/tseitin/rule-4b.md", "test 4b predictions, published with the results after review"),
 ]
 ALWAYS_LISTED = {"rank/ivt-world.tsv", ".claude/skills/mathrpg/SKILL.md", ".github/workflows/tests.yml"}   # listed exceptions to a DENY rule
 # Generated files that ship although git ignores them: the world page of each world in worlds/manifest.json.
@@ -185,6 +187,12 @@ def _snippet(data: bytes, start: int, end: int) -> str:
 def scan_bytes(path: str, data: bytes, infra_words: list[str] = (), user_names: list[str] = ()) -> list[Finding]:
     """Every secret, personal path, e-mail address, private infrastructure name and account name in one file."""
     found: list[Finding] = []
+    if path.endswith(".xz"):
+        try:
+            data = lzma.decompress(data)
+        except lzma.LZMAError:
+            return [Finding(path, 1, "unreadable archive", "not xz")]
+        path = path[:-3]
     for kind, rx in SECRETS + PERSONAL_PATHS:
         for m in rx.finditer(data):
             found.append(Finding(path, _line_of(data, m.start()), kind, _snippet(data, m.start(), m.end())))
@@ -215,6 +223,11 @@ def text_findings(path: str, data: bytes) -> list[Finding]:
             data = gzip.decompress(data)
         except (OSError, EOFError):
             return [Finding(path, 1, "unreadable archive", "not gzip")]
+    elif path.endswith(".xz"):
+        try:
+            data = lzma.decompress(data)
+        except lzma.LZMAError:
+            return [Finding(path, 1, "unreadable archive", "not xz")]
     if b"\0" in data[:8192]:
         return []
     found = [Finding(path, _line_of(data, m.start()), "hidden or bidirectional character",

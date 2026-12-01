@@ -1,0 +1,6276 @@
+{
+ "format": "mathrpg-anatomy/1",
+ "model": "rh",
+ "tops": [
+  "riemannHypothesis"
+ ],
+ "top_rank": 344,
+ "places": 780705,
+ "width": 10,
+ "bands": 35,
+ "min_share": 0.01,
+ "order": [
+  [
+   "Mathlib.Algebra",
+   0,
+   9
+  ],
+  [
+   "Mathlib.CategoryTheory",
+   10,
+   19
+  ],
+  [
+   "Mathlib.Topology",
+   20,
+   29
+  ],
+  [
+   "Mathlib.RingTheory",
+   40,
+   49
+  ],
+  [
+   "RH project: GroundTheory",
+   60,
+   69
+  ],
+  [
+   "RH project: other modules",
+   80,
+   89
+  ],
+  [
+   "Mathlib.Analysis",
+   110,
+   119
+  ],
+  [
+   "RH project: Development",
+   230,
+   239
+  ]
+ ],
+ "frames": {
+  "5": {
+   "reversed": 0,
+   "pairs": [],
+   "order": [
+    [
+     "Mathlib.Algebra",
+     5,
+     9
+    ],
+    [
+     "Mathlib.CategoryTheory",
+     15,
+     19
+    ],
+    [
+     "Mathlib.Topology",
+     25,
+     29
+    ],
+    [
+     "Mathlib.RingTheory",
+     40,
+     44
+    ],
+    [
+     "RH project: GroundTheory",
+     60,
+     64
+    ],
+    [
+     "RH project: other modules",
+     80,
+     84
+    ],
+    [
+     "Mathlib.Analysis",
+     115,
+     119
+    ],
+    [
+     "RH project: Development",
+     235,
+     239
+    ]
+   ]
+  },
+  "20": {
+   "reversed": 1,
+   "pairs": [
+    [
+     "Mathlib.Analysis",
+     "RH project: Development"
+    ]
+   ],
+   "order": [
+    [
+     "Mathlib.Algebra",
+     0,
+     19
+    ],
+    [
+     "Mathlib.CategoryTheory",
+     0,
+     19
+    ],
+    [
+     "Mathlib.Topology",
+     20,
+     39
+    ],
+    [
+     "Mathlib.RingTheory",
+     40,
+     59
+    ],
+    [
+     "RH project: GroundTheory",
+     60,
+     79
+    ],
+    [
+     "RH project: Development",
+     80,
+     99
+    ],
+    [
+     "RH project: other modules",
+     80,
+     99
+    ],
+    [
+     "Mathlib.Analysis",
+     100,
+     119
+    ]
+   ]
+  }
+ },
+ "survives": false,
+ "folders": [
+  {
+   "folder": "RH project: Development",
+   "places": 432980,
+   "lowest": 0,
+   "highest": 342,
+   "peak": [
+    230,
+    239
+   ],
+   "entries": 3781,
+   "entry_names": [
+    "LFunction_ne_zero_of_half_lt_re",
+    "riemannHypothesis"
+   ],
+   "entries_not_named": 3779
+  },
+  {
+   "folder": "RH project: other modules",
+   "places": 195292,
+   "lowest": 0,
+   "highest": 301,
+   "peak": [
+    80,
+    89
+   ],
+   "entries": 235672,
+   "entry_names": [
+    "PositivityTheory.Lit1.GEN.globalEulerChar_of_lemmaX",
+    "PositivityTheory.Lit1.GEN.globalEulerChar_full",
+    "UpperTheory.LiteratureTheorems.global_euler_char_of_literature"
+   ],
+   "entries_not_named": 235666
+  },
+  {
+   "folder": "RH project: GroundTheory",
+   "places": 46663,
+   "lowest": 0,
+   "highest": 324,
+   "peak": [
+    60,
+    69
+   ],
+   "entries": 13685,
+   "entry_names": [
+    "PositivityTheory.Lit1.GEN.W_multl.ratio_shortExact_l",
+    "PositivityTheory.Lit1.GEN.W_killed_b.ratio_shortExact_prime_card",
+    "PositivityTheory.Lit1.GEN.W_killed_b.isMultiplicativeOn_ratio_coind"
+   ],
+   "entries_not_named": 13677
+  },
+  {
+   "folder": "Mathlib.Algebra",
+   "places": 19912,
+   "lowest": 0,
+   "highest": 196,
+   "peak": [
+    0,
+    9
+   ],
+   "entries": 697342,
+   "entry_names": [
+    "Matrix.smul",
+    "ZeroHom.mk.congr_simp",
+    "AddMonoid.ExponentExists"
+   ],
+   "entries_not_named": 644593
+  },
+  {
+   "folder": "Mathlib.Analysis",
+   "places": 12033,
+   "lowest": 0,
+   "highest": 248,
+   "peak": [
+    110,
+    119
+   ],
+   "entries": 216920,
+   "entry_names": [
+    "LocallyConvexSpace",
+    "LocallyConvexSpace.convex_basis_zero",
+    "LocallyConvexSpace.ofBases"
+   ],
+   "entries_not_named": 212274
+  },
+  {
+   "folder": "Mathlib.RingTheory",
+   "places": 11102,
+   "lowest": 0,
+   "highest": 155,
+   "peak": [
+    40,
+    49
+   ],
+   "entries": 359632,
+   "entry_names": [
+    "NonUnitalSubalgebra",
+    "NonUnitalSubsemiring.copy.congr_simp",
+    "SubsemiringClass.nonUnitalSubsemiringClass"
+   ],
+   "entries_not_named": 354181
+  },
+  {
+   "folder": "Mathlib.Topology",
+   "places": 9841,
+   "lowest": 0,
+   "highest": 183,
+   "peak": [
+    20,
+    29
+   ],
+   "entries": 339773,
+   "entry_names": [
+    "Pregroupoid",
+    "ContinuousFourier",
+    "ContinuousFourierInv"
+   ],
+   "entries_not_named": 321220
+  },
+  {
+   "folder": "Mathlib.CategoryTheory",
+   "places": 9350,
+   "lowest": 0,
+   "highest": 78,
+   "peak": [
+    10,
+    19
+   ],
+   "entries": 103585,
+   "entry_names": [
+    "CategoryTheory.catToReflQuiver",
+    "CategoryTheory.Iso.inv.hcongr_5",
+    "CategoryTheory.MonoidalCoherence"
+   ],
+   "entries_not_named": 96457
+  },
+  {
+   "folder": "Mathlib.Data",
+   "places": 7355,
+   "lowest": 0,
+   "highest": 89,
+   "peak": [
+    10,
+    19
+   ],
+   "entries": 711059,
+   "entry_names": [
+    "AddSubsemigroup",
+    "Algebra.CoeAdjoinAux",
+    "AntitoneOn"
+   ],
+   "entries_not_named": 641312
+  },
+  {
+   "folder": "Mathlib.MeasureTheory",
+   "places": 5768,
+   "lowest": 2,
+   "highest": 225,
+   "peak": [
+    130,
+    139
+   ],
+   "entries": 41763,
+   "entry_names": [
+    "Matrix.measurable_of",
+    "MeasurableEquiv.IicProdIoc",
+    "measurable_IicProdIoc"
+   ],
+   "entries_not_named": 40510
+  },
+  {
+   "folder": "Mathlib.Order",
+   "places": 5711,
+   "lowest": 0,
+   "highest": 106,
+   "peak": [
+    0,
+    9
+   ],
+   "entries": 512998,
+   "entry_names": [
+    "Directed.sequence",
+    "ENat",
+    "MulPosMono"
+   ],
+   "entries_not_named": 468756
+  },
+  {
+   "folder": "Mathlib.LinearAlgebra",
+   "places": 5170,
+   "lowest": 0,
+   "highest": 89,
+   "peak": [
+    10,
+    19
+   ],
+   "entries": 409111,
+   "entry_names": [
+    "CStarMatrix",
+    "Matrix.diag",
+    "CStarMatrix.zero_apply"
+   ],
+   "entries_not_named": 399932
+  },
+  {
+   "folder": "Mathlib.NumberTheory",
+   "places": 3550,
+   "lowest": 1,
+   "highest": 263,
+   "peak": [
+    110,
+    119
+   ],
+   "entries": 251152,
+   "entry_names": [
+    "Nat.Coprime.mul_injOn_divisors",
+    "Nat.divisors_mul",
+    "sum_card_orderOf_eq_card_pow_eq_one"
+   ],
+   "entries_not_named": 250964
+  },
+  {
+   "folder": "Mathlib.AlgebraicGeometry",
+   "places": 3048,
+   "lowest": 0,
+   "highest": 135,
+   "peak": [
+    60,
+    69
+   ],
+   "entries": 89103,
+   "entry_names": [
+    "TopCat.Sheaf.IsFlasque.epi_of_shortExact"
+   ],
+   "entries_not_named": 89102
+  },
+  {
+   "folder": "Core",
+   "places": 2832,
+   "lowest": 0,
+   "highest": 57,
+   "peak": [
+    0,
+    9
+   ],
+   "entries": 720047,
+   "entry_names": [
+    "Acc.induction_bot'",
+    "Acc.of_fibration",
+    "Acc.prod_gameAdd"
+   ],
+   "entries_not_named": 644386
+  },
+  {
+   "folder": "Mathlib.GroupTheory",
+   "places": 2691,
+   "lowest": 0,
+   "highest": 96,
+   "peak": [
+    10,
+    19
+   ],
+   "entries": 252738,
+   "entry_names": [
+    "Con.mk.congr_simp",
+    "ModuleCon",
+    "RingCon"
+   ],
+   "entries_not_named": 243735
+  },
+  {
+   "folder": "Mathlib.FieldTheory",
+   "places": 1547,
+   "lowest": 2,
+   "highest": 111,
+   "peak": [
+    60,
+    69
+   ],
+   "entries": 174544,
+   "entry_names": [
+    "powMulEquiv.congr_simp",
+    "Perfection.pthRootMonoidHom_eq_powMulEquiv_symm",
+    "Perfection.coe_pthRootMonoidHom_eq_powMulEquiv_symm"
+   ],
+   "entries_not_named": 173627
+  },
+  {
+   "folder": "Mathlib.Basic",
+   "places": 1251,
+   "lowest": 0,
+   "highest": 97,
+   "peak": [
+    0,
+    9
+   ],
+   "entries": 703558,
+   "entry_names": [
+    "Acc.induction_bot'",
+    "Pairwise.eq",
+    "Quiver.SingleObj.star"
+   ],
+   "entries_not_named": 635482
+  },
+  {
+   "folder": "Mathlib.Logic",
+   "places": 973,
+   "lowest": 0,
+   "highest": 43,
+   "peak": [
+    0,
+    9
+   ],
+   "entries": 432147,
+   "entry_names": [
+    "Denumerable",
+    "Function.IsFixedPt.comp",
+    "Function.IsFixedPt.left_of_comp"
+   ],
+   "entries_not_named": 399907
+  },
+  {
+   "folder": "Mathlib.Geometry",
+   "places": 877,
+   "lowest": 0,
+   "highest": 222,
+   "peak": [
+    40,
+    49
+   ],
+   "entries": 87952,
+   "entry_names": [
+    "AlgebraicGeometry.LocallyRingedSpace.toΓSpecFun",
+    "AlgebraicGeometry.LocallyRingedSpace.notMem_prime_iff_unit_in_stalk",
+    "IsEvenlyCovered.mem_toTrivialization_baseSet"
+   ],
+   "entries_not_named": 85531
+  },
+  {
+   "folder": "Mathlib.RepresentationTheory",
+   "places": 849,
+   "lowest": 5,
+   "highest": 87,
+   "peak": [
+    10,
+    19
+   ],
+   "entries": 21824,
+   "entry_names": [
+    "GroundTheory.Global.ideleClassToCycTateZero",
+    "GroundTheory.Global.ideleClassToCycTateZero_apply",
+    "GroundTheory.Global.ideleClassToCycTateZero_surjective"
+   ],
+   "entries_not_named": 21795
+  },
+  {
+   "folder": "Mathlib.SetTheory",
+   "places": 739,
+   "lowest": 3,
+   "highest": 63,
+   "peak": [
+    30,
+    39
+   ],
+   "entries": 14618,
+   "entry_names": [
+    "Matroid.InvariantCardinalRank",
+    "Matroid.IsBasis.cardinalMk_sdiff_comm",
+    "Cardinal.mk_inv"
+   ],
+   "entries_not_named": 13262
+  },
+  {
+   "folder": "Mathlib.Combinatorics",
+   "places": 484,
+   "lowest": 0,
+   "highest": 81,
+   "peak": [
+    0,
+    9
+   ],
+   "entries": 110426,
+   "entry_names": [
+    "CategoryTheory.CategoryStruct",
+    "CategoryTheory.SingleObj",
+    "HomRel"
+   ],
+   "entries_not_named": 96108
+  },
+  {
+   "folder": "Mathlib.Probability",
+   "places": 358,
+   "lowest": 13,
+   "highest": 210,
+   "peak": [
+    110,
+    119
+   ],
+   "entries": 60,
+   "entry_names": [
+    "MeasureTheory.ae_toFinite",
+    "MeasureTheory.absolutelyContinuous_toFinite"
+   ],
+   "entries_not_named": 58
+  },
+  {
+   "folder": "Mathlib.AlgebraicTopology",
+   "places": 197,
+   "lowest": 0,
+   "highest": 99,
+   "peak": [
+    20,
+    29
+   ],
+   "entries": 4862,
+   "entry_names": [
+    "classifyingSpaceUniversalCover",
+    "CategoryTheory.SmallObject.attachCellsιFunctorObj",
+    "CategoryTheory.SmallObject.attachCellsιFunctorObjOfSmall"
+   ],
+   "entries_not_named": 4834
+  },
+  {
+   "folder": "Mathlib.Dynamics",
+   "places": 107,
+   "lowest": 1,
+   "highest": 130,
+   "peak": [
+    0,
+    9
+   ],
+   "entries": 2416,
+   "entry_names": [
+    "IsOfFinAddOrder",
+    "IsOfFinOrder",
+    "isPeriodicPt_add_iff_nsmul_eq_zero"
+   ],
+   "entries_not_named": 2128
+  },
+  {
+   "folder": "Mathlib.Tactic",
+   "places": 21,
+   "lowest": 0,
+   "highest": 25,
+   "peak": [
+    0,
+    9
+   ],
+   "entries": 295603,
+   "entry_names": [
+    "subset_of_subset_of_eq",
+    "subset_refl",
+    "subset_trans"
+   ],
+   "entries_not_named": 289710
+  },
+  {
+   "folder": "Mathlib.Control",
+   "places": 2,
+   "lowest": 0,
+   "highest": 0,
+   "peak": [
+    0,
+    9
+   ],
+   "entries": 8,
+   "entry_names": [
+    "ULift.map_surjective",
+    "continuous_uliftMap",
+    "TopCat.uliftFunctor"
+   ],
+   "entries_not_named": 3
+  },
+  {
+   "folder": "RH project: Main",
+   "places": 2,
+   "lowest": 343,
+   "highest": 344,
+   "peak": [
+    340,
+    349
+   ],
+   "entries": 0,
+   "entry_names": []
+  }
+ ],
+ "blocks": [
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.Algebra",
+   "places": 6638,
+   "entries": 707492,
+   "entry_names": [
+    "Matrix.smul",
+    "ZeroHom.mk.congr_simp",
+    "AddMonoid.ExponentExists"
+   ],
+   "entries_not_named": 641631
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "RH project: Development",
+   "places": 4202,
+   "entries": 38297,
+   "entry_names": [],
+   "entries_not_named": 38297
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.Order",
+   "places": 2843,
+   "entries": 515529,
+   "entry_names": [
+    "Directed.sequence",
+    "ENat",
+    "MulPosMono"
+   ],
+   "entries_not_named": 468563
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "RH project: other modules",
+   "places": 2354,
+   "entries": 53443,
+   "entry_names": [],
+   "entries_not_named": 53443
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.Data",
+   "places": 2320,
+   "entries": 702456,
+   "entry_names": [
+    "AddSubsemigroup",
+    "Algebra.CoeAdjoinAux",
+    "AntitoneOn"
+   ],
+   "entries_not_named": 629951
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.CategoryTheory",
+   "places": 2079,
+   "entries": 110831,
+   "entry_names": [
+    "CategoryTheory.catToReflQuiver",
+    "CategoryTheory.Iso.inv.hcongr_5",
+    "CategoryTheory.MonoidalCoherence"
+   ],
+   "entries_not_named": 96440
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Core",
+   "places": 1514,
+   "entries": 721019,
+   "entry_names": [
+    "Acc.induction_bot'",
+    "Acc.of_fibration",
+    "Acc.prod_gameAdd"
+   ],
+   "entries_not_named": 644123
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.Logic",
+   "places": 816,
+   "entries": 432224,
+   "entry_names": [
+    "Denumerable",
+    "Function.IsFixedPt.comp",
+    "Function.IsFixedPt.left_of_comp"
+   ],
+   "entries_not_named": 399833
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.Topology",
+   "places": 664,
+   "entries": 331780,
+   "entry_names": [
+    "Pregroupoid",
+    "ContinuousFourier",
+    "ContinuousFourierInv"
+   ],
+   "entries_not_named": 307474
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 474,
+   "entries": 5551,
+   "entry_names": [
+    "GroundTheory.Global.IdeleClassLimit.val_surjective",
+    "GroundTheory.Global.IdeleClassLimit.range_val",
+    "GroundTheory.Global.IdeleClassLimit.range_val_comp_norm"
+   ],
+   "entries_not_named": 5540
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.GroupTheory",
+   "places": 454,
+   "entries": 241218,
+   "entry_names": [
+    "Con.mk.congr_simp",
+    "ModuleCon",
+    "RingCon"
+   ],
+   "entries_not_named": 232074
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.LinearAlgebra",
+   "places": 425,
+   "entries": 306706,
+   "entry_names": [
+    "CStarMatrix",
+    "Matrix.diag",
+    "CStarMatrix.zero_apply"
+   ],
+   "entries_not_named": 299841
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.RingTheory",
+   "places": 413,
+   "entries": 309328,
+   "entry_names": [
+    "NonUnitalSubalgebra",
+    "NonUnitalSubsemiring.copy.congr_simp",
+    "SubsemiringClass.nonUnitalSubsemiringClass"
+   ],
+   "entries_not_named": 299070
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.Basic",
+   "places": 406,
+   "entries": 697140,
+   "entry_names": [
+    "Acc.induction_bot'",
+    "Pairwise.eq",
+    "Quiver.SingleObj.star"
+   ],
+   "entries_not_named": 629362
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.MeasureTheory",
+   "places": 188,
+   "entries": 42813,
+   "entry_names": [
+    "MeasurableEmbedding.comap_eq",
+    "MeasurableEquiv.addLeft",
+    "MeasurableEquiv.apply_symm_apply"
+   ],
+   "entries_not_named": 36750
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 176,
+   "entries": 89319,
+   "entry_names": [
+    "LocallyConvexSpace",
+    "AffineSubspace.convex",
+    "CStarMatrix.mapₗ_apply"
+   ],
+   "entries_not_named": 87222
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.Combinatorics",
+   "places": 142,
+   "entries": 110331,
+   "entry_names": [
+    "CategoryTheory.CategoryStruct",
+    "CategoryTheory.SingleObj",
+    "HomRel"
+   ],
+   "entries_not_named": 95778
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 78,
+   "entries": 2330,
+   "entry_names": [
+    "MulChar.domRestrict",
+    "MulChar.hasOne",
+    "MulChar.ofUnitHom_coe"
+   ],
+   "entries_not_named": 1767
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.AlgebraicGeometry",
+   "places": 65,
+   "entries": 3887,
+   "entry_names": [
+    "WeierstrassCurve.Affine.map_addY",
+    "WeierstrassCurve.VariableChange.baseChange",
+    "WeierstrassCurve.VariableChange.mapHom"
+   ],
+   "entries_not_named": 3399
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.SetTheory",
+   "places": 57,
+   "entries": 3417,
+   "entry_names": [
+    "Matroid.InvariantCardinalRank",
+    "Matroid.IsBasis.cardinalMk_sdiff_comm",
+    "Cardinal.mk_inv"
+   ],
+   "entries_not_named": 2089
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.Dynamics",
+   "places": 32,
+   "entries": 105,
+   "entry_names": [
+    "IsOfFinAddOrder",
+    "IsOfFinOrder",
+    "isPeriodicPt_add_iff_nsmul_eq_zero"
+   ],
+   "entries_not_named": 22
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.Tactic",
+   "places": 16,
+   "entries": 295605,
+   "entry_names": [
+    "subset_of_subset_of_eq",
+    "subset_refl",
+    "subset_trans"
+   ],
+   "entries_not_named": 289710
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.FieldTheory",
+   "places": 11,
+   "entries": 1593,
+   "entry_names": [
+    "powMulEquiv.congr_simp",
+    "Perfection.pthRootMonoidHom_eq_powMulEquiv_symm",
+    "Perfection.coe_pthRootMonoidHom_eq_powMulEquiv_symm"
+   ],
+   "entries_not_named": 1517
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.Geometry",
+   "places": 8,
+   "entries": 72241,
+   "entry_names": [
+    "AlgebraicGeometry.SheafedSpace",
+    "AlgebraicGeometry.PresheafedSpace.Hom",
+    "AlgebraicGeometry.SheafedSpace.sheaf"
+   ],
+   "entries_not_named": 69898
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.AlgebraicTopology",
+   "places": 5,
+   "entries": 4801,
+   "entry_names": [
+    "SimplexCategory.Hom",
+    "SimplexCategory.Hom.comp",
+    "SimplexCategory.Hom.ext'"
+   ],
+   "entries_not_named": 4639
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.RepresentationTheory",
+   "places": 4,
+   "entries": 22,
+   "entry_names": [
+    "groupCohomology.coboundariesOfIsMulCoboundary₁",
+    "groupCohomology.cocyclesOfIsMulCocycle₂",
+    "groupCohomology.isMulCoboundary₂_of_mem_coboundaries₂"
+   ],
+   "entries_not_named": 16
+  },
+  {
+   "band": [
+    0,
+    9
+   ],
+   "folder": "Mathlib.Control",
+   "places": 2,
+   "entries": 8,
+   "entry_names": [
+    "ULift.map_surjective",
+    "continuous_uliftMap",
+    "TopCat.uliftFunctor"
+   ],
+   "entries_not_named": 3
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "RH project: Development",
+   "places": 7877,
+   "entries": 36435,
+   "entry_names": [],
+   "entries_not_named": 36435
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.Algebra",
+   "places": 5221,
+   "entries": 575327,
+   "entry_names": [
+    "CommRingCat.Colimits.Prequotient.ctorElimType",
+    "CommRingCat.Colimits.Prequotient.ctorElim",
+    "AbsoluteValue.IsEquiv.isNontrivial_congr"
+   ],
+   "entries_not_named": 534923
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.CategoryTheory",
+   "places": 4058,
+   "entries": 85742,
+   "entry_names": [
+    "AddCommGrpCat.addCommGroupObj",
+    "AddCommGrpCat.ext",
+    "AddCommGrpCat.forget_reflects_isos"
+   ],
+   "entries_not_named": 78720
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "RH project: other modules",
+   "places": 3805,
+   "entries": 44208,
+   "entry_names": [],
+   "entries_not_named": 44208
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.Data",
+   "places": 2756,
+   "entries": 518030,
+   "entry_names": [
+    "AddMonoid.exponent_nsmul_eq_zero",
+    "AddMonoidAlgebra",
+    "CategoryTheory.FinCategory"
+   ],
+   "entries_not_named": 488757
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.Order",
+   "places": 1766,
+   "entries": 436994,
+   "entry_names": [
+    "CompositionSeries.lt_succ",
+    "AddCircle.EndpointIdent",
+    "AddLECancellable.lt_tsub_iff_left"
+   ],
+   "entries_not_named": 409263
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.RingTheory",
+   "places": 1609,
+   "entries": 277099,
+   "entry_names": [
+    "LocalizedModule.mk_add_mk",
+    "LocalizedModule.smulOfIsLocalization",
+    "ModuleCat.isFG"
+   ],
+   "entries_not_named": 267844
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.Topology",
+   "places": 1216,
+   "entries": 286096,
+   "entry_names": [
+    "FourierTransform.fourierCLE",
+    "StrictConvex.linear_image",
+    "ContinuousLinearMap.restrictScalars.congr_simp"
+   ],
+   "entries_not_named": 264560
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.LinearAlgebra",
+   "places": 1056,
+   "entries": 255514,
+   "entry_names": [
+    "TensorProduct.CompatibleSMul",
+    "TensorProduct.CompatibleSMul.isScalarTower",
+    "TensorProduct.add_tmul"
+   ],
+   "entries_not_named": 248413
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 979,
+   "entries": 9852,
+   "entry_names": [
+    "GroundTheory.Global.ideleClassToCycTateZero",
+    "GroundTheory.Global.ideleClassToCycTateZero_apply",
+    "GroundTheory.Global.ideleClassToCycTateZero_surjective"
+   ],
+   "entries_not_named": 9823
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.GroupTheory",
+   "places": 871,
+   "entries": 100295,
+   "entry_names": [
+    "ConjAct.unitsMulSemiringAction",
+    "IsAffineAddMonoid",
+    "IsAffineMonoid"
+   ],
+   "entries_not_named": 95990
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Core",
+   "places": 620,
+   "entries": 500776,
+   "entry_names": [
+    "EisensteinSeries.divIntMap",
+    "Fin.coe_max",
+    "IsDiscreteValuationRing.HasUnitMulPowIrreducibleFactorization.unique_irreducible"
+   ],
+   "entries_not_named": 474321
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.MeasureTheory",
+   "places": 192,
+   "entries": 7787,
+   "entry_names": [
+    "ContinuousAdd.measurableAdd",
+    "ContinuousInv.measurableInv",
+    "ContinuousMap.measurable"
+   ],
+   "entries_not_named": 6475
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.RepresentationTheory",
+   "places": 186,
+   "entries": 21970,
+   "entry_names": [
+    "Rep.coindFunctor",
+    "Rep.comp_smul",
+    "Rep.hom_injective"
+   ],
+   "entries_not_named": 21316
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.SetTheory",
+   "places": 173,
+   "entries": 1631,
+   "entry_names": [
+    "Cardinal.mk_mul_le",
+    "WType.cardinalMk_le_of_le'",
+    "Matroid.IsBasis.cardinalMk_eq"
+   ],
+   "entries_not_named": 882
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 148,
+   "entries": 1223,
+   "entry_names": [
+    "BoxIntegral.IntegrationParams.gp_le",
+    "ContinuousLinearMap.compFormalMultilinearSeries",
+    "ConvexOn.pow"
+   ],
+   "entries_not_named": 479
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.AlgebraicGeometry",
+   "places": 147,
+   "entries": 1449,
+   "entry_names": [
+    "WeierstrassCurve.Projective.add",
+    "WeierstrassCurve.Projective.addXYZ_X",
+    "WeierstrassCurve.Projective.addXYZ_Y"
+   ],
+   "entries_not_named": 1300
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.Combinatorics",
+   "places": 109,
+   "entries": 427,
+   "entry_names": [
+    "Composition.sigmaEquivSigmaPi",
+    "DividedPowers",
+    "DividedPowers.ext"
+   ],
+   "entries_not_named": 301
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.Logic",
+   "places": 103,
+   "entries": 3365,
+   "entry_names": [
+    "AddEquiv.addSubmonoidMap",
+    "CategoryTheory.MorphismProperty.isSmall_ofHoms",
+    "CategoryTheory.ObjectProperty.EssentiallySmall.exists_small_le"
+   ],
+   "entries_not_named": 3063
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 81,
+   "entries": 2032,
+   "entry_names": [
+    "EisensteinSeries.finGcdMap_smul",
+    "IsCyclotomicExtension.zeta",
+    "IsEllipticNet.atom_neg_left"
+   ],
+   "entries_not_named": 1622
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.AlgebraicTopology",
+   "places": 40,
+   "entries": 4762,
+   "entry_names": [
+    "classifyingSpaceUniversalCover",
+    "CategoryTheory.Arrow.AugmentedCechNerve.ExtraDegeneracy.s",
+    "CategoryTheory.Arrow.augmentedCechConerve"
+   ],
+   "entries_not_named": 4627
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.Basic",
+   "places": 36,
+   "entries": 81621,
+   "entry_names": [
+    "MeasurableSet.union",
+    "LocallyFiniteOrder.denselyOrdered_iff_subsingleton",
+    "MeasurableSpace.DynkinSystem.has_union"
+   ],
+   "entries_not_named": 79126
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.Dynamics",
+   "places": 23,
+   "entries": 141,
+   "entry_names": [
+    "addOrderOf",
+    "orderOf",
+    "Equiv.Perm.IsCycleOn.apply_ne"
+   ],
+   "entries_not_named": 49
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.Probability",
+   "places": 9,
+   "entries": 23,
+   "entry_names": [
+    "measurable_IicProdIoc",
+    "measurable_IocProdIoc",
+    "MeasurableEquiv.coe_IicProdIoc"
+   ]
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.Geometry",
+   "places": 8,
+   "entries": 72054,
+   "entry_names": [
+    "AlgebraicGeometry.RingedSpace",
+    "AlgebraicGeometry.SheafedSpace.sheaf",
+    "AlgebraicGeometry.LocallyRingedSpace"
+   ],
+   "entries_not_named": 69854
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.FieldTheory",
+   "places": 4,
+   "entries": 155,
+   "entry_names": [
+    "Perfection.liftMonoidHom",
+    "IntermediateField.finiteDimensional_right",
+    "Algebra.prod_embeddings_eq_finrank_pow"
+   ],
+   "entries_not_named": 148
+  },
+  {
+   "band": [
+    10,
+    19
+   ],
+   "folder": "Mathlib.Tactic",
+   "places": 2,
+   "entries": 2,
+   "entry_names": [
+    "CategoryTheory.MonoidalCategory.associator_monoidal",
+    "CategoryTheory.MonoidalCategory.tensor_associativity"
+   ]
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "RH project: Development",
+   "places": 8805,
+   "entries": 26908,
+   "entry_names": [
+    "PositivityTheory.Lit1.GEN.W_killed_b.ratio_coind_stage_pow"
+   ],
+   "entries_not_named": 26907
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "RH project: other modules",
+   "places": 4783,
+   "entries": 36830,
+   "entry_names": [],
+   "entries_not_named": 36830
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.Topology",
+   "places": 2799,
+   "entries": 282828,
+   "entry_names": [
+    "TopologicalSpace.Closeds.preimage.congr_simp",
+    "measurableSet_closure",
+    "ChartedSpace.LiftPropWithinAt"
+   ],
+   "entries_not_named": 267213
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.Algebra",
+   "places": 2459,
+   "entries": 567015,
+   "entry_names": [
+    "AddGroup.isAddFG_iff",
+    "AddSubgroup.addCommutator_normal",
+    "Algebra.FiniteType"
+   ],
+   "entries_not_named": 536124
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.CategoryTheory",
+   "places": 2303,
+   "entries": 44465,
+   "entry_names": [
+    "CategoryTheory.CommSq.cokernelCofork",
+    "CategoryTheory.CommSq.shortComplex",
+    "CategoryTheory.ShortComplex.cokernelSequence"
+   ],
+   "entries_not_named": 42192
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 1783,
+   "entries": 5012,
+   "entry_names": [
+    "GroundTheory.Global.ideleClassToCycTateZero_surjective",
+    "GroundTheory.Global.IdeleClassLimit.abstractSymbol_mk_of_natCard_le_two",
+    "GroundTheory.Global.IdeleClassLimit.ideleSymbol_diagonal"
+   ],
+   "entries_not_named": 4993
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.RingTheory",
+   "places": 1557,
+   "entries": 227756,
+   "entry_names": [
+    "Algebra.Extension.Cotangent.of",
+    "Algebra.Extension.Cotangent.val",
+    "Algebra.Extension.Cotangent.ext"
+   ],
+   "entries_not_named": 222182
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.LinearAlgebra",
+   "places": 802,
+   "entries": 160715,
+   "entry_names": [
+    "DirectSum.linearMap_ext",
+    "Ideal.nonPrincipals_zorn",
+    "LinearMap.exact_lsmul_mkQ_smul_top"
+   ],
+   "entries_not_named": 155769
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.Order",
+   "places": 768,
+   "entries": 204831,
+   "entry_names": [
+    "Filter.HasBasis.cauchy_iff",
+    "Filter.HasBasis.clusterPt_iff",
+    "Finset.compl_eq_empty_iff"
+   ],
+   "entries_not_named": 198584
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.Data",
+   "places": 713,
+   "entries": 445659,
+   "entry_names": [
+    "AddMonoidAlgebra.addMonoidHom_ext",
+    "Associates.FactorSet.sup_add_inf_eq_add",
+    "BddAbove.finite"
+   ],
+   "entries_not_named": 423589
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Core",
+   "places": 470,
+   "entries": 409457,
+   "entry_names": [
+    "Fin.prod_univ_fun_getElem",
+    "Fin.prod_univ_getElem",
+    "Fin.sum_univ_fun_getElem"
+   ],
+   "entries_not_named": 388175
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.GroupTheory",
+   "places": 462,
+   "entries": 3896,
+   "entry_names": [
+    "IsPrimitiveRoot.orderOf",
+    "Localization.mk_eq_mk'",
+    "Module.IsTorsionBySet.hasSMul"
+   ],
+   "entries_not_named": 3549
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.MeasureTheory",
+   "places": 402,
+   "entries": 20113,
+   "entry_names": [
+    "Matrix.measurable_of",
+    "MeasurableEquiv.IicProdIoc",
+    "measurable_IicProdIoc"
+   ],
+   "entries_not_named": 18864
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.Geometry",
+   "places": 107,
+   "entries": 88446,
+   "entry_names": [
+    "AlgebraicGeometry.LocallyRingedSpace.toΓSpecFun",
+    "AlgebraicGeometry.PresheafedSpace.ColimitCoconeIsColimit.desc",
+    "AlgebraicGeometry.PresheafedSpace.IsOpenImmersion"
+   ],
+   "entries_not_named": 85452
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.RepresentationTheory",
+   "places": 98,
+   "entries": 3281,
+   "entry_names": [
+    "Representation.Coinvariants.mk_inv_tmul",
+    "Rep.coinvariantsTensor",
+    "Rep.hom_hom_associator"
+   ],
+   "entries_not_named": 2990
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.SetTheory",
+   "places": 98,
+   "entries": 2115,
+   "entry_names": [
+    "CategoryTheory.SmallCategoryCardinalLT",
+    "CategoryTheory.isCardinalFiltered_iff_aux₁",
+    "HasCardinalLT.Set"
+   ],
+   "entries_not_named": 1401
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 90,
+   "entries": 32649,
+   "entry_names": [
+    "Ideal.powQuotSuccInclusion_apply_coe",
+    "Ideal.powQuotSuccInclusion_injective",
+    "IsCyclotomicExtension.singleton_one_of_algebraMap_bijective"
+   ],
+   "entries_not_named": 32211
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.Combinatorics",
+   "places": 80,
+   "entries": 261,
+   "entry_names": [
+    "Finset.sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow",
+    "Matroid.Indep.cardinalMk_le_cRank",
+    "Matroid.IsBase.cardinalMk_eq_cRank"
+   ],
+   "entries_not_named": 199
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.AlgebraicTopology",
+   "places": 78,
+   "entries": 275,
+   "entry_names": [
+    "classifyingSpaceUniversalCover.compForgetAugmented",
+    "classifyingSpaceUniversalCover.cechNerveTerminalFromIsoCompForget",
+    "CategoryTheory.CechNerveTerminalFrom.iso"
+   ],
+   "entries_not_named": 244
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 72,
+   "entries": 512,
+   "entry_names": [
+    "UniqueDiffWithinAt.mono_nhds",
+    "mem_tangentConeAt_of_seq",
+    "tangentConeAt_closure"
+   ],
+   "entries_not_named": 114
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.AlgebraicGeometry",
+   "places": 39,
+   "entries": 214,
+   "entry_names": [
+    "AlgebraicGeometry.StructureSheaf.sectionsSubalgebra",
+    "AlgebraicGeometry.structureSheafInType",
+    "AlgebraicGeometry.StructureSheaf.comapₗ"
+   ],
+   "entries_not_named": 98
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.Basic",
+   "places": 28,
+   "entries": 1603,
+   "entry_names": [
+    "Set.Finite.add",
+    "Set.Finite.mul",
+    "Set.Finite.vsub"
+   ],
+   "entries_not_named": 1552
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.Dynamics",
+   "places": 14,
+   "entries": 20,
+   "entry_names": [
+    "addOrderOf_eq_addOrderOf_iff",
+    "addOrderOf_eq_prime_iff",
+    "orderOf_eq_orderOf_iff"
+   ],
+   "entries_not_named": 2
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.Logic",
+   "places": 11,
+   "entries": 939,
+   "entry_names": [
+    "Denumerable.int",
+    "DivInvMonoid.measurableZPow",
+    "Denumerable.sum"
+   ],
+   "entries_not_named": 904
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.FieldTheory",
+   "places": 6,
+   "entries": 97,
+   "entry_names": [
+    "ZMod.wilsons_lemma",
+    "minpoly.AlgHom.fintype",
+    "IsPurelyInseparable.hasExponent_of_finiteDimensional"
+   ],
+   "entries_not_named": 91
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.Probability",
+   "places": 4,
+   "entries": 11,
+   "entry_names": [
+    "ProbabilityTheory.Kernel.lmarginalPartialTraj_succ",
+    "ProbabilityTheory.Kernel.partialTraj_succ_map_frestrictLe₂",
+    "ProbabilityTheory.Kernel.partialTraj_eq_prod"
+   ]
+  },
+  {
+   "band": [
+    20,
+    29
+   ],
+   "folder": "Mathlib.Tactic",
+   "places": 3,
+   "entries": 6597,
+   "entry_names": [
+    "WeierstrassCurve.coeff_preΨ'",
+    "WeierstrassCurve.coeff_Φ",
+    "WeierstrassCurve.coeff_ΨSq"
+   ],
+   "entries_not_named": 6479
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "RH project: Development",
+   "places": 9390,
+   "entries": 27188,
+   "entry_names": [],
+   "entries_not_named": 27188
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "RH project: other modules",
+   "places": 4866,
+   "entries": 22853,
+   "entry_names": [],
+   "entries_not_named": 22853
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Mathlib.Topology",
+   "places": 2493,
+   "entries": 253877,
+   "entry_names": [
+    "FormalMultilinearSeries.apply_order_ne_zero",
+    "FormalMultilinearSeries.partialSum_continuous",
+    "MeasureTheory.StronglyMeasurable.pow"
+   ],
+   "entries_not_named": 245174
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Mathlib.Algebra",
+   "places": 2072,
+   "entries": 303718,
+   "entry_names": [
+    "AddSubgroup.dense_of_not_isolated_zero",
+    "AddSubgroup.nsmulAddMonoidHom_injective_of_isTorsionFree",
+    "CategoryTheory.Grp.limitAux"
+   ],
+   "entries_not_named": 292246
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 1361,
+   "entries": 5661,
+   "entry_names": [
+    "GroundTheory.Global.index_range_ideleClassNorm",
+    "GroundTheory.ProfCoh.placeInv_gsLocalRes_of_bock",
+    "GroundTheory.ProfCoh.zmodToQZ_gsCompactInv_gsCupClass"
+   ],
+   "entries_not_named": 5652
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Mathlib.RingTheory",
+   "places": 1226,
+   "entries": 161298,
+   "entry_names": [
+    "FiniteDimensional.span_singleton",
+    "Submodule.finiteDimensional_finset_sup",
+    "AlgebraicGeometry.StructureSheaf.exists_const"
+   ],
+   "entries_not_named": 158035
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Mathlib.Data",
+   "places": 757,
+   "entries": 193563,
+   "entry_names": [
+    "AddMonoidAlgebra.mapDomain_single",
+    "Ideal.piOrderIso",
+    "Ideal.quotientInfToPiQuotient_surj"
+   ],
+   "entries_not_named": 189782
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Mathlib.LinearAlgebra",
+   "places": 697,
+   "entries": 150106,
+   "entry_names": [
+    "LinearMap.convNonUnitalNonAssocSemiring",
+    "Subalgebra.LinearDisjoint.bot_left",
+    "Subalgebra.LinearDisjoint.bot_right"
+   ],
+   "entries_not_named": 146487
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Mathlib.CategoryTheory",
+   "places": 520,
+   "entries": 3673,
+   "entry_names": [
+    "CategoryTheory.ComposableArrows.IsComplex",
+    "CategoryTheory.ComposableArrows.IsComplex.zero'",
+    "CategoryTheory.ComposableArrows.isComplex₂_iff"
+   ],
+   "entries_not_named": 2985
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Mathlib.GroupTheory",
+   "places": 282,
+   "entries": 11745,
+   "entry_names": [
+    "CharacterModule.intSpanEquivQuotAddOrderOf",
+    "Submodule.torsion_int",
+    "AddSubgroup.dense_or_isCyclic"
+   ],
+   "entries_not_named": 11237
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Mathlib.SetTheory",
+   "places": 256,
+   "entries": 13149,
+   "entry_names": [
+    "DFinsupp.wellFoundedLT",
+    "Submodule.spanRank_eq_zero_iff_eq_bot",
+    "CategoryTheory.SmallCategoryCardinalLT.exists_equivalence"
+   ],
+   "entries_not_named": 12152
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Mathlib.Order",
+   "places": 237,
+   "entries": 1250,
+   "entry_names": [
+    "Cauchy.ultrafilter_of",
+    "DFinsupp.lex_lt_of_lt_of_preorder",
+    "Filter.totallyBounded_iff_filter"
+   ],
+   "entries_not_named": 1009
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 163,
+   "entries": 667,
+   "entry_names": [
+    "Nat.Coprime.mul_injOn_divisors",
+    "Nat.divisors_mul",
+    "sum_card_orderOf_eq_card_pow_eq_one"
+   ],
+   "entries_not_named": 450
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Mathlib.Geometry",
+   "places": 146,
+   "entries": 41172,
+   "entry_names": [
+    "AlgebraicGeometry.LocallyRingedSpace.HasCoequalizer.imageBasicOpen",
+    "AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion.pullbackConeOfLeftIsLimit",
+    "AlgebraicGeometry.LocallyRingedSpace.basicOpen_zero"
+   ],
+   "entries_not_named": 40135
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Core",
+   "places": 122,
+   "entries": 386922,
+   "entry_names": [
+    "CochainComplex.ConnectData.d_comp_d",
+    "CochainComplex.HomComplex.Cochain.δ_single",
+    "Int.divModEquiv"
+   ],
+   "entries_not_named": 367213
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Mathlib.MeasureTheory",
+   "places": 101,
+   "entries": 6047,
+   "entry_names": [
+    "LowerSemicontinuous.measurable",
+    "Measurable.isLUB_of_mem",
+    "MeasurableEquiv.piFinSuccAbove_apply"
+   ],
+   "entries_not_named": 5747
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Mathlib.Combinatorics",
+   "places": 93,
+   "entries": 105,
+   "entry_names": [
+    "FormalMultilinearSeries.comp",
+    "FormalMultilinearSeries.comp_coeff_one",
+    "FormalMultilinearSeries.comp_coeff_zero"
+   ],
+   "entries_not_named": 44
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 80,
+   "entries": 2101,
+   "entry_names": [
+    "IsCompactOperator.restrict'",
+    "OrderedFinpartition.extend",
+    "OrderedFinpartition.index_extendMiddle_zero"
+   ],
+   "entries_not_named": 1934
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Mathlib.RepresentationTheory",
+   "places": 68,
+   "entries": 774,
+   "entry_names": [
+    "Rep.diagonal",
+    "Rep.leftRegular",
+    "Rep.standardComplex.ε"
+   ],
+   "entries_not_named": 633
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Mathlib.AlgebraicGeometry",
+   "places": 41,
+   "entries": 190,
+   "entry_names": [
+    "WeierstrassCurve.Projective.map_polynomial",
+    "AlgebraicGeometry.LocallyRingedSpace.toΓSpec_preimage_basicOpen_eq",
+    "AlgebraicGeometry.LocallyRingedSpace.toΓSpec_continuous"
+   ],
+   "entries_not_named": 106
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Mathlib.Logic",
+   "places": 36,
+   "entries": 807,
+   "entry_names": [
+    "Fin.cycleRange_of_le",
+    "Denumerable.sigma",
+    "IsCompact.union"
+   ],
+   "entries_not_named": 757
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Mathlib.AlgebraicTopology",
+   "places": 29,
+   "entries": 210,
+   "entry_names": [
+    "classifyingSpaceUniversalCover.extraDegeneracyAugmentedCechNerve",
+    "classifyingSpaceUniversalCover.extraDegeneracyCompForgetAugmented",
+    "AlgebraicTopology.AlternatingFaceMapComplex.ε"
+   ],
+   "entries_not_named": 197
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Mathlib.Basic",
+   "places": 12,
+   "entries": 10,
+   "entry_names": [
+    "Nat.orderEmbeddingOfSet_range",
+    "Set.Countable.exists_cycleOn",
+    "Cardinal.aleph0_mul_aleph0"
+   ],
+   "entries_not_named": 2
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Mathlib.Dynamics",
+   "places": 8,
+   "entries": 9,
+   "entry_names": [
+    "MulAction.mem_fixedBy_zpow",
+    "AddAction.zmultiplesQuotientStabilizerEquiv",
+    "Subgroup.quotientEquivSigmaZMod_apply"
+   ],
+   "entries_not_named": 5
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Mathlib.FieldTheory",
+   "places": 6,
+   "entries": 1599,
+   "entry_names": [
+    "IsConjRoot.symm",
+    "isConjRoot_def",
+    "minpoly.ne_zero"
+   ],
+   "entries_not_named": 1170
+  },
+  {
+   "band": [
+    30,
+    39
+   ],
+   "folder": "Mathlib.Probability",
+   "places": 3,
+   "entries": 18,
+   "entry_names": [
+    "ProbabilityTheory.Kernel.partialTraj",
+    "ProbabilityTheory.Kernel.partialTraj_le",
+    "ProbabilityTheory.Kernel.partialTraj_le_def"
+   ]
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "RH project: Development",
+   "places": 9151,
+   "entries": 22075,
+   "entry_names": [],
+   "entries_not_named": 22075
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "RH project: other modules",
+   "places": 5249,
+   "entries": 106922,
+   "entry_names": [],
+   "entries_not_named": 106922
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 2402,
+   "entries": 4358,
+   "entry_names": [
+    "GroundTheory.Global.index_range_ideleClassNorm",
+    "GroundTheory.Global.CyclotomicSymbol.map_cycDegree_range_cycSymbol",
+    "GroundTheory.Global.IdeleClassLimit.range_cycDegree_comp_cycSymbol_rationals"
+   ],
+   "entries_not_named": 4336
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "Mathlib.Algebra",
+   "places": 1964,
+   "entries": 112323,
+   "entry_names": [
+    "AddMonoidAlgebra.rTensorEquivAlgEquiv.invFun",
+    "AlgebraicGeometry.AffineSpace.of_mvPolynomial_int_ext",
+    "ExteriorAlgebra.GradedAlgebra.ι_sq_zero"
+   ],
+   "entries_not_named": 107785
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "Mathlib.RingTheory",
+   "places": 1901,
+   "entries": 79820,
+   "entry_names": [
+    "CommAlgCat.binaryCofanIsColimit",
+    "CommAlgCat.monObjOpOf",
+    "IsAzumaya.coe_tensorEquivEnd"
+   ],
+   "entries_not_named": 77073
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "Mathlib.LinearAlgebra",
+   "places": 979,
+   "entries": 79003,
+   "entry_names": [
+    "AddMonoidAlgebra.basis",
+    "Algebra.TensorProduct.basisAux",
+    "DirectSum.IsInternal.collectedBasis"
+   ],
+   "entries_not_named": 76386
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "Mathlib.Topology",
+   "places": 508,
+   "entries": 126927,
+   "entry_names": [
+    "ChartedSpace.locallyConnectedSpace",
+    "MvPowerSeries.HasEval.add",
+    "isCompactOperator_iff_exists_mem_nhds_isCompact_closure_image"
+   ],
+   "entries_not_named": 125092
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "Mathlib.Data",
+   "places": 504,
+   "entries": 35596,
+   "entry_names": [
+    "AddChar.zmodChar",
+    "AddChar.zmod_char_ne_one_iff",
+    "ArithmeticFunction.cardFactors_eq_one_iff_prime"
+   ],
+   "entries_not_named": 34500
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "Mathlib.GroupTheory",
+   "places": 327,
+   "entries": 3506,
+   "entry_names": [
+    "Matrix.det_blockDiagonal",
+    "AddCircle.finite_torsion_of_isSMulRegular",
+    "AddSubgroup.isOpen_of_isClosed_of_finiteIndex"
+   ],
+   "entries_not_named": 3283
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 211,
+   "entries": 2385,
+   "entry_names": [
+    "WeierstrassCurve.Affine.CoordinateRing.mk_ψ",
+    "Nat.factorization_def",
+    "WeierstrassCurve.map_preΨ"
+   ],
+   "entries_not_named": 2044
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "Mathlib.CategoryTheory",
+   "places": 205,
+   "entries": 2663,
+   "entry_names": [
+    "CategoryTheory.ShortComplex.SnakeInput.h₀τ₁",
+    "CategoryTheory.ShortComplex.SnakeInput.h₀τ₂",
+    "CategoryTheory.ShortComplex.SnakeInput.h₀τ₃"
+   ],
+   "entries_not_named": 2461
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "Mathlib.RepresentationTheory",
+   "places": 174,
+   "entries": 693,
+   "entry_names": [
+    "Rep.coindResAdjunction",
+    "Rep.diagonalSuccIsoFree",
+    "Rep.standardComplex.d_comp_ε"
+   ],
+   "entries_not_named": 642
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "Mathlib.Geometry",
+   "places": 149,
+   "entries": 37135,
+   "entry_names": [
+    "AlgebraicGeometry.LocallyRingedSpace.toΓSpec_preimage_basicOpen_eq",
+    "AlgebraicGeometry.LocallyRingedSpace.isUnit_res_toΓSpecMapBasicOpen",
+    "AlgebraicGeometry.PresheafedSpace.GlueData.ιInvApp_π"
+   ],
+   "entries_not_named": 36543
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "Mathlib.AlgebraicGeometry",
+   "places": 140,
+   "entries": 6996,
+   "entry_names": [
+    "AlgebraicGeometry.ProjIsoSpecTopComponent.FromSpec.carrier.asIdeal.homogeneous",
+    "AlgebraicGeometry.ProjIsoSpecTopComponent.FromSpec.carrier.denom_notMem",
+    "AlgebraicGeometry.ProjectiveSpectrum.comapFun_asHomogeneousIdeal"
+   ],
+   "entries_not_named": 6632
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "Core",
+   "places": 94,
+   "entries": 340437,
+   "entry_names": [
+    "Rat.mk_denom_ne_zero_of_ne_zero",
+    "Rat.mk_num_ne_zero_of_ne_zero",
+    "Archimedean.mkRat_mem_ratLt"
+   ],
+   "entries_not_named": 321964
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "Mathlib.FieldTheory",
+   "places": 70,
+   "entries": 12081,
+   "entry_names": [
+    "Polynomial.IsSeparableContraction",
+    "RingHom.IsPurelyInseparable",
+    "Module.End.isRoot_of_hasEigenvalue"
+   ],
+   "entries_not_named": 11560
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "Mathlib.SetTheory",
+   "places": 66,
+   "entries": 34,
+   "entry_names": [
+    "AddSubgroup.relIndex_eq_zero_of_le_right",
+    "AddSubgroup.relIndex_le_of_le_right",
+    "Subgroup.finiteIndex_center"
+   ],
+   "entries_not_named": 8
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "Mathlib.Order",
+   "places": 61,
+   "entries": 204,
+   "entry_names": [
+    "Ideal.exists_ltSeries_length_eq_height",
+    "Ideal.height_add_one_le_of_lt_of_isPrime",
+    "Ideal.height_le_iff"
+   ],
+   "entries_not_named": 123
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "Mathlib.Combinatorics",
+   "places": 44,
+   "entries": 22,
+   "entry_names": [
+    "Matroid.eRk_le_encard",
+    "Matroid.eRk_mono",
+    "Matroid.Indep.encard_le_eRk_of_subset"
+   ],
+   "entries_not_named": 9
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "Mathlib.MeasureTheory",
+   "places": 35,
+   "entries": 2630,
+   "entry_names": [
+    "exists_borelSpace_of_countablyGenerated_of_separatesPoints",
+    "PiLp.borelSpace",
+    "MeasureTheory.addContent_sdiff_of_ne_top"
+   ],
+   "entries_not_named": 2524
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 18,
+   "entries": 15,
+   "entry_names": [
+    "isCompactOperator_iff_isCompact_closure_image_closedBall",
+    "not_summable_indicator_mod_of_antitone_of_neg",
+    "summable_indicator_mod_iff_summable_indicator_mod"
+   ],
+   "entries_not_named": 5
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "Mathlib.Logic",
+   "places": 7,
+   "entries": 20,
+   "entry_names": [
+    "Equiv.Perm.isConj_of_support_equiv"
+   ],
+   "entries_not_named": 19
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "Mathlib.AlgebraicTopology",
+   "places": 6,
+   "entries": 10,
+   "entry_names": [
+    "Rep.standardComplex.compForgetAugmentedIso",
+    "Rep.standardComplex.forget₂ToModuleCatHomotopyEquiv",
+    "Rep.standardComplex.forget₂ToModuleCatHomotopyEquiv_f_0_eq"
+   ],
+   "entries_not_named": 7
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "Mathlib.Dynamics",
+   "places": 3,
+   "entries": 5,
+   "entry_names": [
+    "addOrderOf_eq_prime_pow",
+    "orderOf_eq_prime_pow",
+    "Polynomial.isNilpotent_iterate_newtonMap_sub_of_isNilpotent"
+   ]
+  },
+  {
+   "band": [
+    40,
+    49
+   ],
+   "folder": "Mathlib.Basic",
+   "places": 1,
+   "entries": 1,
+   "entry_names": [
+    "Archimedean.ratLt_add"
+   ]
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "RH project: Development",
+   "places": 16532,
+   "entries": 72081,
+   "entry_names": [],
+   "entries_not_named": 72081
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "RH project: other modules",
+   "places": 7297,
+   "entries": 135959,
+   "entry_names": [
+    "PositivityTheory.Lit1.GEN.globalEulerChar_of_lemmaX"
+   ],
+   "entries_not_named": 135958
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 2466,
+   "entries": 9090,
+   "entry_names": [
+    "GroundTheory.Global.ideleSymbol_surjective",
+    "GroundTheory.Global.IdeleClassLimit.ideleSymbol_eq_one_of_abstractSymbol_eq_one",
+    "GroundTheory.Global.IdeleClassLimit.abstractSymbol_mk_infiniteEmbedding_comap"
+   ],
+   "entries_not_named": 9075
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "Mathlib.RingTheory",
+   "places": 1611,
+   "entries": 196306,
+   "entry_names": [
+    "AlgebraicGeometry.Spec.locallyRingedSpaceMap",
+    "Polynomial.aeval_pow_two_pow_dvd_aeval_iterate_newtonMap",
+    "WeierstrassCurve.Affine.CoordinateRing.map"
+   ],
+   "entries_not_named": 193803
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "Mathlib.Algebra",
+   "places": 841,
+   "entries": 532458,
+   "entry_names": [
+    "Algebra.Generators.localizationAway",
+    "Algebra.Generators.self",
+    "AlgebraicIndependent.comp"
+   ],
+   "entries_not_named": 507735
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "Mathlib.AlgebraicGeometry",
+   "places": 535,
+   "entries": 89114,
+   "entry_names": [
+    "AlgebraicGeometry.GeometricallyConnected",
+    "AlgebraicGeometry.GeometricallyIrreducible",
+    "AlgebraicGeometry.GeometricallyReduced"
+   ],
+   "entries_not_named": 87046
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "Mathlib.LinearAlgebra",
+   "places": 533,
+   "entries": 42046,
+   "entry_names": [
+    "MvPolynomial.weightedHomogeneousSubmodule_fg",
+    "PowerBasis.finite",
+    "Subalgebra.LinearDisjoint.leftMulMatrix_basisOfBasisRight_algebraMap"
+   ],
+   "entries_not_named": 41067
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "Mathlib.GroupTheory",
+   "places": 169,
+   "entries": 846,
+   "entry_names": [
+    "IsCyclic.exists_apply_ne_one",
+    "IsCyclic.monoidHomMulEquivRootsOfUnityOfGenerator",
+    "MulChar.ofRootOfUnity"
+   ],
+   "entries_not_named": 765
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "Mathlib.RepresentationTheory",
+   "places": 164,
+   "entries": 2979,
+   "entry_names": [
+    "FDRep.char_dual",
+    "FDRep.char_mul_comm",
+    "FDRep.char_tensor"
+   ],
+   "entries_not_named": 2834
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "Mathlib.Data",
+   "places": 150,
+   "entries": 516474,
+   "entry_names": [
+    "NNRat.cast",
+    "NNRat.coe_nonneg",
+    "NNRat.den"
+   ],
+   "entries_not_named": 492101
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 150,
+   "entries": 237332,
+   "entry_names": [
+    "CongruenceSubgroup.Gamma1_to_Gamma0_mem",
+    "IsNonarchimedeanLocalField.isCompact_closedBall",
+    "NumberField.of_module_finite"
+   ],
+   "entries_not_named": 236264
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "Mathlib.FieldTheory",
+   "places": 112,
+   "entries": 47897,
+   "entry_names": [
+    "Matrix.minpoly_toLin'",
+    "PowerBasis.minpolyGen_eq",
+    "PowerBasis.minpolyGen_map"
+   ],
+   "entries_not_named": 46510
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "Mathlib.Topology",
+   "places": 100,
+   "entries": 113936,
+   "entry_names": [
+    "exists_borelSpace_of_countablyGenerated_of_separatesPoints",
+    "Algebra.IsInvariant.isIntegral_of_profinite",
+    "Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite"
+   ],
+   "entries_not_named": 113515
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "Mathlib.CategoryTheory",
+   "places": 92,
+   "entries": 93,
+   "entry_names": [
+    "HomologicalComplex.comp_homologyπ_eq_zero_iff_up_to_refinements",
+    "CochainComplex.mappingCone.quasiIso_descShortComplex",
+    "CategoryTheory.IsCardinalFiltered.coeq_condition"
+   ],
+   "entries_not_named": 60
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "Mathlib.SetTheory",
+   "places": 84,
+   "entries": 133,
+   "entry_names": [
+    "CategoryTheory.ObjectProperty.strictLimitsClosureStep_strictLimitsClosureIter_eq_self",
+    "CategoryTheory.SmallObject.iterationFunctorMapSuccAppArrowIso",
+    "Matroid.invariantCardinalRank_of_finitary"
+   ],
+   "entries_not_named": 88
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 27,
+   "entries": 231,
+   "entry_names": [
+    "Convex.combo_closure_interior_subset_interior",
+    "Convex.combo_interior_closure_mem_interior",
+    "ConvexOn.secant_mono_aux2"
+   ],
+   "entries_not_named": 52
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "Mathlib.Geometry",
+   "places": 18,
+   "entries": 495,
+   "entry_names": [
+    "AlgebraicGeometry.LocallyRingedSpace.preservesColimits_forgetToSheafedSpace",
+    "AlgebraicGeometry.LocallyRingedSpace.GlueData.isoSheafedSpace",
+    "AlgebraicGeometry.LocallyRingedSpace.GlueData.ι_jointly_surjective"
+   ],
+   "entries_not_named": 420
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "Mathlib.Combinatorics",
+   "places": 14,
+   "entries": 10,
+   "entry_names": [
+    "AlgebraicIndependent.isTranscendenceBasis_of_lift_trdeg_le",
+    "IsTranscendenceBasis.lift_cardinalMk_eq_trdeg",
+    "Algebra.IsAlgebraic.trdeg_le_cardinalMk"
+   ],
+   "entries_not_named": 6
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "Core",
+   "places": 12,
+   "entries": 21693,
+   "entry_names": [
+    "Rat.add_num_den'",
+    "Finset.expect_const",
+    "HasUniqueDiv.of_module_nnrat"
+   ],
+   "entries_not_named": 20644
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "Mathlib.Basic",
+   "places": 4,
+   "entries": 3,
+   "entry_names": [
+    "Archimedean.ratLt'_add",
+    "Archimedean.ratLt'_bddAbove",
+    "Archimedean.ratLt'_nonempty"
+   ]
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "Mathlib.Dynamics",
+   "places": 3,
+   "entries": 7,
+   "entry_names": [
+    "Module.End.exists_isNilpotent_isSemisimple_of_separable_of_dvd_pow"
+   ],
+   "entries_not_named": 6
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "Mathlib.Order",
+   "places": 3,
+   "entries": 8,
+   "entry_names": [
+    "Filter.Tendsto.const_mul_atBot",
+    "Filter.Tendsto.const_mul_atTop_of_neg",
+    "Filter.tendsto_const_mul_atTop_of_neg"
+   ]
+  },
+  {
+   "band": [
+    50,
+    59
+   ],
+   "folder": "Mathlib.MeasureTheory",
+   "places": 2,
+   "entries": 2,
+   "entry_names": [
+    "MeasurableSet.image_of_measurable_injOn",
+    "Measurable.measurableSet_preimage_iff_of_surjective"
+   ]
+  },
+  {
+   "band": [
+    60,
+    69
+   ],
+   "folder": "RH project: Development",
+   "places": 38664,
+   "entries": 73075,
+   "entry_names": [],
+   "entries_not_named": 73075
+  },
+  {
+   "band": [
+    60,
+    69
+   ],
+   "folder": "RH project: other modules",
+   "places": 17418,
+   "entries": 106293,
+   "entry_names": [
+    "UpperTheory.FinalTheorems.everyCharacter_of_row"
+   ],
+   "entries_not_named": 106292
+  },
+  {
+   "band": [
+    60,
+    69
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 6015,
+   "entries": 10803,
+   "entry_names": [
+    "GroundTheory.Global.IdeleClassLimit.abstractSymbol_mk_infiniteEmbedding_comap",
+    "GroundTheory.Global.reciprocityMap_apply_of_le",
+    "GroundTheory.Global.restrictAb_eq_reciprocityMap_of_le"
+   ],
+   "entries_not_named": 10775
+  },
+  {
+   "band": [
+    60,
+    69
+   ],
+   "folder": "Mathlib.RingTheory",
+   "places": 1166,
+   "entries": 211706,
+   "entry_names": [
+    "AlgebraicGeometry.LocallyRingedSpace.residue",
+    "AlgebraicGeometry.LocallyRingedSpace.residueFieldMap",
+    "AlgebraicGeometry.Scheme.Hom.residueFieldMap"
+   ],
+   "entries_not_named": 210098
+  },
+  {
+   "band": [
+    60,
+    69
+   ],
+   "folder": "Mathlib.AlgebraicGeometry",
+   "places": 802,
+   "entries": 60733,
+   "entry_names": [
+    "Algebra.FormallyUnramified.isOpenImmersion_SpecMap_lmul",
+    "AlgebraicGeometry.AffineScheme.hasLimits",
+    "AlgebraicGeometry.AffineTargetMorphismProperty.arrow_mk_iso_iff"
+   ],
+   "entries_not_named": 59564
+  },
+  {
+   "band": [
+    60,
+    69
+   ],
+   "folder": "Mathlib.FieldTheory",
+   "places": 676,
+   "entries": 166431,
+   "entry_names": [
+    "AdjoinRoot.minpoly_root",
+    "IntermediateField.charP'",
+    "IntermediateField.expChar'"
+   ],
+   "entries_not_named": 165303
+  },
+  {
+   "band": [
+    60,
+    69
+   ],
+   "folder": "Mathlib.Algebra",
+   "places": 518,
+   "entries": 371012,
+   "entry_names": [
+    "AbsoluteValue.isEquiv_of_lt_one_imp",
+    "CategoryTheory.Sheaf.H.equiv₀",
+    "CauSeq.mk.congr_simp"
+   ],
+   "entries_not_named": 351903
+  },
+  {
+   "band": [
+    60,
+    69
+   ],
+   "folder": "Mathlib.LinearAlgebra",
+   "places": 392,
+   "entries": 15620,
+   "entry_names": [
+    "Algebra.trace_eq_of_algEquiv",
+    "FDRep.char_iso",
+    "LinearMap.trace_eq_sum_trace_restrict_of_eq_biSup"
+   ],
+   "entries_not_named": 15034
+  },
+  {
+   "band": [
+    60,
+    69
+   ],
+   "folder": "Mathlib.RepresentationTheory",
+   "places": 144,
+   "entries": 479,
+   "entry_names": [
+    "Representation.char_orthonormal",
+    "groupCohomology.isMulCoboundary₁_of_isMulCocycle₁_of_aut_to_units",
+    "IsSimpleModule.finrank_eq_one_of_isMulCommutative"
+   ],
+   "entries_not_named": 470
+  },
+  {
+   "band": [
+    60,
+    69
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 127,
+   "entries": 4056,
+   "entry_names": [
+    "LocallyConvexSpace.convex_open_basis_zero",
+    "QuasispectrumRestricts.continuous_nonUnitalStarAlgHom",
+    "QuasispectrumRestricts.nonUnitalStarAlgHom_id"
+   ],
+   "entries_not_named": 3910
+  },
+  {
+   "band": [
+    60,
+    69
+   ],
+   "folder": "Mathlib.Topology",
+   "places": 113,
+   "entries": 122202,
+   "entry_names": [
+    "AbsoluteValue.tendsto_div_one_add_pow_nhds_one",
+    "IsNonarchimedeanLocalField.valueGroupWithZeroIsoInt",
+    "OnePoint.exists_mem_SL2"
+   ],
+   "entries_not_named": 120606
+  },
+  {
+   "band": [
+    60,
+    69
+   ],
+   "folder": "Mathlib.CategoryTheory",
+   "places": 83,
+   "entries": 709,
+   "entry_names": [
+    "Rep.barResolution.extIso",
+    "groupCohomologyIsoExt",
+    "groupCohomologyIso"
+   ],
+   "entries_not_named": 696
+  },
+  {
+   "band": [
+    60,
+    69
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 82,
+   "entries": 191076,
+   "entry_names": [
+    "DirichletCharacter.fintype",
+    "Ideal.inertiaDegIn_mul_inertiaDegIn",
+    "NumberField.RingOfIntegers.equiv"
+   ],
+   "entries_not_named": 190302
+  },
+  {
+   "band": [
+    60,
+    69
+   ],
+   "folder": "Mathlib.GroupTheory",
+   "places": 60,
+   "entries": 217,
+   "entry_names": [
+    "prime_dvd_char_iff_dvd_card",
+    "IsPGroup.card_orbit",
+    "Sylow.ofCard"
+   ],
+   "entries_not_named": 204
+  },
+  {
+   "band": [
+    60,
+    69
+   ],
+   "folder": "Mathlib.Data",
+   "places": 35,
+   "entries": 78614,
+   "entry_names": [
+    "centralBinom_factorization_small",
+    "centralBinom_le_of_no_bertrand_prime",
+    "Ring.choose_eq_smul"
+   ],
+   "entries_not_named": 74460
+  },
+  {
+   "band": [
+    60,
+    69
+   ],
+   "folder": "Mathlib.Geometry",
+   "places": 17,
+   "entries": 462,
+   "entry_names": [
+    "AlgebraicGeometry.Scheme.residueFieldMap_comp",
+    "AlgebraicGeometry.Scheme.residueFieldMap_id",
+    "AlgebraicGeometry.Scheme.GlueData.gluedScheme"
+   ],
+   "entries_not_named": 420
+  },
+  {
+   "band": [
+    60,
+    69
+   ],
+   "folder": "Mathlib.Order",
+   "places": 11,
+   "entries": 27,
+   "entry_names": [
+    "discrim_le_zero",
+    "UpperHalfPlane.IsZeroAtImInfty.of_exp_decay",
+    "Function.Periodic.qParam_tendsto"
+   ],
+   "entries_not_named": 19
+  },
+  {
+   "band": [
+    60,
+    69
+   ],
+   "folder": "Mathlib.SetTheory",
+   "places": 5,
+   "entries": 18,
+   "entry_names": [
+    "IntermediateField.lift_cardinalMk_adjoin_le",
+    "max_aleph0_card_le_rank_fun_nat"
+   ],
+   "entries_not_named": 16
+  },
+  {
+   "band": [
+    60,
+    69
+   ],
+   "folder": "Mathlib.Basic",
+   "places": 1,
+   "entries": 332211,
+   "entry_names": [
+    "AddGroupSeminorm",
+    "Asymptotics.IsBigOWith",
+    "Besicovitch.BallPackage"
+   ],
+   "entries_not_named": 311631
+  },
+  {
+   "band": [
+    70,
+    79
+   ],
+   "folder": "RH project: Development",
+   "places": 23139,
+   "entries": 51711,
+   "entry_names": [
+    "PositivityTheory.Lit1.GEN.W_multl.ratio_shortExact_l"
+   ],
+   "entries_not_named": 51710
+  },
+  {
+   "band": [
+    70,
+    79
+   ],
+   "folder": "RH project: other modules",
+   "places": 13191,
+   "entries": 77573,
+   "entry_names": [],
+   "entries_not_named": 77573
+  },
+  {
+   "band": [
+    70,
+    79
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 3628,
+   "entries": 7818,
+   "entry_names": [
+    "GroundTheory.Global.IdeleClassLimit.abstractSymbol_mk_infiniteEmbedding_comap",
+    "GroundTheory.Global.ideleSymbol_diagonal_and_ker_le",
+    "GroundTheory.ProfCoh.sIdeleSubgroupPos_le_ker"
+   ],
+   "entries_not_named": 7775
+  },
+  {
+   "band": [
+    70,
+    79
+   ],
+   "folder": "Mathlib.RingTheory",
+   "places": 871,
+   "entries": 54569,
+   "entry_names": [
+    "AlgEquiv.fintype",
+    "AlgHom.normal_bijective",
+    "ClassGroup.exists_min"
+   ],
+   "entries_not_named": 53777
+  },
+  {
+   "band": [
+    70,
+    79
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 452,
+   "entries": 204515,
+   "entry_names": [
+    "measurable_eNorm",
+    "Measurable.eNorm",
+    "measurable_enorm"
+   ],
+   "entries_not_named": 190926
+  },
+  {
+   "band": [
+    70,
+    79
+   ],
+   "folder": "Mathlib.AlgebraicGeometry",
+   "places": 384,
+   "entries": 15244,
+   "entry_names": [
+    "AlgebraicGeometry.HasAffineProperty.of_iSup_eq_top",
+    "AlgebraicGeometry.Proj.basicOpen",
+    "AlgebraicGeometry.Proj.stalkIso"
+   ],
+   "entries_not_named": 14690
+  },
+  {
+   "band": [
+    70,
+    79
+   ],
+   "folder": "Mathlib.Basic",
+   "places": 350,
+   "entries": 346012,
+   "entry_names": [
+    "Complex.slitPlane",
+    "NNDist",
+    "UpperHalfPlane"
+   ],
+   "entries_not_named": 328034
+  },
+  {
+   "band": [
+    70,
+    79
+   ],
+   "folder": "Mathlib.FieldTheory",
+   "places": 345,
+   "entries": 33224,
+   "entry_names": [
+    "Ideal.cardQuot_pow_inertiaDeg",
+    "Int.exists_sq_add_sq_add_one_eq_mul",
+    "RatFunc.coe_X"
+   ],
+   "entries_not_named": 32864
+  },
+  {
+   "band": [
+    70,
+    79
+   ],
+   "folder": "Mathlib.LinearAlgebra",
+   "places": 242,
+   "entries": 11720,
+   "entry_names": [
+    "Subalgebra.isSimpleOrder_of_finrank_prime",
+    "Submodule.IsLattice.iff_fg_and_finrank_span_eq_finrank",
+    "Algebra.norm_eq_one_of_not_exists_basis"
+   ],
+   "entries_not_named": 11527
+  },
+  {
+   "band": [
+    70,
+    79
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 189,
+   "entries": 23754,
+   "entry_names": [
+    "Ideal.ramificationIdx'_eq_ramificationIdx'",
+    "AbsoluteValue.IsAdmissible.exists_approx",
+    "Height.mulHeight₁_zero"
+   ],
+   "entries_not_named": 23244
+  },
+  {
+   "band": [
+    70,
+    79
+   ],
+   "folder": "Mathlib.Topology",
+   "places": 115,
+   "entries": 212931,
+   "entry_names": [
+    "NonUnitalSeminormedRing",
+    "Path.Homotopy.reflTransSymmAux",
+    "Path.Homotopy.transAssocReparamAux"
+   ],
+   "entries_not_named": 198625
+  },
+  {
+   "band": [
+    70,
+    79
+   ],
+   "folder": "Mathlib.Algebra",
+   "places": 74,
+   "entries": 258294,
+   "entry_names": [
+    "AlgebraicClosure.finEquivRoots",
+    "FiniteField.isSplittingField_sub",
+    "IntermediateField.splits_of_splits"
+   ],
+   "entries_not_named": 248648
+  },
+  {
+   "band": [
+    70,
+    79
+   ],
+   "folder": "Mathlib.Data",
+   "places": 73,
+   "entries": 1033,
+   "entry_names": [
+    "EReal.add_top_of_ne_bot",
+    "EReal.coe_abs",
+    "EReal.coe_real_ereal_eq_coe_toNNReal_sub_coe_toNNReal"
+   ],
+   "entries_not_named": 926
+  },
+  {
+   "band": [
+    70,
+    79
+   ],
+   "folder": "Mathlib.MeasureTheory",
+   "places": 43,
+   "entries": 22705,
+   "entry_names": [
+    "Besicovitch.SatelliteConfig.hlast'",
+    "Besicovitch.SatelliteConfig.inter'",
+    "HasBesicovitchCovering"
+   ],
+   "entries_not_named": 19048
+  },
+  {
+   "band": [
+    70,
+    79
+   ],
+   "folder": "Mathlib.GroupTheory",
+   "places": 27,
+   "entries": 37,
+   "entry_names": [
+    "IsCyclic.normalizer_le_centralizer",
+    "MonoidHom.ker_transferSylow_isComplement'",
+    "Sylow.card_coprime_index"
+   ],
+   "entries_not_named": 31
+  },
+  {
+   "band": [
+    70,
+    79
+   ],
+   "folder": "Mathlib.CategoryTheory",
+   "places": 10,
+   "entries": 22,
+   "entry_names": [
+    "ModuleCat.hasProjectiveDimensionLT_of_forall_finite",
+    "ModuleCat.localizedModule_hasProjectiveDimensionLE",
+    "ModuleCat.projectiveDimension_eq_zero_of_projective"
+   ],
+   "entries_not_named": 17
+  },
+  {
+   "band": [
+    70,
+    79
+   ],
+   "folder": "Mathlib.RepresentationTheory",
+   "places": 7,
+   "entries": 25,
+   "entry_names": [
+    "FDRep.char_orthonormal",
+    "FDRep.simple_iff_char_is_norm_one",
+    "groupCohomology.exists_div_of_norm_eq_one"
+   ],
+   "entries_not_named": 22
+  },
+  {
+   "band": [
+    70,
+    79
+   ],
+   "folder": "Mathlib.AlgebraicTopology",
+   "places": 6,
+   "entries": 12,
+   "entry_names": [
+    "Path.Homotopy.transAssocReparamAux_mem_I",
+    "Path.Homotopy.transAssocReparamAux_one",
+    "Path.Homotopy.transReflReparamAux_mem_I"
+   ]
+  },
+  {
+   "band": [
+    70,
+    79
+   ],
+   "folder": "Mathlib.Order",
+   "places": 1,
+   "entries": 81,
+   "entry_names": [
+    "UpperHalfPlane.IsBoundedAtImInfty",
+    "Filter.BoundedAtFilter.add",
+    "Filter.BoundedAtFilter.smul"
+   ],
+   "entries_not_named": 38
+  },
+  {
+   "band": [
+    80,
+    89
+   ],
+   "folder": "RH project: Development",
+   "places": 45821,
+   "entries": 72689,
+   "entry_names": [],
+   "entries_not_named": 72689
+  },
+  {
+   "band": [
+    80,
+    89
+   ],
+   "folder": "RH project: other modules",
+   "places": 28924,
+   "entries": 149263,
+   "entry_names": [
+    "PositivityTheory.Lit1.GEN.globalEulerChar_of_lemmaX"
+   ],
+   "entries_not_named": 149262
+  },
+  {
+   "band": [
+    80,
+    89
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 5564,
+   "entries": 11481,
+   "entry_names": [
+    "GroundTheory.Global.CyclotomicSymbol.exists_ideleSymbol_eq_restrictNormal",
+    "GroundTheory.Global.CyclotomicSymbol.exists_cycSymbol_eq",
+    "GroundTheory.Global.CyclotomicSymbol.range_cycSymbol"
+   ],
+   "entries_not_named": 11413
+  },
+  {
+   "band": [
+    80,
+    89
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 1387,
+   "entries": 206135,
+   "entry_names": [
+    "Bundle.Trivial.trivialization.isLinear",
+    "Bundle.Trivialization.symmL",
+    "ContinuousAlternatingMap.isUniformEmbedding_toContinuousMultilinearMap"
+   ],
+   "entries_not_named": 194478
+  },
+  {
+   "band": [
+    80,
+    89
+   ],
+   "folder": "Mathlib.Topology",
+   "places": 772,
+   "entries": 184115,
+   "entry_names": [
+    "StandardBorelSpace",
+    "TopologicalGroup.IsSES.pullback",
+    "UpgradedStandardBorel"
+   ],
+   "entries_not_named": 174716
+  },
+  {
+   "band": [
+    80,
+    89
+   ],
+   "folder": "Mathlib.RingTheory",
+   "places": 477,
+   "entries": 108105,
+   "entry_names": [
+    "Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn",
+    "AlgebraicGeometry.smoothOfRelativeDimension_comp",
+    "Ideal.absNorm_eq_pow_inertiaDeg'_of_liesOver"
+   ],
+   "entries_not_named": 107728
+  },
+  {
+   "band": [
+    80,
+    89
+   ],
+   "folder": "Mathlib.AlgebraicGeometry",
+   "places": 394,
+   "entries": 40662,
+   "entry_names": [
+    "AlgebraicGeometry.AffineSpace.SpecIso_inv_appTop_coord",
+    "AlgebraicGeometry.AffineSpace.SpecIso_inv_over",
+    "AlgebraicGeometry.AffineSpace.functor"
+   ],
+   "entries_not_named": 40298
+  },
+  {
+   "band": [
+    80,
+    89
+   ],
+   "folder": "Mathlib.Basic",
+   "places": 357,
+   "entries": 238665,
+   "entry_names": [
+    "Complex.add_intCast_mem_integerComplement",
+    "Complex.distribSMul",
+    "Complex.integerComplement.ne_zero"
+   ],
+   "entries_not_named": 234653
+  },
+  {
+   "band": [
+    80,
+    89
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 221,
+   "entries": 33040,
+   "entry_names": [
+    "Height.mulHeight₁_div_eq_mulHeight",
+    "NumberField.FinitePlace.norm_def",
+    "jacobiSym.quadratic_reciprocity_if"
+   ],
+   "entries_not_named": 32486
+  },
+  {
+   "band": [
+    80,
+    89
+   ],
+   "folder": "Mathlib.MeasureTheory",
+   "places": 210,
+   "entries": 17783,
+   "entry_names": [
+    "Filter.EventuallySubset.measure_le",
+    "MeasureTheory.OuterMeasure.isCaratheodory_iUnion_of_disjoint",
+    "MeasureTheory.diff_ae_eq_self"
+   ],
+   "entries_not_named": 15152
+  },
+  {
+   "band": [
+    80,
+    89
+   ],
+   "folder": "Mathlib.FieldTheory",
+   "places": 172,
+   "entries": 32299,
+   "entry_names": [
+    "Algebra.not_isStronglyTranscendental_of_weaklyQuasiFiniteAt",
+    "IsAdjoinRootMonic.minpoly_eq",
+    "IsPrimitiveRoot.minpoly_dvd_expand"
+   ],
+   "entries_not_named": 32078
+  },
+  {
+   "band": [
+    80,
+    89
+   ],
+   "folder": "Mathlib.Algebra",
+   "places": 67,
+   "entries": 166804,
+   "entry_names": [
+    "Archimedean.embedRealFun",
+    "Besicovitch.TauPackage.index",
+    "BoundedContinuousFunction.dist_eq"
+   ],
+   "entries_not_named": 162464
+  },
+  {
+   "band": [
+    80,
+    89
+   ],
+   "folder": "Mathlib.Data",
+   "places": 47,
+   "entries": 72,
+   "entry_names": [
+    "EReal.isEmbedding_coe",
+    "EReal.nhds_bot_basis",
+    "EReal.nhds_top_basis"
+   ],
+   "entries_not_named": 59
+  },
+  {
+   "band": [
+    80,
+    89
+   ],
+   "folder": "Mathlib.LinearAlgebra",
+   "places": 44,
+   "entries": 101255,
+   "entry_names": [
+    "Polynomial.Chebyshev.complex_ofReal_eval_T",
+    "Polynomial.Chebyshev.complex_ofReal_eval_U",
+    "Algebra.leftMulMatrix_complex"
+   ],
+   "entries_not_named": 100039
+  },
+  {
+   "band": [
+    80,
+    89
+   ],
+   "folder": "Mathlib.GroupTheory",
+   "places": 24,
+   "entries": 155,
+   "entry_names": [
+    "CommGroup.exists_apply_ne_one_of_hasEnoughRootsOfUnity",
+    "CommGroup.monoidHom_mulEquiv_of_hasEnoughRootsOfUnity",
+    "AddChar.card_eq"
+   ],
+   "entries_not_named": 151
+  },
+  {
+   "band": [
+    80,
+    89
+   ],
+   "folder": "Mathlib.AlgebraicTopology",
+   "places": 13,
+   "entries": 15,
+   "entry_names": [
+    "Path.Homotopy.reflTrans",
+    "Path.Homotopic.map_trans_evalAt",
+    "FundamentalGroupoid.map"
+   ]
+  },
+  {
+   "band": [
+    80,
+    89
+   ],
+   "folder": "Mathlib.Order",
+   "places": 7,
+   "entries": 13,
+   "entry_names": [
+    "ENNReal.limsup_const_mul",
+    "Filter.boundedFilterSubmodule",
+    "OnePoint.IsBoundedAt.add"
+   ],
+   "entries_not_named": 9
+  },
+  {
+   "band": [
+    80,
+    89
+   ],
+   "folder": "Mathlib.RepresentationTheory",
+   "places": 4,
+   "entries": 33,
+   "entry_names": [],
+   "entries_not_named": 33
+  },
+  {
+   "band": [
+    80,
+    89
+   ],
+   "folder": "Mathlib.Combinatorics",
+   "places": 2,
+   "entries": 1,
+   "entry_names": [],
+   "entries_not_named": 1
+  },
+  {
+   "band": [
+    90,
+    99
+   ],
+   "folder": "RH project: Development",
+   "places": 22005,
+   "entries": 52000,
+   "entry_names": [
+    "UpperTheory.FinalTheorems.everyCharacter_of_row"
+   ],
+   "entries_not_named": 51999
+  },
+  {
+   "band": [
+    90,
+    99
+   ],
+   "folder": "RH project: other modules",
+   "places": 10523,
+   "entries": 108634,
+   "entry_names": [
+    "PositivityTheory.Lit1.GEN.globalEulerChar_of_lemmaX",
+    "PositivityTheory.Lit1.GEN.globalEulerChar_full",
+    "UpperTheory.LiteratureTheorems.global_euler_char_of_literature"
+   ],
+   "entries_not_named": 108631
+  },
+  {
+   "band": [
+    90,
+    99
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 2050,
+   "entries": 6586,
+   "entry_names": [
+    "GroundTheory.Global.InfinitePlace.finrank_piPlacesOver",
+    "GroundTheory.Global.InfinitePlace.tensorPiHom_bijective",
+    "GroundTheory.Global.InfinitePlace.tensorPiEquiv"
+   ],
+   "entries_not_named": 6554
+  },
+  {
+   "band": [
+    90,
+    99
+   ],
+   "folder": "Mathlib.Topology",
+   "places": 439,
+   "entries": 168236,
+   "entry_names": [
+    "IsTopologicalAddGroup.pathConnectedSpace",
+    "RealTopologicalVectorSpace.contractibleSpace",
+    "Convex.isConnected"
+   ],
+   "entries_not_named": 162704
+  },
+  {
+   "band": [
+    90,
+    99
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 383,
+   "entries": 125398,
+   "entry_names": [
+    "Complex.measurableSpace",
+    "EisensteinSeries.auxbound1",
+    "ModularGroup.coe_truncatedFundamentalDomain"
+   ],
+   "entries_not_named": 120330
+  },
+  {
+   "band": [
+    90,
+    99
+   ],
+   "folder": "Mathlib.AlgebraicGeometry",
+   "places": 187,
+   "entries": 7111,
+   "entry_names": [
+    "AlgebraicGeometry.Scheme.IdealSheafData.range_gluedTo",
+    "AlgebraicGeometry.Scheme.Pullback.Triplet.Spec_ofPointTensor_SpecTensorTo",
+    "AlgebraicGeometry.Scheme.SpecToEquivOfField"
+   ],
+   "entries_not_named": 6968
+  },
+  {
+   "band": [
+    90,
+    99
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 166,
+   "entries": 87879,
+   "entry_names": [
+    "IsCyclotomicExtension.nonempty_algEquiv_adjoin_of_isSepClosed",
+    "NumberField.FinitePlace.finprod_finitePlace_pow_multiplicity",
+    "NumberField.FinitePlace.hasFiniteMulSupport_fun_pow_multiplicity"
+   ],
+   "entries_not_named": 87117
+  },
+  {
+   "band": [
+    90,
+    99
+   ],
+   "folder": "Mathlib.RingTheory",
+   "places": 109,
+   "entries": 109173,
+   "entry_names": [
+    "NumberField.RingOfIntegers.extension_isNoetherian",
+    "NumberField.fractionalIdealBasis",
+    "Algebra.coe_norm_int"
+   ],
+   "entries_not_named": 108895
+  },
+  {
+   "band": [
+    90,
+    99
+   ],
+   "folder": "Mathlib.FieldTheory",
+   "places": 101,
+   "entries": 1068,
+   "entry_names": [
+    "Algebra.FormallyUnramified.range_eq_top_of_isPurelyInseparable",
+    "NumberField.RingOfIntegers.isUnit_norm",
+    "PrimeSpectrum.isHomeomorph_comap_of_isPurelyInseparable"
+   ],
+   "entries_not_named": 1031
+  },
+  {
+   "band": [
+    90,
+    99
+   ],
+   "folder": "Mathlib.Basic",
+   "places": 56,
+   "entries": 1111,
+   "entry_names": [
+    "ENNReal.inv_limsup",
+    "ENNReal.tendsto_inv_nat_nhds_zero",
+    "ENNReal.Tendsto.div"
+   ],
+   "entries_not_named": 937
+  },
+  {
+   "band": [
+    90,
+    99
+   ],
+   "folder": "Mathlib.MeasureTheory",
+   "places": 31,
+   "entries": 10863,
+   "entry_names": [
+    "Complex.measurable_exp",
+    "Measurable.cexp",
+    "MeasureTheory.OuterMeasure.IsMetric.finset_iUnion_of_pairwise_separated"
+   ],
+   "entries_not_named": 10660
+  },
+  {
+   "band": [
+    90,
+    99
+   ],
+   "folder": "Mathlib.AlgebraicTopology",
+   "places": 20,
+   "entries": 184,
+   "entry_names": [
+    "IsCoveringMap.existsUnique_continuousMap_lifts",
+    "IsCoveringMapOn.existsUnique_continuousMap_lifts",
+    "Complex.exists_continuousOn_eqOn_exp_comp"
+   ],
+   "entries_not_named": 181
+  },
+  {
+   "band": [
+    90,
+    99
+   ],
+   "folder": "Mathlib.GroupTheory",
+   "places": 15,
+   "entries": 58,
+   "entry_names": [
+    "MulChar.exists_apply_ne_one_of_hasEnoughRootsOfUnity",
+    "MulChar.mulEquiv_units",
+    "MulChar.subgroupOrderIsoSubgroupMulChar"
+   ],
+   "entries_not_named": 52
+  },
+  {
+   "band": [
+    90,
+    99
+   ],
+   "folder": "Mathlib.Algebra",
+   "places": 1,
+   "entries": 436,
+   "entry_names": [],
+   "entries_not_named": 436
+  },
+  {
+   "band": [
+    100,
+    109
+   ],
+   "folder": "RH project: Development",
+   "places": 12142,
+   "entries": 26511,
+   "entry_names": [],
+   "entries_not_named": 26511
+  },
+  {
+   "band": [
+    100,
+    109
+   ],
+   "folder": "RH project: other modules",
+   "places": 7044,
+   "entries": 26919,
+   "entry_names": [],
+   "entries_not_named": 26919
+  },
+  {
+   "band": [
+    100,
+    109
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 1583,
+   "entries": 175962,
+   "entry_names": [
+    "NumberField.InfinitePlace.isometry_embedding",
+    "PiCountable.dist_summable",
+    "MeasureTheory.StronglyMeasurable.norm"
+   ],
+   "entries_not_named": 167527
+  },
+  {
+   "band": [
+    100,
+    109
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 1199,
+   "entries": 3218,
+   "entry_names": [
+    "GroundTheory.Global.AdeleBaseChange.adeleTensorEquiv_sum_coord",
+    "GroundTheory.Global.CyclotomicSymbol.exists_ideleSymbol_eq_restrictNormal",
+    "GroundTheory.Global.CyclotomicSymbol.exists_cycSymbol_eq"
+   ],
+   "entries_not_named": 3192
+  },
+  {
+   "band": [
+    100,
+    109
+   ],
+   "folder": "Mathlib.MeasureTheory",
+   "places": 498,
+   "entries": 37276,
+   "entry_names": [
+    "ProbabilityTheory.Kernel",
+    "ErgodicSMul",
+    "ErgodicVAdd"
+   ],
+   "entries_not_named": 32331
+  },
+  {
+   "band": [
+    100,
+    109
+   ],
+   "folder": "Mathlib.Topology",
+   "places": 405,
+   "entries": 87432,
+   "entry_names": [
+    "Bornology.IsBounded.smul₀",
+    "NormedSpace.noncompactSpace",
+    "QuotientAddGroup.norm_lt_iff"
+   ],
+   "entries_not_named": 85715
+  },
+  {
+   "band": [
+    100,
+    109
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 203,
+   "entries": 61322,
+   "entry_names": [
+    "DirichletCharacter.zetaMul_nonneg",
+    "NumberField.InfinitePlace.isNontrivial",
+    "NumberField.natAbs_discr_eq_absNorm_differentIdeal_mul_natAbs_discr_pow"
+   ],
+   "entries_not_named": 61078
+  },
+  {
+   "band": [
+    100,
+    109
+   ],
+   "folder": "Mathlib.AlgebraicGeometry",
+   "places": 129,
+   "entries": 5171,
+   "entry_names": [
+    "AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono",
+    "AlgebraicGeometry.Scheme.Cover.RelativeGluingData.isPullback_natTrans_ι_toBase",
+    "AlgebraicGeometry.Scheme.Hom.fromNormalization_preimage"
+   ],
+   "entries_not_named": 5070
+  },
+  {
+   "band": [
+    100,
+    109
+   ],
+   "folder": "Mathlib.RingTheory",
+   "places": 71,
+   "entries": 1841,
+   "entry_names": [
+    "Ideal.card_stabilizer_eq_card_inertia_mul_finrank",
+    "NumberField.absNorm_differentIdeal",
+    "Algebra.isUnramifiedIn_iff_forall_ramificationIdx_eq_one"
+   ],
+   "entries_not_named": 1830
+  },
+  {
+   "band": [
+    100,
+    109
+   ],
+   "folder": "Mathlib.FieldTheory",
+   "places": 41,
+   "entries": 591,
+   "entry_names": [
+    "Algebra.isInvariant_of_isGalois",
+    "Algebra.FormallySmooth.of_perfectField",
+    "Ideal.exists_comap_galRestrict_eq"
+   ],
+   "entries_not_named": 571
+  },
+  {
+   "band": [
+    100,
+    109
+   ],
+   "folder": "Mathlib.Probability",
+   "places": 28,
+   "entries": 271,
+   "entry_names": [
+    "ProbabilityTheory.IsFiniteKernel.isFiniteMeasure",
+    "ProbabilityTheory.IsZeroOrMarkovKernel",
+    "ProbabilityTheory.Kernel.Indep.symm"
+   ],
+   "entries_not_named": 12
+  },
+  {
+   "band": [
+    100,
+    109
+   ],
+   "folder": "Mathlib.Geometry",
+   "places": 22,
+   "entries": 862,
+   "entry_names": [
+    "MDifferentiableAt",
+    "MDifferentiableWithinAt",
+    "ModelWithCorners.continuousWithinAt"
+   ],
+   "entries_not_named": 368
+  },
+  {
+   "band": [
+    100,
+    109
+   ],
+   "folder": "Mathlib.Order",
+   "places": 14,
+   "entries": 80,
+   "entry_names": [
+    "UpperHalfPlane.zero_form_isBoundedAtImInfty",
+    "UpperHalfPlane.IsZeroAtImInfty.isBoundedAtImInfty",
+    "ENNReal.ae_le_essSup"
+   ],
+   "entries_not_named": 50
+  },
+  {
+   "band": [
+    100,
+    109
+   ],
+   "folder": "Mathlib.Algebra",
+   "places": 2,
+   "entries": 191,
+   "entry_names": [
+    "PeriodPair.isClosed_lattice",
+    "ZSpan.setFinite_inter",
+    "PeriodPair.isClosed_of_subset_lattice"
+   ],
+   "entries_not_named": 172
+  },
+  {
+   "band": [
+    100,
+    109
+   ],
+   "folder": "Mathlib.Dynamics",
+   "places": 2,
+   "entries": 324,
+   "entry_names": [
+    "MeasureTheory.aeconst_of_forall_preimage_smul_ae_eq"
+   ],
+   "entries_not_named": 323
+  },
+  {
+   "band": [
+    110,
+    119
+   ],
+   "folder": "RH project: Development",
+   "places": 35982,
+   "entries": 54614,
+   "entry_names": [
+    "PositivityTheory.Lit1.GEN.W_killed_b.ratio_coind_cyclic",
+    "PositivityTheory.Lit1.GEN.W_assemble.ratio_eq_one_of_coprime_cyclic'",
+    "PositivityTheory.Lit1.GEN.W_assemble.ratioOneKilled_of_lemmaX"
+   ],
+   "entries_not_named": 54609
+  },
+  {
+   "band": [
+    110,
+    119
+   ],
+   "folder": "RH project: other modules",
+   "places": 15814,
+   "entries": 54202,
+   "entry_names": [],
+   "entries_not_named": 54202
+  },
+  {
+   "band": [
+    110,
+    119
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 4187,
+   "entries": 12444,
+   "entry_names": [
+    "GroundTheory.Global.InfinitePlace.tensorPiHom_bijective",
+    "GroundTheory.Global.InfinitePlace.tensorPiEquiv",
+    "GroundTheory.Global.InfinitePlace.tensorPiEquivLeft"
+   ],
+   "entries_not_named": 12340
+  },
+  {
+   "band": [
+    110,
+    119
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 2478,
+   "entries": 163405,
+   "entry_names": [
+    "CompletelyRegularSpace.zeroDimensionalSpace_of_cardinalMk_lt_continuum",
+    "Complex.uniformContinuous_ringHom_eq_id_or_conj",
+    "EisensteinSeries.tendsto_zero_inv_linear_sub"
+   ],
+   "entries_not_named": 157910
+  },
+  {
+   "band": [
+    110,
+    119
+   ],
+   "folder": "Mathlib.MeasureTheory",
+   "places": 607,
+   "entries": 17309,
+   "entry_names": [
+    "Complex.VerticalIntegrable",
+    "MeasureTheory.ConvolutionExistsAt",
+    "ProbabilityTheory.Indep"
+   ],
+   "entries_not_named": 15245
+  },
+  {
+   "band": [
+    110,
+    119
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 405,
+   "entries": 6720,
+   "entry_names": [
+    "ArithmeticFunction.vonMangoldt_mul_zeta",
+    "ArithmeticFunction.vonMangoldt_ne_zero_iff",
+    "Chebyshev.psi_eq_zero_of_le_one"
+   ],
+   "entries_not_named": 6114
+  },
+  {
+   "band": [
+    110,
+    119
+   ],
+   "folder": "Mathlib.Topology",
+   "places": 138,
+   "entries": 7504,
+   "entry_names": [
+    "IsUltrametricDist.norm_fwdDiff_iter_apply_le",
+    "NumberField.InfinitePlace.mk_eq_iff",
+    "BoundedContinuousFunction.charAlgHom"
+   ],
+   "entries_not_named": 7184
+  },
+  {
+   "band": [
+    110,
+    119
+   ],
+   "folder": "Mathlib.AlgebraicGeometry",
+   "places": 137,
+   "entries": 3582,
+   "entry_names": [
+    "AlgebraicGeometry.Scheme.Hom.isOpen_quasiFiniteAt",
+    "AlgebraicGeometry.Scheme.IdealSheafData.comap_bot",
+    "AlgebraicGeometry.Scheme.IdealSheafData.comap_map_le"
+   ],
+   "entries_not_named": 3563
+  },
+  {
+   "band": [
+    110,
+    119
+   ],
+   "folder": "Mathlib.Geometry",
+   "places": 134,
+   "entries": 536,
+   "entry_names": [
+    "CuspFormClass",
+    "ModularFormClass",
+    "CuspForm"
+   ],
+   "entries_not_named": 267
+  },
+  {
+   "band": [
+    110,
+    119
+   ],
+   "folder": "Mathlib.Probability",
+   "places": 78,
+   "entries": 92,
+   "entry_names": [
+    "ProbabilityTheory.iIndepFun_iff_finset",
+    "ProbabilityTheory.Kernel.IndepSets.indep_aux",
+    "ProbabilityTheory.Kernel.IndepSets.indep"
+   ],
+   "entries_not_named": 1
+  },
+  {
+   "band": [
+    110,
+    119
+   ],
+   "folder": "Mathlib.Algebra",
+   "places": 16,
+   "entries": 648,
+   "entry_names": [
+    "IsZLattice.basis",
+    "IsZLattice.isCompact_range_of_periodic",
+    "Real.finrank_eq_int_finrank_of_discrete"
+   ],
+   "entries_not_named": 592
+  },
+  {
+   "band": [
+    110,
+    119
+   ],
+   "folder": "Mathlib.FieldTheory",
+   "places": 3,
+   "entries": 1,
+   "entry_names": [
+    "Ideal.ncard_primesOver_mul_ncard_primesOver"
+   ]
+  },
+  {
+   "band": [
+    110,
+    119
+   ],
+   "folder": "Mathlib.Dynamics",
+   "places": 1,
+   "entries": 1,
+   "entry_names": [],
+   "entries_not_named": 1
+  },
+  {
+   "band": [
+    110,
+    119
+   ],
+   "folder": "Mathlib.RingTheory",
+   "places": 1,
+   "entries": 1,
+   "entry_names": [
+    "NumberField.IsCMField.complexConj_torsion"
+   ]
+  },
+  {
+   "band": [
+    120,
+    129
+   ],
+   "folder": "RH project: Development",
+   "places": 15093,
+   "entries": 23226,
+   "entry_names": [
+    "PositivityTheory.Lit1.GEN.W_assemble.ratioOneKilled_of_lemmaX"
+   ],
+   "entries_not_named": 23225
+  },
+  {
+   "band": [
+    120,
+    129
+   ],
+   "folder": "RH project: other modules",
+   "places": 4934,
+   "entries": 11849,
+   "entry_names": [],
+   "entries_not_named": 11849
+  },
+  {
+   "band": [
+    120,
+    129
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 1393,
+   "entries": 3991,
+   "entry_names": [
+    "GroundTheory.Global.InfinitePlace.finrank_piPlacesOver",
+    "GroundTheory.Global.InfinitePlace.tensorPiHom_bijective",
+    "GroundTheory.Global.smul_ideleClassMap"
+   ],
+   "entries_not_named": 3960
+  },
+  {
+   "band": [
+    120,
+    129
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 1223,
+   "entries": 16035,
+   "entry_names": [
+    "ArithmeticFunction.vonMangoldt_nonneg",
+    "Chebyshev.theta_eq_zero_iff",
+    "Chebyshev.theta_nonneg"
+   ],
+   "entries_not_named": 14857
+  },
+  {
+   "band": [
+    120,
+    129
+   ],
+   "folder": "Mathlib.MeasureTheory",
+   "places": 639,
+   "entries": 25555,
+   "entry_names": [
+    "BoxIntegral.Prepartition.measure_iUnion_toReal",
+    "AddCircle.haarAddCircle",
+    "MeasureTheory.MeasurePreserving"
+   ],
+   "entries_not_named": 23261
+  },
+  {
+   "band": [
+    120,
+    129
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 245,
+   "entries": 4407,
+   "entry_names": [
+    "WittVector.zmodEquivTrunc_compat",
+    "HurwitzZeta.hasSum_nat_sinKernel",
+    "HurwitzZeta.isBigO_atTop_cosKernel_sub"
+   ],
+   "entries_not_named": 4255
+  },
+  {
+   "band": [
+    120,
+    129
+   ],
+   "folder": "Mathlib.Geometry",
+   "places": 77,
+   "entries": 297,
+   "entry_names": [
+    "CuspForm.mulModularForm",
+    "ModularForm.mul",
+    "ContMDiffWithinAt.prodMk"
+   ],
+   "entries_not_named": 152
+  },
+  {
+   "band": [
+    120,
+    129
+   ],
+   "folder": "Mathlib.Probability",
+   "places": 48,
+   "entries": 158,
+   "entry_names": [
+    "MeasureTheory.ae_toFinite",
+    "MeasureTheory.absolutelyContinuous_toFinite",
+    "ProbabilityTheory.Kernel.IsSFiniteKernel.comap"
+   ],
+   "entries_not_named": 50
+  },
+  {
+   "band": [
+    120,
+    129
+   ],
+   "folder": "Mathlib.AlgebraicGeometry",
+   "places": 39,
+   "entries": 419,
+   "entry_names": [
+    "AlgebraicGeometry.ExistsHomHomCompEqCompAux.range_g_subset",
+    "AlgebraicGeometry.exists_isAffineOpen_preimage_eq",
+    "AlgebraicGeometry.ExistsHomHomCompEqCompAux.𝒰D₀"
+   ],
+   "entries_not_named": 411
+  },
+  {
+   "band": [
+    120,
+    129
+   ],
+   "folder": "Mathlib.Topology",
+   "places": 29,
+   "entries": 324,
+   "entry_names": [
+    "Commute.cfcHom",
+    "cfc_real_eq_complex",
+    "continuous_cfcHomSuperset_left"
+   ],
+   "entries_not_named": 277
+  },
+  {
+   "band": [
+    120,
+    129
+   ],
+   "folder": "Mathlib.Dynamics",
+   "places": 20,
+   "entries": 1995,
+   "entry_names": [
+    "MeasureTheory.IsAddFundamentalDomain.measurePreserving_add_quotient_mk",
+    "MeasureTheory.measurePreserving_add_left",
+    "MeasureTheory.measurePreserving_add_right"
+   ],
+   "entries_not_named": 1822
+  },
+  {
+   "band": [
+    120,
+    129
+   ],
+   "folder": "Mathlib.Algebra",
+   "places": 11,
+   "entries": 44,
+   "entry_names": [
+    "ZLattice.covolume_ne_zero",
+    "ZLattice.sum_piFinset_Icc_rpow_le",
+    "ZLattice.exists_finsetSum_norm_rpow_le_tsum"
+   ],
+   "entries_not_named": 38
+  },
+  {
+   "band": [
+    120,
+    129
+   ],
+   "folder": "Mathlib.RingTheory",
+   "places": 1,
+   "entries": 3,
+   "entry_names": [
+    "WittVector.fromPadicInt",
+    "WittVector.fromPadicInt_comp_toPadicInt",
+    "WittVector.equiv"
+   ]
+  },
+  {
+   "band": [
+    130,
+    139
+   ],
+   "folder": "RH project: Development",
+   "places": 8542,
+   "entries": 14746,
+   "entry_names": [],
+   "entries_not_named": 14746
+  },
+  {
+   "band": [
+    130,
+    139
+   ],
+   "folder": "RH project: other modules",
+   "places": 2996,
+   "entries": 11898,
+   "entry_names": [
+    "UpperTheory.LiteratureTheorems.greenberg_wiles_of_literature"
+   ],
+   "entries_not_named": 11897
+  },
+  {
+   "band": [
+    130,
+    139
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 889,
+   "entries": 25599,
+   "entry_names": [
+    "ContMDiffWithinAt.prodMk",
+    "ContMDiffWithinAt.prodMk_space",
+    "Real.measurable_arcsin"
+   ],
+   "entries_not_named": 23664
+  },
+  {
+   "band": [
+    130,
+    139
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 854,
+   "entries": 2470,
+   "entry_names": [
+    "GroundTheory.Global.IdeleClassLimit.abstractSymbol_mk_infiniteEmbedding_comap"
+   ],
+   "entries_not_named": 2469
+  },
+  {
+   "band": [
+    130,
+    139
+   ],
+   "folder": "Mathlib.MeasureTheory",
+   "places": 671,
+   "entries": 11335,
+   "entry_names": [
+    "ProbabilityTheory.Kernel.map_apply_eq_iff_map_symm_apply_eq",
+    "VectorFourier.integrable_fourierPowSMulRight",
+    "MeasureTheory.AEStronglyMeasurable.convolution_integrand_snd'"
+   ],
+   "entries_not_named": 10434
+  },
+  {
+   "band": [
+    130,
+    139
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 123,
+   "entries": 916,
+   "entry_names": [
+    "WittVector.equiv",
+    "ClassGroup.mkMMem",
+    "LSeries.norm_term_eq"
+   ],
+   "entries_not_named": 756
+  },
+  {
+   "band": [
+    130,
+    139
+   ],
+   "folder": "Mathlib.Probability",
+   "places": 44,
+   "entries": 45,
+   "entry_names": [
+    "ProbabilityTheory.lintegral_prod_eq_prod_lintegral_of_indepFun",
+    "MeasureTheory.Measure.map_comp",
+    "ProbabilityTheory.Kernel.parallelComp"
+   ],
+   "entries_not_named": 5
+  },
+  {
+   "band": [
+    130,
+    139
+   ],
+   "folder": "Mathlib.Geometry",
+   "places": 20,
+   "entries": 88,
+   "entry_names": [
+    "ContDiff.comp_contMDiff",
+    "ContMDiffWithinAt.fst",
+    "ContMDiffWithinAt.snd"
+   ],
+   "entries_not_named": 57
+  },
+  {
+   "band": [
+    130,
+    139
+   ],
+   "folder": "Mathlib.AlgebraicGeometry",
+   "places": 9,
+   "entries": 12,
+   "entry_names": [],
+   "entries_not_named": 12
+  },
+  {
+   "band": [
+    130,
+    139
+   ],
+   "folder": "Mathlib.RingTheory",
+   "places": 9,
+   "entries": 296,
+   "entry_names": [
+    "Complex.card_primitiveRoots",
+    "Complex.card_rootsOfUnity",
+    "Complex.isPrimitiveRoot_iff"
+   ],
+   "entries_not_named": 281
+  },
+  {
+   "band": [
+    130,
+    139
+   ],
+   "folder": "Mathlib.Topology",
+   "places": 3,
+   "entries": 16,
+   "entry_names": [
+    "HolderOnWith.edist_le",
+    "HolderOnWith.mono",
+    "holderOnWith_one"
+   ]
+  },
+  {
+   "band": [
+    130,
+    139
+   ],
+   "folder": "Mathlib.Algebra",
+   "places": 1,
+   "entries": 16,
+   "entry_names": [
+    "ZLattice.covolume_eq_det_mul_measureReal",
+    "NumberField.mixedEmbedding.euclidean.volumePreserving_toMixed"
+   ],
+   "entries_not_named": 14
+  },
+  {
+   "band": [
+    130,
+    139
+   ],
+   "folder": "Mathlib.Dynamics",
+   "places": 1,
+   "entries": 5,
+   "entry_names": [
+    "MeasureTheory.IsAddFundamentalDomain.aestronglyMeasurable_on_iff",
+    "MeasureTheory.IsFundamentalDomain.aestronglyMeasurable_on_iff",
+    "MeasureTheory.MeasurePreserving.integrableOn_image"
+   ],
+   "entries_not_named": 1
+  },
+  {
+   "band": [
+    140,
+    149
+   ],
+   "folder": "RH project: Development",
+   "places": 8172,
+   "entries": 16041,
+   "entry_names": [
+    "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin"
+   ],
+   "entries_not_named": 16040
+  },
+  {
+   "band": [
+    140,
+    149
+   ],
+   "folder": "RH project: other modules",
+   "places": 3669,
+   "entries": 85446,
+   "entry_names": [],
+   "entries_not_named": 85446
+  },
+  {
+   "band": [
+    140,
+    149
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 1128,
+   "entries": 2730,
+   "entry_names": [
+    "GroundTheory.Global.InfinitePlace.tensorPiHom_bijective",
+    "GroundTheory.Global.IdeleClassLimit.reciprocityEquiv"
+   ],
+   "entries_not_named": 2728
+  },
+  {
+   "band": [
+    140,
+    149
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 1025,
+   "entries": 13658,
+   "entry_names": [
+    "ENNReal.lintegral_mul_le_Lp_mul_Lq_of_ne_zero_of_eq_top",
+    "EisensteinSeries.summand_bound",
+    "MeasureTheory.ae_eq_zero_of_eLpNorm'_eq_zero"
+   ],
+   "entries_not_named": 12817
+  },
+  {
+   "band": [
+    140,
+    149
+   ],
+   "folder": "Mathlib.MeasureTheory",
+   "places": 486,
+   "entries": 8846,
+   "entry_names": [
+    "ZLattice.covolume_eq_measure_fundamentalDomain",
+    "intervalIntegral.intervalIntegrable_one_div",
+    "MeasureTheory.Measure.map_comp"
+   ],
+   "entries_not_named": 8031
+  },
+  {
+   "band": [
+    140,
+    149
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 112,
+   "entries": 421,
+   "entry_names": [
+    "summable_cotTerm",
+    "summableLocallyUniformlyOn_iteratedDerivWithin_cotTerm",
+    "IsSepClosed.hasEnoughRootsOfUnity"
+   ],
+   "entries_not_named": 336
+  },
+  {
+   "band": [
+    140,
+    149
+   ],
+   "folder": "Mathlib.Geometry",
+   "places": 89,
+   "entries": 120,
+   "entry_names": [
+    "UpperHalfPlane.mdifferentiableAt_ofComplex",
+    "Bundle.contMDiffAt_section_iff",
+    "Bundle.contMDiffWithinAt_section_iff"
+   ],
+   "entries_not_named": 59
+  },
+  {
+   "band": [
+    140,
+    149
+   ],
+   "folder": "Mathlib.Probability",
+   "places": 60,
+   "entries": 57,
+   "entry_names": [
+    "ProbabilityTheory.Kernel.compProd_apply",
+    "ProbabilityTheory.Kernel.deterministic_prod_deterministic",
+    "ProbabilityTheory.Kernel.partialTraj_succ_of_le"
+   ],
+   "entries_not_named": 3
+  },
+  {
+   "band": [
+    140,
+    149
+   ],
+   "folder": "Mathlib.RingTheory",
+   "places": 59,
+   "entries": 1802,
+   "entry_names": [
+    "CyclotomicField",
+    "AddChar.PrimitiveAddChar",
+    "CyclotomicField.algebra"
+   ],
+   "entries_not_named": 1738
+  },
+  {
+   "band": [
+    140,
+    149
+   ],
+   "folder": "Mathlib.Topology",
+   "places": 30,
+   "entries": 42,
+   "entry_names": [
+    "HolderOnWith.hausdorffMeasure_image_le",
+    "HolderOnWith.dimH_image_le",
+    "LipschitzOnWith.hausdorffMeasure_image_le"
+   ],
+   "entries_not_named": 23
+  },
+  {
+   "band": [
+    140,
+    149
+   ],
+   "folder": "Mathlib.Algebra",
+   "places": 8,
+   "entries": 107,
+   "entry_names": [
+    "ZLattice.summable_norm_rpow",
+    "ZLattice.covolume_eq_det_mul_measureReal",
+    "ZLattice.covolume_eq_det"
+   ],
+   "entries_not_named": 97
+  },
+  {
+   "band": [
+    150,
+    159
+   ],
+   "folder": "RH project: Development",
+   "places": 7789,
+   "entries": 8842,
+   "entry_names": [],
+   "entries_not_named": 8842
+  },
+  {
+   "band": [
+    150,
+    159
+   ],
+   "folder": "RH project: other modules",
+   "places": 3626,
+   "entries": 9247,
+   "entry_names": [],
+   "entries_not_named": 9247
+  },
+  {
+   "band": [
+    150,
+    159
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 1281,
+   "entries": 2657,
+   "entry_names": [
+    "GroundTheory.Global.AdeleBaseChange.adeleTensorEquiv_sum_coord",
+    "GroundTheory.Global.CyclotomicSymbol.exists_cycSymbol_eq",
+    "GroundTheory.Global.CyclotomicSymbol.map_cycDegree_range_cycSymbol"
+   ],
+   "entries_not_named": 2651
+  },
+  {
+   "band": [
+    150,
+    159
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 546,
+   "entries": 11883,
+   "entry_names": [
+    "MeasureTheory.Lp.eLpNorm'_lim_eq_lintegral_liminf",
+    "MeasureTheory.SimpleFunc.tendsto_approxOn_Lp_eLpNorm'",
+    "MeasureTheory.eLpNorm_eNorm_rpow"
+   ],
+   "entries_not_named": 11267
+  },
+  {
+   "band": [
+    150,
+    159
+   ],
+   "folder": "Mathlib.MeasureTheory",
+   "places": 314,
+   "entries": 7060,
+   "entry_names": [
+    "MeasureTheory.AEStronglyMeasurable.convolution_integrand",
+    "intervalIntegral.intervalIntegrable_cpow",
+    "HolderOnWith.dimH_image_le"
+   ],
+   "entries_not_named": 6646
+  },
+  {
+   "band": [
+    150,
+    159
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 116,
+   "entries": 626,
+   "entry_names": [
+    "Ideal.rootsOfUnityMapQuot_injective",
+    "IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton_of_prime_pow",
+    "IsCyclotomicExtension.Rat.p_mem_span_zeta_sub_one"
+   ],
+   "entries_not_named": 591
+  },
+  {
+   "band": [
+    150,
+    159
+   ],
+   "folder": "Mathlib.Probability",
+   "places": 43,
+   "entries": 16,
+   "entry_names": [
+    "ProbabilityTheory.Kernel.le_lmarginalPartialTraj_succ",
+    "ProbabilityTheory.Kernel.trajContent_tendsto_zero",
+    "ProbabilityTheory.Kernel.isSigmaSubadditive_trajContent"
+   ],
+   "entries_not_named": 1
+  },
+  {
+   "band": [
+    150,
+    159
+   ],
+   "folder": "Mathlib.Geometry",
+   "places": 38,
+   "entries": 32,
+   "entry_names": [
+    "UpperHalfPlane.contMDiff_coe",
+    "UpperHalfPlane.contMDiff_denom",
+    "UpperHalfPlane.contMDiff_num"
+   ],
+   "entries_not_named": 21
+  },
+  {
+   "band": [
+    150,
+    159
+   ],
+   "folder": "Mathlib.RingTheory",
+   "places": 21,
+   "entries": 311,
+   "entry_names": [
+    "IsCyclotomicExtension.Rat.finrank",
+    "IsCyclotomicExtension.Rat.galEquivZMod",
+    "IsPrimitiveRoot.norm_toInteger_pow_sub_one_of_two"
+   ],
+   "entries_not_named": 295
+  },
+  {
+   "band": [
+    150,
+    159
+   ],
+   "folder": "Mathlib.Topology",
+   "places": 9,
+   "entries": 8,
+   "entry_names": [
+    "Real.dimH_of_mem_nhds"
+   ],
+   "entries_not_named": 7
+  },
+  {
+   "band": [
+    150,
+    159
+   ],
+   "folder": "Mathlib.Algebra",
+   "places": 5,
+   "entries": 40,
+   "entry_names": [
+    "PeriodPair.hasSumLocallyUniformly_derivWeierstrassPExcept",
+    "PeriodPair.hasSumLocallyUniformly_weierstrassPExcept",
+    "PeriodPair.hasSum_sumInvPow"
+   ],
+   "entries_not_named": 36
+  },
+  {
+   "band": [
+    160,
+    169
+   ],
+   "folder": "RH project: Development",
+   "places": 5464,
+   "entries": 8433,
+   "entry_names": [
+    "PositivityTheory.Lit1.GEN.W_assemble.ratioOneKilled_of_lemmaX"
+   ],
+   "entries_not_named": 8432
+  },
+  {
+   "band": [
+    160,
+    169
+   ],
+   "folder": "RH project: other modules",
+   "places": 2307,
+   "entries": 53028,
+   "entry_names": [],
+   "entries_not_named": 53028
+  },
+  {
+   "band": [
+    160,
+    169
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 1079,
+   "entries": 1967,
+   "entry_names": [
+    "GroundTheory.Global.AdeleBaseChange.adeleTensorEquiv_tmul",
+    "GroundTheory.Global.CyclotomicSymbol.exists_cycSymbol_eq",
+    "GroundTheory.Global.CyclotomicSymbol.range_cycSymbol"
+   ],
+   "entries_not_named": 1950
+  },
+  {
+   "band": [
+    160,
+    169
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 274,
+   "entries": 7437,
+   "entry_names": [
+    "OrthonormalBasis.measurableEquiv",
+    "PadicAlgCl.normedField",
+    "parallelepiped_orthonormalBasis_one_dim"
+   ],
+   "entries_not_named": 7081
+  },
+  {
+   "band": [
+    160,
+    169
+   ],
+   "folder": "Mathlib.MeasureTheory",
+   "places": 245,
+   "entries": 9714,
+   "entry_names": [
+    "SchwartzMap.injective_toLp",
+    "SchwartzMap.toLp.congr_simp",
+    "SchwartzMap.coeFn_toLp"
+   ],
+   "entries_not_named": 9277
+  },
+  {
+   "band": [
+    160,
+    169
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 32,
+   "entries": 19566,
+   "entry_names": [
+    "PadicAlgCl.nontriviallyNormedField",
+    "PadicAlgCl.valuation_p",
+    "PadicComplex.charZero"
+   ],
+   "entries_not_named": 19544
+  },
+  {
+   "band": [
+    160,
+    169
+   ],
+   "folder": "Mathlib.Geometry",
+   "places": 1,
+   "entries": 1,
+   "entry_names": [
+    "IsOpen.exists_contMDiff_support_eq"
+   ]
+  },
+  {
+   "band": [
+    170,
+    179
+   ],
+   "folder": "RH project: Development",
+   "places": 13027,
+   "entries": 19062,
+   "entry_names": [
+    "UpperTheory.LiteratureTheorems.greenberg_wiles_of_literature"
+   ],
+   "entries_not_named": 19061
+  },
+  {
+   "band": [
+    170,
+    179
+   ],
+   "folder": "RH project: other modules",
+   "places": 9763,
+   "entries": 30319,
+   "entry_names": [],
+   "entries_not_named": 30319
+  },
+  {
+   "band": [
+    170,
+    179
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 1717,
+   "entries": 5500,
+   "entry_names": [
+    "GroundTheory.ProfCoh.gsTauBijective_gsOpenSubgroup",
+    "GroundTheory.ProfCoh.bijective_tateCompactDualityMap_gs_of_even",
+    "GroundTheory.ProfCoh.injective_gsRealRes_three"
+   ],
+   "entries_not_named": 5497
+  },
+  {
+   "band": [
+    170,
+    179
+   ],
+   "folder": "Mathlib.MeasureTheory",
+   "places": 348,
+   "entries": 16681,
+   "entry_names": [
+    "MellinConvergent",
+    "NumberField.mixedEmbedding.realSpace.volume_eq_zero",
+    "NumberField.mixedEmbedding.volume_eq_zero"
+   ],
+   "entries_not_named": 15485
+  },
+  {
+   "band": [
+    170,
+    179
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 255,
+   "entries": 1978,
+   "entry_names": [
+    "PadicComplex.isAlgClosed",
+    "NumberField.mixedEmbedding.polarCoordReal_symm_target_ae_eq_univ",
+    "MeasureTheory.charFun_eq_fourierIntegral'"
+   ],
+   "entries_not_named": 1498
+  },
+  {
+   "band": [
+    170,
+    179
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 59,
+   "entries": 7980,
+   "entry_names": [
+    "DirichletCharacter.Even.gammaFactor_def",
+    "DirichletCharacter.Odd.gammaFactor_def",
+    "IsStrongFEPair.symm_Λ_eq"
+   ],
+   "entries_not_named": 7895
+  },
+  {
+   "band": [
+    170,
+    179
+   ],
+   "folder": "Mathlib.Topology",
+   "places": 3,
+   "entries": 2,
+   "entry_names": [
+    "Real.dimH_univ_pi_fin",
+    "Real.dimH_of_mem_nhds"
+   ]
+  },
+  {
+   "band": [
+    170,
+    179
+   ],
+   "folder": "Mathlib.Probability",
+   "places": 1,
+   "entries": 1,
+   "entry_names": [
+    "ProbabilityTheory.hasFiniteIntegral_comp_iff'"
+   ]
+  },
+  {
+   "band": [
+    180,
+    189
+   ],
+   "folder": "RH project: Development",
+   "places": 6990,
+   "entries": 7747,
+   "entry_names": [
+    "UpperTheory.LiteratureTheorems.literature_cohomology"
+   ],
+   "entries_not_named": 7746
+  },
+  {
+   "band": [
+    180,
+    189
+   ],
+   "folder": "RH project: other modules",
+   "places": 4371,
+   "entries": 6849,
+   "entry_names": [],
+   "entries_not_named": 6849
+  },
+  {
+   "band": [
+    180,
+    189
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 1457,
+   "entries": 1691,
+   "entry_names": [
+    "GroundTheory.Global.IdeleClassLimit.abstractSymbol_mk",
+    "GroundTheory.ProfCoh.charEquiv_finiteEmbedding",
+    "GroundTheory.ProfCoh.brauerInvZ_galCupClass_decompHomS"
+   ],
+   "entries_not_named": 1680
+  },
+  {
+   "band": [
+    180,
+    189
+   ],
+   "folder": "Mathlib.MeasureTheory",
+   "places": 442,
+   "entries": 5004,
+   "entry_names": [
+    "MeasureTheory.dist_convolution_le'",
+    "SchwartzMap.integralCLM",
+    "integral_pow_mul_le_of_le_of_pow_mul_le"
+   ],
+   "entries_not_named": 4759
+  },
+  {
+   "band": [
+    180,
+    189
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 134,
+   "entries": 620,
+   "entry_names": [
+    "MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable",
+    "ZLattice.covolume.tendsto_card_div_pow''",
+    "MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure"
+   ],
+   "entries_not_named": 518
+  },
+  {
+   "band": [
+    180,
+    189
+   ],
+   "folder": "Mathlib.Probability",
+   "places": 13,
+   "entries": 1,
+   "entry_names": [],
+   "entries_not_named": 1
+  },
+  {
+   "band": [
+    180,
+    189
+   ],
+   "folder": "Mathlib.Algebra",
+   "places": 10,
+   "entries": 43,
+   "entry_names": [
+    "ZLattice.volume_image_eq_volume_div_covolume",
+    "ZLattice.covolume_div_covolume_eq_relIndex'",
+    "ZLattice.covolume.tendsto_card_le_div'"
+   ],
+   "entries_not_named": 37
+  },
+  {
+   "band": [
+    180,
+    189
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 5,
+   "entries": 11,
+   "entry_names": [
+    "ZetaAsymptotics.termTSum_of_lt",
+    "ZetaAsymptotics.term_tsum_one",
+    "WeakFEPair.functional_equation"
+   ],
+   "entries_not_named": 4
+  },
+  {
+   "band": [
+    180,
+    189
+   ],
+   "folder": "Mathlib.Topology",
+   "places": 5,
+   "entries": 12,
+   "entry_names": [
+    "LinearMap.hausdorffMeasure_image"
+   ],
+   "entries_not_named": 11
+  },
+  {
+   "band": [
+    190,
+    199
+   ],
+   "folder": "RH project: Development",
+   "places": 3856,
+   "entries": 2673,
+   "entry_names": [],
+   "entries_not_named": 2673
+  },
+  {
+   "band": [
+    190,
+    199
+   ],
+   "folder": "RH project: other modules",
+   "places": 1413,
+   "entries": 1301,
+   "entry_names": [],
+   "entries_not_named": 1301
+  },
+  {
+   "band": [
+    190,
+    199
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 575,
+   "entries": 715,
+   "entry_names": [
+    "GroundTheory.ProfCoh.brauerInvZ_galCupClass_decompHomS",
+    "GroundTheory.ProfCoh.injective_gsRealRes_three"
+   ],
+   "entries_not_named": 713
+  },
+  {
+   "band": [
+    190,
+    199
+   ],
+   "folder": "Mathlib.MeasureTheory",
+   "places": 200,
+   "entries": 3948,
+   "entry_names": [
+    "Complex.GammaIntegral_conj",
+    "Complex.GammaIntegral_ofReal",
+    "ProbabilityTheory.Kernel.le_lmarginalPartialTraj_succ"
+   ],
+   "entries_not_named": 3796
+  },
+  {
+   "band": [
+    190,
+    199
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 140,
+   "entries": 792,
+   "entry_names": [
+    "MeasureTheory.contDiff_charFun",
+    "WeakFEPair.f_modif_aux2",
+    "ZetaAsymptotics.term_of_lt"
+   ],
+   "entries_not_named": 678
+  },
+  {
+   "band": [
+    190,
+    199
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 18,
+   "entries": 36,
+   "entry_names": [
+    "ZetaAsymptotics.termTSum_of_lt",
+    "summable_mul_of_bigO_atTop'",
+    "tendsto_sum_mul_atTop_nhds_one_sub_integral₀"
+   ],
+   "entries_not_named": 28
+  },
+  {
+   "band": [
+    190,
+    199
+   ],
+   "folder": "Mathlib.Probability",
+   "places": 11,
+   "entries": 4,
+   "entry_names": [
+    "MeasureTheory.Measure.isProjectiveLimit_infinitePiNat",
+    "MeasureTheory.Measure.infinitePiNat_map_restrict",
+    "MeasureTheory.Measure.infinitePiNat_map_piCongrLeft"
+   ]
+  },
+  {
+   "band": [
+    190,
+    199
+   ],
+   "folder": "Mathlib.Algebra",
+   "places": 4,
+   "entries": 4,
+   "entry_names": [
+    "NumberField.Ideal.tendsto_norm_le_and_mk_eq_div_atTop"
+   ],
+   "entries_not_named": 3
+  },
+  {
+   "band": [
+    200,
+    209
+   ],
+   "folder": "RH project: Development",
+   "places": 6168,
+   "entries": 6667,
+   "entry_names": [],
+   "entries_not_named": 6667
+  },
+  {
+   "band": [
+    200,
+    209
+   ],
+   "folder": "RH project: other modules",
+   "places": 1241,
+   "entries": 1144,
+   "entry_names": [],
+   "entries_not_named": 1144
+  },
+  {
+   "band": [
+    200,
+    209
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 548,
+   "entries": 681,
+   "entry_names": [],
+   "entries_not_named": 681
+  },
+  {
+   "band": [
+    200,
+    209
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 163,
+   "entries": 609,
+   "entry_names": [
+    "ZetaAsymptotics.term_one",
+    "WeakFEPair.hasMellin",
+    "DirichletCharacter.norm_LSeries_product_ge_one"
+   ],
+   "entries_not_named": 511
+  },
+  {
+   "band": [
+    200,
+    209
+   ],
+   "folder": "Mathlib.MeasureTheory",
+   "places": 94,
+   "entries": 1504,
+   "entry_names": [
+    "ExistsContDiffBumpBase.y_le_one",
+    "ExistsContDiffBumpBase.y_neg",
+    "ExistsContDiffBumpBase.y_pos_of_mem_ball"
+   ],
+   "entries_not_named": 1471
+  },
+  {
+   "band": [
+    200,
+    209
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 47,
+   "entries": 58,
+   "entry_names": [
+    "hasSum_mellin_pi_mul_sq'",
+    "Complex.hasDerivAt_Gamma_nat",
+    "ModularForm.differentiableOn_tprod_one_sub_pow_pow"
+   ],
+   "entries_not_named": 33
+  },
+  {
+   "band": [
+    200,
+    209
+   ],
+   "folder": "Mathlib.Geometry",
+   "places": 17,
+   "entries": 7,
+   "entry_names": [
+    "SmoothBumpFunction.eventuallyEq_one",
+    "SmoothBumpFunction.isClosed_image_of_isClosed",
+    "SmoothBumpFunction.tsupport_subset_symm_image_closedBall"
+   ]
+  },
+  {
+   "band": [
+    200,
+    209
+   ],
+   "folder": "Mathlib.Probability",
+   "places": 15,
+   "entries": 7,
+   "entry_names": [
+    "ProbabilityTheory.iIndepFun_infinitePi"
+   ],
+   "entries_not_named": 6
+  },
+  {
+   "band": [
+    210,
+    219
+   ],
+   "folder": "RH project: Development",
+   "places": 4014,
+   "entries": 3107,
+   "entry_names": [
+    "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin"
+   ],
+   "entries_not_named": 3106
+  },
+  {
+   "band": [
+    210,
+    219
+   ],
+   "folder": "RH project: other modules",
+   "places": 969,
+   "entries": 934,
+   "entry_names": [],
+   "entries_not_named": 934
+  },
+  {
+   "band": [
+    210,
+    219
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 578,
+   "entries": 363,
+   "entry_names": [
+    "GroundTheory.ProfCoh.bijective_gsCompactInv_of_duality",
+    "GroundTheory.ProfCoh.gsEvenTatePoitouTateHypotheses"
+   ],
+   "entries_not_named": 361
+  },
+  {
+   "band": [
+    210,
+    219
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 197,
+   "entries": 1041,
+   "entry_names": [
+    "MeasureTheory.ext_of_forall_mem_subalgebra_integral_eq_of_pseudoEMetric_complete_countable",
+    "ModularForm.multipliableLocallyUniformlyOn_one_sub_pow",
+    "MeasureTheory.measure_unitBall_eq_integral_div_gamma"
+   ],
+   "entries_not_named": 915
+  },
+  {
+   "band": [
+    210,
+    219
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 43,
+   "entries": 139,
+   "entry_names": [
+    "ModularForm.E",
+    "ModularForm.coe_translate",
+    "ModularForm.differentiableAt_eta_of_mem_upperHalfPlaneSet"
+   ],
+   "entries_not_named": 94
+  },
+  {
+   "band": [
+    210,
+    219
+   ],
+   "folder": "Mathlib.Geometry",
+   "places": 21,
+   "entries": 29,
+   "entry_names": [
+    "Continuous.exists_contMDiff_approx_and_eqOn",
+    "exists_contMDiff_support_eq_eq_one_iff"
+   ],
+   "entries_not_named": 27
+  },
+  {
+   "band": [
+    210,
+    219
+   ],
+   "folder": "Mathlib.MeasureTheory",
+   "places": 14,
+   "entries": 18,
+   "entry_names": [
+    "EuclideanSpace.volume_ball",
+    "NumberField.mixedEmbedding.convexBodySum_volume"
+   ],
+   "entries_not_named": 16
+  },
+  {
+   "band": [
+    210,
+    219
+   ],
+   "folder": "Mathlib.Probability",
+   "places": 1,
+   "entries": 1,
+   "entry_names": [],
+   "entries_not_named": 1
+  },
+  {
+   "band": [
+    220,
+    229
+   ],
+   "folder": "RH project: Development",
+   "places": 11096,
+   "entries": 17410,
+   "entry_names": [
+    "PositivityTheory.Lit1.GEN.globalEulerChar_of_lemmaX",
+    "UpperTheory.FinalTheorems.everyCharacter_of_row"
+   ],
+   "entries_not_named": 17408
+  },
+  {
+   "band": [
+    220,
+    229
+   ],
+   "folder": "RH project: other modules",
+   "places": 3454,
+   "entries": 24854,
+   "entry_names": [],
+   "entries_not_named": 24854
+  },
+  {
+   "band": [
+    220,
+    229
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 1522,
+   "entries": 2673,
+   "entry_names": [
+    "GroundTheory.Global.InfinitePlace.tensorInfiniteAdeleRingEquiv_tmul",
+    "GroundTheory.Global.InfinitePlace.tensorInfiniteAdeleRingEquiv_tmul'",
+    "GroundTheory.Global.AdeleBaseChange.adeleTensorEquiv_sum_coord"
+   ],
+   "entries_not_named": 2649
+  },
+  {
+   "band": [
+    220,
+    229
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 357,
+   "entries": 4209,
+   "entry_names": [
+    "GroundTheory.Global.InfinitePlace.sum_finrank_completion",
+    "ArithmeticFunction.LSeries_zeta_eq_riemannZeta",
+    "HurwitzZeta.cosZeta_eq"
+   ],
+   "entries_not_named": 3975
+  },
+  {
+   "band": [
+    220,
+    229
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 165,
+   "entries": 5179,
+   "entry_names": [
+    "EuclideanSpace.volume_ball",
+    "AddChar.FiniteField.primitiveChar_to_Complex",
+    "ArithmeticFunction.vonMangoldt.residueClass_apply"
+   ],
+   "entries_not_named": 5040
+  },
+  {
+   "band": [
+    220,
+    229
+   ],
+   "folder": "Mathlib.MeasureTheory",
+   "places": 6,
+   "entries": 40,
+   "entry_names": [
+    "NumberField.mixedEmbedding.convexBodyLT'_volume",
+    "NumberField.mixedEmbedding.convexBodyLT_volume"
+   ],
+   "entries_not_named": 38
+  },
+  {
+   "band": [
+    220,
+    229
+   ],
+   "folder": "Mathlib.Geometry",
+   "places": 5,
+   "entries": 5,
+   "entry_names": [
+    "ae_eq_zero_of_integral_contMDiff_smul_eq_zero",
+    "HasCompactSupport.exist_eLpNorm_sub_le_of_continuous"
+   ],
+   "entries_not_named": 3
+  },
+  {
+   "band": [
+    230,
+    239
+   ],
+   "folder": "RH project: Development",
+   "places": 53468,
+   "entries": 40969,
+   "entry_names": [
+    "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+    "UpperTheory.FinalTheorems.everyCharacter_of_row",
+    "UpperTheory.FinalTheorems.everyCharacter"
+   ],
+   "entries_not_named": 40966
+  },
+  {
+   "band": [
+    230,
+    239
+   ],
+   "folder": "RH project: other modules",
+   "places": 20167,
+   "entries": 97439,
+   "entry_names": [
+    "LFunction_ne_zero_of_half_lt_re"
+   ],
+   "entries_not_named": 97438
+  },
+  {
+   "band": [
+    230,
+    239
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 927,
+   "entries": 1479,
+   "entry_names": [
+    "GroundTheory.Global.map_range_diagonal",
+    "GroundTheory.Global.ideleClassEquiv",
+    "GroundTheory.Global.ideleClassEquiv_mk"
+   ],
+   "entries_not_named": 1453
+  },
+  {
+   "band": [
+    230,
+    239
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 180,
+   "entries": 931,
+   "entry_names": [
+    "DirichletCharacter.LFunction_ne_zero_of_one_le_re",
+    "EisensteinSeries.G2_S_transform",
+    "IsCyclotomicExtension.Rat.discr"
+   ],
+   "entries_not_named": 885
+  },
+  {
+   "band": [
+    230,
+    239
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 63,
+   "entries": 208,
+   "entry_names": [
+    "CStarModule.norm_inner_le",
+    "IsSelfAdjoint.self_add_I_smul_cfcSqrt_sub_sq_mem_unitary",
+    "PositiveLinearMap.exists_norm_apply_le"
+   ],
+   "entries_not_named": 194
+  },
+  {
+   "band": [
+    240,
+    249
+   ],
+   "folder": "RH project: Development",
+   "places": 29264,
+   "entries": 18186,
+   "entry_names": [
+    "PositivityTheory.Lit1.GEN.W_killed_b.ratio_coind_cyclic",
+    "UpperTheory.LiteratureTheorems.global_euler_char_of_literature",
+    "UpperTheory.LiteratureTheorems.greenberg_wiles_of_literature"
+   ],
+   "entries_not_named": 18177
+  },
+  {
+   "band": [
+    240,
+    249
+   ],
+   "folder": "RH project: other modules",
+   "places": 11198,
+   "entries": 24546,
+   "entry_names": [],
+   "entries_not_named": 24546
+  },
+  {
+   "band": [
+    240,
+    249
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 544,
+   "entries": 524,
+   "entry_names": [
+    "GroundTheory.Global.natCard_cycTateZero_ideleClassGroup",
+    "GroundTheory.Global.index_range_ideleClassNorm",
+    "GroundTheory.Global.finrank_le_index_range_ideleClassNorm"
+   ],
+   "entries_not_named": 497
+  },
+  {
+   "band": [
+    240,
+    249
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 111,
+   "entries": 198,
+   "entry_names": [
+    "ModularForm.discriminant_eq_E₄_cube_sub_E₆_sq",
+    "ModularForm.discriminant_mul_discriminantEquiv",
+    "ModularForm.levelOne_weight_two_rank_zero"
+   ],
+   "entries_not_named": 140
+  },
+  {
+   "band": [
+    240,
+    249
+   ],
+   "folder": "Mathlib.Analysis",
+   "places": 28,
+   "entries": 8,
+   "entry_names": [],
+   "entries_not_named": 8
+  },
+  {
+   "band": [
+    250,
+    259
+   ],
+   "folder": "RH project: Development",
+   "places": 13599,
+   "entries": 8271,
+   "entry_names": [
+    "UpperTheory.LiteratureTheorems.published_results_eigen"
+   ],
+   "entries_not_named": 8270
+  },
+  {
+   "band": [
+    250,
+    259
+   ],
+   "folder": "RH project: other modules",
+   "places": 2733,
+   "entries": 5825,
+   "entry_names": [],
+   "entries_not_named": 5825
+  },
+  {
+   "band": [
+    250,
+    259
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 295,
+   "entries": 537,
+   "entry_names": [
+    "GroundTheory.Global.IdeleClassLimit.range_cycDegree_comp_cycSymbol_rationals",
+    "GroundTheory.Global.IdeleClassLimit.val_surjective",
+    "GroundTheory.Global.IdeleClassLimit.range_val"
+   ],
+   "entries_not_named": 529
+  },
+  {
+   "band": [
+    250,
+    259
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 58,
+   "entries": 35,
+   "entry_names": [
+    "NumberField.mixedEmbedding.fundamentalCone.volume_frontier_normLeOne",
+    "NumberField.Ideal.tendsto_norm_le_and_mk_eq_div_atTop"
+   ],
+   "entries_not_named": 33
+  },
+  {
+   "band": [
+    260,
+    269
+   ],
+   "folder": "RH project: Development",
+   "places": 6055,
+   "entries": 3035,
+   "entry_names": [
+    "UpperTheory.LiteratureTheorems.literature_nonexistence",
+    "UpperTheory.LiteratureTheorems.published_results_eigen"
+   ],
+   "entries_not_named": 3033
+  },
+  {
+   "band": [
+    260,
+    269
+   ],
+   "folder": "RH project: other modules",
+   "places": 674,
+   "entries": 538,
+   "entry_names": [],
+   "entries_not_named": 538
+  },
+  {
+   "band": [
+    260,
+    269
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 289,
+   "entries": 253,
+   "entry_names": [
+    "GroundTheory.Global.IdeleClassLimit.abstractSymbol_mk_of_natCard_le_two",
+    "GroundTheory.Global.IdeleClassLimit.abstractSymbol_mk_infiniteEmbedding_comap",
+    "GroundTheory.Global.IdeleClassLimit.abstractSymbol_mk_infiniteEmbedding_of_isReal"
+   ],
+   "entries_not_named": 244
+  },
+  {
+   "band": [
+    260,
+    269
+   ],
+   "folder": "Mathlib.NumberTheory",
+   "places": 5,
+   "entries": 14,
+   "entry_names": [],
+   "entries_not_named": 14
+  },
+  {
+   "band": [
+    270,
+    279
+   ],
+   "folder": "RH project: Development",
+   "places": 3973,
+   "entries": 1133,
+   "entry_names": [
+    "UpperTheory.LiteratureTheorems.literature_nonexistence",
+    "UpperTheory.LiteratureTheorems.published_results_eigen"
+   ],
+   "entries_not_named": 1131
+  },
+  {
+   "band": [
+    270,
+    279
+   ],
+   "folder": "RH project: other modules",
+   "places": 445,
+   "entries": 177,
+   "entry_names": [],
+   "entries_not_named": 177
+  },
+  {
+   "band": [
+    270,
+    279
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 129,
+   "entries": 91,
+   "entry_names": [
+    "GroundTheory.Global.IdeleClassLimit.ker_ideleSymbol",
+    "GroundTheory.Global.ideleSymbol_diagonal_and_ker_le",
+    "GroundTheory.ProfCoh.sum_localInvU_eq_neg_divChar"
+   ],
+   "entries_not_named": 74
+  },
+  {
+   "band": [
+    280,
+    289
+   ],
+   "folder": "RH project: Development",
+   "places": 1440,
+   "entries": 293,
+   "entry_names": [
+    "UpperTheory.LiteratureTheorems.literature_cohomology",
+    "UpperTheory.LiteratureTheorems.literature_nonexistence",
+    "UpperTheory.LiteratureTheorems.published_results_eigen"
+   ],
+   "entries_not_named": 290
+  },
+  {
+   "band": [
+    280,
+    289
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 95,
+   "entries": 85,
+   "entry_names": [
+    "GroundTheory.Global.restrictAb_artinMap",
+    "GroundTheory.ProfCoh.sIdeleSubgroupPos_le_ker",
+    "GroundTheory.ProfCoh.charToSIdelePos"
+   ],
+   "entries_not_named": 66
+  },
+  {
+   "band": [
+    280,
+    289
+   ],
+   "folder": "RH project: other modules",
+   "places": 53,
+   "entries": 11,
+   "entry_names": [],
+   "entries_not_named": 11
+  },
+  {
+   "band": [
+    290,
+    299
+   ],
+   "folder": "RH project: Development",
+   "places": 449,
+   "entries": 61,
+   "entry_names": [
+    "UpperTheory.LiteratureTheorems.published_results_eigen",
+    "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin"
+   ],
+   "entries_not_named": 59
+  },
+  {
+   "band": [
+    290,
+    299
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 68,
+   "entries": 71,
+   "entry_names": [
+    "GroundTheory.ProfCoh.precompPos_charEquiv",
+    "GroundTheory.ProfCoh.charEquiv_mk_eq",
+    "GroundTheory.ProfCoh.charEquiv_finiteEmbedding"
+   ],
+   "entries_not_named": 62
+  },
+  {
+   "band": [
+    290,
+    299
+   ],
+   "folder": "RH project: other modules",
+   "places": 9,
+   "entries": 5,
+   "entry_names": [],
+   "entries_not_named": 5
+  },
+  {
+   "band": [
+    300,
+    309
+   ],
+   "folder": "RH project: Development",
+   "places": 333,
+   "entries": 152,
+   "entry_names": [
+    "UpperTheory.LiteratureTheorems.published_results_eigen",
+    "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin"
+   ],
+   "entries_not_named": 150
+  },
+  {
+   "band": [
+    300,
+    309
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 55,
+   "entries": 25,
+   "entry_names": [
+    "GroundTheory.ProfCoh.exists_compactDualityHypotheses_gs",
+    "GroundTheory.ProfCoh.bijective_tateCompactDualityMap_coind_gs_of_even",
+    "GroundTheory.ProfCoh.exists_tateCompactDualityHypotheses_gs_of_even"
+   ],
+   "entries_not_named": 21
+  },
+  {
+   "band": [
+    300,
+    309
+   ],
+   "folder": "RH project: other modules",
+   "places": 2,
+   "entries": 29,
+   "entry_names": [],
+   "entries_not_named": 29
+  },
+  {
+   "band": [
+    310,
+    319
+   ],
+   "folder": "RH project: Development",
+   "places": 371,
+   "entries": 64,
+   "entry_names": [
+    "PositivityTheory.Lit1.GEN.globalEulerChar_full",
+    "UpperTheory.LiteratureTheorems.greenberg_wiles_of_literature",
+    "UpperTheory.LiteratureTheorems.literature_cohomology"
+   ],
+   "entries_not_named": 57
+  },
+  {
+   "band": [
+    310,
+    319
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 16,
+   "entries": 6,
+   "entry_names": [
+    "GroundTheory.ProfCoh.bijective_tateCompactDualityMap_gs_of_even",
+    "GroundTheory.ProfCoh.gsTatePoitouTateHypotheses"
+   ],
+   "entries_not_named": 4
+  },
+  {
+   "band": [
+    320,
+    329
+   ],
+   "folder": "RH project: Development",
+   "places": 85,
+   "entries": 6,
+   "entry_names": [
+    "PositivityTheory.Lit1.GEN.W_assemble.ratio_eq_one_of_coprime_cyclic'",
+    "PositivityTheory.Lit1.GEN.ratioOne_of_lemmaX",
+    "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin"
+   ],
+   "entries_not_named": 2
+  },
+  {
+   "band": [
+    320,
+    329
+   ],
+   "folder": "RH project: GroundTheory",
+   "places": 5,
+   "entries": 1,
+   "entry_names": [
+    "PositivityTheory.Lit1.GEN.W_multl.ratio_shortExact_l"
+   ]
+  },
+  {
+   "band": [
+    330,
+    339
+   ],
+   "folder": "RH project: Development",
+   "places": 18,
+   "entries": 2,
+   "entry_names": [
+    "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin"
+   ],
+   "entries_not_named": 1
+  },
+  {
+   "band": [
+    340,
+    349
+   ],
+   "folder": "RH project: Development",
+   "places": 4,
+   "entries": 1,
+   "entry_names": [
+    "LFunction_ne_zero_of_half_lt_re"
+   ]
+  },
+  {
+   "band": [
+    340,
+    349
+   ],
+   "folder": "RH project: Main",
+   "places": 2,
+   "entries": 0,
+   "entry_names": []
+  }
+ ],
+ "folder_rule": "Mathlib: the module's first two parts; Core: Lean, Std, Batteries and the other dependencies; RH project: the project's first module part, named only for the parts that hold a place of the longest chain (Development, GroundTheory, Main), the rest counted together",
+ "names_rule": "entry points are named only when they are places of the longest chain or of Mathlib and its dependencies; the project's other places are counted, not named",
+ "exact": true,
+ "unknown_folder": 0,
+ "seconds": 449
+}

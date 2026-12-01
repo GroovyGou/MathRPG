@@ -1,0 +1,10 @@
+text = "Height on the map is the rank."
+note = "The lab's A4 on a toy: inside a cut view, is the rank counted in the view the same order as the rank in the whole model?"
+model = "toy-groups.toml"
+statistic = "spearman"
+x = "rank_in_view"
+y = "rank"
+threshold = 0.8
+
+[frames]
+cut = ["all", 3, 2]

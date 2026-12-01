@@ -2005,6 +2005,8 @@ class MapFacts(unittest.TestCase):
     """Map facts (28.11): what height, the ground and colour mean; Whole proof in View."""
 
     def test_texts_kinds_and_save(self):
+        if len(list((ROOT / "worlds").glob("*-world-3d.html"))) < 200:
+            self.skipTest("the world pages are not built in this copy (git ignores them; the public copy ships them)")
         print(run_node(MAP_FACTS_TEST), end="", flush=True)
 
     def test_markup_and_wiring(self):

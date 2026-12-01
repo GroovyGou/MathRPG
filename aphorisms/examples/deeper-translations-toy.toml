@@ -1,0 +1,6 @@
+text = "Deeper results stand on more."
+note = "Three translations of 'deeper', compared over every place of the toy."
+kind = "translations"
+model = "toy-groups.toml"
+contexts = "whole"
+measures = ["rank", "closure", "uses"]

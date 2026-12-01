@@ -34,6 +34,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import lzma
 import statistics
 import sys
 import time
@@ -231,8 +232,12 @@ def pair_entry(graph: Graph, a, b):
 
 
 def _open(path):
-    """A text file, or a gzip-compressed one (.gz), as UTF-8 lines."""
-    return gzip.open(path, "rt", encoding="utf-8") if str(path).endswith(".gz") else open(path, encoding="utf-8")
+    """A text file, or a gzip- or xz-compressed one (.gz, .xz), as UTF-8 lines."""
+    if str(path).endswith(".gz"):
+        return gzip.open(path, "rt", encoding="utf-8")
+    if str(path).endswith(".xz"):
+        return lzma.open(path, "rt", encoding="utf-8")
+    return open(path, encoding="utf-8")
 
 
 def read_pin(manifest: str | None, toolchain: str | None):

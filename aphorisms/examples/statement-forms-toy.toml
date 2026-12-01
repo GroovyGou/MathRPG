@@ -1,0 +1,18 @@
+text = "Statements deep in a proof alternate more quantifiers."
+note = "A hand-made toy for the statement measures: does the level n of a place's statement grow with its rank? Data places (no level) are left out."
+statistic = "spearman"
+x = "logic_n"
+y = "rank"
+threshold = 0.5
+
+[model]
+name = "statement forms toy"
+note = "Hand-made levels, not taken from Mathlib."
+
+[model.places]
+Nat = []
+A = { uses = ["Nat"], logic = "Π1" }
+B = { uses = ["A"], logic = "Π2", hidden = 2, higher = true }
+C = { uses = ["B"], logic = "Σ1", hidden = 1 }
+D = { uses = ["C", "A"] }
+T = { uses = ["D"], logic = "Π3", hidden = 1 }
