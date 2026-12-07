@@ -11,7 +11,7 @@ A game about the shape of formal mathematics. Every definition and theorem of [M
 | ![The atlas: each disc is a famous theorem with everything it stands on, grouped into islands by Mathlib folder; in 3D a disc stands at its rank](docs/images/atlas.png) | ![The world of the intermediate value theorem: 375 places, the gold longest chain down to Lean's ground](docs/images/world-ivt.png) |
 | **The atlas.** Each disc is a world: a famous theorem with everything it stands on. | **A world.** The intermediate value theorem and the 375 places below it. |
 | ![The Riemann hypothesis world: 14,575 places and the longest chain of 344 steps down to rank 0](docs/images/world-rh.png) | ![Aphorisms and frames: short claims about mathematics, measured, and whether their verdict survives a change of frame](docs/images/aphorisms-and-frames.png) |
-| **The Riemann hypothesis world.** 14,575 places and a longest chain of 344 steps down to rank 0. | **Aphorisms and frames.** Claims about mathematics, measured in several frames. |
+| **The Riemann hypothesis world.** 14,575 places and a longest chain of 344 steps down to rank 0. | **Aphorisms, claims and frames.** Claims and open conjectures about mathematics, measured in several frames, with the verdict re-checked when the frame changes. |
 
 `MathRPG-lean` is the repository's name and `MathRPG` the Lean namespace (renaming them would change Lean names and every content hash).
 
@@ -28,7 +28,7 @@ What works in a fresh copy:
 
 | Works with Python only | Needs generated data | Needs Lean (and a check provider) |
 |---|---|---|
-| The atlas and every world on it (IVT, Reciprocity, FLT, the Riemann hypothesis and the catalogue worlds, whose generated pages ship with the public copy; a copy without them shows a note instead), whole-proof mode, raids, lessons 1–5, encounters, Aphorisms and frames, Help, Settings, the workbench's Lean editor and its LaTeX and scene previews | Mathlib's docstring and statement on a place card: the place-text shards `web/texts/*.json` (about 179 MB, made by `world/place_texts.py export`, which needs Lean). Without them the card says "Place texts are unavailable." and shows the rest. | Check a proof, lesson 6, quest cards, saved proofs in the journal, PDF notes (TeX Live) and videos (Manim): see `AGENTS.md` section 5. Recomputing ranks, worlds or texts: see the optional section below. |
+| The atlas and every world on it (IVT, Reciprocity, FLT, the Riemann hypothesis and the catalogue worlds, whose generated pages ship with the public copy; a copy without them shows a note instead), whole-proof mode, raids, lessons 1–5, encounters, Aphorisms and frames, the claims and open-conjecture registry, statement audits, world anatomy, the contribution report, the in-game console, Help, Settings, the workbench's Lean editor and its LaTeX and scene previews | Mathlib's docstring and statement on a place card: the place-text shards `web/texts/*.json` (about 179 MB, made by `world/place_texts.py export`, which needs Lean). Without them the card says "Place texts are unavailable." and shows the rest. | Check a proof, lesson 6, quest cards, saved proofs in the journal, PDF notes (TeX Live) and videos (Manim): see `AGENTS.md` section 5. Recomputing ranks, worlds or texts: see the optional section below. |
 
 **How does the game work?** What places, roads, ranks, worlds, fog, quests, raids, frames and invariants are, what
 the kernel decides and what the game only shows: [`docs/how-the-game-works.md`](docs/how-the-game-works.md) (also
