@@ -7,6 +7,7 @@ A note is a folder `site/notes/<date>-<slug>/` with:
     data.json     the facts; every number the page shows comes from here
     note.md       a short English text; `{{results.rank}}`-style fields insert values from data.json
     note.tr.md    optional Turkish text (same fields)
+    note.de.md    optional German text (same fields)
     *.svg|*.png   optional pictures (CC BY 4.0), listed in data.json "files" with their SHA-256
 
 A new result reaches the site by adding a folder: tools/demo_site.py renders every note it finds; no code changes.
@@ -38,7 +39,9 @@ DATA = {".txt"}                      # plain-text data files (for example a chai
 FIELD_RE = re.compile(r"\{\{\s*([a-z_]+(?:\.[A-Za-z0-9_]+)*)\s*\}\}")
 REQUIRED = {"id": str, "date": str, "title": str, "kind": str, "subject": str, "pin": dict, "results": dict,
             "files": list, "scripts": list, "credit": list}
-OPTIONAL = {"summary": str, "title_tr": str, "summary_tr": str, "links": list, "record": dict}
+OPTIONAL = {"summary": str, "title_tr": str, "summary_tr": str, "title_de": str, "summary_de": str, "links": list,
+            "record": dict}
+TEXTS = {"en": "note.md", "tr": "note.tr.md", "de": "note.de.md"}
 
 
 class NoteError(Exception):
@@ -53,6 +56,7 @@ class Note:
     data: dict
     text: str
     text_tr: str | None
+    text_de: str | None = None
 
     @property
     def id(self) -> str:
@@ -148,7 +152,7 @@ def load(folder: Path) -> Note:
         raise NoteError([f"data.json: {e}"])
     problems += _check_data(folder, data)
     texts = {}
-    for name in ("note.md", "note.tr.md"):
+    for name in TEXTS.values():
         f = folder / name
         if f.is_file():
             texts[name] = f.read_text(encoding="utf-8")
@@ -158,15 +162,15 @@ def load(folder: Path) -> Note:
             problems.append("note.md missing")
     listed = {f.get("path") for f in data.get("files", []) if isinstance(f, dict)} if isinstance(data, dict) else set()
     for f in folder.iterdir():
-        if f.name in ("data.json", "note.md", "note.tr.md"):
+        if f.name == "data.json" or f.name in TEXTS.values():
             continue
         if f.suffix not in PICTURE | DATA or f.is_dir():
-            problems.append(f"{f.name}: only data.json, note.md, note.tr.md, .svg/.png pictures and .txt data belong in a note")
+            problems.append(f"{f.name}: only data.json, note.md, note.tr.md, note.de.md, .svg/.png pictures and .txt data belong in a note")
         elif f.name not in listed:
             problems.append(f"{f.name}: file not listed in files")
     if problems:
         raise NoteError([f"{folder.name}: {x}" for x in problems])
-    return Note(folder, data, texts["note.md"], texts.get("note.tr.md"))
+    return Note(folder, data, texts["note.md"], texts.get("note.tr.md"), texts.get("note.de.md"))
 
 
 def load_all(root: Path = NOTES) -> list[Note]:
@@ -212,10 +216,10 @@ def number(value, lang: str = "en") -> str:
         return str(value).lower()
     if isinstance(value, int):
         s = f"{value:,}"
-        return s.replace(",", ".") if lang == "tr" else s
+        return s.replace(",", ".") if lang in ("tr", "de") else s
     if isinstance(value, float):
         s = f"{value:,.2f}".rstrip("0").rstrip(".")
-        return s.replace(",", "\0").replace(".", ",").replace("\0", ".") if lang == "tr" else s
+        return s.replace(",", "\0").replace(".", ",").replace("\0", ".") if lang in ("tr", "de") else s
     if isinstance(value, list):
         return ", ".join(number(v, lang) for v in value)
     return str(value)
@@ -362,7 +366,18 @@ LABELS = {
            "kind": {"build": "derleme", "rank-record": "rank rekoru", "route": "rota", "map": "harita", "essay": "deneme"},
            "not published": "yayımlanmadı", "repository": "depoda", "note": "bu notla birlikte",
            "english_only": "Bu notun metni şimdilik yalnızca İngilizce."},
+    "de": {"measured": "Was gemessen wurde", "pin": "Festgelegte Version", "repo": "Repository", "commit": "Commit",
+           "lean": "Lean", "mathlib": "Mathlib", "results": "Ergebnisse", "files": "Dateien (SHA-256)",
+           "scripts": "Zum Nachrechnen", "credit": "Mitwirkende", "licence": "Lizenz", "links": "Links",
+           "data": "Die Daten dieser Notiz (data.json)",
+           "kind": {"build": "Build", "rank-record": "Rangrekord", "route": "Route", "map": "Karte", "essay": "Essay"},
+           "not published": "nicht veröffentlicht", "repository": "im Repository", "note": "mit dieser Notiz",
+           "english_only": "Der Text dieser Notiz liegt vorerst nur auf Englisch vor."},
 }
+
+
+def local(obj: dict, key: str, lang: str, default: str = "") -> str:
+    return obj.get(f"{key}_{lang}") if lang != "en" and obj.get(f"{key}_{lang}") else obj.get(key, default)
 
 
 def result_rows(data: dict, lang: str) -> list[tuple[str, str]]:
@@ -379,14 +394,15 @@ def result_rows(data: dict, lang: str) -> list[tuple[str, str]]:
 def render_body(note: Note, lang: str = "en") -> str:
     """The note's article (without the page frame): text, results, pin, files, scripts, credit, links."""
     L, d = LABELS[lang], note.data
-    text = note.text_tr if lang == "tr" and note.text_tr else note.text
+    own = {"en": note.text, "tr": note.text_tr, "de": note.text_de}.get(lang)
+    text = own or note.text
     parts = []
-    if lang == "tr" and not note.text_tr:
+    if not own:
         parts.append(f'<p class="hint">{L["english_only"]}</p>')
     parts.append(f'<div class="note-text">{markdown(fill(text, d, lang), heading_offset=1)}</div>')
     for f in d["files"]:                     # pictures shipped with the note are shown, with their caption
         if f.get("where", "note") == "note" and Path(f["path"]).suffix in PICTURE:
-            cap = f.get("caption_tr") if lang == "tr" and f.get("caption_tr") else f.get("caption", "")
+            cap = local(f, "caption", lang)
             src = html.escape(Path(f["path"]).name, quote=True)
             figcap = f"<figcaption>{html.escape(cap)}</figcaption>" if cap else ""
             parts.append(f'<figure class="note-picture"><a href="{src}"><img src="{src}" '
@@ -430,11 +446,11 @@ def render_body(note: Note, lang: str = "en") -> str:
 
 
 def title(note: Note, lang: str) -> str:
-    return note.data.get("title_tr") if lang == "tr" and note.data.get("title_tr") else note.data["title"]
+    return local(note.data, "title", lang)
 
 
 def summary(note: Note, lang: str) -> str:
-    s = note.data.get("summary_tr") if lang == "tr" and note.data.get("summary_tr") else note.data.get("summary", "")
+    s = local(note.data, "summary", lang)
     return fill(s, note.data, lang)
 
 

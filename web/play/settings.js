@@ -1,4 +1,4 @@
-const defaults = Object.freeze({ theme: "system", reducedMotion: false, quality: "auto", meter: false });
+const defaults = Object.freeze({ reducedMotion: false, quality: "auto", meter: false });
 const key = "mathrpg:play";
 // How far the 3D views draw before places, roads and names fade into the background.
 // The default is not stored, so a save without the setting reads back unchanged.
@@ -41,7 +41,6 @@ export function readSave(storage = () => globalThis.localStorage) {
   }
   const values = data?.settings;
   const settings = {
-    theme: ["system", "light", "dark"].includes(values?.theme) ? values.theme : defaults.theme,
     reducedMotion: values?.reducedMotion === true,
     quality: values?.quality === "1x" ? "1x" : defaults.quality,
     meter: values?.meter === true,
@@ -52,7 +51,7 @@ export function readSave(storage = () => globalThis.localStorage) {
   if (worldDetailOf(values) !== DEFAULT_WORLD_DETAIL) settings.worldDetail = worldDetailOf(values);
   // The 3D viewer's switches (legend, gateway rings, What you see panel, camera speed, flat or 3D atlas, Map facts).
   // Like the draw distance, only a value that differs from the default is kept.
-  for (const name of ["legend", "gates", "atlas3d", "mapFacts"]) if (values?.[name] === false) settings[name] = false;
+  for (const name of ["legend", "gates", "atlas3d", "mapFacts", "backdrop"]) if (values?.[name] === false) settings[name] = false;
   if (atlasRegionsOf(values) !== DEFAULT_ATLAS_REGIONS) settings.atlasRegions = atlasRegionsOf(values);
   if (atlasRoadsOf(values) !== DEFAULT_ATLAS_ROADS) settings.atlasRoads = atlasRoadsOf(values);
   if (typeof values?.infoPanel === "boolean") settings.infoPanel = values.infoPanel;
@@ -141,8 +140,6 @@ export function confirmStep({ button, box, yes, cancel }, run) {
 export function showSettings(root, settings, change, actions = {}) {
   const form = document.createElement("form");
   form.innerHTML = `
-    <label>Theme <select name="theme"><option value="system">System</option><option value="light">Light</option>
-    <option value="dark">Dark</option></select></label>
     <label>Drawing quality <select name="quality"><option value="auto">Automatic (up to 1.5×)</option>
     <option value="1x">1× CSS pixels</option></select></label>
     <label>Draw distance <select name="drawDistance"><option value="near">Near</option>

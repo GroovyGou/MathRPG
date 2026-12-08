@@ -55,13 +55,21 @@ export const checkProof = (payload, update, options) => runJob("/api/check", pay
 export async function runJob(path, payload, update,
   { signal, pause = () => new Promise(resolve => setTimeout(resolve, 500)) } = {}) {
   const { job, position } = await post(path, payload, signal);
-  update({ job, state: "queued", position });
-  while (true) {
-    const reply = await request(`/api/job/${encodeURIComponent(job)}`, { signal });
-    if (signal?.aborted) return;
-    update(reply);
-    if (reply.state !== "queued" && reply.state !== "running") return reply;
-    await pause();
-    if (signal?.aborted) return;
+  const address = `/api/job/${encodeURIComponent(job)}`;
+  const cancel = () => { fetch(address, { method: "DELETE" }).catch(() => {}); };
+  if (signal?.aborted) return cancel();
+  signal?.addEventListener("abort", cancel, { once: true });
+  try {
+    update({ job, state: "queued", position });
+    while (true) {
+      const reply = await request(address, { signal });
+      if (signal?.aborted) return;
+      update(reply);
+      if (reply.state !== "queued" && reply.state !== "running") return reply;
+      await pause();
+      if (signal?.aborted) return;
+    }
+  } finally {
+    signal?.removeEventListener("abort", cancel);
   }
 }

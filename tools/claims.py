@@ -20,12 +20,15 @@ CONJ_LABELS = {
            "state": {"registered": "registered, design locked", "planned": "planned", "none": "no test yet"}},
     "tr": {"title": "Açık sanılar", "basis": "Dayanak", "test": "Test",
            "state": {"registered": "kayıtlı, tasarım kilitli", "planned": "planlandı", "none": "henüz test yok"}},
+    "de": {"title": "Offene Vermutungen", "basis": "Grundlage", "test": "Test",
+           "state": {"registered": "registriert, Design festgelegt", "planned": "geplant", "none": "noch kein Test"}},
 }
+CONJ_OPTIONAL = ("text_de", "basis_de")
 KINDS = ("Lean-checked", "computed", "translation", "frame", "known", "reading")
 STATUSES = ("proved", "holds", "fails", "frame-dependent", "undecided", "measured")
 REQUIRED = {"id": str, "kind": str, "status": str, "text": str, "text_tr": str, "evidence": dict, "value": object,
             "command": str, "since": str}
-OPTIONAL = {"detail": str, "detail_tr": str, "tolerance": (int, float), "also_on": list}
+OPTIONAL = {"detail": str, "detail_tr": str, "text_de": str, "detail_de": str, "tolerance": (int, float), "also_on": list}
 ID_RE = re.compile(r"C-\d{4}")
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 LABELS = {
@@ -39,7 +42,16 @@ LABELS = {
            "status": {"proved": "ispatlandı", "holds": "tutar", "fails": "tutmaz", "frame-dependent": "çerçeveye bağlı",
                       "undecided": "karar verilemez", "measured": "ölçüldü"},
            "value": "Değer", "evidence": "Kanıt", "command": "Yeniden üret", "since": "Tarih"},
+    "de": {"kind": {"Lean-checked": "Von Lean geprüft", "computed": "Berechnet", "translation": "Übersetzung",
+                    "frame": "Rahmen", "known": "Bekannt", "reading": "Lesart"},
+           "status": {"proved": "bewiesen", "holds": "gilt", "fails": "gilt nicht", "frame-dependent": "hängt vom Rahmen ab",
+                      "undecided": "unentschieden", "measured": "gemessen"},
+           "value": "Wert", "evidence": "Beleg", "command": "Nachrechnen", "since": "Seit"},
 }
+
+
+def local(obj: dict, key: str, lang: str):
+    return obj.get(f"{key}_{lang}") if lang != "en" and obj.get(f"{key}_{lang}") else obj.get(key)
 
 
 class ClaimError(Exception):
@@ -166,7 +178,7 @@ def check_conjectures(data: dict) -> list[str]:
     for i, c in enumerate(data["conjectures"]):
         label = c.get("id", f"conjecture #{i + 1}")
         missing = [k for k in CONJ_REQUIRED if k not in c]
-        unknown = [k for k in c if k not in CONJ_REQUIRED]
+        unknown = [k for k in c if k not in CONJ_REQUIRED and k not in CONJ_OPTIONAL]
         if missing or unknown:
             problems.append(f"{label}: missing {missing} unknown {unknown}")
             continue
@@ -186,10 +198,10 @@ def check_conjectures(data: dict) -> list[str]:
 
 def markdown_conjectures(data: dict, lang: str) -> str:
     L = CONJ_LABELS[lang]
-    out = [f"## {L['title']}\n", f"{data['about'] if lang == 'en' else data['about_tr']}\n"]
+    out = [f"## {L['title']}\n", f"{local(data, 'about', lang)}\n"]
     for c in data["conjectures"]:
-        text = c["text"] if lang == "en" else c["text_tr"]
-        basis = c["basis"] if lang == "en" else c["basis_tr"]
+        text = local(c, "text", lang)
+        basis = local(c, "basis", lang)
         out.append(f"**{c['id']}. {text}**\n")
         out.append(f"- {L['basis']}: {basis}\n- {L['test']}: {L['state'][c['test']['state']]}. {c['test']['note']}\n"
                    f"- {LABELS[lang]['since']}: {c['since']}\n")
@@ -213,8 +225,8 @@ def markdown(data: dict, lang: str) -> str:
             continue
         out.append(f"## {L['kind'][kind]}\n")
         for c in group:
-            text = c["text"] if lang == "en" else c["text_tr"]
-            detail = c.get("detail" if lang == "en" else "detail_tr")
+            text = local(c, "text", lang)
+            detail = local(c, "detail", lang)
             out.append(f"**{c['id']}. {text}** ({L['status'][c['status']]})\n")
             if detail:
                 out.append(f"{detail}\n")
@@ -230,7 +242,7 @@ def main(argv: list[str]) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check")
     lst = sub.add_parser("list")
-    lst.add_argument("--lang", choices=("en", "tr"), default="en")
+    lst.add_argument("--lang", choices=("en", "tr", "de"), default="en")
     args = ap.parse_args(argv)
     try:
         data = load()

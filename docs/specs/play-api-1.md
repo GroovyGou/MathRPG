@@ -1,7 +1,7 @@
 # play-api-1: the check provider's API
 
 Status: draft (23.11.2026).
-- Reference server: `server/play.py`.
+- Reference servers: `server/play.py` (checks only), `server/save.py` (adds saving, notes and videos), `server/upstream.py` (adds upstream patches).
 - Tests: `server/test_server.py`.
 - Design: `design/game-shell.md` §4 and §4a.
 
@@ -70,6 +70,20 @@ All bodies are UTF-8 JSON. Every response carries `"api": "play-api-1"`. Errors 
 `DELETE /api/job/<id>` cancels a queued or running job.
 
 **Retention.** Jobs are kept in memory for one hour after they finish, and are not written to disk.
+
+## 3a. Aphorism proofs
+
+`POST /api/aphorism-proof` with `{"spec": {…}, "environment": "mathlib"}` → `{"job": "<id>", "position": n}`. The spec is the one `world/aphorism_proof.py` reads (design: `design/aphorism-proofs.md`): `id`, `theorem`, `checkpoints` (statements with an optional `sentence` and `source`), `closers`, `budgets` and `orders`.
+
+**It refuses before queuing:**
+- `400 forbidden`: a statement contains a construct of §2 (comments and strings are masked first), or a comment, a string literal, `sorry`, `admit`, `set_option` or unbalanced brackets;
+- `400 bad_request`: a closer that is not on the tool's list, more than 3 closers, more than 2 budgets, a budget over 400,000 heartbeats, or imports other than `Mathlib`;
+- `413 too_large`: more than 12 checkpoints (the theorem included);
+- `503 environment_missing` and `429 queue_full` as in §2.
+
+**How the job runs.** The job runs the greedy merge in rounds. Each round is one Lean run in the sandbox: one file that imports Mathlib once, with one `set_option maxHeartbeats b in example … := by C` line per gap and an end marker. A gap closes when its line has no error and no `sorry` warning. A run without its end marker fails the job. The job stops after 20 minutes in total.
+
+`GET /api/job/<id>` → `{"job", "kind": "aphorism-proof", "state", "position", "id", "runs", "result", "seconds", "limit"}`. When `state` is `done`, `result` is the record `world/aphorism_proof.py` writes (k per frame, the chains, necessity, the decided gaps), without the Lean sources. A failed job has `error: "incomplete"` and `limit` (`time` or `memory`), or the runner's error.
 
 ## 4. Isolation (what a provider must do)
 

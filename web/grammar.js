@@ -84,22 +84,41 @@ const Grammar = (() => {
     return lines;
   }
 
+  function reliefChart(places, levels) {
+    const top = Math.max(1, levels, ...places.map(e => e.rank || 0));
+    const col = 68, left = 46, head = 46, foot = 22;
+    const row = Math.max(7, Math.min(16, 440 / top));
+    const width = left + col * places.length + 12, height = head + row * top + foot;
+    const y = rank => head + row * (top - rank);
+    const step = top > 30 ? 5 : top > 12 ? 2 : 1;
+    const grid = [];
+    for (let r = 0; r <= top; r += step) {
+      grid.push(`<line class="relief-grid" x1="${left}" x2="${width - 6}" y1="${y(r)}" y2="${y(r)}"/>` +
+        `<text class="relief-rank" x="${left - 8}" y="${y(r) + 4}" text-anchor="end">r${r}</text>`);
+    }
+    const centre = i => left + col * i + col / 2;
+    const here = places.findIndex(e => e.mark === "@");
+    const roads = here < 0 ? [] : places.map((e, i) => e.mark === "▾" || e.mark === "▴" ?
+      `<line class="relief-road ${e.mark === "▾" ? "down" : "up"}" x1="${centre(here)}" y1="${y(places[here].rank)}" x2="${centre(i)}" y2="${y(e.rank)}"/>` : "").join("");
+    const bars = places.map((e, i) => {
+      const w = e.usedBy >= 8 ? 40 : e.usedBy >= 3 ? 30 : 22;
+      const x = centre(i) - w / 2, yt = y(e.rank), h = Math.max(2, y(0) - yt);
+      const label = `${frame(e)[3]}${e.number}${classical(e) ? "◆" : ""}`;
+      const state = [e.visited ? "visited" : "unvisited", e.mark === "@" ? "here" : ""].join(" ").trim();
+      return `<g class="relief-bar ${district(e)} ${frame(e)[0]} ${state}" data-go="${escape(e.name)}">` +
+        `<title>${escape(`${numbered(e)} · ${e.name} · rank ${e.rank}`)}</title>` +
+        `<rect x="${x}" y="${yt}" width="${w}" height="${h}" rx="2"/>` +
+        `<text class="relief-label" x="${centre(i)}" y="${yt - 8}" text-anchor="middle">${escape(label)}</text>` +
+        (e.mark ? `<text class="relief-mark" x="${centre(i)}" y="${yt - 22}" text-anchor="middle">${escape(e.mark)}</text>` : "") +
+        `</g>`;
+    }).join("");
+    const ground = `<rect class="relief-ground" x="${left}" y="${y(0)}" width="${width - left - 6}" height="${foot - 8}"/>`;
+    return `<svg class="relief-chart" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img"` +
+      ` aria-label="Rank relief: ${places.length} places from rank 0 to ${top}">${grid.join("")}${ground}${roads}${bars}</svg>`;
+  }
+
   function relief(places, levels, axioms) {
-    const lines = reliefLines(places, levels);
-    const chart = lines.map((line, row) => {
-      if (row >= lines.length - 2) return `<span class="stone-layer">${escape(line)}</span>`;
-      const prefix = escape(line.slice(0, 7));
-      return prefix + places.map((e, i) => {
-        const start = 7 + i * columnWidth;
-        const cell = escape(line.slice(start, start + columnWidth));
-        const rank = levels + 2 - row;
-        if (rank > e.rank) return cell;
-        const faces = cell.replace(/▄+|[▗▓]/g, face =>
-          `<span class="${face.startsWith("▄") ? "pillar-top" : "pillar-side"}">${face}</span>`);
-        return `<span class="${district(e)} ${frame(e)[0]} pillar">${faces}</span>`;
-      }).join("");
-    }).join("\n");
-    return `<div class="relief-scroll" tabindex="0" aria-label="Rank relief"><pre aria-hidden="true">${chart}</pre></div>
+    return `<div class="relief-scroll" tabindex="0" aria-label="Rank relief">${reliefChart(places, levels)}</div>
       <p class="dim bedrock">Bedrock · ${escape(axioms.join(" · "))}</p>
       <div class="place-key">${places.map(e => {
         const [, left, right] = frame(e);
@@ -137,5 +156,5 @@ const Grammar = (() => {
     });
   }
 
-  return { card, encounterLink, escape, numbered, paper, placeLink, relief, selfTest };
+  return { card, encounterLink, escape, numbered, paper, placeLink, relief, reliefChart, reliefLines, selfTest };
 })();

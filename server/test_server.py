@@ -191,6 +191,10 @@ class Verdict(unittest.TestCase):
         self.assertFalse(v["compiles"] or v["accepted"])
 
 
+HEALTHY = {"user": "mathrpg-check", "network_blocked": True, "cgroup": True, "windows_closed": True,
+           "environments": {"mathlib": {"available": True}}}
+
+
 class Queue(unittest.TestCase):
     """The provider with a fake runner: order, cancellation, time limit."""
 
@@ -250,6 +254,89 @@ class Queue(unittest.TestCase):
         self.assertRegex(rec["at"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
         with self.assertRaises(check.Refused):
             p.witness({"head": "nope"})
+
+    def test_worker_survives_a_runner_crash(self):
+        calls = []
+
+        def runner(payload, timeout=330):
+            if payload.get("health"):
+                return 0, HEALTHY
+            calls.append(1)
+            if len(calls) == 1:
+                raise OSError("disk full")
+            line = payload["source"].count("\n")
+            return 0, {"messages": [{"line": line, "column": 0, "end_line": line, "end_column": 1,
+                                     "severity": "information", "text": f"'{NAMES[0]}' does not depend on any axioms"}],
+                       "goal": None, "finished": True, "lean_died": False, "seconds": 0.1}
+        p = play.Provider(data_dir(), Path(tempfile.mkdtemp()), runner)
+        key = "training/MathRPG.Training.add_comm'"
+        first = p.submit({"quest": key, "proof": "by omega"})["job"]
+        second = p.submit({"quest": key, "proof": "by omega"})["job"]
+        for _ in range(100):
+            if p.job(second)["state"] == "done":
+                break
+            time.sleep(0.02)
+        self.assertEqual((p.job(first)["state"], p.job(first)["error"]), ("failed", "runner_failed"))
+        self.assertIn("disk full", p.job(first)["detail"])
+        self.assertEqual(p.job(second)["state"], "done")
+        self.assertIsNone(p.current)
+
+    def test_bad_health_is_checked_again(self):
+        ready = []
+
+        def runner(payload, timeout=330):
+            if not ready:
+                return 0, {"error": "isolation_missing"}
+            return 0, HEALTHY
+        old = play.HEALTH_SECONDS
+        play.HEALTH_SECONDS = 0
+        try:
+            p = play.Provider(data_dir(), Path(tempfile.mkdtemp()), runner)
+            self.assertFalse(p.available("mathlib"))
+            ready.append(True)
+            time.sleep(0.01)
+            self.assertTrue(p.available("mathlib"))
+        finally:
+            play.HEALTH_SECONDS = old
+
+    def test_good_health_is_not_rechecked_on_every_request(self):
+        count = []
+
+        def runner(payload, timeout=330):
+            count.append(1)
+            return 0, HEALTHY
+        old = play.HEALTH_SECONDS
+        play.HEALTH_SECONDS = 0
+        try:
+            p = play.Provider(data_dir(), Path(tempfile.mkdtemp()), runner)
+            for _ in range(5):
+                self.assertTrue(p.available("mathlib"))
+                time.sleep(0.005)
+            self.assertEqual(len(count), 1)
+        finally:
+            play.HEALTH_SECONDS = old
+
+    def test_unexpected_error_answers_json(self):
+        import threading
+        from http.server import ThreadingHTTPServer
+        p = play.Provider(data_dir(), Path(tempfile.mkdtemp()), lambda payload, timeout=0: (0, HEALTHY))
+
+        def broken(fresh=False):
+            raise RuntimeError("boom")
+        p.health = broken
+        server = ThreadingHTTPServer(("127.0.0.1", 0), play.make_handler(p))
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            req = urllib.request.Request(f"http://127.0.0.1:{server.server_address[1]}/api/health")
+            with self.assertRaises(urllib.error.HTTPError) as cm:
+                urllib.request.urlopen(req, timeout=10)
+            self.assertEqual(cm.exception.code, 500)
+            body = json.loads(cm.exception.read())
+            self.assertEqual(body["error"], "internal")
+            self.assertNotIn("boom", body["detail"])
+        finally:
+            server.shutdown()
+            server.server_close()
 
 
 def api(method, path, body=None):

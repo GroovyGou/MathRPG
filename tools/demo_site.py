@@ -34,18 +34,27 @@ import claims as cl
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 BRAND = ROOT / "web" / "art" / "brand"
-LANGS = ("en", "tr")
+LANGS = ("en", "tr", "de")
 PAGES = ["index", "play", "notes", "claims", "records", "manifesto", "copy", "about", "privacy"]
 NAV = {
     "en": {"index": "Home", "play": "Play", "notes": "Results", "claims": "Claims", "records": "Records", "manifesto": "Manifesto",
-           "copy": "Copy it", "about": "About", "privacy": "Privacy", "other": "Türkçe",
+           "copy": "Copy it", "about": "About", "privacy": "Privacy", "name": "English", "languages": "Language",
            "skip": "Skip to the text", "studio": "A Groove Studies game.", "foot": "Experimental, not released; licences are drafts. No cookies, no "
            "tracking, nothing stored.", "missing": "[to be filled in before publishing]"},
     "tr": {"index": "Ana sayfa", "play": "Oyna", "notes": "Sonuçlar", "claims": "İddialar", "records": "Rekorlar", "manifesto": "Manifesto",
-           "copy": "Kopyala", "about": "Hakkında", "privacy": "Gizlilik", "other": "English",
+           "copy": "Kopyala", "about": "Hakkında", "privacy": "Gizlilik", "name": "Türkçe", "languages": "Dil",
            "skip": "Metne geç", "studio": "Bir Groove Studies oyunu.", "foot": "Deneysel, yayımlanmadı; lisanslar taslak. Çerez yok, izleme "
            "yok, hiçbir şey saklanmıyor.", "missing": "[yayımlamadan önce doldurulacak]"},
+    "de": {"index": "Start", "play": "Spielen", "notes": "Ergebnisse", "claims": "Behauptungen", "records": "Rekorde",
+           "manifesto": "Manifest", "copy": "Kopieren", "about": "Über", "privacy": "Datenschutz", "name": "Deutsch",
+           "languages": "Sprache", "skip": "Zum Text springen", "studio": "Ein Spiel von Groove Studies.",
+           "foot": "Experimentell, nicht veröffentlicht; die Lizenzen sind Entwürfe. Keine Cookies, kein Tracking, "
+           "nichts wird gespeichert.", "missing": "[vor der Veröffentlichung auszufüllen]"},
 }
+LOCALES = {"en": "en_GB", "tr": "tr_TR", "de": "de_DE"}
+GLOBE = ('<svg class="globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" '
+         'fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/>'
+         '<path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg>')
 HOSTS = {
     "cloudflare": {
         "name": "Cloudflare Pages (Cloudflare, Inc.)",
@@ -53,6 +62,9 @@ HOSTS = {
         "logs_en": "To deliver the pages and protect them from attacks, Cloudflare processes each visitor's IP address, "
                    "the requested address, the time, and the browser's user-agent string, and keeps them in its logs "
                    "for a limited time under its own policy.",
+        "logs_de": "Um die Seiten auszuliefern und vor Angriffen zu schützen, verarbeitet Cloudflare die IP-Adresse jedes "
+                   "Besuchers, die aufgerufene Adresse, die Uhrzeit und die User-Agent-Kennung des Browsers und speichert "
+                   "sie nach seiner eigenen Richtlinie für begrenzte Zeit in seinen Protokollen.",
         "logs_tr": "Sayfaları ulaştırmak ve saldırılara karşı korumak için Cloudflare her ziyaretçinin IP adresini, "
                    "istenen adresi, zamanı ve tarayıcının kimlik dizesini (user-agent) işler ve bunları kendi "
                    "politikasına göre sınırlı bir süre kayıtlarında tutar.",
@@ -62,6 +74,8 @@ HOSTS = {
         "policy": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
         "logs_en": "To deliver the pages and keep the service secure, GitHub records each visitor's IP address, as "
                    "GitHub's documentation for GitHub Pages says, and keeps it under its own policy.",
+        "logs_de": "Um die Seiten auszuliefern und den Dienst sicher zu halten, speichert GitHub die IP-Adresse jedes "
+                   "Besuchers, wie die Dokumentation von GitHub Pages sagt, und bewahrt sie nach seiner eigenen Richtlinie auf.",
         "logs_tr": "Sayfaları ulaştırmak ve hizmeti güvende tutmak için GitHub, GitHub Pages belgelerinde yazdığı "
                    "gibi her ziyaretçinin IP adresini kaydeder ve kendi politikasına göre saklar.",
     },
@@ -71,7 +85,8 @@ GAME_FILES = ["rank/flt.json", "rank/raid-flt.json", "rank/raid-masullo.json", "
               "claims/registry.json", "claims/conjectures.json",
               "LICENSE", "LICENSE-CC-BY", "NOTICE", "THIRD_PARTY.md",
               "docs/how-the-game-works.md"]                     # linked from the game's Help ("How the game works")
-GAME_TREES = [("web", ("*",)), ("topology", ("*",)), ("worlds", ("*-world-3d.html",))]
+GAME_TREES = [("web", ("*",)), ("topology", ("*",)), ("worlds", ("*-world-3d.html",)),
+              ("rank", ("aphorism-web/*",)), ("lab", ("results/*",)), ("aphorisms", ("examples/*",))]
 GAME_PAGES = ["web/index.html", "web/play/index.html", "web/world3d/index.html"]
 SOCIAL_IMAGE = ROOT / "docs" / "images" / "social-preview.png"
 SKIP_SUFFIXES = {".py", ".pyc", ".log", ".tsv"}
@@ -104,7 +119,7 @@ def forbidden_words(path: Path = ROOT / "local.toml") -> list[str]:
 def page_name(page: str, lang: str) -> str:
     """The file a page is written to, relative to the site root."""
     base = "index.html" if page == "index" else f"{page}.html"
-    return base if lang == "en" else f"tr/{base}"
+    return base if lang == "en" else f"{lang}/{base}"
 
 
 def rel(from_file: str, to_file: str) -> str:
@@ -113,7 +128,7 @@ def rel(from_file: str, to_file: str) -> str:
     return "../" * depth + to_file if to_file else "../" * depth or "./"
 
 
-def frame(lang: str, current: str, this_file: str, title: str, body: str, alternate: str, cfg: dict,
+def frame(lang: str, current: str, this_file: str, title: str, body: str, alternates: dict, cfg: dict,
           description: str = "") -> str:
     L = NAV[lang]
     css = rel(this_file, "assets/site.css")
@@ -123,32 +138,36 @@ def frame(lang: str, current: str, this_file: str, title: str, body: str, altern
         target = rel(this_file, "game/web/play/index.html") if page == "play" else rel(this_file, page_name(page, lang))
         attr = ' aria-current="page"' if page == current else ""
         links.append(f'<a href="{target}"{attr}>{L[page]}</a>')
-    other = "tr" if lang == "en" else "en"
-    links.append(f'<a href="{rel(this_file, alternate)}" hreflang="{other}" lang="{other}" class="lang">{L["other"]}</a>')
+    langs = "".join(f'<a href="{rel(this_file, alternates[o])}" hreflang="{o}" lang="{o}">{NAV[o]["name"]}</a>'
+                    for o in LANGS if o != lang)
+    links.append(f'<span class="langs" role="group" aria-label="{L["languages"]}">{GLOBE}{langs}</span>')
     site_title = cfg["title_" + lang] if f"title_{lang}" in cfg else cfg["title"]
     full = site_title if current == "index" else f"{title} · {site_title}"
     description = description or first_paragraph(body)
     desc = f'<meta name="description" content="{html.escape(description, quote=True)}">\n' if description else ""
-    desc += social_tags(cfg, lang, this_file, alternate, full, description)
+    desc += social_tags(cfg, lang, this_file, alternates, full, description)
+    body_class = ' class="home"' if current == "index" else f' class="page-{current}"'
+    lead = (f'<img class="title-mark" src="{brand}mathrpg-shield.svg" alt="" width="72" height="86">\n' if current == "index"
+            else f'<p class="kicker">{L[current]}</p>\n')
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <title>{html.escape(full)}</title>
 {desc}<link rel="icon" type="image/svg+xml" href="{brand}app-icon-32.svg">
 <link rel="stylesheet" href="{css}">
 </head>
-<body>
+<body{body_class}>
 <a class="skip" href="#text">{L["skip"]}</a>
 <header class="top">
 <a class="brand" href="{rel(this_file, page_name('index', lang))}"><img src="{brand}mathrpg-shield.svg" alt="" width="24" height="29">MathRPG<span>: Army of Truth</span></a>
 <nav aria-label="{'Site' if lang == 'en' else 'Site'}">{''.join(links)}</nav>
 </header>
 <main id="text">
-{body}
+{lead}{body}
 </main>
 <footer class="foot"><p class="studio"><img src="{brand}groove-studies-mark.svg" alt="" width="28" height="28">{L["studio"]}</p><p>{L["foot"]} <a href="{rel(this_file, page_name('about', lang))}">{L["about"]}</a> ·
 <a href="{rel(this_file, page_name('privacy', lang))}">{L["privacy"]}</a></p></footer>
@@ -177,22 +196,21 @@ def first_paragraph(body: str, limit: int = 200) -> str:
     return cut + "…"
 
 
-def social_tags(cfg: dict, lang: str, this_file: str, alternate: str, title: str, description: str) -> str:
+def social_tags(cfg: dict, lang: str, this_file: str, alternates: dict, title: str, description: str) -> str:
     base = (cfg.get("site_url") or "").rstrip("/")
     if not base:
         return ""
     e = lambda s: html.escape(s, quote=True)
-    other = "tr" if lang == "en" else "en"
-    locale = {"en": "en_GB", "tr": "tr_TR"}
     tags = [
         f'<link rel="canonical" href="{e(base + public_path(this_file))}">',
         f'<link rel="alternate" hreflang="{lang}" href="{e(base + public_path(this_file))}">',
-        f'<link rel="alternate" hreflang="{other}" href="{e(base + public_path(alternate))}">',
+        *(f'<link rel="alternate" hreflang="{o}" href="{e(base + public_path(alternates[o]))}">'
+          for o in LANGS if o != lang and o in alternates),
         '<meta property="og:type" content="website">',
         f'<meta property="og:site_name" content="{e(cfg["title"])}">',
         f'<meta property="og:title" content="{e(title)}">',
         f'<meta property="og:url" content="{e(base + public_path(this_file))}">',
-        f'<meta property="og:locale" content="{locale[lang]}">',
+        f'<meta property="og:locale" content="{LOCALES[lang]}">',
         f'<meta property="og:image" content="{e(base + "/assets/" + SOCIAL_IMAGE.name)}">',
         '<meta property="og:image:width" content="1280">',
         '<meta property="og:image:height" content="640">',
@@ -234,8 +252,26 @@ def content(page: str, lang: str, cfg: dict) -> tuple[str, str]:
 
 def claims_body(lang: str) -> str:
     data = cl.load()
-    body = nt.markdown(data["novelty"] if lang == "en" else data["novelty_tr"]) + nt.markdown(cl.markdown(data, lang))
-    return body + nt.markdown(cl.markdown_conjectures(cl.load_conjectures(), lang))
+    body = nt.markdown(cl.local(data, "novelty", lang)) + nt.markdown(cl.markdown(data, lang))
+    return claim_cards(body + nt.markdown(cl.markdown_conjectures(cl.load_conjectures(), lang)))
+
+
+VERDICTS = {"holds": "holds", "tutar": "holds", "proved": "proved", "ispatlandı": "proved", "fails": "fails",
+            "tutmaz": "fails", "measured": "measured", "ölçüldü": "measured", "undecided": "undecided",
+            "karar verilemez": "undecided", "depends on the frame": "frame", "çerçeveye bağlı": "frame",
+            "bewiesen": "proved", "gilt": "holds", "gilt nicht": "fails", "gemessen": "measured",
+            "unentschieden": "undecided", "hängt vom Rahmen ab": "frame"}
+CLAIM = re.compile(r'<p><strong>([A-Z]-\d{4}\.[^<]*)</strong>(?: \(([^)<]*)\))?</p>\n((?:<p>.*?</p>\n)*)(<ul>.*?</ul>)', re.S)
+
+
+def claim_cards(body: str) -> str:
+    def card(m: re.Match) -> str:
+        word = m.group(2)
+        verdict = VERDICTS.get(word, "open") if word else "open"
+        chip = f' <span class="verdict">{word}</span>' if word else ""
+        return (f'<section class="claim" data-verdict="{verdict}"><p class="claim-head"><strong>{m.group(1)}</strong>{chip}</p>\n'
+                f'{m.group(3)}{m.group(4)}</section>')
+    return CLAIM.sub(card, body)
 
 
 def wrap_tables(body: str) -> str:
@@ -255,12 +291,13 @@ def notes_list(notes: list[nt.Note], lang: str, this_file: str) -> str:
 
 
 def note_file(note: nt.Note, lang: str) -> str:
-    return f"notes/{note.id}/index.html" if lang == "en" else f"notes/{note.id}/tr.html"
+    return f"notes/{note.id}/index.html" if lang == "en" else f"notes/{note.id}/{lang}.html"
 
 
 def records_table(notes: list[nt.Note], lang: str, this_file: str) -> str:
     head = {"en": ("Declaration", "Rank", "Environment", "Measured", "Note"),
-            "tr": ("Bildirim", "Rank", "Ortam", "Ölçüldü", "Not")}[lang]
+            "tr": ("Bildirim", "Rank", "Ortam", "Ölçüldü", "Not"),
+            "de": ("Deklaration", "Rang", "Umgebung", "Gemessen", "Notiz")}[lang]
     rows = []
     for n in notes:
         rec = n.data.get("record")
@@ -285,7 +322,6 @@ def build_pages(out: Path, cfg: dict, notes: list[nt.Note]) -> list[str]:
         written.append(name)
 
     for lang in LANGS:
-        other = "tr" if lang == "en" else "en"
         for page in PAGES:
             if page == "play":
                 continue
@@ -299,15 +335,15 @@ def build_pages(out: Path, cfg: dict, notes: list[nt.Note]) -> list[str]:
                 body += claims_body(lang)
             elif page == "index":
                 body = body.replace("<p>{{latest}}</p>", notes_list(notes[:3], lang, this))
-            elif page == "manifesto" and lang == "tr":
+            elif page == "manifesto" and lang != "en":
                 body += '<div lang="en">' + content("manifesto", "en", cfg)[1] + "</div>"
-            write(this, frame(lang, page, this, title, wrap_tables(body), page_name(page, other), cfg))
+            write(this, frame(lang, page, this, title, wrap_tables(body), {o: page_name(page, o) for o in LANGS}, cfg))
         for n in notes:
             this = note_file(n, lang)
             kinds = nt.LABELS[lang]["kind"]
             body = (f'<p class="meta">{n.data["date"]} · {kinds[n.data["kind"]]} · {html.escape(n.data["subject"])}</p>'
                     f'<h1>{html.escape(nt.title(n, lang))}</h1>' + wrap_tables(nt.render_body(n, lang)))
-            write(this, frame(lang, "notes", this, nt.title(n, lang), body, note_file(n, other), cfg,
+            write(this, frame(lang, "notes", this, nt.title(n, lang), body, {o: note_file(n, o) for o in LANGS}, cfg,
                               nt.summary(n, lang)))
     for n in notes:                                    # the note's own files: data.json and listed pictures
         dest = out / "notes" / n.id
@@ -334,6 +370,31 @@ def game_sources(root: Path = ROOT) -> list[str]:
 
 
 GUARD_TAG = '<script src="{}"></script>'
+SCRIPT_TAG = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.S | re.I)
+SCRIPT_SRC = re.compile(r"\bsrc\s*=", re.I)
+SCRIPT_TYPE = re.compile(r'\btype\s*=\s*["\']([^"\']*)["\']', re.I)
+INLINE_JS_TYPES = {"", "module", "text/javascript", "application/javascript", "text/ecmascript", "application/ecmascript"}
+
+
+def externalize_scripts(text: str, page: str, out: Path) -> tuple[str, list[str]]:
+    written: list[str] = []
+    stem, folder = Path(page).stem, Path(page).parent
+
+    def replace(match: re.Match) -> str:
+        attrs, body = match.group(1), match.group(2)
+        if SCRIPT_SRC.search(attrs):
+            return match.group(0)
+        kind = SCRIPT_TYPE.search(attrs)
+        if (kind.group(1).strip().lower() if kind else "") not in INLINE_JS_TYPES:
+            return match.group(0)
+        if not body.strip():
+            return match.group(0)
+        name = f"{stem}.inline-{len(written)}.js"
+        (out / "game" / folder / name).write_text(body, encoding="utf-8", newline="\n")
+        written.append("game/" + (folder / name).as_posix())
+        return f"<script{attrs} src=\"{name}\"></script>"
+
+    return SCRIPT_TAG.sub(replace, text), written
 
 
 def build_game(out: Path, root: Path = ROOT) -> list[str]:
@@ -348,12 +409,16 @@ def build_game(out: Path, root: Path = ROOT) -> list[str]:
             if n != 1:
                 raise SystemExit(f"{r}: no <meta charset> to put the storage guard after")
             if r == "web/play/index.html":
-                site = f'<meta name="mathrpg-site" content="{rel("game/" + r, "index.html")}">'
-                text = text.replace(guard, guard + "\n" + site, 1)
+                extra = (f'<meta name="mathrpg-site" content="{rel("game/" + r, "index.html")}">\n'
+                         '<meta name="mathrpg-showcase" content="1">')
+                text = text.replace(guard, guard + "\n" + extra, 1)
+            text, scripts = externalize_scripts(text, r, out)
             dest.write_text(text, encoding="utf-8", newline="\n")
+            written.append("game/" + r)
+            written += scripts
         else:
             shutil.copyfile(root / r, dest)
-        written.append("game/" + r)
+            written.append("game/" + r)
     return written
 
 
@@ -365,6 +430,24 @@ def _inside(child: Path, parent: Path) -> bool:
         return True
     except ValueError:
         return False
+
+
+HEADERS_FILE = (
+    "/*\n"
+    "  Cache-Control: no-cache\n"
+    "  X-Content-Type-Options: nosniff\n"
+    "  X-Frame-Options: SAMEORIGIN\n"
+    "  Referrer-Policy: no-referrer\n"
+    "  Cross-Origin-Opener-Policy: same-origin\n"
+    "  Strict-Transport-Security: max-age=31536000; includeSubDomains\n"
+    "  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), "
+    "geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), "
+    "xr-spatial-tracking=()\n"
+    "  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; "
+    "frame-ancestors 'self'; form-action 'self'; img-src 'self' data: blob:; font-src 'self'; "
+    "style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self'; "
+    "connect-src 'self'; manifest-src 'self'\n"
+)
 
 
 def build(out: Path, game: bool = True, cfg: dict | None = None) -> list[str]:
@@ -394,6 +477,8 @@ def build(out: Path, game: bool = True, cfg: dict | None = None) -> list[str]:
     written += pages
     if game:
         written += build_game(out)
+    (out / "_headers").write_text(HEADERS_FILE, encoding="utf-8", newline="\n")
+    written.append("_headers")
     if cfg.get("site_url"):
         listed = [p for p in pages if p.endswith(".html")] + (["game/web/play/index.html"] if game else [])
         (out / "sitemap.xml").write_text(sitemap(cfg, listed), encoding="utf-8", newline="\n")

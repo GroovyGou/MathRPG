@@ -4,8 +4,10 @@
  "kind": "route",
  "title": "A second route to the Riemann hypothesis, measured through its fog: rank at least 283",
  "title_tr": "Riemann hipotezine ikinci bir rota, sisiyle birlikte ölçüldü: rank en az 283",
+ "title_de": "Eine zweite Route zur Riemannschen Vermutung, durch ihren Nebel gemessen: Rang mindestens 283",
  "summary": "The Lean formalisation of Masullo's draft rests on one unproved step; measured with it as fog, riemannHypothesis stands at rank {{results.rank_lower_bound}} or more, on {{results.closure_places}} places.",
  "summary_tr": "Masullo taslağının Lean formalleştirmesi tek bir ispatsız adıma dayanıyor; bu adım sis sayılarak ölçüldüğünde riemannHypothesis {{results.rank_lower_bound}}. rankta ya da daha yukarıda, {{results.closure_places}} yerin üzerinde duruyor.",
+ "summary_de": "Die Lean-Formalisierung von Masullos Entwurf ruht auf einem unbewiesenen Schritt; mit diesem als Nebel gemessen, steht riemannHypothesis auf Rang {{results.rank_lower_bound}} oder höher, auf {{results.closure_places}} Orten.",
  "subject": "riemannHypothesis (Main of mccorvie/riemann-masullo)",
  "pin": {
   "repo": "https://github.com/mccorvie/riemann-masullo",
@@ -52,14 +54,16 @@
    "where": "note",
    "sha256": "ea773a3265bd2467e34e8f25937906769e1b01021a46a8501ad36313d60af3fc",
    "caption": "Front view of the 50,177 places that riemannHypothesis and the GRH statement heckeLFunction_zeros_re stand on together: height is rank, left to right is the Jaccard layout. Blue: Mathlib; orange: the formalisation's own places; red: the longest chain (283).",
-   "caption_tr": "riemannHypothesis ile GRH önermesi heckeLFunction_zeros_re'nin birlikte üzerinde durduğu 50.177 yerin önden görünüşü: yükseklik rank, soldan sağa Jaccard yerleşimi. Mavi: Mathlib; turuncu: formalleştirmenin kendi yerleri; kırmızı: en uzun zincir (283)."
+   "caption_tr": "riemannHypothesis ile GRH önermesi heckeLFunction_zeros_re'nin birlikte üzerinde durduğu 50.177 yerin önden görünüşü: yükseklik rank, soldan sağa Jaccard yerleşimi. Mavi: Mathlib; turuncu: formalleştirmenin kendi yerleri; kırmızı: en uzun zincir (283).",
+   "caption_de": "Vorderansicht der 50.177 Orte, auf denen riemannHypothesis und die GRH-Aussage heckeLFunction_zeros_re zusammen stehen: Die Höhe ist der Rang, von links nach rechts verläuft die Jaccard-Anordnung. Blau: Mathlib; Orange: die eigenen Orte der Formalisierung; Rot: die längste Kette (283)."
   },
   {
    "path": "masullo-top.png",
    "where": "note",
    "sha256": "38152d0f23044c6ad447773956e6e97ff9c14edad886f2912f4fcbd41a2e964e",
    "caption": "The same places seen from above. The white dot is the fog: Theorem 12.5.1.1, the one unproved step on the route.",
-   "caption_tr": "Aynı yerler yukarıdan. Beyaz nokta sis: rotadaki tek ispatsız adım, Teorem 12.5.1.1."
+   "caption_tr": "Aynı yerler yukarıdan. Beyaz nokta sis: rotadaki tek ispatsız adım, Teorem 12.5.1.1.",
+   "caption_de": "Dieselben Orte von oben gesehen. Der weiße Punkt ist der Nebel: Satz 12.5.1.1, der eine unbewiesene Schritt auf der Route."
   },
   {
    "path": "masullo-20261127/masullo.json",

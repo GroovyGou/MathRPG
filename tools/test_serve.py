@@ -58,5 +58,55 @@ class Server(unittest.TestCase):
             server.server_close()
 
 
+class SlowProvider(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def do_GET(self):
+        import time
+        time.sleep(1.5)
+        self.send_response(200)
+        self.end_headers()
+
+
+class Forwarding(unittest.TestCase):
+    def test_slow_routes_wait_longer(self):
+        self.assertEqual(serve.forward_seconds("POST", "/api/save"), serve.SLOW_FORWARD_SECONDS)
+        self.assertEqual(serve.forward_seconds("POST", "/api/upstream/patch?x=1"), serve.SLOW_FORWARD_SECONDS)
+        self.assertEqual(serve.forward_seconds("GET", "/api/save"), serve.FORWARD_SECONDS)
+        self.assertEqual(serve.forward_seconds("POST", "/api/check"), serve.FORWARD_SECONDS)
+        self.assertTrue(serve.timed_out(TimeoutError()))
+        self.assertTrue(serve.timed_out(urllib.error.URLError(TimeoutError())))
+        self.assertFalse(serve.timed_out(urllib.error.URLError(ConnectionRefusedError())))
+
+    def test_timeout_and_body_limit_over_http(self):
+        provider = http.server.ThreadingHTTPServer(("127.0.0.1", 0), SlowProvider)
+        threading.Thread(target=provider.serve_forever, daemon=True).start()
+        handler = lambda *a, **k: serve.NoStoreHandler(*a, directory=str(serve.ROOT), **k)
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        old_provider, old_seconds = serve.NoStoreHandler.provider, serve.FORWARD_SECONDS
+        serve.NoStoreHandler.provider = f"http://127.0.0.1:{provider.server_address[1]}"
+        serve.FORWARD_SECONDS = 0.3
+        base = f"http://127.0.0.1:{server.server_address[1]}"
+        try:
+            with self.assertRaises(urllib.error.HTTPError) as cm:
+                urllib.request.urlopen(base + "/api/quests", timeout=10)
+            self.assertEqual(cm.exception.code, 504)
+            self.assertEqual(json.loads(cm.exception.read())["error"], "provider_timeout")
+            req = urllib.request.Request(base + "/api/check", method="POST", data=b"{}",
+                                         headers={"Content-Type": "application/json",
+                                                  "Content-Length": str(serve.MAX_FORWARD_BODY + 1)})
+            with self.assertRaises((urllib.error.HTTPError, ConnectionError)) as cm:
+                urllib.request.urlopen(req, timeout=10)
+            if isinstance(cm.exception, urllib.error.HTTPError):
+                self.assertEqual(cm.exception.code, 413)
+        finally:
+            serve.NoStoreHandler.provider, serve.FORWARD_SECONDS = old_provider, old_seconds
+            for s in (server, provider):
+                s.shutdown()
+                s.server_close()
+
+
 if __name__ == "__main__":
     unittest.main()

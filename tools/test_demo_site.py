@@ -93,7 +93,21 @@ class Game(unittest.TestCase):
         self.assertEqual(st.rel("tr/index.html", "assets/site.css"), "../assets/site.css")
         self.assertEqual(st.rel("notes/x/tr.html", "tr/notes.html"), "../../tr/notes.html")
         self.assertEqual(st.page_name("about", "tr"), "tr/about.html")
+        self.assertEqual(st.page_name("about", "de"), "de/about.html")
+        self.assertEqual(st.rel("notes/x/de.html", "de/notes.html"), "../../de/notes.html")
 
+
+    def test_claims_become_cards_with_their_verdict(self):
+        body = ("<p><strong>C-0001. A.</strong> (holds)</p>\n<p>Why.</p>\n<ul><li>Value: 1</li></ul>\n"
+                "<p><strong>C-0002. B.</strong> (tutmaz)</p>\n<ul><li>Value: 2</li></ul>\n"
+                "<p><strong>J-0001. C.</strong></p>\n<ul><li>Test: x</li></ul>\n<p>Plain.</p>")
+        out = st.claim_cards(body)
+        self.assertEqual(out.count('<section class="claim"'), 3)
+        self.assertIn('data-verdict="holds"><p class="claim-head"><strong>C-0001. A.</strong> <span class="verdict">holds</span>', out)
+        self.assertIn('data-verdict="fails"', out)
+        self.assertIn('data-verdict="open"><p class="claim-head"><strong>J-0001. C.</strong></p>', out)
+        self.assertIn("<p>Why.</p>\n<ul><li>Value: 1</li></ul></section>", out)
+        self.assertTrue(out.endswith("<p>Plain.</p>"))
 
 
 class Discovery(unittest.TestCase):
@@ -113,8 +127,9 @@ class Discovery(unittest.TestCase):
         self.assertEqual(st.first_paragraph("<div>no paragraph</div>"), "")
 
     def test_social_tags_need_a_site_url(self):
-        self.assertEqual(st.social_tags({"title": "T"}, "en", "index.html", "tr/index.html", "T", "d"), "")
-        tags = st.social_tags(self.CFG, "tr", "tr/about.html", "about.html", "About · T", "d & e")
+        self.assertEqual(st.social_tags({"title": "T"}, "en", "index.html", {"tr": "tr/index.html"}, "T", "d"), "")
+        tags = st.social_tags(self.CFG, "tr", "tr/about.html", {"en": "about.html", "de": "de/about.html"}, "About · T", "d & e")
+        self.assertIn('hreflang="de" href="https://example.org/de/about"', tags)
         self.assertIn('<link rel="canonical" href="https://example.org/tr/about">', tags)
         self.assertIn('hreflang="en" href="https://example.org/about"', tags)
         self.assertIn('og:image" content="https://example.org/assets/social-preview.png"', tags)

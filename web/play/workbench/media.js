@@ -1,4 +1,5 @@
 import { el } from "../quest.js";
+import { isShowcase, showcaseTag } from "../showcase.js";
 import { assetLoader, jobAsset, runJob } from "./provider.js";
 import { notesHTML } from "./tex.js";
 import { checkArgument, scenePreview } from "./scene.js";
@@ -209,7 +210,8 @@ export function workbenchMedia(quest, notes, { signal, pause, onBusy }) {
   const pages = el("div", null, { class: "notes-pages" });
   const notesPane = el("section", null, { class: "workbench-notes" });
   const source = el("div");
-  source.append(el("label", "Notes (LaTeX source)", { for: "proof-notes" }), notes, typeset, notesStatus);
+  source.append(el("label", "Notes (LaTeX source)", { for: "proof-notes" }), notes, typeset,
+    ...(isShowcase() ? [showcaseTag("a check provider to typeset a PDF")] : []), notesStatus);
   const live = notesPreview(notes);
   const preview = el("div", null, { class: "notes-side" });
   preview.append(live.root, pages);
@@ -230,7 +232,8 @@ export function workbenchMedia(quest, notes, { signal, pause, onBusy }) {
   const render = button("Render video");
   const videoStatus = el("p", "", { role: "status" });
   const players = el("div", null, { class: "workbench-videos" });
-  videoPane.append(el("p", "A video is a picture, not a proof. Manim renders it on the check provider; the preview below is drawn in this browser.", { class: "dim" }), argumentPane, render, videoStatus, players);
+  videoPane.append(el("p", "A video is a picture, not a proof. Manim renders it on the check provider; the preview below is drawn in this browser.", { class: "dim" }), argumentPane, render,
+    ...(isShowcase() ? [showcaseTag("a check provider to render with Manim")] : []), videoStatus, players);
 
   async function run(path, payload, status, show) {
     if (active) return;

@@ -124,8 +124,19 @@ The title screen has **Play** (the atlas; after a visit it says "Continue" and r
   majority merge is what fails). Every number on a card comes from `rank/aphorism-lab.json`, made by
   `world/aphorism_lab.py`. The cards use the words of the table in "Six kinds of statement" above: a
   translation is a measurable version of a claim, a frame a presentation choice, and a reading only an interpretation.
-  Your own claim can be tested the same way without writing code: a short TOML file, on Mathlib or on a graph you draw
-  yourself (`docs/aphorism-specs.md`).
+  Each card also opens a **frame grid**: one cell per frame, green where the claim holds and red where it fails (for
+  a story over many worlds, the share of worlds where it holds); the reference frame is outlined.
+- **Aphorism lab** (Learn › Aphorism lab, `#/lab`). Your own claim, tested the same way without writing code: pick
+  measures and a threshold in a form (or write the TOML of `docs/aphorism-specs.md`), and run it on Mathlib or on a
+  toy model you draw by clicking places. Everything runs in your browser (`web/play/aphorism/`, the same numbers as
+  `world/aphorism_spec.py`, checked by `world/test_aphorism_web.py`). The result shows the verdict, the frame grid,
+  each world in the reference frame, and for translations a ρ heatmap and two translations side by side. **Look for a
+  model** asks for a toy model where the claim fails, holds, or depends on the frame: "smallest first" tries every
+  model with 2, 3, … places (complete up to the size it reaches, so "none found" is a finite result), "change the toy"
+  mutates your toy at random. **Proofs** measures how many checkpoints a fixed closer needs to reach a theorem; it
+  runs Lean on a check provider (`world/aphorism_proof.py`, `design/aphorism-proofs.md`). A lab result is a
+  computation, not one of the project's claims. Mathlib in the browser needs the pack `rank/aphorism-web/`
+  (`py -3 -I world/aphorism_pack.py`, about 7 MB, not in the repository); toy models need nothing.
 - **Console.** The key left of 1 (or Settings › Open the console) opens a command line on every screen. It runs only
   the commands in `web/play/console.js`: `help`, `open <screen>`, `go <world>`, `find <text>`, `where`, `facts`,
   `camera orbit|roam`, `draw <distance>`, `view 2d|3d`, `regions folder|group`, `roads <count>|all`, `anatomy [place]`, `statement [place|level|rh]`, `contribution [bands|chain]`, `lab [tool]`, `history`, `clear`. Nothing typed is evaluated

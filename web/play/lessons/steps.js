@@ -53,7 +53,7 @@ export const lessons = [
     { page: board, target: "#raid a[data-quest=" + JSON.stringify(fltQuest.name) + "]", next: quest, text: "Choose FLT.Bosses.B4_proof on the raid board." },
     { page: quest, target: ".quest-screen section > pre", action: "read", text: "Find the Lean statement on the FLT.Bosses.B4_proof quest card." },
   ] },
-  { title: "Check your first proof", steps: [
+  { title: "Check your first proof", provider: true, steps: [
     { page: training, target: ".quest-screen section > pre", action: "read", text: "Read MathRPG.Training.add_comm'. The training statement says that adding two natural numbers in either order gives the same result." },
     { page: training, target: destination(workbench), next: workbench, text: "Open the training quest in the workbench." },
     { page: workbench, target: "#lean-proof", action: "edit", text: "Replace the editable proof with `by exact Nat.add_comm a b`. This proof uses Mathlib’s Nat.add_comm." },

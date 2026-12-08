@@ -324,9 +324,11 @@ function inline(source, state) {
   let out = "";
   for (let i = 0; i < source.length;) {
     const c = source[i];
-    if (c === "") {   // a block made earlier
+    if (c === "") {
       const end = source.indexOf("", i);
-      out += state.blocks[Number(source.slice(i + 1, end))];
+      const made = end < 0 ? undefined : state.blocks[Number(source.slice(i + 1, end))];
+      if (made === undefined) { i++; continue; }
+      out += made;
       i = end + 1;
       continue;
     }
@@ -398,7 +400,7 @@ function block(state, html, standalone = true) {
 // A LaTeX fragment (the notes pane, a write-up body) as HTML with MathML.
 export function notesHTML(source) {
   const state = { blocks: [], standalone: new Set(), unknown: new Set() };
-  let text = stripComments(String(source).replace(/\r\n?/g, "\n"));
+  let text = stripComments(String(source).replace(/[]/g, "").replace(/\r\n?/g, "\n"));
   const document = /\\begin\{document\}([\s\S]*?)(\\end\{document\}|$)/.exec(text);
   if (document) text = document[1];
   let equations = 0;

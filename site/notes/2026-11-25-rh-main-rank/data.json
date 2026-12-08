@@ -4,8 +4,10 @@
  "kind": "rank-record",
  "title": "riemannHypothesis stands at rank 344",
  "title_tr": "riemannHypothesis 344. rankta duruyor",
+ "title_de": "riemannHypothesis steht auf Rang 344",
  "summary": "Rank {{results.rank}} in an environment of {{results.places}} places; the highest rank there is {{results.max_rank}}.",
  "summary_tr": "{{results.places}} yerlik bir ortamda rank {{results.rank}}; oradaki en yüksek rank {{results.max_rank}}.",
+ "summary_de": "Rang {{results.rank}} in einer Umgebung mit {{results.places}} Orten; der höchste Rang dort ist {{results.max_rank}}.",
  "subject": "riemannHypothesis",
  "record": {
   "declaration": "riemannHypothesis",

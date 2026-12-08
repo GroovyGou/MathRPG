@@ -4,8 +4,10 @@
  "kind": "rank-record",
  "title": "Fermat's Last Theorem in the FLT project stands at rank 249",
  "title_tr": "FLT projesinde Fermat'nın Son Teoremi 249. rankta duruyor",
+ "title_de": "Fermats letzter Satz im FLT-Projekt steht auf Rang 249",
  "summary": "PNat.pow_add_pow_ne_pow at rank {{results.rank}}; the project is unfinished, and the theorem still rests on {{results.open_sorry_places}} open places.",
  "summary_tr": "PNat.pow_add_pow_ne_pow rank {{results.rank}}; proje henüz bitmedi ve teorem hâlâ {{results.open_sorry_places}} açık yere dayanıyor.",
+ "summary_de": "PNat.pow_add_pow_ne_pow auf Rang {{results.rank}}; das Projekt ist unvollendet, und der Satz ruht noch auf {{results.open_sorry_places}} offenen Orten.",
  "subject": "PNat.pow_add_pow_ne_pow (the FLT project's statement of Fermat's Last Theorem)",
  "record": {
   "declaration": "PNat.pow_add_pow_ne_pow",

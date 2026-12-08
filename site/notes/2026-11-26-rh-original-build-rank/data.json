@@ -4,8 +4,10 @@
  "kind": "rank-record",
  "title": "The submission as published builds too, and stands at rank 346",
  "title_tr": "Yayımlandığı haliyle gönderi de derleniyor ve 346. rankta duruyor",
+ "title_de": "Auch die Einreichung in der veröffentlichten Fassung baut, und sie steht auf Rang 346",
  "summary": "{{results.modules}} modules, {{results.errors}} errors, the three standard axioms; riemannHypothesis at rank {{results.rank}}, two above the cleaned main pin.",
  "summary_tr": "{{results.modules}} modül, {{results.errors}} hata, üç standart aksiyom; riemannHypothesis {{results.rank}}. rankta, temizlenmiş main sürümünden iki fazla.",
+ "summary_de": "{{results.modules}} Module, {{results.errors}} Fehler, die drei Standardaxiome; riemannHypothesis auf Rang {{results.rank}}, zwei über dem bereinigten Main-Pin.",
  "subject": "riemannHypothesis (the unmodified submission, commit 40e56ba of leanprover-community/riemann-hypothesis)",
  "record": {
   "declaration": "riemannHypothesis",

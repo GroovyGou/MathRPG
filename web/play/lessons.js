@@ -1,4 +1,5 @@
 import { el, link } from "./quest.js";
+import { isShowcase, showcaseTag } from "./showcase.js";
 import { parseRoute, routeHash } from "./routes.js";
 import { fillLessonPlace } from "./lessons/place.js";
 import { lessons } from "./lessons/steps.js";
@@ -114,6 +115,7 @@ export function createLessonGuide(panel, screen, navigate, storage = local) {
       const item = el("li");
       item.append(link(lesson.title, lessonHash(index + 1)));
       if (state) item.append(el("span", " · " + state));
+      if (isShowcase() && lesson.provider) item.append(showcaseTag("a check provider to finish"));
       items.append(item);
     }
     root.append(items);

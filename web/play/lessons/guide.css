@@ -3,8 +3,8 @@
   top: 0;
   z-index: 6;
   padding: .5rem clamp(1rem, 4vw, 2.5rem);
-  border-bottom: 1px solid var(--line);
-  background: var(--bg);
+  border-bottom: 1px solid var(--hairline);
+  background: var(--surface-1);
 }
 .lesson-guide p { margin: .25rem 0; }
 .lesson-actions {
@@ -15,9 +15,9 @@
 }
 .lesson-actions button { font: inherit; }
 .lesson-list li { margin-block: .7rem; }
-.lesson-list span { color: var(--dim); }
+.lesson-list span { color: var(--text-2); }
 [data-lesson-target] {
-  outline: 3px solid var(--accent, #ff9568);
+  outline: 3px solid var(--interactive);
   outline-offset: 2px;
   scroll-margin-block: 9rem 1rem;
 }

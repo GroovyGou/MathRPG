@@ -154,6 +154,27 @@ Toy models need none of these. On our machine loading the full tables took about
 
 `py -3 -I world/aphorism_spec.py pack --lite rank --full <folder outside the repository>` writes the lite and the full compressed tables from the full ones, with SHA-256 sums. The data is derived from Mathlib and keeps Mathlib's licence (Apache 2.0, `NOTICE`).
 
+## In the browser
+
+The game's Aphorism lab (Learn › Aphorism lab) runs the same specs without Python: a form writes the TOML, a toy
+model can be drawn by clicking, and "Export TOML" gives a file this tool reads. The browser engine
+(`web/play/aphorism/engine.js`) is a port of this tool and gives the same numbers (`world/test_aphorism_web.py`
+compares both on every example and on Mathlib worlds).
+
+For Mathlib the browser reads a pack built from the lite tables: `py -3 -I world/aphorism_pack.py` writes
+`rank/aphorism-web/` (about 7 MB of gzip files: names, ranks, edges, folders, axioms, logic levels). It is not
+committed; without it the lab runs only on toy models and says how to build the pack.
+
+**Looking for a model.** `web/play/aphorism/search.js` looks for a toy model with a given outcome: the claim fails in
+some world, holds in every world and frame, depends on the frame, or (for translations) the translations disagree or
+agree. "Smallest first" enumerates, for n = 2, 3, … places, every graph in which place i may use only places before
+it (every finite dependency graph has such an order, so this covers every model with n places up to renaming), and
+every value of the features the spec reads (axioms, folder and name prefixes, logic levels). When nothing is found up
+to n, no model with at most n places has the outcome; this is a finite check, not a statement about larger models.
+"Change the toy" applies random edits to a starting model and keeps the smallest hit; it proves nothing when it finds
+nothing. Two findings so far: `spearman(closure, rank) >= 0.95` per world holds in every model with at most 6 places
+(33,866 models), and `share(near_chain) >= 0.5` in every model with at most 5 places.
+
 ## Examples
 
 | File | What it shows |

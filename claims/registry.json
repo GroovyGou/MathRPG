@@ -3,6 +3,7 @@
  "about": "Every public claim of the project, with its kind (docs/how-the-game-works.md, 'Six kinds of statement'), its status, the file and key its value comes from, and the command that reproduces it. tools/claims.py check recomputes every value from its evidence. The site's Claims page and the game's Claims screen are drawn from this file.",
  "novelty": "Every part of the method is known. Frames are multiverse analysis, specification curves and vibration of effects (Steegen et al. 2016; Simonsohn, Simmons and Nelson 2020; Patel et al. 2015). Translations are convergent validity and triangulation (Campbell and Fiske 1959; Munafò and Davey Smith 2018). The holds / fails / undecided verdict is supervaluation (Fine 1975). Typed evidence and claim registries exist too (the Evidence and Conclusion Ontology, nanopublications, micropublications, assurance cases). A scan of about 25 searches on 01.12.2026 found no system that combines all of these. Two parts looked uncommon: Condorcet 3-cycles used to measure disagreement between translations of one claim, and one vocabulary of claim kinds spanning Lean proofs and empirical data. That is a finding of a limited search, not a proof of novelty.",
  "novelty_tr": "Yöntemin her parçası biliniyor. Çerçeveler multiverse analizi, specification curve ve 'vibration of effects' yaklaşımlarıdır (Steegen ve arkadaşları 2016; Simonsohn, Simmons ve Nelson 2020; Patel ve arkadaşları 2015). Çeviriler yakınsak geçerlilik ve üçgenlemedir (Campbell ve Fiske 1959; Munafò ve Davey Smith 2018). Tutar / tutmaz / karar verilemez hükmü süpervalüasyondur (Fine 1975). Türlendirilmiş kanıt ve iddia kayıtları da vardır (Evidence and Conclusion Ontology, nanopublication, micropublication, güvence vakaları). 01.12.2026'da yaklaşık 25 aramalık bir tarama bunların hepsini birleştiren bir sistem bulmadı. İki parça az rastlanır göründü: tek bir iddianın çevirileri arasındaki ayrışmayı ölçmek için Condorcet 3-döngülerinin kullanılması, ve Lean ispatlarını ve deneysel veriyi kapsayan tek bir iddia türleri sözlüğü. Bu, sınırlı bir taramanın bulgusudur, yenilik ispatı değildir.",
+ "novelty_de": "Jeder Teil der Methode ist bekannt. Rahmen sind Multiversum-Analyse, Spezifikationskurven und „vibration of effects“ (Steegen et al. 2016; Simonsohn, Simmons und Nelson 2020; Patel et al. 2015). Übersetzungen sind konvergente Validität und Triangulation (Campbell und Fiske 1959; Munafò und Davey Smith 2018). Das Urteil „gilt / gilt nicht / unentschieden“ ist Supervaluation (Fine 1975). Typisierte Belege und Behauptungsregister gibt es ebenfalls (die Evidence and Conclusion Ontology, Nanopublikationen, Mikropublikationen, Assurance Cases). Eine Durchsicht mit etwa 25 Suchen am 01.12.2026 fand kein System, das all dies verbindet. Zwei Teile wirkten ungewöhnlich: Condorcet-3-Zyklen, mit denen die Uneinigkeit zwischen Übersetzungen einer Behauptung gemessen wird, und ein gemeinsames Vokabular von Behauptungsarten, das Lean-Beweise und empirische Daten umfasst. Das ist der Befund einer begrenzten Suche, kein Beweis von Neuheit.",
  "claims": [
   {
    "id": "C-0001",
@@ -10,8 +11,10 @@
    "status": "holds",
    "text": "Height on the map is the rank.",
    "text_tr": "Haritadaki yükseklik rank'tir.",
+   "text_de": "Die Höhe auf der Karte ist der Rang.",
    "detail": "Invariance (verdict the same in every frame) and universality (holds in the game's frame), over 213 worlds.",
    "detail_tr": "Değişmezlik (hüküm her çerçevede aynı) ve evrensellik (oyunun çerçevesinde tutar), 213 dünyada.",
+   "detail_de": "Invarianz (in jedem Rahmen dasselbe Urteil) und Universalität (gilt im Rahmen des Spiels), über 213 Welten.",
    "evidence": {
     "file": "rank/aphorism-lab.json",
     "paths": [
@@ -45,8 +48,10 @@
    "status": "fails",
    "text": "The longest chain is the spine of the proof.",
    "text_tr": "En uzun zincir ispatın omurgasıdır.",
+   "text_de": "Die längste Kette ist das Rückgrat des Beweises.",
    "detail": "It fails in about 95 % of worlds, and that failure is mostly frame-invariant (invariance, universality).",
    "detail_tr": "Dünyaların yaklaşık %95'inde tutmaz ve bu sonuç çoğunlukla çerçeveden bağımsızdır (değişmezlik, evrensellik).",
+   "detail_de": "Sie gilt in etwa 95 % der Welten nicht, und dieses Scheitern ist größtenteils rahmeninvariant (Invarianz, Universalität).",
    "evidence": {
     "file": "rank/aphorism-lab.json",
     "paths": [
@@ -80,8 +85,10 @@
    "status": "fails",
    "text": "The route you find is the depth.",
    "text_tr": "Bulduğun yol derinliktir.",
+   "text_de": "Die Route, die man findet, ist die Tiefe.",
    "detail": "A found route almost never has the rank's length (invariance, universality).",
    "detail_tr": "Bulunan bir yol neredeyse hiçbir zaman rank uzunluğunda değildir (değişmezlik, evrensellik).",
+   "detail_de": "Eine gefundene Route hat fast nie die Länge des Rangs (Invarianz, Universalität).",
    "evidence": {
     "file": "rank/aphorism-lab.json",
     "paths": [
@@ -115,8 +122,10 @@
    "status": "holds",
    "text": "Near on the map means similar foundations (distance in the plane).",
    "text_tr": "Haritada yakın olmak benzer temellere sahip olmak demektir (düzlemdeki uzaklık).",
+   "text_de": "Nah auf der Karte heißt ähnliche Grundlagen (Abstand in der Ebene).",
    "detail": "Spearman correlation between map distance and the Jaccard distance of foundations, the same under all 24 rotations and reflections.",
    "detail_tr": "Harita uzaklığı ile temellerin Jaccard uzaklığı arasındaki Spearman korelasyonu; 24 döndürme ve yansımanın hepsinde aynı.",
+   "detail_de": "Spearman-Korrelation zwischen Kartenabstand und Jaccard-Abstand der Grundlagen, gleich unter allen 24 Drehungen und Spiegelungen.",
    "evidence": {
     "file": "rank/aphorism-lab.json",
     "path": [
@@ -139,8 +148,10 @@
    "status": "frame-dependent",
    "text": "Further left on the map means different foundations.",
    "text_tr": "Haritada daha solda olmak farklı temeller demektir.",
+   "text_de": "Weiter links auf der Karte heißt andere Grundlagen.",
    "detail": "Left-right position is a frame: turning the map changes the verdict (invariance 0).",
    "detail_tr": "Sol-sağ konum bir çerçevedir: haritayı döndürmek hükmü değiştirir (değişmezlik 0).",
+   "detail_de": "Die Links-rechts-Lage ist ein Rahmen: Dreht man die Karte, ändert sich das Urteil (Invarianz 0).",
    "evidence": {
     "file": "rank/aphorism-lab.json",
     "path": [
@@ -164,8 +175,10 @@
    "status": "holds",
    "text": "Deeper results stand on more.",
    "text_tr": "Daha derin sonuçlar daha çok şeye dayanır.",
+   "text_de": "Tiefere Resultate stehen auf mehr.",
    "detail": "Rank against closure size, in every cone cut (invariance, universality).",
    "detail_tr": "Rank ile kapanış büyüklüğü, her koni kesiminde (değişmezlik, evrensellik).",
+   "detail_de": "Rang gegen Hüllengröße, in jedem Schnitt des Kegels (Invarianz, Universalität).",
    "evidence": {
     "file": "rank/aphorism-lab.json",
     "paths": [
@@ -199,8 +212,10 @@
    "status": "frame-dependent",
    "text": "Platonist in theory, intuitionist in practice: most of a world's foundations are constructive.",
    "text_tr": "Teoride Platonist, pratikte sezgici: bir dünyanın temellerinin çoğu yapıcıdır.",
+   "text_de": "Platonist in der Theorie, Intuitionist in der Praxis: Die meisten Grundlagen einer Welt sind konstruktiv.",
    "detail": "Per world it mostly holds (universality), but the verdict depends on which axioms count as non-constructive (invariance), and over all of Mathlib it fails. It measures use, not need, and counts every place equally.",
    "detail_tr": "Dünya başına çoğunlukla tutar (evrensellik), ama hüküm hangi aksiyomların yapıcı olmayan sayıldığına bağlıdır (değişmezlik); Mathlib'in tamamında tutmaz. Kullanımı ölçer, ihtiyacı değil, ve her yeri eşit sayar.",
+   "detail_de": "Pro Welt gilt es größtenteils (Universalität), aber das Urteil hängt davon ab, welche Axiome als nichtkonstruktiv zählen (Invarianz), und über ganz Mathlib gilt es nicht. Es misst Gebrauch, nicht Notwendigkeit, und zählt jeden Ort gleich.",
    "evidence": {
     "file": "rank/aphorism-lab.json",
     "paths": [
@@ -244,8 +259,10 @@
    "status": "measured",
    "text": "'Which of two results is deeper?' has translations that disagree.",
    "text_tr": "'İki sonuçtan hangisi daha derin?' sorusunun çevirileri birbiriyle ayrışır.",
+   "text_de": "„Welches von zwei Resultaten ist tiefer?“ hat Übersetzungen, die einander widersprechen.",
    "detail": "Rank, closure size and height on the world's own map: the share of pairs ordered oppositely, and 3-cycles of the majority order among 1,587,986 triples.",
    "detail_tr": "Rank, kapanış büyüklüğü ve dünyanın kendi haritasındaki yükseklik: zıt sıralanan çiftlerin payı ve 1.587.986 üçlüde çoğunluk sırasının 3-döngüleri.",
+   "detail_de": "Rang, Hüllengröße und Höhe auf der eigenen Karte der Welt: der Anteil entgegengesetzt geordneter Paare und 3-Zyklen der Mehrheitsordnung unter 1,587,986 Tripeln.",
    "evidence": {
     "file": "rank/aphorism-lab.json",
     "paths": [
@@ -275,8 +292,10 @@
    "status": "measured",
    "text": "'Which two results are near?' is not a clear question.",
    "text_tr": "'Hangi iki sonuç yakın?' net bir soru değildir.",
+   "text_de": "„Welche zwei Resultate sind nah?“ ist keine klare Frage.",
    "detail": "Its three translations (closure distance, rank up to the meet, module distance) disagree on this share of pairs.",
    "detail_tr": "Üç çevirisi (kapanış uzaklığı, buluşma noktasına kadar rank, modül uzaklığı) çiftlerin bu payında ayrışır.",
+   "detail_de": "Ihre drei Übersetzungen (Hüllenabstand, Rang bis zum Infimum, Modulabstand) widersprechen einander bei diesem Anteil der Paare.",
    "evidence": {
     "file": "rank/aphorism-lab.json",
     "path": [
@@ -297,8 +316,10 @@
    "status": "measured",
    "text": "Read in Mathlib's whole closure, the cut-and-tie-break scenario has no contextuality.",
    "text_tr": "Mathlib'in tüm kapanışında okunduğunda, kesim ve eşitlik bozma senaryosunda bağlamsallık yoktur.",
+   "text_de": "In der gesamten Hülle von Mathlib gelesen, zeigt das Szenario aus Schnitt und Stichentscheid keine Kontextualität.",
    "detail": "Contextual fraction (Abramsky, Barbosa and Mansfield 2017) of the CHSH-shaped scenario.",
    "detail_tr": "CHSH biçimli senaryonun bağlamsal kesri (Abramsky, Barbosa ve Mansfield 2017).",
+   "detail_de": "Kontextueller Anteil (Abramsky, Barbosa und Mansfield 2017) des CHSH-förmigen Szenarios.",
    "evidence": {
     "file": "rank/aphorism-contextual.json",
     "path": [
@@ -318,8 +339,10 @@
    "status": "measured",
    "text": "Read on the map, the frame dependence is all signalling, not contextuality.",
    "text_tr": "Haritada okunduğunda, çerçeve bağımlılığının tamamı sinyalleşmedir, bağlamsallık değil.",
+   "text_de": "Auf der Karte gelesen, ist die Rahmenabhängigkeit ganz Signalisierung, nicht Kontextualität.",
    "detail": "The contextual fraction equals the signalling bound, and Contextuality-by-Default finds no contextuality.",
    "detail_tr": "Bağlamsal kesir sinyal sınırına eşittir ve Contextuality-by-Default bağlamsallık bulmaz.",
+   "detail_de": "Der kontextuelle Anteil ist gleich der Signalisierungsschranke, und Contextuality-by-Default findet keine Kontextualität.",
    "evidence": {
     "file": "rank/aphorism-contextual.json",
     "paths": [
@@ -358,8 +381,10 @@
    "status": "measured",
    "text": "Most of Mathlib's statements are Π1: universal, with no alternation.",
    "text_tr": "Mathlib ifadelerinin çoğu Π1'dir: evrensel ve değişimsiz.",
+   "text_de": "Die meisten Aussagen von Mathlib sind Π1: universell, ohne Quantorenwechsel.",
    "detail": "Share of the 251,412 statements with a level. The level is syntactic: it reads the statement as written and unfolds nothing.",
    "detail_tr": "Düzeyi olan 251.412 ifade içindeki pay. Düzey sözdizimseldir: ifadeyi yazıldığı gibi okur, hiçbir şeyi açmaz.",
+   "detail_de": "Anteil der 251,412 Aussagen mit einer Stufe. Die Stufe ist syntaktisch: Sie liest die Aussage so, wie sie geschrieben ist, und entfaltet nichts.",
    "evidence": {
     "file": "rank/mathlib-logic.json",
     "path": [
@@ -382,8 +407,10 @@
    "status": "measured",
    "text": "About a third of Mathlib's statements quantify over functions or sets.",
    "text_tr": "Mathlib ifadelerinin yaklaşık üçte biri fonksiyonlar ya da kümeler üzerinde nicelik içerir.",
+   "text_de": "Etwa ein Drittel der Aussagen von Mathlib quantifiziert über Funktionen oder Mengen.",
    "detail": "A lower bound: structures that carry a set or a function (Subgroup, Measure) count as objects. By area it runs from 4 % (algebraic topology) to 44 % (analysis).",
    "detail_tr": "Bir alt sınırdır: içinde küme ya da fonksiyon taşıyan yapılar (Subgroup, Measure) nesne sayılır. Alanlara göre %4 (cebirsel topoloji) ile %44 (analiz) arasında değişir.",
+   "detail_de": "Eine untere Schranke: Strukturen, die eine Menge oder eine Funktion tragen (Subgroup, Measure), zählen als Objekte. Nach Gebiet reicht der Anteil von 4 % (algebraische Topologie) bis 44 % (Analysis).",
    "evidence": {
     "file": "rank/mathlib-logic.json",
     "path": [
@@ -401,8 +428,10 @@
    "status": "measured",
    "text": "A statement's logical level does not follow its rank.",
    "text_tr": "Bir ifadenin mantık düzeyi onun rank'ini izlemez.",
+   "text_de": "Die logische Stufe einer Aussage folgt nicht ihrem Rang.",
    "detail": "Spearman correlation of the level n with the rank, over 251,412 places.",
    "detail_tr": "Düzey n ile rank arasındaki Spearman korelasyonu, 251.412 yerde.",
+   "detail_de": "Spearman-Korrelation der Stufe n mit dem Rang, über 251,412 Orte.",
    "evidence": {
     "file": "rank/mathlib-logic.json",
     "path": [
@@ -420,8 +449,10 @@
    "status": "holds",
    "text": "In Mathlib, analysis places rest on Classical.choice far more often than algebra places.",
    "text_tr": "Mathlib'de analiz yerleri, cebir yerlerine göre çok daha sık Classical.choice'a dayanır.",
+   "text_de": "In Mathlib stützen sich Orte der Analysis weit häufiger auf Classical.choice als Orte der Algebra.",
    "detail": "Per world, the share resting on choice among Mathlib.Analysis places minus that among Mathlib.Algebra places (median over the 112 worlds with both), and the invariance over three cut frames. This is about how Mathlib is built (its reals are classical), not about analysis.",
    "detail_tr": "Dünya başına, Mathlib.Analysis yerleri içinde seçime dayananların payı eksi Mathlib.Algebra yerlerindeki pay (ikisini de içeren 112 dünyanın medyanı) ve üç kesim çerçevesindeki değişmezlik. Bu, analiz hakkında değil, Mathlib'in nasıl kurulduğu hakkındadır (gerçel sayıları klasiktir).",
+   "detail_de": "Pro Welt der Anteil der auf dem Auswahlaxiom beruhenden Orte unter den Orten in Mathlib.Analysis minus derselbe Anteil unter den Orten in Mathlib.Algebra (Median über die 112 Welten mit beiden) sowie die Invarianz über drei Schnittrahmen. Es geht darum, wie Mathlib gebaut ist (seine reellen Zahlen sind klassisch), nicht um die Analysis.",
    "evidence": {
     "file": "rank/spec-choice-analysis-mathlib.json",
     "paths": [
@@ -449,8 +480,10 @@
    "status": "measured",
    "text": "Three translations of 'deeper' read at the tops of 213 worlds disagree on about one pair in seven.",
    "text_tr": "'Daha derin' kavramının 213 dünyanın tepesinde okunan üç çevirisi, yaklaşık her yedi çiftten birinde ayrışır.",
+   "text_de": "Drei Übersetzungen von „tiefer“, gelesen an den Spitzen von 213 Welten, widersprechen einander bei etwa einem von sieben Paaren.",
    "detail": "Rank in Mathlib, closure in the 6-step view, and rank in the 6-step view: the share of pairs ordered oppositely, and the 3-cycles of the majority order.",
    "detail_tr": "Mathlib'deki rank, 6 adımlık görünümdeki kapanış ve 6 adımlık görünümdeki rank: zıt sıralanan çiftlerin payı ve çoğunluk sırasının 3-döngüleri.",
+   "detail_de": "Rang in Mathlib, Hülle in der 6-Schritt-Ansicht und Rang in der 6-Schritt-Ansicht: der Anteil entgegengesetzt geordneter Paare und die 3-Zyklen der Mehrheitsordnung.",
    "evidence": {
     "file": "rank/spec-deeper-translations-mathlib.json",
     "paths": [
@@ -477,6 +510,7 @@
    "status": "measured",
    "text": "The 213 worlds stand on 56,161 of Mathlib's 295,010 places.",
    "text_tr": "213 dünya, Mathlib'in 295.010 yerinden 56.161'ine dayanır.",
+   "text_de": "Die 213 Welten stehen auf 56,161 der 295,010 Orte von Mathlib.",
    "evidence": {
     "file": "rank/mathlib-lite.json",
     "paths": [
@@ -501,8 +535,10 @@
    "status": "proved",
    "text": "The Riemann hypothesis formalisation proves riemannHypothesis on the three standard axioms only.",
    "text_tr": "Riemann hipotezi formalizasyonu riemannHypothesis'i yalnızca üç standart aksiyomla ispatlar.",
+   "text_de": "Die Formalisierung der Riemannschen Vermutung beweist riemannHypothesis allein mit den drei Standardaxiomen.",
    "detail": "#print axioms on the main pin. Lean checked the proof; we only ran the check and record its output.",
    "detail_tr": "Ana pin üzerinde #print axioms. İspatı Lean denetledi; biz yalnızca denetimi çalıştırıp çıktısını kaydettik.",
+   "detail_de": "#print axioms auf dem Haupt-Pin. Lean hat den Beweis geprüft; wir haben nur die Prüfung ausgeführt und halten ihre Ausgabe fest.",
    "evidence": {
     "file": "site/notes/2026-11-25-rh-main-build/data.json",
     "path": [
@@ -524,6 +560,7 @@
    "status": "measured",
    "text": "riemannHypothesis stands at rank 344 (rank rule v1).",
    "text_tr": "riemannHypothesis 344. rank'te durur (rank kuralı v1).",
+   "text_de": "riemannHypothesis steht auf Rang 344 (Rangregel v1).",
    "evidence": {
     "file": "site/notes/2026-11-25-rh-main-rank/data.json",
     "path": [
@@ -541,6 +578,7 @@
    "status": "measured",
    "text": "Fermat's Last Theorem in the FLT project stands at rank 249 (rank rule v1), with 3 open sorry places at that pin.",
    "text_tr": "FLT projesinde Fermat'nın Son Teoremi 249. rank'te durur (rank kuralı v1); o pin'de 3 açık sorry yeri vardır.",
+   "text_de": "Der Große Fermatsche Satz steht im FLT-Projekt auf Rang 249 (Rangregel v1), mit 3 offenen sorry-Orten an diesem Pin.",
    "evidence": {
     "file": "site/notes/2026-11-21-flt-rank/data.json",
     "paths": [
@@ -567,6 +605,7 @@
    "status": "undecided",
    "text": "External test 1 (reverse mathematics, registered before the run): across 23 classical theorems with known strength (RCA0 to Pi11-CA0), the rank of their Mathlib proofs does not order them by strength. Spearman is -0.16 with a 95% interval of -0.54 to 0.27, so the primary prediction is undecided; it holds in none of the 12 alternative translations. Rank and closure size follow Mathlib's generality more than logical strength.",
    "text_tr": "Dış test 1 (ters matematik, çalıştırmadan önce kaydedildi): gücü bilinen 23 klasik teoremde (RCA0'dan Pi11-CA0'a) Mathlib ispatlarının rank'i onları güce göre sıralamaz. Spearman -0.16, %95 aralık -0.54 ile 0.27; ana tahmin karar verilemez çıktı ve 12 alternatif çevirinin hiçbirinde tutmadı. Rank ve kapanış büyüklüğü mantıksal güçten çok Mathlib'in genelliğini izliyor.",
+   "text_de": "Externer Test 1 (Rückwärtsmathematik, vor dem Lauf registriert): Über 23 klassische Sätze mit bekannter Stärke (RCA0 bis Pi11-CA0) ordnet der Rang ihrer Mathlib-Beweise sie nicht nach Stärke. Spearman beträgt -0.16 mit einem 95-%-Intervall von -0.54 bis 0.27, die primäre Vorhersage ist also unentschieden; in keiner der 12 alternativen Übersetzungen gilt sie. Rang und Hüllengröße folgen eher der Allgemeinheit von Mathlib als der logischen Stärke.",
    "evidence": {
     "file": "rank/external-reverse-maths.json",
     "paths": [
@@ -595,6 +634,7 @@
    "status": "holds",
    "text": "In the same registered test, the number of quantifiers over functions, sequences and sets in a theorem's statement (fun_n) does rise with its reverse-mathematics strength: Spearman 0.50, 95% interval 0.07 to 0.77 (n = 22). The number of quantifier alternations does not (-0.07). This was prediction P3, registered before the run; it is a secondary prediction and its interval is wide.",
    "text_tr": "Aynı kayıtlı testte, bir teoremin ifadesindeki fonksiyon, dizi ve küme niceleyicisi sayısı (fun_n) ters matematik gücüyle birlikte artıyor: Spearman 0.50, %95 aralık 0.07 ile 0.77 (n = 22). Niceleyici değişim sayısı artmıyor (-0.07). Bu, çalıştırmadan önce kaydedilen P3 tahminiydi; ikincil bir tahmin ve aralığı geniş.",
+   "text_de": "Im selben registrierten Test steigt die Zahl der Quantoren über Funktionen, Folgen und Mengen in der Aussage eines Satzes (fun_n) mit seiner Stärke in der Rückwärtsmathematik: Spearman 0.50, 95-%-Intervall 0.07 bis 0.77 (n = 22). Die Zahl der Quantorenwechsel tut es nicht (-0.07). Dies war Vorhersage P3, vor dem Lauf registriert; sie ist eine sekundäre Vorhersage, und ihr Intervall ist breit.",
    "evidence": {
     "file": "rank/external-reverse-maths.json",
     "paths": [
@@ -623,6 +663,7 @@
    "status": "fails",
    "text": "External test 2 (analytic detour, rule registered before the run): corridors were defined as analytic places that every route from Mathlib's foundations to a statement must pass through. Mathlib has none. Of 4,421 arithmetic statements, 1,262 have proofs that reach analysis, and not one has such a corridor, the two analytic controls (Dirichlet's theorem and quadratic reciprocity) included. The prediction (1 to 5 corridors per control) fails: in a library with this many foundation places, this kind of dominator is empty, so the measure cannot locate a detour.",
    "text_tr": "Dış test 2 (analitik sapma, kural çalıştırmadan önce kaydedildi): koridor, Mathlib'in temellerinden bir ifadeye giden her yolun geçmek zorunda olduğu analitik yer olarak tanımlanmıştı. Mathlib'de böyle bir yer yok. 4.421 aritmetik ifadenin 1.262'sinin ispatı analize uğruyor; hiçbirinde böyle bir koridor yok, iki analitik kontrol (Dirichlet teoremi ve karesel karşılıklılık) dahil. Tahmin (kontrol başına 1-5 koridor) tutmaz: bu kadar çok temel yeri olan bir kütüphanede bu tür dominatör boş kalıyor, yani ölçü sapmanın yerini gösteremiyor.",
+   "text_de": "Externer Test 2 (analytischer Umweg, Regel vor dem Lauf registriert): Korridore wurden definiert als analytische Orte, die jede Route von den Grundlagen von Mathlib zu einer Aussage passieren muss. Mathlib hat keine. Von 4,421 arithmetischen Aussagen haben 1,262 Beweise, die die Analysis erreichen, und keine einzige hat einen solchen Korridor, die beiden analytischen Kontrollen (der Satz von Dirichlet und das quadratische Reziprozitätsgesetz) eingeschlossen. Die Vorhersage (1 bis 5 Korridore pro Kontrolle) gilt nicht: In einer Bibliothek mit so vielen Grundlagenorten ist diese Art von Dominator leer, daher kann das Maß keinen Umweg lokalisieren.",
    "evidence": {
     "file": "rank/external-analytic-detour.json",
     "paths": [
@@ -651,6 +692,7 @@
    "status": "fails",
    "text": "External test 2b (statement-side corridors, rule registered before the run): Q1 predicted that every control with an elementary proof whose Mathlib proof touches analysis does so through at least one gate. It fails on Pell's equation: Mathlib's proof reaches analysis through 2 doors with no common gate. Bertrand's postulate meets it: all of its analysis comes in through bertrand_main_inequality.",
    "text_tr": "Dış test 2b (ifade tarafındaki koridorlar, kural çalıştırmadan önce kaydedildi): Q1, Mathlib ispatı analize uğrayan elemanter ispatlı her kontrolün bunu en az bir kapıdan yapacağını öngörüyordu. Pell denkleminde tutmuyor: Mathlib'in ispatı analize ortak kapısı olmayan 2 kapıdan giriyor. Bertrand postulatı tahmine uyuyor: tüm analizi bertrand_main_inequality'den giriyor.",
+   "text_de": "Externer Test 2b (Korridore auf der Seite der Aussage, Regel vor dem Lauf registriert): Q1 sagte voraus, dass jede Kontrolle mit elementarem Beweis, deren Mathlib-Beweis die Analysis berührt, dies über mindestens ein Tor tut. Q1 gilt nicht für die Pellsche Gleichung: Der Beweis in Mathlib erreicht die Analysis über 2 Türen ohne gemeinsames Tor. Das Bertrandsche Postulat erfüllt Q1: Seine gesamte Analysis kommt über bertrand_main_inequality herein.",
    "evidence": {
     "file": "rank/external-analytic-detour-2b.json",
     "paths": [
@@ -684,6 +726,7 @@
    "status": "holds",
    "text": "In the same registered test (Q2), arithmetic statements whose proof closure is less than 5% analytic usually reach analysis through a gate (62% of 29), and those at 30% or more rarely do (16% of 19). The 95% interval of the difference lies above 0. Incidental use of analysis is gated; heavy use is spread out.",
    "text_tr": "Aynı kayıtlı testte (Q2), ispat kapanışının %5'ten azı analitik olan aritmetik ifadeler analize çoğunlukla bir kapıdan giriyor (29'un %62'si); %30 ve üzeri olanlar nadiren (19'un %16'sı). Farkın %95 aralığı 0'ın üstünde. Analizin yan kullanımı bir kapıdan geçiyor; yoğun kullanımı dağınık.",
+   "text_de": "Im selben registrierten Test (Q2) erreichen arithmetische Aussagen, deren Beweishülle zu weniger als 5% analytisch ist, die Analysis meist über ein Tor (62% von 29), solche mit 30% oder mehr selten (16% von 19). Das 95-%-Intervall der Differenz liegt über 0. Beiläufiger Gebrauch der Analysis läuft über ein Tor; intensiver Gebrauch ist gestreut.",
    "evidence": {
     "file": "rank/external-analytic-detour-2b.json",
     "paths": [
@@ -714,6 +757,7 @@
    "status": "undecided",
    "text": "External test 3 (proof mining, rule registered before the literature list, one recorded change on the first half): the logical form that proof-mining metatheorems need (∀∃ content, at most one alternation over functions and sets, in analysis or probability) fits 50% of the 6 held-out mined theorems and 82% of all 44,300 universal statements in the same Mathlib folders. The 95% interval of the difference is -0.72 to 0.08, so the result is undecided. The form does not single out the mined theorems: in Mathlib it covers most of analysis, which is what the metatheorems' breadth leads one to expect.",
    "text_tr": "Dış test 3 (ispat madenciliği; kural literatür listesinden önce kaydedildi, ilk yarıda tek kayıtlı değişiklik yapıldı): ispat madenciliği metateoremlerinin istediği mantıksal biçim (∀∃ içeriği, fonksiyon ve kümeler üzerinde en fazla bir değişim, analiz ya da olasılıkta) ayrılmış 6 madenciliği yapılmış teoremin %50'sine, aynı Mathlib klasörlerindeki 44.300 evrensel ifadenin ise %82'sine uyuyor. Farkın %95 aralığı -0.72 ile 0.08; sonuç karar verilemez. Biçim madenciliği yapılmış teoremleri ayırt etmiyor: Mathlib'de analizin çoğunu kapsıyor, ki metateoremlerin genişliği de bunu bekletir.",
+   "text_de": "Externer Test 3 (Proof Mining, Regel vor der Literaturliste registriert, eine festgehaltene Änderung an der ersten Hälfte): Die logische Form, die Metatheoreme des Proof Mining brauchen (∀∃-Gehalt, höchstens ein Quantorenwechsel über Funktionen und Mengen, in Analysis oder Wahrscheinlichkeitstheorie), passt auf 50% der 6 zurückgehaltenen Sätze aus dem Proof Mining und auf 82% aller 44,300 universellen Aussagen in denselben Mathlib-Ordnern. Das 95-%-Intervall der Differenz reicht von -0.72 bis 0.08, das Ergebnis ist also unentschieden. Die Form hebt die Sätze aus dem Proof Mining nicht hervor: In Mathlib deckt sie den Großteil der Analysis ab, was die Breite der Metatheoreme erwarten lässt.",
    "evidence": {
     "file": "rank/external-proof-mining.json",
     "paths": [
@@ -746,6 +790,7 @@
    "status": "fails",
    "text": "External test 2c (corridors counted by concept, rule registered before the run): the analytic doors of a statement were merged by their Mathlib module, after Pell's two doors in test 2b turned out to be one idea, the square root. Pell then has one gate, but it motivated the test and was not scored. Of 14 new controls with elementary proofs, 2 reach analysis: the second supplement of quadratic reciprocity has gates, and Fermat's Last Theorem for n = 3 has none (572 doors in 165 modules). Q1 fails. Counting by namespace gives the same result.",
    "text_tr": "Dış test 2c (koridorlar kavram düzeyinde sayıldı, kural çalıştırmadan önce kaydedildi): test 2b'de Pell'in iki kapısı tek bir fikir, karekök çıkınca bir ifadenin analitik kapıları Mathlib modülüne göre birleştirildi. Pell'in artık bir kapısı var, ama testi o doğurduğu için sayılmadı. Elemanter ispatlı 14 yeni kontrolün 2'si analize uğruyor: karesel karşılıklılığın ikinci eki kapılı, n = 3 için Fermat'nın Son Teoremi kapısız (165 modülde 572 kapı). Q1 tutmuyor. Ad alanına göre saymak aynı sonucu veriyor.",
+   "text_de": "Externer Test 2c (Korridore nach Begriff gezählt, Regel vor dem Lauf registriert): Die analytischen Türen einer Aussage wurden nach ihrem Mathlib-Modul zusammengefasst, nachdem sich die zwei Türen von Pell in Test 2b als eine einzige Idee erwiesen hatten, die Quadratwurzel. Pell hat dann ein Tor, hat aber den Test angeregt und wurde nicht gewertet. Von 14 neuen Kontrollen mit elementaren Beweisen erreichen 2 die Analysis: Der zweite Ergänzungssatz des quadratischen Reziprozitätsgesetzes hat Tore, und der Große Fermatsche Satz für n = 3 hat keine (572 Türen in 165 Modulen). Q1 gilt nicht. Die Zählung nach Namensraum liefert dasselbe Ergebnis.",
    "evidence": {
     "file": "rank/external-analytic-detour-2c.json",
     "paths": [
@@ -783,6 +828,7 @@
    "status": "holds",
    "text": "In the same registered test (Q2), with doors merged by module, arithmetic statements whose proof closure is less than 5% analytic reach analysis through a gate in 72% of 29 cases, and those at 30% or more in 16% of 19. The 95% interval of the difference lies above 0. Merging by concept gates more of the light users (62% in test 2b) and none of the heavy ones.",
    "text_tr": "Aynı kayıtlı testte (Q2), kapılar modüle göre birleştirildiğinde ispat kapanışının %5'ten azı analitik olan aritmetik ifadeler analize 29 durumun %72'sinde bir kapıdan giriyor, %30 ve üzeri olanlar 19'un %16'sında. Farkın %95 aralığı 0'ın üstünde. Kavrama göre birleştirmek hafif kullananların daha çoğunu kapılı yapıyor (test 2b'de %62), yoğun kullananların hiçbirini.",
+   "text_de": "Im selben registrierten Test (Q2), mit nach Modul zusammengefassten Türen, erreichen arithmetische Aussagen, deren Beweishülle zu weniger als 5% analytisch ist, die Analysis in 72% von 29 Fällen über ein Tor, solche mit 30% oder mehr in 16% von 19. Das 95-%-Intervall der Differenz liegt über 0. Das Zusammenfassen nach Begriff bringt mehr der schwachen Nutzer hinter ein Tor (62% in Test 2b) und keinen der starken.",
    "evidence": {
     "file": "rank/external-analytic-detour-2c.json",
     "paths": [
@@ -813,8 +859,10 @@
    "status": "proved",
    "text": "Any map of a finite set into itself reaches a cycle from every start: there are n and k > 0 with f^k(f^n x) = f^n x. A self-tuning loop run at a fixed numeric precision is such a map, so it ends in a fixed point or a cycle.",
    "text_tr": "Sonlu bir kümeden kendisine giden her dönüşüm, her başlangıçtan bir döngüye ulaşır: f^k(f^n x) = f^n x olacak biçimde n ve k > 0 vardır. Sabit sayısal hassasiyette çalışan bir kendini ayarlama döngüsü böyle bir dönüşümdür; bu yüzden ya sabit bir noktada ya da bir döngüde biter.",
+   "text_de": "Jede Abbildung einer endlichen Menge in sich erreicht von jedem Start aus einen Zyklus: Es gibt n und k > 0 mit f^k(f^n x) = f^n x. Eine selbstabstimmende Schleife, die mit fester numerischer Genauigkeit läuft, ist eine solche Abbildung, also endet sie in einem Fixpunkt oder einem Zyklus.",
    "detail": "Our own Lean file selftune/SelfTune.lean, checked against this project's Mathlib; #print axioms lists only the three standard axioms. It formalises part of our notes on a network trained towards its own description (under review). Theorem SelfTune.reaches_cycle. Elementary (pigeonhole); recorded as a lemma, not as a new result.",
    "detail_tr": "Kendi Lean dosyamız selftune/SelfTune.lean, bu projenin Mathlib'ine karşı denetlendi; #print axioms yalnızca üç standart aksiyomu listeler. Kendi açıklamasına doğru eğitilen bir ağ hakkındaki notlarımızın bir kısmını formalleştirir (incelemede). Teorem SelfTune.reaches_cycle. Temel bir sonuç (güvercin yuvası); yeni bir sonuç olarak değil, lemma olarak kaydedildi.",
+   "detail_de": "Unsere eigene Lean-Datei selftune/SelfTune.lean, geprüft gegen die Mathlib-Version dieses Projekts; #print axioms listet nur die drei Standardaxiome. Sie formalisiert einen Teil unserer Notizen über ein Netz, das auf seine eigene Beschreibung hin trainiert wird (in Begutachtung). Satz SelfTune.reaches_cycle. Elementar (Schubfachprinzip); als Lemma festgehalten, nicht als neues Resultat.",
    "evidence": {
     "file": "rank/selftune-axioms.json",
     "path": [
@@ -836,8 +884,10 @@
    "status": "proved",
    "text": "Exact case only: if a network is trained until its answers equal the answers of its own description, the share of answers that change in that step equals the share on which answers and description disagreed before, and the loop stops exactly when that disagreement is 0.",
    "text_tr": "Yalnızca tam durum: bir ağ, cevapları kendi açıklamasının cevaplarına eşit olana kadar eğitilirse, o adımda değişen cevapların payı, önceden cevaplarla açıklamanın ayrıştığı paya eşittir; döngü tam olarak bu ayrışma 0 olduğunda durur.",
+   "text_de": "Nur der exakte Fall: Wird ein Netz trainiert, bis seine Antworten den Antworten seiner eigenen Beschreibung gleichen, dann ist der Anteil der Antworten, die sich in diesem Schritt ändern, gleich dem Anteil, auf dem Antworten und Beschreibung vorher nicht übereinstimmten, und die Schleife hält genau dann an, wenn diese Abweichung 0 ist.",
    "detail": "Our own Lean file selftune/SelfTune.lean, checked against this project's Mathlib; #print axioms lists only the three standard axioms. It formalises part of our notes on a network trained towards its own description (under review). Theorems SelfTune.flip_eq_fog and SelfTune.stops_iff_fog_zero. Elementary; the measured runs train only approximately, where the equality holds only as a measured trend.",
    "detail_tr": "Kendi Lean dosyamız selftune/SelfTune.lean, bu projenin Mathlib'ine karşı denetlendi; #print axioms yalnızca üç standart aksiyomu listeler. Kendi açıklamasına doğru eğitilen bir ağ hakkındaki notlarımızın bir kısmını formalleştirir (incelemede). Teoremler SelfTune.flip_eq_fog ve SelfTune.stops_iff_fog_zero. Temel bir sonuç; ölçülen koşular yalnızca yaklaşık eğitir, orada eşitlik yalnızca ölçülmüş bir eğilim olarak geçerlidir.",
+   "detail_de": "Unsere eigene Lean-Datei selftune/SelfTune.lean, geprüft gegen die Mathlib-Version dieses Projekts; #print axioms listet nur die drei Standardaxiome. Sie formalisiert einen Teil unserer Notizen über ein Netz, das auf seine eigene Beschreibung hin trainiert wird (in Begutachtung). Sätze SelfTune.flip_eq_fog und SelfTune.stops_iff_fog_zero. Elementar; die gemessenen Läufe trainieren nur näherungsweise, und dort gilt die Gleichheit nur als gemessener Trend.",
    "evidence": {
     "file": "rank/selftune-axioms.json",
     "paths": [
@@ -872,8 +922,10 @@
    "status": "proved",
    "text": "The price of self-consistency, as a corollary: if a run ends at answers inside a set R of self-consistent answer functions, its answers changed on at least the share that separates the starting answers from the nearest member of R.",
    "text_tr": "Kendi kendiyle tutarlı olmanın bedeli, bir sonuç olarak: bir koşu, kendi kendiyle tutarlı cevap fonksiyonlarından oluşan bir R kümesinin içinde biterse, cevapları en az, başlangıç cevaplarını R'nin en yakın elemanından ayıran pay kadar değişmiştir.",
+   "text_de": "Der Preis der Selbstkonsistenz, als Korollar: Endet ein Lauf bei Antworten innerhalb einer Menge R selbstkonsistenter Antwortfunktionen, dann haben sich seine Antworten mindestens auf dem Anteil geändert, der die Startantworten vom nächstgelegenen Element von R trennt.",
    "detail": "Our own Lean file selftune/SelfTune.lean, checked against this project's Mathlib; #print axioms lists only the three standard axioms. It formalises part of our notes on a network trained towards its own description (under review). Theorems SelfTune.price_of_consistency and SelfTune.fog_floor. In Lean the bound is a one-line infimum argument; the content lies in which set R the notes take, which Lean does not check.",
    "detail_tr": "Kendi Lean dosyamız selftune/SelfTune.lean, bu projenin Mathlib'ine karşı denetlendi; #print axioms yalnızca üç standart aksiyomu listeler. Kendi açıklamasına doğru eğitilen bir ağ hakkındaki notlarımızın bir kısmını formalleştirir (incelemede). Teoremler SelfTune.price_of_consistency ve SelfTune.fog_floor. Lean'de sınır tek satırlık bir infimum argümanıdır; içerik, notların hangi R kümesini aldığındadır ve bunu Lean denetlemez.",
+   "detail_de": "Unsere eigene Lean-Datei selftune/SelfTune.lean, geprüft gegen die Mathlib-Version dieses Projekts; #print axioms listet nur die drei Standardaxiome. Sie formalisiert einen Teil unserer Notizen über ein Netz, das auf seine eigene Beschreibung hin trainiert wird (in Begutachtung). Sätze SelfTune.price_of_consistency und SelfTune.fog_floor. In Lean ist die Schranke ein einzeiliges Infimum-Argument; der Gehalt liegt darin, welche Menge R die Notizen wählen, und das prüft Lean nicht.",
    "evidence": {
     "file": "rank/selftune-axioms.json",
     "paths": [
@@ -908,8 +960,10 @@
    "status": "proved",
    "text": "If a predictor's payoff falls short of the best action's payoff by Δ, with payoffs between 0 and M and weights summing to 1, the predictor agrees with the best action on at most a weighted share 1 − Δ/M.",
    "text_tr": "Bir tahmincinin getirisi en iyi eylemin getirisinin Δ kadar altında kalıyorsa (getiriler 0 ile M arasında, ağırlıkların toplamı 1), tahminci en iyi eylemle en fazla 1 − Δ/M ağırlıklı payda uyuşur.",
+   "text_de": "Bleibt die Auszahlung eines Prädiktors um Δ hinter der Auszahlung der besten Aktion zurück, mit Auszahlungen zwischen 0 und M und Gewichten, die sich zu 1 summieren, dann stimmt der Prädiktor höchstens auf einem gewichteten Anteil 1 − Δ/M mit der besten Aktion überein.",
    "detail": "Our own Lean file selftune/SelfTune.lean, checked against this project's Mathlib; #print axioms lists only the three standard axioms. It formalises part of our notes on a network trained towards its own description (under review). Theorem SelfTune.accuracy_bound. Elementary; recorded as a lemma.",
    "detail_tr": "Kendi Lean dosyamız selftune/SelfTune.lean, bu projenin Mathlib'ine karşı denetlendi; #print axioms yalnızca üç standart aksiyomu listeler. Kendi açıklamasına doğru eğitilen bir ağ hakkındaki notlarımızın bir kısmını formalleştirir (incelemede). Teorem SelfTune.accuracy_bound. Temel bir sonuç; lemma olarak kaydedildi.",
+   "detail_de": "Unsere eigene Lean-Datei selftune/SelfTune.lean, geprüft gegen die Mathlib-Version dieses Projekts; #print axioms listet nur die drei Standardaxiome. Sie formalisiert einen Teil unserer Notizen über ein Netz, das auf seine eigene Beschreibung hin trainiert wird (in Begutachtung). Satz SelfTune.accuracy_bound. Elementar; als Lemma festgehalten.",
    "evidence": {
     "file": "rank/selftune-axioms.json",
     "path": [

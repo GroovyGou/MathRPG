@@ -1,4 +1,5 @@
 import { el, link, usePlayStyles } from "../quest.js";
+import { isShowcase, showcasePanel, showcaseTag } from "../showcase.js";
 import { routeHash } from "../routes.js";
 import { proofEditor } from "./editor.js";
 import { splitSource } from "./lean.js";
@@ -181,8 +182,10 @@ export function renderWorkbench(root, args, quest, { signal, pause } = {}) {
     }
   });
   const code = el("section", null, { class: "workbench-code" });
-  code.append(el("h2", quest.file), editor.root, check, status, result, messages,
-    el("label", "Run category", { for: "run-category" }), category, saveButton, saveStatus, storageStatus);
+  code.append(el("h2", quest.file), editor.root, check,
+    ...(isShowcase() ? [showcaseTag("a check provider to run Lean")] : []), status, result, messages,
+    el("label", "Run category", { for: "run-category" }), category, saveButton,
+    ...(isShowcase() ? [showcaseTag("a check provider to save and typeset the proof")] : []), saveStatus, storageStatus);
   const side = el("aside");
   side.append(el("h2", "Goal at the cursor"), goal);
   const layout = el("div", null, { class: "workbench-grid" });
@@ -217,10 +220,11 @@ async function showWorkbenchHome(root, status, signal) {
     quests.append(items);
   } catch {
     if (signal?.aborted) return;
-    status.textContent = "No check provider answered, so the quests are not listed here. On the public demo site this " +
-      "is expected: the scratch tools below work in the browser, and you can download what you write. To check proofs " +
-      "with Lean, typeset PDFs and render Manim videos, run your own copy of MathRPG with its check provider.";
-    quests.append(link("How the workbench works", routeHash("helpTopic", { topic: "workbench" })));
+    status.remove();
+    quests.append(showcasePanel("Checking proofs with Lean, typesetting PDFs and rendering videos", {
+      hint: "On the public demo site this is expected. The scratch tools below work in your browser and you can download what you write.",
+      actions: [link("How the workbench works", routeHash("helpTopic", { topic: "workbench" }))],
+    }));
   }
 }
 
@@ -236,6 +240,15 @@ export async function showWorkbench(root, args = {}, options = {}) {
     renderWorkbench(root, args, quest, options);
     status.remove();
   } catch (error) {
-    if (!signal?.aborted) status.textContent = error.message;
+    if (signal?.aborted) return;
+    if (isShowcase()) {
+      status.remove();
+      root.append(showcasePanel("Opening this quest in the workbench, checking proofs with Lean, typesetting PDFs and rendering videos", {
+        hint: "Open your own copy of MathRPG with its check provider to work on this quest.",
+        actions: [link("How the workbench works", routeHash("helpTopic", { topic: "workbench" }))],
+      }));
+    } else {
+      status.textContent = error.message;
+    }
   }
 }

@@ -7,7 +7,7 @@ export const MAX_OUTPUT = 300;
 
 export const SCREENS = Object.freeze({
   menu: "#/", atlas: "#/atlas", raids: "#/raids", learn: "#/learn", lessons: "#/lessons",
-  encounters: "#/encounters", aphorisms: "#/stories", help: "#/help", mywork: "#/mywork",
+  encounters: "#/encounters", aphorisms: "#/stories", lab: "#/lab", help: "#/help", mywork: "#/mywork",
   workbench: "#/workbench", journal: "#/journal", settings: "#/settings",
 });
 
@@ -15,6 +15,7 @@ export const LAB_TOOLS = Object.freeze({
   aphorism: ["py -3 -I world/aphorism_lab.py --out rank/aphorism-lab.json", "frame invariance of the aphorism cards"],
   contextual: ["py -3 -I world/contextual_lab.py --out rank/aphorism-contextual.json", "the contextual scenario"],
   meme: ["py -3 -I world/meme_lab.py --out rank/meme-lab.json", "memes and harder claims, measured"],
+  pack: ["py -3 -I world/aphorism_pack.py", "build the Mathlib pack the Aphorism lab screen reads (rank/aphorism-web)"],
   spec: ["py -3 -I world/aphorism_spec.py run aphorisms/examples/chain-spine-toy.toml", "test your own aphorism (a TOML file) on Mathlib or a toy model"],
   claims: ["py -3 -I tools/claims.py check", "recompute every public claim from its evidence"],
   screens: ["py -3 -I tools/screen_audit.py", "check that every data file reaches a screen, a claim, a tool or a task"],

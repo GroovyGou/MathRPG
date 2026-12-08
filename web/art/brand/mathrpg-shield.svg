@@ -1,5 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="28 16 144 172" role="img" aria-label="MathRPG: the kernel shield">
-<path d="M100 22L166 44L166 98C166 140 138 166 100 182C62 166 34 140 34 98L34 44Z" fill="#24201B" stroke="#EFE8DA" stroke-width="7" stroke-linejoin="round"/>
-<path d="M78 62V138M78 100H126" fill="none" stroke="#E39A52" stroke-width="15" stroke-linecap="square"/>
-<rect x="134" y="91" width="18" height="18" fill="#7ED3C7"/>
+<defs>
+<clipPath id="shield-inside"><path d="M100 22L166 44L166 98C166 140 138 166 100 182C62 166 34 140 34 98L34 44Z"/></clipPath>
+<g id="turnstile">
+<rect x="70" y="60" width="14" height="14"/><rect x="70" y="76.5" width="14" height="14"/><rect x="70" y="93" width="14" height="14"/>
+<rect x="70" y="109.5" width="14" height="14"/><rect x="70" y="126" width="14" height="14"/>
+<rect x="86.5" y="93" width="14" height="14"/><rect x="103" y="93" width="14" height="14"/><rect x="119.5" y="93" width="14" height="14"/>
+</g>
+</defs>
+<path d="M100 22L166 44L166 98C166 140 138 166 100 182C62 166 34 140 34 98L34 44Z" fill="#24201B"/>
+<path clip-path="url(#shield-inside)" stroke="#312B24" stroke-width="1" d="M28 31H172M28 37H172M28 43H172M28 49H172M28 55H172M28 61H172M28 67H172M28 73H172M28 79H172M28 85H172M28 91H172M28 97H172M28 103H172M28 109H172M28 115H172M28 121H172M28 127H172M28 133H172M28 139H172M28 145H172M28 151H172M28 157H172M28 163H172M28 169H172M28 175H172"/>
+<use href="#turnstile" x="-2.5" fill="#39E6FF" opacity=".55"/>
+<use href="#turnstile" x="2.5" fill="#FF4FD8" opacity=".45"/>
+<use href="#turnstile" fill="#E39A52"/>
+<rect x="140" y="93" width="14" height="14" fill="#7ED3C7"/>
+<path d="M100 22L166 44L166 98C166 140 138 166 100 182C62 166 34 140 34 98L34 44Z" fill="none" stroke="#EFE8DA" stroke-width="7" stroke-linejoin="round"/>
 </svg>

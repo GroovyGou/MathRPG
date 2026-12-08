@@ -2,13 +2,16 @@
  "format": "mathrpg-conjectures/1",
  "about": "Open conjectures of the project: statements we expect to hold but have not shown. None of them is a claim. A conjecture leaves this list when a registered test decides it; the result then goes to the claims registry, also when it fails.",
  "about_tr": "Projenin açık sanıları: tutacağını beklediğimiz ama henüz göstermediğimiz ifadeler. Hiçbiri bir iddia değildir. Bir sanı, kayıtlı bir test onu karara bağladığında bu listeden çıkar; sonuç, tutmasa da iddia kaydına girer.",
+ "about_de": "Offene Vermutungen des Projekts: Aussagen, von denen wir erwarten, dass sie gelten, die wir aber nicht gezeigt haben. Keine davon ist eine Behauptung. Eine Vermutung verlässt diese Liste, wenn ein registrierter Test über sie entscheidet; das Ergebnis geht dann in das Behauptungsregister ein, auch wenn sie nicht gilt.",
  "conjectures": [
   {
    "id": "J-0001",
    "text": "Small mathematical structures travel between language models. A circle (weekdays, months, hues) and the point for \"nothing\" (k = 0, grey) can be carried from one model to another by one rotation and one scale fitted on a few anchor points, although single facts need hundreds of dimensions.",
    "text_tr": "Küçük matematiksel yapılar dil modelleri arasında taşınır. Bir çember (haftanın günleri, aylar, renk tonları) ve \"hiçbir şey\" noktası (k = 0, gri), birkaç çapa noktasında hesaplanan tek bir döndürme ve ölçekle bir modelden ötekine taşınabilir; oysa tek tek olgular yüzlerce boyut ister.",
+   "text_de": "Kleine mathematische Strukturen wandern zwischen Sprachmodellen. Ein Kreis (Wochentage, Monate, Farbtöne) und der Punkt für „nichts“ (k = 0, grau) lassen sich durch eine Drehung und eine Skalierung, angepasst an wenige Ankerpunkte, von einem Modell auf ein anderes übertragen, obwohl einzelne Fakten Hunderte von Dimensionen brauchen.",
    "basis": "Circles for weekdays and months in other models (Engels et al. 2024); facts carried by one rotation, collapsing at 16 dimensions (Cheng, Liu, Yau, Ré, Hazy Research, 25.11.2026); our measurements of zero and colour in one model, under review.",
    "basis_tr": "Başka modellerde günler ve aylar için çemberler (Engels ve ark. 2024); tek döndürmeyle taşınan ve 16 boyutta çöken olgular (Cheng, Liu, Yau, Ré, Hazy Research, 25.11.2026); bir modelde sıfır ve renk ölçümlerimiz, incelemede.",
+   "basis_de": "Kreise für Wochentage und Monate in anderen Modellen (Engels et al. 2024); durch eine Drehung übertragene Fakten, die bei 16 Dimensionen zusammenbrechen (Cheng, Liu, Yau, Ré, Hazy Research, 25.11.2026); unsere Messungen von Null und Farbe in einem Modell, in Begutachtung.",
    "test": {"state": "registered", "note": "Design locked 01.12.2026 before the run; the result is under review."},
    "since": "2026-12-01"
   },
@@ -16,8 +19,10 @@
    "id": "J-0002",
    "text": "A name brings its own structure. When a concept is defined in the text, a familiar name for it pulls a model's answers and its internal geometry towards the structure the name already carries, even against the definition (January to July as a cycle of seven drifts towards twelve).",
    "text_tr": "Bir ad kendi yapısını getirir. Bir kavram metinde tanımlandığında, ona verilen tanıdık bir ad, modelin cevaplarını ve iç geometrisini, tanıma karşı bile olsa adın zaten taşıdığı yapıya çeker (Ocak'tan Temmuz'a yedi elemanlı bir döngü on ikiye kayar).",
+   "text_de": "Ein Name bringt seine eigene Struktur mit. Wird ein Begriff im Text definiert, zieht ein vertrauter Name dafür die Antworten eines Modells und seine innere Geometrie zu der Struktur hin, die der Name schon trägt, selbst gegen die Definition (Januar bis Juli als Zyklus von sieben driftet in Richtung zwölf).",
    "basis": "Our practice of checking a name before giving it to a concept; measured as a bias in two models, not a statement about names in general.",
    "basis_tr": "Bir kavrama ad vermeden önce adı denetleme alışkanlığımız; iki modelde bir eğilim olarak ölçülür, adlar hakkında genel bir ifade değildir.",
+   "basis_de": "Unsere Praxis, einen Namen zu prüfen, bevor wir ihn einem Begriff geben; gemessen als Verzerrung in zwei Modellen, keine Aussage über Namen im Allgemeinen.",
    "test": {"state": "registered", "note": "Design locked 01.12.2026 before the run; the result is under review."},
    "since": "2026-12-01"
   },
@@ -25,8 +30,10 @@
    "id": "J-0003",
    "text": "Closed-loop self-description moves the computation away from the described units. Training a network towards its own short description of some of its neurons keeps the task, but those neurons lose most of their causal role; pulling them towards a fixed outside formula keeps them causal.",
    "text_tr": "Kapalı döngüde kendini açıklama, hesabı açıklanan birimlerden uzaklaştırır. Bir ağı, nöronlarının bir kısmı hakkındaki kendi kısa açıklamasına doğru eğitmek görevi korur, ama bu nöronlar nedensel rollerinin çoğunu kaybeder; onları dışarıdan sabit bir formüle çekmek ise nedensel kalmalarını sağlar.",
+   "text_de": "Selbstbeschreibung im geschlossenen Kreis verlagert die Berechnung weg von den beschriebenen Einheiten. Trainiert man ein Netz auf seine eigene kurze Beschreibung einiger seiner Neuronen hin, bleibt die Aufgabe erhalten, aber diese Neuronen verlieren den größten Teil ihrer kausalen Rolle; zieht man sie zu einer festen äußeren Formel hin, bleiben sie kausal.",
    "basis": "An unpredicted observation in a registered run on one language model, under review. It was not a registered prediction.",
    "basis_tr": "Bir dil modelinde kayıtlı bir koşuda önceden tahmin edilmemiş bir gözlem, incelemede. Kayıtlı bir tahmin değildi.",
+   "basis_de": "Eine nicht vorhergesagte Beobachtung in einem registrierten Lauf an einem Sprachmodell, in Begutachtung. Sie war keine registrierte Vorhersage.",
    "test": {"state": "none", "note": "Needs its own registered test: a random group of the same size as control, and longer runs."},
    "since": "2026-12-01"
   },
@@ -34,8 +41,10 @@
    "id": "J-0004",
    "text": "The fly's wiring alone codes magnitude, not number. In the whole-brain model of the FlyWire connectome with no fitted parameters, the response to a set of dots seen by the LC11 neurons follows the total drive, and four dots are not told apart from two dots twice as strong.",
    "text_tr": "Sineğin bağlantı haritası tek başına sayıyı değil büyüklüğü kodlar. FlyWire bağlantı haritasının ayarsız bütün beyin modelinde, LC11 nöronlarının gördüğü bir nokta kümesine verilen yanıt toplam uyarımı izler; dört nokta, iki kat güçlü iki noktadan ayırt edilmez.",
+   "text_de": "Die Verschaltung der Fliege allein kodiert Größe, nicht Anzahl. Im Ganzhirnmodell des FlyWire-Konnektoms ohne angepasste Parameter folgt die Antwort auf eine Menge von Punkten, die die LC11-Neuronen sehen, dem Gesamtantrieb, und vier Punkte werden nicht von zwei doppelt so starken Punkten unterschieden.",
    "basis": "Flies discriminate sets by ratio and need LC11 (Bengochea et al. 2023); no connectome model of insect numerosity was found; connectome-only models often reproduce generic properties (2026 preprints).",
    "basis_tr": "Sinekler kümeleri orana göre ayırır ve bunun için LC11 gerekir (Bengochea ve ark. 2023); böcek sayı duyusunun bağlantı haritasına dayalı bir modeli bulunamadı; yalnızca bağlantı haritasından kurulan modeller çoğu zaman genel özellikleri üretir (2026 ön baskıları).",
+   "basis_de": "Fliegen unterscheiden Mengen nach dem Verhältnis und brauchen LC11 (Bengochea et al. 2023); es wurde kein Konnektommodell der Numerosität bei Insekten gefunden; reine Konnektommodelle reproduzieren oft generische Eigenschaften (Preprints von 2026).",
    "test": {"state": "registered", "note": "Design locked 01.12.2026 before any data was downloaded; the run is done and the result is under review."},
    "since": "2026-12-01"
   },
@@ -43,26 +52,32 @@
    "id": "J-0005",
    "text": "\"Nothing\" has its own place. The case with no quantity (zero days later, a colour without hue) is represented apart from the structure of the quantities, not as its end point, and the answer for it bypasses the units that carry the quantity.",
    "text_tr": "\"Hiçbir şey\"in kendi yeri vardır. Niceliğin olmadığı durum (sıfır gün sonrası, tonu olmayan bir renk), niceliklerin yapısının ucu olarak değil ondan ayrı temsil edilir, ve bu durumun cevabı niceliği taşıyan birimleri atlar.",
+   "text_de": "„Nichts“ hat seinen eigenen Ort. Der Fall ohne Quantität (null Tage später, eine Farbe ohne Farbton) wird getrennt von der Struktur der Quantitäten repräsentiert, nicht als ihr Endpunkt, und die Antwort darauf umgeht die Einheiten, die die Quantität tragen.",
    "basis": "Our measurements in one language model, under review. Bees treat the empty set as below one (Howard et al. 2018); whether one method finds the same in insects and in models is open.",
    "basis_tr": "Bir dil modelindeki ölçümlerimiz, incelemede. Arılar boş kümeyi birden küçük sayar (Howard ve ark. 2018); aynı yöntemin böceklerde ve modellerde aynı şeyi bulup bulmadığı açık.",
+   "basis_de": "Unsere Messungen in einem Sprachmodell, in Begutachtung. Bienen behandeln die leere Menge als kleiner als eins (Howard et al. 2018); ob eine Methode bei Insekten und in Modellen dasselbe findet, ist offen.",
    "test": {"state": "planned", "note": "A test across models and substrates is to be written."},
    "since": "2026-12-01"
   },
   {
    "id": "J-0006",
-   "text": "A new Lean proof built on an older one reuses a measurable share of its places. Axiom's proof of the extended Riemann hypothesis for totally real and CM fields, which builds on the readable edition of Levent Alpöge's proof for Dirichlet L-functions, shares many places with it on our map, and its three cited theorems enter at measurable ranks.",
-   "text_tr": "Eski bir ispatın üzerine kurulan yeni bir Lean ispatı, onun yerlerinin ölçülebilir bir kısmını yeniden kullanır. Axiom'un totally real ve CM cisimleri için genişletilmiş Riemann hipotezi ispatı, Levent Alpöge'nin Dirichlet L-fonksiyonları ispatının okunabilir sürümü üzerine kurulu; haritamızda onunla birçok yeri paylaşır, ve dayandığı üç teorem ölçülebilir sıralamalarda girer.",
-   "basis": "The NOTICE of AxiomMath/erh-totally-real (Apache-2.0) names the earlier proof; a text-level look at declaration names, which is not a measurement.",
-   "basis_tr": "AxiomMath/erh-totally-real deposunun NOTICE dosyası (Apache-2.0) önceki ispatı adlandırır; deklarasyon adlarına metin düzeyinde bir bakış, ölçüm değil.",
-   "test": {"state": "planned", "note": "The map needs a build of about 8,000 modules on a large machine."},
+   "text": "A readable re-edition of a Lean proof keeps the original's statements under new names. Axiom's proof of the extended Riemann hypothesis for totally real and CM fields contains a readable edition of Levent Alpöge's proof for Dirichlet L-functions; on our map that edition shares almost no declaration names with the original, and the conjecture is that a measurable share of its statements are the original's statements renamed.",
+   "text_tr": "Bir Lean ispatının okunabilir yeniden yazımı, orijinalin önermelerini yeni adlar altında korur. Axiom'un totally real ve CM cisimleri için genişletilmiş Riemann hipotezi ispatı, Levent Alpöge'nin Dirichlet L-fonksiyonları ispatının okunabilir bir sürümünü içerir; haritamızda bu sürüm orijinalle neredeyse hiç deklarasyon adı paylaşmaz, ve sanı, önermelerinin ölçülebilir bir kısmının orijinalin önermelerinin yeniden adlandırılmış hâli olduğudur.",
+   "text_de": "Eine lesbare Neuausgabe eines Lean-Beweises behält die Aussagen des Originals unter neuen Namen. Der Beweis von Axiom für die erweiterte Riemannsche Vermutung für total reelle und CM-Körper enthält eine lesbare Ausgabe von Levent Alpöges Beweis für Dirichletsche L-Funktionen; auf unserer Karte teilt diese Ausgabe fast keine Deklarationsnamen mit dem Original, und die Vermutung ist, dass ein messbarer Anteil ihrer Aussagen umbenannte Aussagen des Originals sind.",
+   "basis": "The NOTICE of AxiomMath/erh-totally-real (Apache-2.0) names the earlier proof. Our build and map of the proof (design locked 01.12.2026) compared declarations by full name only; that result is under review.",
+   "basis_tr": "AxiomMath/erh-totally-real deposunun NOTICE dosyası (Apache-2.0) önceki ispatı adlandırır. İspatın derlemesi ve haritası (tasarım 01.12.2026'da kilitlendi) deklarasyonları yalnızca tam adla karşılaştırdı; bu sonuç incelemede.",
+   "basis_de": "Die NOTICE von AxiomMath/erh-totally-real (Apache-2.0) nennt den früheren Beweis. Unser Build und unsere Karte des Beweises (Design festgelegt am 01.12.2026) verglichen Deklarationen nur nach vollem Namen; dieses Ergebnis ist in Begutachtung.",
+   "test": {"state": "planned", "note": "The build and the name-level map are done; matching declarations by their statements (types) is the next step."},
    "since": "2026-12-01"
   },
   {
    "id": "J-0007",
    "text": "Compression shows where a model's knowledge ends. On Wikipedia text written after a language model's training cutoff, its bits per character rise compared with older text of the same kind; the size of the gap measures how much of its compression of older text is memory.",
    "text_tr": "Sıkıştırma, bir modelin bilgisinin nerede bittiğini gösterir. Bir dil modelinin eğitim kesim tarihinden sonra yazılmış Wikipedia metinlerinde karakter başına bit, aynı türden eski metinlere göre yükselir; aradaki farkın büyüklüğü, eski metni sıkıştırmasının ne kadarının ezber olduğunu ölçer.",
+   "text_de": "Kompression zeigt, wo das Wissen eines Modells endet. Bei Wikipedia-Text, der nach dem Trainingsstichtag eines Sprachmodells geschrieben wurde, steigen seine Bits pro Zeichen gegenüber älterem Text derselben Art; die Größe der Lücke misst, wie viel seiner Kompression älteren Textes Gedächtnis ist.",
    "basis": "Prediction and compression are the same task; the Hutter Prize measures understanding as compression of Wikipedia.",
    "basis_tr": "Tahmin ve sıkıştırma aynı iştir; Hutter Ödülü anlamayı Wikipedia'nın sıkıştırılmasıyla ölçer.",
+   "basis_de": "Vorhersage und Kompression sind dieselbe Aufgabe; der Hutter Prize misst Verstehen als Kompression von Wikipedia.",
    "test": {"state": "none", "note": "No design yet."},
    "since": "2026-12-01"
   }

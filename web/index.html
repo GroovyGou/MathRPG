@@ -7,18 +7,6 @@
 <link rel="icon" type="image/svg+xml" href="./art/brand/app-icon-32.svg">
 <style>
   :root {
-    color-scheme: light;
-    --bg: #f4f1e8; --panel: #fffdf7; --ink: #1d1b16; --dim: #5f5a4f; --line: #c8c1af;
-    --accent: #2457a6; --good: #236331; --bad: #a4211c; --stone: #6e685b;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      color-scheme: dark;
-      --bg: #15140f; --panel: #1c1a15; --ink: #ebe6d8; --dim: #a39c89; --line: #555044;
-      --accent: #a6c2ff; --good: #82d79a; --bad: #ff9a90; --stone: #a39c89;
-    }
-  }
-  :root[data-theme="dark"] {
     color-scheme: dark;
     --bg: #15140f; --panel: #1c1a15; --ink: #ebe6d8; --dim: #a39c89; --line: #555044;
     --accent: #a6c2ff; --good: #82d79a; --bad: #ff9a90; --stone: #a39c89;
@@ -92,16 +80,26 @@
   .review { white-space: nowrap; }
   .relief-scroll { overflow-x: auto; color: var(--dim); }
   .relief-scroll pre { width: max-content; min-width: 100%; font-size: .82rem; line-height: 1.25; }
+  .relief-chart { display: block; font: 12px/1 "JetBrains Mono", ui-monospace, Consolas, monospace; }
+  .relief-grid { stroke: var(--line); stroke-opacity: .45; stroke-width: 1; }
+  .relief-rank { fill: var(--dim); font-size: 11px; }
+  .relief-ground { fill: var(--stone); fill-opacity: .18; }
+  .relief-road { stroke: var(--good); stroke-width: 1.5; stroke-opacity: .7; }
+  .relief-road.up { stroke: var(--accent); stroke-dasharray: 4 3; }
+  .relief-bar { cursor: pointer; }
+  .relief-bar rect { fill: hsl(var(--hue) var(--sat, 55%) var(--light)); stroke: hsl(var(--hue) var(--sat, 55%) calc(var(--light) + 12%)); stroke-width: 1; }
+  .relief-bar.unvisited rect { fill: hsl(var(--hue) var(--sat, 55%) var(--light) / .3); stroke-dasharray: 3 2; }
+  .relief-bar.here rect { stroke: var(--accent); stroke-width: 2.5; }
+  .relief-bar:hover rect { stroke: var(--accent); stroke-width: 2; }
+  .relief-label { fill: var(--ink); font-weight: 600; }
+  .relief-mark { fill: var(--good); font-size: 14px; font-weight: 700; }
+  .relief-bar.here .relief-mark { fill: var(--accent); }
   .pillar {
-    --face-light: calc(18% + (var(--light) - 50%) * .5);
+    --face-light: var(--light);
     color: hsl(var(--hue) var(--sat, 55%) var(--face-light));
   }
   .pillar-top { color: hsl(var(--hue) var(--sat, 55%) calc(var(--face-light) + 8%)); }
   .pillar-side { color: hsl(var(--hue) var(--sat, 55%) calc(var(--face-light) - 8%)); }
-  :root[data-theme="dark"] .pillar { --face-light: var(--light); }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .pillar { --face-light: var(--light); }
-  }
   .stone-layer { color: var(--stone); }
   .place-key, .road-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: .3rem 1rem; }
   .marker { display: inline-block; min-width: 1ch; color: var(--good); }
@@ -123,18 +121,8 @@
 
   /* ---------- inside the game shell (?play=1 in a frame): the shell's palette, no masthead ---------- */
   :root.in-game {
-    --bg: #f4f1e8; --panel: #fffdf7; --ink: #2a2720; --dim: #635d4d; --line: #c8c0ad;
-    --accent: #a23a1c; --good: #176235; --bad: #a4211c;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root.in-game:not([data-theme="light"]) {
-      --bg: #15140f; --panel: #1d1b16; --ink: #ebe6d8; --dim: #b8b09b; --line: #5d5748;
-      --accent: #ff9568; --good: #8de5a0; --bad: #ff9a90;
-    }
-  }
-  :root.in-game[data-theme="dark"] {
-    --bg: #15140f; --panel: #1d1b16; --ink: #ebe6d8; --dim: #b8b09b; --line: #5d5748;
-    --accent: #ff9568; --good: #8de5a0; --bad: #ff9a90;
+    --bg: #0a0b10; --panel: #11131c; --ink: #e6e9f5; --dim: #9aa3c0; --line: #626c95;
+    --accent: #39e6ff; --good: #39ff9e; --bad: #ff5470; --stone: #9aa3c0;
   }
   .in-game body { font: 1rem/1.55 system-ui, sans-serif; }
   .in-game :is(.masthead, .bearing, #address-note) { display: none; }
@@ -261,7 +249,6 @@
     <button data-tab="paper">2 Paper</button>
     <button data-tab="enc">3 Encounter</button>
     <button data-tab="ledger">4 Ledger</button>
-    <button class="btn" id="theme" title="Switch night and paper themes">Theme</button>
     <span id="progress" class="dim"></span>
   </nav>
   <p id="laws" class="laws fail">Build the world with <code>python3 -I web/build.py</code> or <code>py -3 -I web/build.py</code>, then reload this page.</p>
@@ -1028,12 +1015,6 @@ el("reset").addEventListener("click", () => {
   saveLedger();
   renderLedger();
   renderHeader();
-});
-el("theme").addEventListener("click", () => {
-  const root = document.documentElement;
-  const dark = root.dataset.theme === "dark" || (root.dataset.theme !== "light" &&
-    matchMedia("(prefers-color-scheme: dark)").matches);
-  root.dataset.theme = dark ? "light" : "dark";
 });
 
 function testPage() {

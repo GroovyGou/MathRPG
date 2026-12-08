@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import collections
 import datetime
+import importlib.util
 import json
 import re
 import subprocess
@@ -23,11 +24,19 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check  # noqa: E402
 
+_aspec = importlib.util.spec_from_file_location("aphorism_proof", check.ROOT / "world" / "aphorism_proof.py")
+aphorism = importlib.util.module_from_spec(_aspec)
+_aspec.loader.exec_module(aphorism)
+
 WRAPPER = ["sudo", "-n", "/usr/local/sbin/mathrpg-check-run"]
 MAX_QUEUE = 20
 KEEP_SECONDS = 3600
 MAX_BODY = 400_000
 HEAD = re.compile(r"sha256:[0-9a-f]{64}")
+APHORISM_ENV = "mathlib"
+APHORISM_LIMITS = {"checkpoints": 12, "closers": 3, "budgets": 2, "max_budget": 400_000, "statement_bytes": 2000,
+                   "gaps_per_file": 60}
+APHORISM_SECONDS = 1200
 
 
 def run_wrapper(payload: dict, timeout: int = 330) -> tuple[int, dict]:
@@ -58,15 +67,33 @@ class Provider:
         self.witness_file = state / "witnesses.jsonl"
         self._health = None
         self._health_at = 0.0
+        self._health_lock = threading.Lock()
         threading.Thread(target=self._work, daemon=True).start()
 
     # ------------------------------------------------------------------------------------------------- health
     def health(self, fresh: bool = False) -> dict:
-        stale = time.monotonic() - self._health_at > HEALTH_SECONDS
-        if self._health is None or (fresh and stale):
-            code, h = self.runner({"health": True}, 60)
-            self._health, self._health_at = h, time.monotonic()
-        h = self._health
+        if self._needs_health(fresh):
+            with self._health_lock:
+                if self._needs_health(fresh):
+                    try:
+                        _, h = self.runner({"health": True}, 60)
+                    except (subprocess.SubprocessError, OSError) as error:
+                        h = {"error": "health_failed", "detail": str(error)[-500:]}
+                    self._health, self._health_at = h, time.monotonic()
+        return self._public_health(self._health)
+
+    def _needs_health(self, fresh: bool) -> bool:
+        if self._health is None:
+            return True
+        if time.monotonic() - self._health_at <= HEALTH_SECONDS:
+            return False
+        return fresh or not self._healthy(self._health)
+
+    @staticmethod
+    def _healthy(h: dict) -> bool:
+        return h.get("user") == "mathrpg-check" and all(h.get(k) for k in ("network_blocked", "cgroup", "windows_closed"))             and "error" not in h
+
+    def _public_health(self, h: dict) -> dict:
         iso = {"user": h.get("user") == "mathrpg-check", "network_blocked": bool(h.get("network_blocked")),
                "cgroup": bool(h.get("cgroup")), "windows_closed": bool(h.get("windows_closed"))}
         return {"isolation": iso, "environments": h.get("environments", {}), "queue": len(self.order),
@@ -102,6 +129,80 @@ class Provider:
             self.lock.notify()
             return {"job": jid, "position": len(self.order) - 1 + (1 if self.current else 0)}
 
+    def submit_aphorism(self, body: dict) -> dict:
+        env = body.get("environment", APHORISM_ENV)
+        if not isinstance(env, str) or not check.ENV.fullmatch(env):
+            raise check.Refused(400, "bad_request", "environment must be an environment name")
+        try:
+            spec = aphorism.load_spec(body.get("spec"), APHORISM_LIMITS)
+        except aphorism.SpecError as error:
+            raise check.Refused(413 if error.code == "too_large" else 400, error.code, error.detail)
+        if spec["imports"] != ["Mathlib"]:
+            raise check.Refused(400, "bad_request", "imports must be [\"Mathlib\"]")
+        texts = [spec["theorem"]] + [c["statement"] for c in spec["checkpoints"]]
+        if sum(len(s.encode("utf-8")) for s in texts) > check.MAX_PROOF_BYTES:
+            raise check.Refused(413, "too_large", f"the statements are over {check.MAX_PROOF_BYTES} bytes")
+        for s in texts:
+            code = check.mask_code(check.quests.normalise(s))
+            for pattern, label in check.FORBIDDEN:
+                if pattern.search(code):
+                    raise check.Refused(400, "forbidden", f"a statement contains {label}, which can switch checking off")
+        if not self.available(env):
+            raise check.Refused(503, "environment_missing", f"environment {env!r} is not installed, or "
+                                "the isolation is missing")
+        with self.lock:
+            if len(self.order) >= MAX_QUEUE:
+                raise check.Refused(429, "queue_full", "too many jobs are waiting")
+            jid = uuid.uuid4().hex
+            self.jobs[jid] = {"job": jid, "kind": "aphorism-proof", "state": "queued", "id": spec["id"],
+                              "result": None, "runs": 0, "seconds": None, "limit": None,
+                              "_spec": spec, "_env": env, "_done_at": None}
+            self.order.append(jid)
+            self.lock.notify()
+            return {"job": jid, "position": len(self.order) - 1 + (1 if self.current else 0)}
+
+    def _aphorism(self, j: dict) -> dict:
+        started = time.monotonic()
+
+        def lean(source: str) -> dict:
+            code, res = self.runner({"env": j["_env"], "source": source, "cursor": None})
+            if code == 124 or res.get("error") == "timeout":
+                return {"finished": False, "limit": "time"}
+            if "error" in res:
+                raise aphorism.RunIncomplete(None, f"{res['error']}: {res.get('detail') or ''}"[-500:])
+            if res.get("lean_died"):
+                return {"finished": False, "limit": "memory"}
+            if not res.get("finished"):
+                return {"finished": False, "limit": "time"}
+            with self.lock:
+                j["runs"] += 1
+            return {"messages": res.get("messages", []), "finished": True, "seconds": res.get("seconds")}
+
+        def stop():
+            if j.get("_cancel"):
+                return "cancelled"
+            if time.monotonic() - started > APHORISM_SECONDS:
+                return "time"
+            return None
+
+        try:
+            result = aphorism.measure(j["_spec"], lean, APHORISM_LIMITS["gaps_per_file"], stop)
+        except aphorism.RunIncomplete as error:
+            return {"error": "incomplete", "limit": error.limit, "detail": error.detail,
+                    "seconds": round(time.monotonic() - started, 1)}
+        return {"result": result, "seconds": round(time.monotonic() - started, 1)}
+
+    def _finish_aphorism(self, j: dict, code: int, res: dict) -> None:
+        j["_done_at"] = time.time()
+        if j.get("_cancel") or res.get("limit") == "cancelled":
+            j["state"] = "cancelled"
+            return
+        if "error" in res:
+            j.update(state="failed", error=res["error"], detail=res.get("detail"), limit=res.get("limit"),
+                     seconds=res.get("seconds"))
+            return
+        j.update(state="done", result=res["result"], seconds=res.get("seconds"))
+
     def job(self, jid: str) -> dict | None:
         with self.lock:
             j = self.jobs.get(jid)
@@ -134,12 +235,24 @@ class Provider:
                 j["state"] = "running"
                 self.current = jid
             try:
-                code, res = self.runner(j["_payload"])
+                if j["kind"] == "aphorism-proof":
+                    code, res = 0, self._aphorism(j)
+                else:
+                    code, res = self.runner(j["_payload"])
             except subprocess.TimeoutExpired:
                 code, res = 124, {"error": "timeout"}
+            except Exception as error:
+                code, res = 1, {"error": "runner_failed", "detail": f"{type(error).__name__}: {error}"[-500:]}
             with self.lock:
                 self.current = None
-                self._finish(j, code, res)
+                try:
+                    if j["kind"] == "aphorism-proof":
+                        self._finish_aphorism(j, code, res)
+                    else:
+                        self._finish(j, code, res)
+                except Exception as error:
+                    j.update(state="failed", error="runner_failed", detail=f"{type(error).__name__}: {error}"[-500:],
+                             _done_at=time.time())
                 self._prune()
 
     def _finish(self, j: dict, code: int, res: dict) -> None:
@@ -257,6 +370,8 @@ def make_handler(provider: Provider):
                     return self._send(200, q.public(provider.available(q.environment), with_source=True))
                 if method == "POST" and path == "/api/check":
                     return self._send(202, provider.submit(self._body()))
+                if method == "POST" and path == "/api/aphorism-proof":
+                    return self._send(202, provider.submit_aphorism(self._body()))
                 if path.startswith("/api/job/"):
                     jid = path[len("/api/job/"):]
                     if method == "GET":
@@ -277,7 +392,10 @@ def make_handler(provider: Provider):
             reason = local_refusal(self.headers, method)
             if reason is not None:
                 return self._send(403, {"error": "forbidden_origin", "detail": reason})
-            return self._route(method)
+            try:
+                return self._route(method)
+            except Exception as error:
+                return self._send(500, {"error": "internal", "detail": f"the provider failed: {type(error).__name__}"})
 
         def do_GET(self):
             self._guarded("GET")

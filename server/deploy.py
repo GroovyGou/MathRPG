@@ -9,8 +9,8 @@ It packs server/*.py, world/*.py and the data folder:
 The pack is sent over stdin to `wsl -u root`, and unpacked into /opt/mathrpg-play (root-owned, read-only for the user
 `agent`, who runs the server). With --setup it also runs server/setup-check-sandbox.sh.
 
-Start the provider afterwards:
-    wsl -d <distro> -u agent -- python3 -I -B /opt/mathrpg-play/server/play.py --data /opt/mathrpg-play/data
+Start the provider afterwards (save.py serves checks, saving, notes and videos; play.py serves checks only):
+    wsl -d <distro> -u agent -- python3 -I -B /opt/mathrpg-play/server/save.py --data /opt/mathrpg-play/data --play-data /home/agent/.mathrpg-play/play-data
 """
 from __future__ import annotations
 

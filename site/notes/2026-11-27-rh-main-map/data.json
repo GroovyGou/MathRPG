@@ -4,8 +4,10 @@
  "kind": "map",
  "title": "The whole map under the Riemann hypothesis: a million places",
  "title_tr": "Riemann hipotezinin altındaki haritanın tamamı: bir milyon yer",
+ "title_de": "Die ganze Karte unter der Riemannschen Vermutung: eine Million Orte",
  "summary": "Every place of the main pin, {{results.places}} of them, laid out by rank and by the Jaccard metric; the longest chain ({{results.chain_rank}}) winds once around a ring.",
  "summary_tr": "Main sürümünün {{results.places}} yerinin hepsi, rank ve Jaccard metriğiyle yerleştirildi; en uzun zincir ({{results.chain_rank}}) bir halkanın etrafında bir kez dolanıyor.",
+ "summary_de": "Jeder Ort des Main-Pins, {{results.places}} insgesamt, angeordnet nach Rang und nach der Jaccard-Metrik; die längste Kette ({{results.chain_rank}}) windet sich einmal um einen Ring.",
  "subject": "every place of riemannHypothesis's environment (main pin 9477923 of leanprover-community/riemann-hypothesis)",
  "pin": {
   "repo": "https://github.com/leanprover-community/riemann-hypothesis",
@@ -44,14 +46,16 @@
    "where": "note",
    "sha256": "353c23ef815c2db8a0a7838e14d0b5586994fbf00f28e073686b5fef405d031d",
    "caption": "Front view of all 1,010,172 places: height is rank, left to right is the Jaccard layout. Blue: names that are also Mathlib's; orange: the rest; red: the longest chain (344).",
-   "caption_tr": "1.010.172 yerin hepsi önden: yükseklik rank, soldan sağa Jaccard yerleşimi. Mavi: Mathlib'de de olan adlar; turuncu: geri kalanı; kırmızı: en uzun zincir (344)."
+   "caption_tr": "1.010.172 yerin hepsi önden: yükseklik rank, soldan sağa Jaccard yerleşimi. Mavi: Mathlib'de de olan adlar; turuncu: geri kalanı; kırmızı: en uzun zincir (344).",
+   "caption_de": "Vorderansicht aller 1.010.172 Orte: Die Höhe ist der Rang, von links nach rechts verläuft die Jaccard-Anordnung. Blau: Namen, die auch in Mathlib vorkommen; Orange: der Rest; Rot: die längste Kette (344)."
   },
   {
    "path": "rh-main-top.png",
    "where": "note",
    "sha256": "adc15cb7ce30e833179e1a6ea5853265c9531269b29b34df3a68d318322b647c",
    "caption": "The same places from above: a ring. The chain starts at the blue Mathlib tip, lower left, and winds around the ring as it rises.",
-   "caption_tr": "Aynı yerler yukarıdan: bir halka. Zincir sol alttaki mavi Mathlib ucundan başlıyor ve yükseldikçe halkanın etrafında dolanıyor."
+   "caption_tr": "Aynı yerler yukarıdan: bir halka. Zincir sol alttaki mavi Mathlib ucundan başlıyor ve yükseldikçe halkanın etrafında dolanıyor.",
+   "caption_de": "Dieselben Orte von oben: ein Ring. Die Kette beginnt an der blauen Mathlib-Spitze unten links und windet sich beim Aufstieg um den Ring."
   },
   {
    "path": "rh-build-20261125/map/rh-main-layout.tsv.gz",

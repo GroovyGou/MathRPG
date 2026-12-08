@@ -1,0 +1,29 @@
+id = "one-plus-one"
+theorem = "(1 : ℕ) + 1 = 2"
+closers = ["simp", "simp [*]", "aesop"]
+budgets = [500, 200000]
+
+[[checkpoints]]
+statement = "(1 : ℕ) = Nat.succ 0"
+sentence = "One is the successor of zero."
+source = "written by hand"
+
+[[checkpoints]]
+statement = "(2 : ℕ) = Nat.succ 1"
+sentence = "Two is the successor of one."
+source = "written by hand"
+
+[[checkpoints]]
+statement = "∀ n : ℕ, n + 1 = Nat.succ n"
+sentence = "Adding one to a number gives its successor."
+source = "written by hand"
+
+[[checkpoints]]
+statement = "(1 : ℕ) + 1 = Nat.succ 1"
+sentence = "So one plus one is the successor of one."
+source = "written by hand"
+
+[[checkpoints]]
+statement = "(1 : ℕ) + 1 = 2"
+sentence = "So one plus one is two."
+source = "the theorem"

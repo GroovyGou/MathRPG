@@ -26,6 +26,18 @@ ROOT = Path(__file__).resolve().parent.parent
 
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
 HIDDEN = {"local.toml"}
+FORWARD_SECONDS = 60
+MAX_FORWARD_BODY = 400_000
+SLOW_FORWARD_SECONDS = 900
+SLOW_PATHS = {"/api/save", "/api/upstream/patch"}
+
+
+def forward_seconds(method: str, path: str) -> int:
+    return SLOW_FORWARD_SECONDS if method == "POST" and path.split("?", 1)[0] in SLOW_PATHS else FORWARD_SECONDS
+
+
+def timed_out(error: BaseException) -> bool:
+    return isinstance(error, TimeoutError) or isinstance(getattr(error, "reason", None), TimeoutError)
 
 
 def local_refusal(headers, method: str) -> str | None:
@@ -83,18 +95,30 @@ class NoStoreHandler(http.server.SimpleHTTPRequestHandler):
             n = -1
         if n < 0:
             return self._refuse(400, "bad_request", "bad Content-Length")
+        if n > MAX_FORWARD_BODY:
+            return self._refuse(413, "too_large", "request body too large")
         body = self.rfile.read(n) if n else None
         req = urllib.request.Request(self.provider + self.path, data=body, method=method,
                                      headers={"Content-Type": "application/json"})
+        seconds = forward_seconds(method, self.path)
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with urllib.request.urlopen(req, timeout=seconds) as r:
                 status, data = r.status, r.read()
         except urllib.error.HTTPError as e:
             status, data = e.code, e.read()
-        except (urllib.error.URLError, OSError):
-            status = 503
-            data = json.dumps({"api": "play-api-1", "error": "provider_offline",
-                               "detail": f"no check provider at {self.provider}"}).encode()
+        except (urllib.error.URLError, OSError) as e:
+            if timed_out(e):
+                status = 504
+                data = json.dumps({"api": "play-api-1", "error": "provider_timeout",
+                                   "detail": f"the check provider did not answer within {seconds} s; the work may "
+                                             "still finish there, so look in the journal before trying again"}).encode()
+            else:
+                status = 503
+                data = json.dumps({"api": "play-api-1", "error": "provider_offline",
+                                   "detail": f"no check provider at {self.provider}"}).encode()
+        self._reply(status, data)
+
+    def _reply(self, status: int, data: bytes) -> None:
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))

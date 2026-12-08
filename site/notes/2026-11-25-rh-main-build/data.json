@@ -4,8 +4,10 @@
  "kind": "build",
  "title": "The Riemann hypothesis formalisation builds, on the three standard axioms",
  "title_tr": "Riemann hipotezi formalleştirmesi derleniyor, üç standart aksiyomla",
+ "title_de": "Die Formalisierung der Riemannschen Vermutung baut, auf den drei Standardaxiomen",
  "summary": "{{results.jobs}} build jobs, {{results.errors}} errors; riemannHypothesis depends only on propext, Classical.choice and Quot.sound.",
  "summary_tr": "{{results.jobs}} derleme işi, {{results.errors}} hata; riemannHypothesis yalnızca propext, Classical.choice ve Quot.sound aksiyomlarına dayanıyor.",
+ "summary_de": "{{results.jobs}} Build-Jobs, {{results.errors}} Fehler; riemannHypothesis hängt nur von propext, Classical.choice und Quot.sound ab.",
  "subject": "riemannHypothesis (the Main module of leanprover-community/riemann-hypothesis)",
  "pin": {
   "repo": "https://github.com/leanprover-community/riemann-hypothesis",

@@ -4102,7 +4102,7 @@ export async function selfTest(atlas) {
     painter.theme();
     frame.update(width, height, frame.centerX, frame.centerY, scale);
     painter.draw(frame, width, height, frame.centerX, frame.centerY, scale, 1);
-    check(painter.offset / 10 === frame.count && painter.gl.getError() === painter.gl.NO_ERROR,
+    check(painter.offset / 11 === frame.count && painter.gl.getError() === painter.gl.NO_ERROR,
       "atlas draws roads, discs and statement summits in one instance batch");
     painter.gl.getExtension("WEBGL_lose_context")?.loseContext();
   } finally {

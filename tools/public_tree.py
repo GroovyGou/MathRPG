@@ -44,7 +44,7 @@ MAX_BYTES = 5 * 1024 * 1024
 ALLOW = [
     "*.lean", "ivt-cone*.json", "MathRPGLean/*", "lakefile.toml", "lake-manifest.json", "lean-toolchain",
     "README.md", "SECURITY.md", "CONTRIBUTING.md", "CITATION.cff", ".github/workflows/tests.yml", "AGENTS.md", "CLAUDE.md", ".claude/skills/*", "THIRD_PARTY.md", "LICENSE", "LICENSE-CC-BY", "NOTICE", "ROADMAP.md", ".gitignore", ".gitattributes",
-    "design/*", "docs/*", "dominions/*", "landmarks/*", "rank/*.json", "rank/RULES.md", "rank/mathlib-data-places.txt", "rank/ivt-world.tsv", "rank/mathlib-axioms.tsv.gz", "rank/mathlib-lite.tsv.xz", "rank/mathlib-lite-edges.tsv.xz", "rank/mathlib-lite-modules.tsv.xz", "aphorisms/*", "claims/*", "external/*", "registry/*",
+    "design/*", "docs/*", "dominions/*", "landmarks/*", "rank/*.json", "rank/RULES.md", "rank/mathlib-data-places.txt", "rank/ivt-world.tsv", "rank/mathlib-axioms.tsv.gz", "rank/mathlib-lite.tsv.xz", "rank/mathlib-lite-edges.tsv.xz", "rank/mathlib-lite-modules.tsv.xz", "aphorisms/*", "lab/*", "claims/*", "external/*", "registry/*",
     "scenes/*", "server/*", "site/*", "tools/*", "topology/*", "video/*", "web/*", "world/*", "worlds/manifest.json",
 ]
 # Checked first: a DENY match wins over ALLOW. Each rule has a reason that the manifest prints.

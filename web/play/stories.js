@@ -4,6 +4,7 @@
 // and the two numbers. The words below are this file's; every number comes from the JSON. Vocabulary
 // (docs/how-the-game-works.md, "Six kinds of statement"): a translation is one measurable version of a claim.
 import { el } from "./quest.js";
+import { frameCells, frameGridElement } from "./aphorism/frames.js";
 
 export const LAB = new URL("../../rank/aphorism-lab.json", import.meta.url);
 
@@ -13,13 +14,15 @@ const fixed = value => value == null ? "–" : value.toFixed(2);
 // What each card claims, what was varied, and how to read its result; `numbers` picks the measured values.
 export const CARDS = [
   {
-    key: "A1", part: "plane", title: "Near on the map means similar foundations",
+    key: "A1", part: "plane", title: "Near on the map means similar foundations", ref: "rotate 0",
+    perContext: d => ({ atlas: Object.fromEntries(Object.entries(d.A1.frames).map(([f, v]) => [f, v.plane])) }),
     frames: "24 rotations and reflections of the atlas plane, distance read in the plane",
     numbers: d => `ρ = ${fixed(d.A1.frames["rotate 0"].plane)} between map distance and shared foundations (Jaccard), ` +
       `over ${d.A1.pairs.toLocaleString("en")} pairs of ${d.A1.worlds} worlds`,
   },
   {
-    key: "A1", part: "left-right", title: "Further left means different foundations",
+    key: "A1", part: "left-right", title: "Further left means different foundations", ref: "rotate 0",
+    perContext: d => ({ atlas: Object.fromEntries(Object.entries(d.A1.frames).map(([f, v]) => [f, v["left-right"]])) }),
     frames: "the same 24 frames, distance read on the left-right axis only",
     numbers: d => {
       const values = Object.values(d.A1.frames).map(frame => frame["left-right"]);
@@ -28,13 +31,13 @@ export const CARDS = [
     },
   },
   {
-    key: "A2", title: "Deeper results stand on more",
+    key: "A2", title: "Deeper results stand on more", ref: "mathlib", perContext: d => ({ "all worlds": d.A2.rho }),
     frames: "rank counted inside cones cut at 2, 3, 4, 6 and 8 steps, and in all of Mathlib",
     numbers: d => `ρ between rank and foundations: ${Object.values(d.A2.rho).map(fixed).join(", ")} ` +
       `(${d.A2.worlds} worlds; deeper cuts, higher ρ)`,
   },
   {
-    key: "A3", title: "The longest chain is the spine of the proof",
+    key: "A3", title: "The longest chain is the spine of the proof", ref: "small r=1", perContext: d => d.A3.worlds,
     frames: "five tie-breaks between equally long chains; one or two steps around the chain",
     numbers: d => {
       const shares = Object.values(d.A3.worlds).map(world => world["small r=1"]).sort((a, b) => a - b);
@@ -42,7 +45,7 @@ export const CARDS = [
     },
   },
   {
-    key: "A4", title: "Height on the map is the rank",
+    key: "A4", title: "Height on the map is the rank", ref: "game map", perContext: d => d.A4.worlds,
     frames: "the world's own map and cones cut at 2, 3, 4, 6 and 8 steps",
     numbers: d => {
       const values = Object.values(d.A4.worlds).map(world => world["game map"]).filter(v => v != null).sort((a, b) => a - b);
@@ -51,7 +54,8 @@ export const CARDS = [
     },
   },
   {
-    key: "A5", part: "worlds", title: "Platonist in theory, intuitionist in practice",
+    key: "A5", part: "worlds", title: "Platonist in theory, intuitionist in practice", ref: "choice, all places",
+    perContext: d => d.A5.worlds,
     frames: "which axioms count as non-constructive (Classical.choice; with propext; all three standard axioms), " +
       "all places or theorems only",
     numbers: d => `median share of a world's foundations free of Classical.choice: ` +
@@ -60,7 +64,8 @@ export const CARDS = [
       `${percent(d.A5.mathlib["choice, all places"])} and ${percent(d.A5.mathlib["all three, all places"])}`,
   },
   {
-    key: "A6", part: "all pairs", title: "Same name, same idea",
+    key: "A6", part: "all pairs", title: "Same name, same idea", ref: "suffix tol=2 seed=1",
+    perContext: d => ({ "all pairs": Object.fromEntries(Object.entries(d.A6.frames).map(([f, v]) => [f, v.all])) }),
     frames: "three ways to cut a name to its stem, ranks matched exactly or within 2 or 5, three random draws",
     numbers: d => {
       const ref = d.A6.frames["suffix tol=2 seed=1"], meet = d.A6.meet;
@@ -74,7 +79,8 @@ export const CARDS = [
     },
   },
   {
-    key: "A6", part: "per word", contexts: "words", title: "Each shared name is a shared idea",
+    key: "A6", part: "per word", contexts: "words", title: "Each shared name is a shared idea", ref: "suffix tol=2 seed=1",
+    perContext: d => d.A6.per_word,
     frames: "the same 27 frames, read word by word",
     numbers: d => {
       const per = Object.entries(d.A6.per_word).map(([word, frames]) => [word, frames["suffix tol=2 seed=1"]])
@@ -84,7 +90,7 @@ export const CARDS = [
     },
   },
   {
-    key: "A7", title: "The route you find is the depth",
+    key: "A7", title: "The route you find is the depth", ref: "first name", perContext: d => d.A7.worlds,
     frames: "six ways to choose the next step down: first or last name, fewest foundations, three random draws",
     numbers: d => {
       const ratios = Object.values(d.A7.median_ratio);
@@ -331,6 +337,10 @@ async function showMemes(root, signal) {
   root.append(el("p", `Measured on Mathlib's dependency data, ${data.data.rule}.`, { class: "dim" }));
 }
 
+export function storyGrid(card, data) {
+  return frameCells(card.perContext(data), data.aphorisms[card.key].threshold, card.ref);
+}
+
 export async function showStories(root, { signal } = {}) {
   root.append(el("p", "Short stories about mathematics, measured. A frame is a choice we made and could have " +
     "made otherwise: how the map is turned, where a cone is cut, which of two equally long chains is followed. " +
@@ -354,9 +364,16 @@ export async function showStories(root, { signal } = {}) {
     const verdict = cardReading(summary, card.contexts);
     const item = list.appendChild(el("article", null, { class: `story-card ${verdict.kind.toLowerCase()}` }));
     item.append(el("h3", `“${card.title}.”`), el("p", verdict.line, { class: "story-kind" }),
-      el("p", card.numbers(data)), el("p", `Frames tried: ${card.frames}.`, { class: "dim" }),
-      el("p", verdict.band, { class: "dim" }));
+      el("p", card.numbers(data)), el("p", `Frames tried: ${card.frames}.`, { class: "dim" }));
+    const details = item.appendChild(el("details", null, { class: "frame-details" }));
+    details.append(el("summary", "Frame grid"));
+    details.addEventListener("toggle", () => {
+      if (details.open && details.childElementCount === 1) details.append(frameGridElement(storyGrid(card, data), { noun: card.contexts ?? "worlds" }));
+    });
+    item.append(el("p", verdict.band, { class: "dim" }));
   }
+  root.append(el("p", null, { class: "lab-link" }));
+  root.lastChild.append("Test a story of your own, or look for a small model where one fails: ", el("a", "open the Aphorism lab", { href: "#/lab" }), ".");
   root.append(el("h3", "When stories meet"), el("p", contradictionText(data.contradiction)));
   if (data.contradiction_deeper_with_found) root.append(el("p", foundText(data.contradiction_deeper_with_found)));
   if (data.contradiction_near) root.append(el("p", nearText(data.contradiction_near)));

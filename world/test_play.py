@@ -112,13 +112,13 @@ console.log("Raid layer addresses passed (switch only in raid worlds, raid=1 bot
 
 const unavailable = () => { throw new Error("Storage disabled"); };
 const denied = () => ({ getItem: unavailable, setItem: unavailable });
-const defaults = { settings: { theme: "system", reducedMotion: false, quality: "auto", meter: false }, last: null };
+const defaults = { settings: { reducedMotion: false, quality: "auto", meter: false }, last: null };
 assert.deepEqual(readSave(unavailable), defaults);
 assert.deepEqual(readSave(denied), defaults);
 assert.equal(writeSave(defaults, denied), false);
 let raw;
 const store = () => ({ getItem: () => raw, setItem: (key, value) => { raw = value; } });
-const save = { settings: { theme: "dark", reducedMotion: true, quality: "1x", meter: true }, last: "#/world/ivt?place=Set" };
+const save = { settings: { reducedMotion: true, quality: "1x", meter: true }, last: "#/world/ivt?place=Set" };
 assert.equal(writeSave(save, store), true);
 assert.deepEqual(readSave(store), save);
 raw = '{"settings":{"theme":"bad","quality":2,"meter":"false"}}';
@@ -342,9 +342,21 @@ class GameShell(unittest.TestCase):
         tabs = re.search(r"for \(const \[id, label\] of (\[\[.*?\]\])\)", tools).group(1)
         self.assertEqual(json.loads(tabs), [["workbench", "Workbench"], ["journal", "Journal"]])
         fill = tools[tools.index("const fill = {"):tools.index("for (const [id, label]")]
-        self.assertEqual(re.findall(r"^    (\w+)\(panel\)", fill, re.M), ["workbench", "journal"])
+        self.assertEqual(re.findall(r"^    (\w+)\(panel(?:, signal)?\)", fill, re.M), ["workbench", "journal"])
         self.assertNotIn("Go to", shell)
         self.assertIn("Object.keys(fill)", tools)   # arrow keys cycle over the two tabs
+
+    def test_tools_drawer_reads_fresh_work_each_time(self):
+        shell = (PLAY / "shell.js").read_text(encoding="utf-8")
+        tools = shell[shell.index("function createTools()"):shell.index("function openEncounter(")]
+        self.assertNotIn("filled", tools)
+        self.assertIn("showJournal(panel, { signal })", tools)
+        select = tools[tools.index("function select(id)"):tools.index("function open(on")]
+        self.assertIn("if (on) refill(other, panel);", select)
+        self.assertIn("select(current() ?? \"workbench\");", tools)
+        self.assertIn("controller?.abort();", tools[tools.index("function open(on"):])
+        viewer = shell[shell.index("function openViewer("):shell.index("function createTools()")]
+        self.assertIn("if (!wasViewer) tools.refresh();", viewer)
 
     def test_raid_registry(self):
         # The node tests use the raid registry of the trail vectors; it must match shell.js.
@@ -1643,7 +1655,7 @@ class Store {
   removeItem(key) { this.map.delete(key); }
 }
 const vectors = JSON.parse(await readFile("web/play/test_vectors_play.json", "utf8")).wholeProof;
-const defaults = { theme: "system", reducedMotion: false, quality: "auto", meter: false };
+const defaults = { reducedMotion: false, quality: "auto", meter: false };
 
 // World detail: "whole" is saved and read back; the default (summit) and bad values are not stored.
 for (const [stored, expected] of vectors.settings) {
@@ -1696,7 +1708,7 @@ parts.yes.click();
 assert.equal(runs, 1);
 assert.deepEqual([...store.map.keys()].sort(), ["another-page", "mathrpg:play", "mathrpg:scratch:v1", "mathrpg:tex-page",
   "mathrpg:workbench:flt/FLT.X:abc"]);
-assert.deepEqual(readSave(storage), { settings: { ...defaults, theme: "dark", drawDistance: "far", worldDetail: "whole" },
+assert.deepEqual(readSave(storage), { settings: { ...defaults, drawDistance: "far", worldDetail: "whole" },
   last: null });
 assert.equal(clearProgress(() => { throw new Error("Storage disabled"); }), false);
 assert(isProgressKey("mathrpg:lessons") && isProgressKey("mathrpg:raid-claim:x"));
@@ -2032,8 +2044,6 @@ class MapFacts(unittest.TestCase):
         self.assertIn("Map facts", help_text)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 CAMERA_SWITCH_TEST = r'''
@@ -2196,3 +2206,204 @@ class Console(unittest.TestCase):
         for word in ("eval(", "Function(", "innerHTML", "outerHTML", "insertAdjacentHTML", "fetch(", "import(",
                      "localStorage", "sessionStorage", "document.write"):
             self.assertNotIn(word, source)
+
+
+TEX_TEST = r'''
+import assert from "node:assert/strict";
+const { notesHTML } = await import("./web/play/workbench/tex.js");
+const open = String.fromCharCode(0xE000), close = String.fromCharCode(0xE001);
+assert.equal(notesHTML(`x ${open} y`).html, "<p>x  y</p>");
+assert.equal(notesHTML(`a ${open}7${close} b`).html, "<p>a 7 b</p>");
+assert.equal(notesHTML(close + open).html, "");
+const list = notesHTML(String.raw`\begin{itemize}\item a ` + open + String.raw` \end{itemize} \[y\] z`).html;
+assert.match(list, /^<ul><li>a<\/li><\/ul><span class="tex-display">/);
+assert.match(list, /<p>z<\/p>$/);
+console.log("tex ok");
+'''
+
+
+class TexPreview(unittest.TestCase):
+    def test_private_use_markers_in_the_source(self):
+        command = ["node", "--input-type=module", "--eval", TEX_TEST]
+        run = subprocess.run(command, cwd=ROOT, text=True, encoding="utf-8", capture_output=True, timeout=60)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertIn("tex ok", run.stdout)
+
+
+JOB_TEST = r'''
+import assert from "node:assert/strict";
+const calls = [];
+let state = "queued";
+globalThis.fetch = async (path, options = {}) => {
+  calls.push([options.method ?? "GET", path]);
+  options.signal?.throwIfAborted();
+  const body = options.method === "POST" ? { api: "play-api-1", job: "j1", position: 0 }
+    : { api: "play-api-1", job: "j1", state };
+  return { ok: true, json: async () => body };
+};
+const { runJob } = await import("./web/play/workbench/provider.js");
+
+const visit = new AbortController();
+const running = runJob("/api/check", {}, () => {}, { signal: visit.signal, pause: async () => visit.abort() });
+await running.catch(() => {});
+assert.deepEqual(calls.filter(([method]) => method === "DELETE"), [["DELETE", "/api/job/j1"]]);
+
+calls.length = 0;
+state = "done";
+const done = await runJob("/api/check", {}, () => {}, { signal: new AbortController().signal });
+assert.equal(done.state, "done");
+assert.equal(calls.filter(([method]) => method === "DELETE").length, 0);
+console.log("jobs ok");
+'''
+
+
+class ProviderJobs(unittest.TestCase):
+    def test_leaving_cancels_the_job_on_the_provider(self):
+        command = ["node", "--input-type=module", "--eval", JOB_TEST]
+        run = subprocess.run(command, cwd=ROOT, text=True, encoding="utf-8", capture_output=True, timeout=60)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertIn("jobs ok", run.stdout)
+
+
+LOADER_TEST = r'''
+import assert from "node:assert/strict";
+const { isLoading, watchLoading } = await import("./web/play/loader.js");
+const node = (text, outside = false) => ({ textContent: text, closest: selector => outside && selector === "#tools-drawer, [hidden]" ? {} : null });
+let statuses = [];
+const attrs = new Set();
+const root = { querySelectorAll: () => statuses, setAttribute: (k) => attrs.add(k), removeAttribute: (k) => attrs.delete(k) };
+const on = new Set();
+const overlay = { toggleAttribute: (k, v) => v ? on.add(k) : on.delete(k), hasAttribute: k => on.has(k) };
+const timers = [];
+const schedule = (f) => { timers.push(f); return timers.length; };
+const flush = () => { while (timers.length) timers.shift()(); };
+let changed;
+const observe = callback => { changed = callback; return { observe() {}, disconnect() {} }; };
+
+assert.equal(isLoading(root), false);
+statuses = [node("Loading the claims…")];
+assert.equal(isLoading(root), true);
+statuses = [node("Loading journal…", true)];
+assert.equal(isLoading(root), false);
+statuses = [node("Loading scene…", true)];
+assert.equal(isLoading(root), false);
+statuses = [node("The claims could not be loaded (503).")];
+assert.equal(isLoading(root), false);
+
+statuses = [];
+on.add("data-on");
+const watch = watchLoading(root, overlay, { schedule, cancel: () => {}, observe });
+assert.equal(on.has("data-on"), false);
+statuses = [node("Loading quest…")];
+changed();
+flush();
+assert.equal(on.has("data-on"), true);
+assert.ok(attrs.has("aria-busy"));
+statuses = [];
+changed();
+flush();
+assert.equal(on.has("data-on"), false);
+assert.ok(!attrs.has("aria-busy"));
+statuses = [node("Loading quest…")];
+changed();
+statuses = [];
+flush();
+assert.equal(on.has("data-on"), false);
+watch.stop();
+console.log("loader ok");
+'''
+
+
+class LoadingScreen(unittest.TestCase):
+    def test_overlay_follows_loading_lines(self):
+        command = ["node", "--input-type=module", "--eval", LOADER_TEST]
+        run = subprocess.run(command, cwd=ROOT, text=True, encoding="utf-8", capture_output=True, timeout=60)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertIn("loader ok", run.stdout)
+
+    def test_markup_and_motion_setting(self):
+        page = (PLAY / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<div id="loader" class="loader" aria-hidden="true" data-on>', page)
+        self.assertLess(page.index("./tokens.css"), page.index("./viewer.css"))
+        css = (PLAY / "shell.css").read_text(encoding="utf-8")
+        self.assertIn('backdrop-filter: blur(6px)', css)
+        self.assertIn(':root[data-reduced-motion="true"] .loader[data-on] img { animation: none; }', css)
+        shell = (PLAY / "shell.js").read_text(encoding="utf-8")
+        self.assertIn("dataset.reducedMotion = String(save.settings.reducedMotion === true)", shell)
+
+
+BACKDROP_TEST = r"""
+import assert from "node:assert/strict";
+const b = await import("./web/play/backdrop.js");
+const { readSave, writeSave } = await import("./web/play/settings.js");
+assert.deepEqual(b.timeline(0, 5), { index: 0, next: 1, local: 0, cut: 0 });
+assert.equal(b.timeline(b.SCENE_SECONDS * 5 + 1, 5).index, 0);
+assert.equal(b.timeline(b.SCENE_SECONDS * 4 + 1, 5).next, 0);
+assert(b.timeline(b.SCENE_SECONDS - b.CUT_SECONDS / 2, 5).cut > 0.4);
+assert.deepEqual(b.toCamera([0, 0, 10], { pos: [0, 0, 0], yaw: 0, pitch: 0 }), [0, 0, 10]);
+const up = b.toCamera([0, 5, 0], b.lookAt([0, 0, 0], [0, 5, 0]));
+assert(Math.abs(up[0]) < 1e-9 && Math.abs(up[1]) < 1e-9 && Math.abs(up[2] - 5) < 1e-9);
+assert.equal(b.clipSegment([0, 0, -1], [0, 0, -2]), null);
+assert.deepEqual(b.clipSegment([0, 0, -1], [0, 0, 3])[0], [0, 0, b.NEAR]);
+assert.equal(b.scenes.length, 5);
+for (let t = 0; t < b.SCENE_SECONDS * 5; t += 0.37) {
+  const lines = b.frameLines(t, 1280, 720);
+  assert(lines.length > 0, `no lines at ${t}`);
+  assert(lines.every(l => l.slice(0, 4).every(Number.isFinite)), `bad line at ${t}`);
+}
+const strokes = [];
+const ctx = { clearRect() {}, beginPath() {}, moveTo() {}, lineTo() {}, stroke() { strokes.push(this.strokeStyle); } };
+const canvas = { clientWidth: 400, clientHeight: 300, width: 0, height: 0, getContext: () => ctx };
+const queue = [];
+let cancelled = 0;
+const changes = [];
+const abort = new AbortController();
+const motion = b.startBackdrop(canvas, { signal: abort.signal, frame: f => queue.push(f), stopFrame: () => cancelled++,
+  onChange: on => changes.push(on), ratio: () => 1 });
+assert.equal(canvas.width, 400);
+assert(strokes.length > 0);
+assert.equal(motion.playing(), true);
+queue.shift()(0);
+queue.shift()(500);
+assert(Math.abs(motion.time() - 0.1) < 1e-9);
+motion.toggle();
+assert.equal(motion.playing(), false);
+assert.equal(cancelled, 1);
+motion.toggle();
+assert.equal(motion.playing(), true);
+abort.abort();
+assert.equal(motion.playing(), false);
+assert.deepEqual(changes, [true, false, true]);
+const still = b.startBackdrop(canvas, { playing: false, frame: f => queue.push(f), onChange: on => changes.push(on), ratio: () => 1 });
+assert.equal(still.playing(), false);
+assert.equal(changes.at(-1), false);
+let raw = null;
+const store = () => ({ getItem: () => raw, setItem: (k, v) => { raw = v; } });
+writeSave({ settings: { ...readSave(store).settings, backdrop: false }, last: null }, store);
+assert.equal(readSave(store).settings.backdrop, false);
+writeSave({ settings: { ...readSave(store).settings, backdrop: true }, last: null }, store);
+assert.equal("backdrop" in readSave(store).settings, false);
+console.log("backdrop ok");
+"""
+
+
+class TitleBackdrop(unittest.TestCase):
+    def test_scenes_camera_and_stop_switch(self):
+        command = ["node", "--input-type=module", "--eval", BACKDROP_TEST]
+        run = subprocess.run(command, cwd=ROOT, text=True, encoding="utf-8", capture_output=True, timeout=60)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertIn("backdrop ok", run.stdout)
+
+    def test_title_screen_wires_the_backdrop(self):
+        shell = (PLAY / "shell.js").read_text(encoding="utf-8")
+        self.assertIn('import { startBackdrop } from "./backdrop.js";', shell)
+        self.assertIn("titleBackdrop(pending?.signal);", shell)
+        self.assertIn('"Stop the background animation"', shell)
+        css = (PLAY / "shell.css").read_text(encoding="utf-8")
+        self.assertIn(".backdrop-toggle {", css)
+        self.assertIn('.title-live[data-backdrop="on"] { animation: grid-slide', css)
+        self.assertIn(':root[data-reduced-motion="true"] .title-live[data-backdrop="on"] { animation: none; }', css)
+
+
+if __name__ == "__main__":
+    unittest.main()

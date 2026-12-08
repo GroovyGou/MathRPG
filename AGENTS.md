@@ -51,7 +51,7 @@ quests, raids, frames and invariants; what the kernel decides and what the game 
 | `web/play/workbench/` | `editor.js` (our Lean editor), `lean.js` (Lean tokens, symbol abbreviations), `tex.js` (our LaTeX → MathML preview), `scene.js` + `scene-templates.js` (argument scenes for Manim), `media.js`, `scratch.js`, `provider.js` (talks to the check provider) | JavaScript |
 | `web/world3d/` | the 3D world viewer and the atlas (WebGL) | JavaScript |
 | `web/index.html` | the encounters page (ε–δ games), embedded by the shell; its engine matches `world/encounter.py` through test vectors | HTML + JavaScript |
-| `server/` | the **check provider** (`play.py`): runs Lean checks, TeX and Manim jobs behind `/api/…` (`docs/specs/play-api-1.md`) | Python |
+| `server/` | the **check provider**: `play.py` runs Lean checks; `save.py` adds saving, the journal, TeX and Manim jobs; `upstream.py` adds upstream patches; all behind `/api/…` (`docs/specs/play-api-1.md`) | Python |
 | `video/` | the Manim renderer (`render.py` validates, `scene.py` draws) | Python |
 | `site/`, `tools/demo_site.py`, `tools/notes.py` | the static demo site and its result notes | Markdown, Python |
 | `tools/serve.py` | local web server for the game (no caching, forwards `/api/` to a provider) | Python |
@@ -99,8 +99,12 @@ then no test starts Lean. Without it, a Lean test runs only when `lake` and the 
 
 ## 5. The check provider (Lean, LaTeX and Manim jobs)
 
-`server/play.py --data DATA [--port 8801]` serves play-api-1. It runs untrusted proofs, so the reference setup runs it
-inside an isolated Linux sandbox (a WSL distribution on Windows) as an unprivileged user; `server/deploy.py` copies it
+`server/save.py --data DATA --play-data PLAYDATA [--port 8801]` serves play-api-1 with everything the workbench and
+the journal use: checks, saving, notes (TeX) and videos (Manim). `server/play.py` takes the same `--data` and `--port`
+but serves checks only and answers 501 to saving, notes and videos; `server/upstream.py` adds upstream patches on top
+of `save.py` when the data folder has the mirrors. `PLAYDATA` (the players' saved files) must be writable by the user
+that runs the provider and must not be inside a folder `tools/serve.py` serves. It runs untrusted proofs, so the
+reference setup runs it inside an isolated Linux sandbox (a WSL distribution on Windows) as an unprivileged user; `server/deploy.py` copies it
 there and `server/setup-check-sandbox.sh` prepares the sandbox. `tools/serve.py` forwards `/api/…` to
 `http://127.0.0.1:8801` (change it with `--provider`). Never run the provider as an administrator or with access to
 personal files. LaTeX needs `pdflatex` (TeX Live); videos need Manim Community in `/opt/manim` with FFmpeg.

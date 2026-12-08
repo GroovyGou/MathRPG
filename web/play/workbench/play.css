@@ -5,7 +5,7 @@
   overflow-wrap: anywhere;
 }
 .quest-screen section {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--hairline);
   margin-block: 1.25rem;
   overflow-wrap: anywhere;
 }
@@ -22,24 +22,24 @@
 .workbench-notes textarea {
   box-sizing: border-box;
   width: 100%;
-  background: var(--bg);
-  color: var(--ink);
-  border: 1px solid var(--line);
+  background: var(--surface-1);
+  color: var(--text);
+  border: 1px solid var(--border);
   padding: .5rem;
   resize: vertical;
 }
 
-.lean-file { font: .9rem/1.5rem ui-monospace, Consolas, monospace; }
-.lean-file label, #proof-help { font: .9rem/1.4 system-ui, sans-serif; }
+.lean-file { font: .9rem/1.5rem var(--font-data); }
+.lean-file label, #proof-help { font: .9rem/1.4 var(--font-ui); }
 .lean-locked, .lean-edit {
   display: grid;
   grid-template-columns: 4.5ch minmax(0, 1fr);
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
 }
 .lean-locked {
   overflow: auto;
   max-height: 12rem;
-  color: var(--dim);
+  color: var(--text-2);
 }
 .lean-locked[hidden] { display: none; }
 .lean-locked pre, .lean-input > * { padding: .35rem .5rem; }
@@ -54,8 +54,8 @@
   box-sizing: border-box;
   padding: .35rem .25ch;
   text-align: right;
-  border-inline-end: 1px solid var(--line);
-  color: var(--dim);
+  border-inline-end: 1px solid var(--hairline);
+  color: var(--text-2);
   overflow: hidden;
   white-space: nowrap;
 }
@@ -79,18 +79,18 @@
   border: 0;
   outline-offset: -2px;
   color: transparent;
-  caret-color: var(--ink);
+  caret-color: var(--text);
   background: transparent;
   resize: none;
   overflow: auto;
 }
 .lean-input textarea::selection { background: Highlight; color: HighlightText; }
-.lean-keyword { color: var(--accent); }
-.lean-comment { color: var(--dim); }
-.lean-string { color: var(--good); }
-.lean-sorry, [data-severity="error"] { color: var(--accent); text-decoration: underline; }
-[data-severity="warning"] { color: var(--accent); }
-.lean-match { background: var(--line); }
+.lean-keyword { color: var(--brand); }
+.lean-comment { color: var(--text-2); }
+.lean-string { color: var(--proved); }
+.lean-sorry, [data-severity="error"] { color: var(--fails); text-decoration: underline; }
+[data-severity="warning"] { color: var(--frame); }
+.lean-match { background: var(--hairline); }
 .workbench-code button { margin-block-start: 1rem; }
 .workbench-code button[aria-disabled="true"] { opacity: .65; }
 .check-verdict { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .25rem 1rem; }
@@ -102,7 +102,7 @@
 }
 
 .workbench-notes, .workbench-video, .journal-screen section {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--hairline);
   margin-block-start: 1.5rem;
   overflow-wrap: anywhere;
 }
@@ -116,7 +116,7 @@
 .notes-pages img { display: block; width: 100%; margin-block-end: .5rem; background: white; }
 .workbench-video label { display: block; margin-block: .4rem; }
 .workbench-video input, .workbench-video select { max-width: 100%; margin-inline-start: .5rem; }
-.argument-steps fieldset { margin-block: .75rem; border: 1px solid var(--line); }
+.argument-steps fieldset { margin-block: .75rem; border: 1px solid var(--border); }
 .workbench-videos video, .journal-screen video { display: block; width: min(100%, 45rem); margin-block: .75rem; }
 @media (max-width: 45rem) {
   .workbench-notes { grid-template-columns: minmax(0, 1fr); }
@@ -127,36 +127,36 @@
 .journal-screen.screen-card { width: min(100% - 2rem, 78rem); }
 .workbench-tools {
   position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: .4rem;
-  padding: .5rem 0; margin-block: 1rem; background: var(--bg); border-bottom: 1px solid var(--line);
+  padding: .5rem 0; margin-block: 1rem; background: var(--surface-0); border-bottom: 1px solid var(--hairline);
 }
 .workbench-screen button, .journal-screen button {
   font: inherit; font-size: .9rem; padding: .35rem .8rem; cursor: pointer;
-  color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: .3rem;
+  color: var(--text); background: transparent; border: 1px solid var(--border); border-radius: .3rem;
 }
-.workbench-screen button:hover:not(:disabled), .journal-screen button:hover:not(:disabled) { border-color: var(--accent); }
-.workbench-screen button[aria-disabled="true"] { color: var(--dim); border-style: dashed; }
+.workbench-screen button:hover:not(:disabled), .journal-screen button:hover:not(:disabled) { border-color: var(--interactive); box-shadow: var(--glow); }
+.workbench-screen button[aria-disabled="true"] { color: var(--text-2); border-style: dashed; }
 .workbench-screen button:disabled, .journal-screen button:disabled { opacity: .6; cursor: default; }
 .workbench-screen h2[tabindex], .journal-screen h2 { scroll-margin-top: 3.5rem; }
 .scratch-lean, .workbench-quests { margin-block-start: 1.5rem; }
 .scratch-lean .proof-actions, .workbench-notes .proof-actions, .workbench-video .proof-actions { margin-block: .75rem; }
 .workbench-notes { align-items: start; }
 .notes-side { min-width: 0; }
-.notes-preview h3 { margin: 0 0 .4rem; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+.notes-preview h3 { margin: 0 0 .4rem; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); }
 .tex-preview {
   min-height: 8rem; padding: .75rem 1rem; overflow-x: auto; overflow-wrap: anywhere;
   font: 1.02rem/1.6 Georgia, "Times New Roman", serif;
-  background: color-mix(in srgb, var(--bg) 90%, var(--ink)); border: 1px solid var(--line); border-radius: .4rem;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: .4rem;
 }
 .tex-preview p { margin: .5rem 0; }
 .tex-preview .tex-heading { font: 600 1.15rem Georgia, serif; margin: .25rem 0 .5rem; }
 .tex-preview h5.tex-heading { font-size: 1rem; }
 .tex-display { display: block; margin: .6rem 0; overflow-x: auto; }
 math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math, serif; }
-.tex-unknown { color: var(--accent); text-decoration: underline dotted; }
-.tex-mark { color: var(--accent); }
+.tex-unknown { color: var(--fails); text-decoration: underline dotted; }
+.tex-mark { color: var(--brand); }
 .lean-view {
   margin: 0; padding: .6rem .8rem; overflow: auto; max-height: 26rem; white-space: pre; tab-size: 2;
-  font: .88rem/1.5 ui-monospace, Consolas, monospace; border: 1px solid var(--line); border-radius: .4rem;
+  font: .88rem/1.5 var(--font-data); border: 1px solid var(--border); border-radius: .4rem;
 }
 .argument-pane { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
 @media (max-width: 50rem) { .argument-pane { grid-template-columns: minmax(0, 1fr); } }
@@ -181,9 +181,9 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math, 
 .scene-caption { margin: 0; text-align: center; color: #e8e2d2; }
 .scene-empty { font-size: 1rem; color: #a9a08b; }
 .scene-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-block-start: .5rem; }
-.scene-counter { color: var(--dim); font-size: .85rem; margin-inline-start: .25rem; }
-.journal-screen > section { border-top: 1px solid var(--line); margin-block-start: 1.5rem; }
-.journal-saved > section { border-top: 1px dashed var(--line); }
+.scene-counter { color: var(--text-2); font-size: .85rem; margin-inline-start: .25rem; }
+.journal-screen > section { border-top: 1px solid var(--hairline); margin-block-start: 1.5rem; }
+.journal-saved > section { border-top: 1px dashed var(--hairline); }
 .journal-view:not(:empty) { margin-block: .75rem; }
 .journal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
 .journal-grid article { min-width: 0; }
@@ -191,8 +191,8 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math, 
 .tex-display { overflow-y: hidden; padding-block: .15rem; }
 .tex-display mtd { padding-inline: .15em; }
 .workbench-video input, .workbench-video select, #scene-title {
-  font: inherit; font-size: .95rem; padding: .25rem .45rem; color: var(--ink); background: var(--bg);
-  border: 1px solid var(--line); border-radius: .25rem;
+  font: inherit; font-size: .95rem; padding: .25rem .45rem; color: var(--text); background: var(--surface-1);
+  border: 1px solid var(--border); border-radius: .25rem;
 }
 .workbench-video label { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; }
 .workbench-video label > :is(input, select) { margin-inline-start: 0; flex: 1 1 10rem; }
@@ -201,7 +201,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math, 
 /* The TeX preview as a page: white paper and black type like a PDF, or white on black (25.11) */
 .preview-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; margin-block-end: .5rem; }
 .preview-head h3 { margin: 0; }
-.page-toggle[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+.page-toggle[aria-pressed="true"] { color: var(--on-interactive); background: var(--interactive); border-color: var(--interactive); }
 .tex-preview[data-page] {
   --page: #ffffff; --type: #111111; --rule: #d9d6ce; --mark: #b3261e;
   box-sizing: border-box; max-width: 46rem; min-height: 12rem;
@@ -240,9 +240,9 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math, 
 .template-picker { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin-block: .25rem .75rem; }
 .template-picker label { font-weight: 600; }
 .template-picker select { flex: 1 1 14rem; }
-.scene-problems { margin: .5rem 0 0; padding-inline-start: 1.2rem; color: var(--accent); }
+.scene-problems { margin: .5rem 0 0; padding-inline-start: 1.2rem; color: var(--fails); }
 .scene-problems:empty { display: none; }
-.scene-ready { margin: .5rem 0 0; color: var(--good); }
+.scene-ready { margin: .5rem 0 0; color: var(--proved); }
 .scene-ready:empty { display: none; }
 .notes-side, .journal-grid article, .journal-view { container-type: inline-size; }
 @container (min-width: 34rem) { .tex-preview[data-page] { text-align: justify; } }
@@ -250,8 +250,8 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math, 
 
 /* The tool menu: one tool at a time, or all of them (28.11). Hidden panes keep their editors. */
 .workbench-tool-pane[hidden] { display: none; }
-.workbench-tools button[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
-.workbench-tools button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.workbench-tools button[aria-pressed="true"] { color: var(--on-interactive); background: var(--interactive); border-color: var(--interactive); }
+.workbench-tools button:focus-visible { outline: 2px solid var(--interactive); outline-offset: 2px; }
 .notes-preview .page-limits { margin: 0 0 .5rem; font-size: .85rem; max-width: 46rem; }
 @media (forced-colors: active) {
   .workbench-tools button[aria-pressed="true"] { forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight; }

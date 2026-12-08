@@ -1,4 +1,5 @@
 import { routeHash } from "./routes.js";
+import { isShowcase, showcasePanel } from "./showcase.js";
 import { loadQuest } from "./workbench/provider.js";
 
 const source = new URL("../../topology/flt-quests.json", import.meta.url);
@@ -106,7 +107,15 @@ export async function showQuest(root, args, { signal, map, level } = {}) {
     renderQuest(root, args, quest, { map, level });
     status.remove();
   } catch (error) {
-    if (!signal?.aborted) status.textContent = error.message;
+    if (signal?.aborted) return;
+    if (isShowcase() && args.world !== "flt") {
+      status.remove();
+      root.append(showcasePanel("Opening this quest", {
+        hint: "Open your own copy of MathRPG with its check provider to view and work on this quest.",
+      }));
+    } else {
+      status.textContent = error.message;
+    }
   }
 }
 

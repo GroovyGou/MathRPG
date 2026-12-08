@@ -26,5 +26,8 @@ rank/*.log
 /rank/mathlib-edges.tsv.xz
 /rank/mathlib-modules.tsv.xz
 
+# the aphorism lab's browser pack is generated output (world/aphorism_pack.py)
+/rank/aphorism-web/
+
 # Public tree: the world pages ship with this copy (tools/public_tree.py)
 !/worlds/*-world-3d.html

@@ -7,6 +7,7 @@ import { gameViewerHash, learn, legacyPage, mapScreens, menu, mywork, parseRoute
 import { clearProgress, readSave, resetSettings, showSettings, writeSave } from "./settings.js";
 import { topics } from "./help.js";
 import { showStories } from "./stories.js";
+import { showLab } from "./lab.js";
 import { showClaims } from "./claims.js";
 import { el, linkRaidQuests, showPanelQuest, showQuest, usePlayStyles } from "./quest.js";
 import { showWorkbench } from "./workbench/index.js";
@@ -14,6 +15,8 @@ import { renderScratch } from "./workbench/scratch.js";
 import { showJournal } from "./journal.js";
 import { mountConsole } from "./console.js";
 import { createLessonGuide } from "./lessons.js";
+import { watchLoading } from "./loader.js";
+import { startBackdrop } from "./backdrop.js";
 
 const title = "MathRPG: Army of Truth";
 const subtitle = "Platonist Playground";   // since 25.11.2026 (was "neo-Platonist's Playground", 23.11)
@@ -23,6 +26,8 @@ const instructions = document.createElement("aside");
 instructions.className = "lesson-guide";
 instructions.setAttribute("aria-label", "Lesson guide");
 main.replaceChildren(instructions, screen);
+const loader = document.getElementById("loader");
+if (loader) watchLoading(main, loader);
 const guide = createLessonGuide(instructions, screen, hash => { location.hash = hash; });
 const save = readSave();
 const canvas = document.createElement("canvas");
@@ -119,7 +124,8 @@ function showTrail() {
 }
 
 function applyTheme() {
-  document.documentElement.dataset.theme = save.settings.theme;
+  document.documentElement.dataset.theme = "dark";
+  document.documentElement.dataset.reducedMotion = String(save.settings.reducedMotion === true);
 }
 
 function remember(hash, route) {
@@ -204,6 +210,54 @@ function home() {
   cog.title = label;
   cog.innerHTML = cogIcon;
   root.append(navigation, cog, studio);
+  titleBackdrop(pending?.signal);
+}
+
+const pauseIcon = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="currentColor">
+  <rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`;
+const playIcon = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="currentColor">
+  <path d="M8 5.5v13l10.5-6.5z"/></svg>`;
+
+function titleBackdrop(signal) {
+  const body = document.body;
+  const canvas = el("canvas", null, { class: "title-backdrop", "aria-hidden": "true" });
+  const button = el("button", null, { class: "backdrop-toggle", type: "button" });
+  body.append(canvas, button);
+  body.classList.add("title-live");
+  const style = getComputedStyle(document.documentElement);
+  const colors = ["--interactive", "--brand"].map(name => style.getPropertyValue(name).trim() || undefined);
+  const reduced = save.settings.reducedMotion === true || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const show = on => {
+    const label = on ? "Stop the background animation" : "Play the background animation";
+    button.setAttribute("aria-label", label);
+    button.title = label;
+    button.innerHTML = on ? pauseIcon : playIcon;
+    body.dataset.backdrop = on ? "on" : "off";
+  };
+  const motion = startBackdrop(canvas, { playing: !reduced && save.settings.backdrop !== false, signal,
+    colors: colors[0] ? colors : undefined, onChange: show });
+  button.addEventListener("click", () => {
+    motion.toggle();
+    if (motion.playing()) delete save.settings.backdrop;
+    else save.settings.backdrop = false;
+    writeSave(save);
+  });
+  let resume = false;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      resume = motion.playing();
+      motion.pause();
+    } else if (resume) {
+      resume = false;
+      motion.play();
+    }
+  }, { signal });
+  signal?.addEventListener("abort", () => {
+    canvas.remove();
+    button.remove();
+    body.classList.remove("title-live");
+    delete body.dataset.backdrop;
+  }, { once: true });
 }
 
 // Learn and My work: a short list of screens, each with one line on what it is for.
@@ -291,6 +345,7 @@ function openViewer(route, previous) {
   attachRaidLayer(viewer);
   viewer.querySelector("#view-toggles")?.append(tools.toggle);
   tools.sync();
+  if (!wasViewer) tools.refresh();
   if (route.name === "atlas") showAtlasRaids(viewer);
   syncRaidLayer();
   void mounted.then(() => {
@@ -480,7 +535,7 @@ function createTools() {
   head.append(el("h2", "Tools", { id: "tools-title", tabindex: "-1" }), close);
   const tabs = el("div", null, { role: "tablist", "aria-label": "Tools" });
   const panels = [];
-  const filled = new Set();
+  let controller = null;
   const fill = {
     workbench(panel) {
       panel.append(el("p", "Your scratch Lean file, LaTeX notes and video scene, beside the map. Quests and their " +
@@ -489,8 +544,18 @@ function createTools() {
       panel.append(body);
       renderScratch(body);
     },
-    journal(panel) { void showJournal(panel); },
+    journal(panel, signal) { void showJournal(panel, { signal }); },
   };
+  function refill(id, panel) {
+    controller?.abort();
+    controller = new AbortController();
+    usePlayStyles();
+    panel.replaceChildren();
+    fill[id](panel, controller.signal);
+  }
+  function current() {
+    return panels.find(([, tab]) => tab.getAttribute("aria-selected") === "true")?.[0];
+  }
   for (const [id, label] of [["workbench", "Workbench"], ["journal", "Journal"]]) {
     const tab = el("button", label, { role: "tab", id: `tools-tab-${id}`, "aria-controls": `tools-${id}` });
     const panel = el("div", null, { role: "tabpanel", id: `tools-${id}`, "aria-labelledby": tab.id, class: "tools-panel" });
@@ -513,20 +578,20 @@ function createTools() {
       tab.setAttribute("aria-selected", on);
       tab.tabIndex = on ? 0 : -1;
       panel.hidden = !on;
-      if (on && !filled.has(other)) {
-        filled.add(other);
-        usePlayStyles();
-        fill[other](panel);
-      }
+      if (on) refill(other, panel);
     }
   }
   function open(on, focus = true) {
     drawer.hidden = !on;
     toggle.setAttribute("aria-pressed", on);
     if (on) {
-      if (!panels.some(([, tab]) => tab.getAttribute("aria-selected") === "true")) select("workbench");
+      select(current() ?? "workbench");
       if (focus) drawer.querySelector("h2").focus();
-    } else if (focus && toggle.isConnected) toggle.focus();
+    } else {
+      controller?.abort();
+      controller = null;
+      if (focus && toggle.isConnected) toggle.focus();
+    }
   }
   toggle.onclick = () => open(drawer.hidden);
   close.onclick = () => open(false);
@@ -542,7 +607,11 @@ function createTools() {
     event.preventDefault();
     open(drawer.hidden);
   });
-  return { drawer, toggle, sync: () => toggle.setAttribute("aria-pressed", !drawer.hidden) };
+  const refresh = () => {
+    const id = current();
+    if (!drawer.hidden && id) select(id);
+  };
+  return { drawer, toggle, refresh, sync: () => toggle.setAttribute("aria-pressed", !drawer.hidden) };
 }
 
 function openEncounter(previous) {
@@ -589,7 +658,7 @@ function openEncounter(previous) {
 function syncEncounter() {
   const sync = frame?.contentWindow?.showGameEncounter;
   if (sync) {
-    const found = sync(renderedRoute.args.id, save.settings.theme);
+    const found = sync(renderedRoute.args.id, "dark");
     screen.querySelector("[role=status]").textContent = found ? "" : "Encounter not found. Choose one from the list.";
   }
 }
@@ -803,6 +872,7 @@ function openScreen(route, visit) {
     case "raids":
     case "raid": return void openRaid(route, visit);
     case "stories": return void showStories(card("Aphorisms and frames"), { signal: pending.signal });
+    case "lab": return void showLab(card("Aphorism lab"), { signal: pending.signal, query: route.query });
     case "claims": return void showClaims(card("Claims"), { signal: pending.signal });
     case "help":
     case "helpTopic": return help(route);

@@ -1,0 +1,1190 @@
+{
+ "format": "mathrpg-aphorism-proof/1",
+ "id": "one-plus-one",
+ "theorem": "(1 : ℕ) + 1 = 2",
+ "length": "number of checkpoints (sentences) in a chain that the closer bridges within the heartbeat budget",
+ "checkpoints": [
+  {
+   "index": 0,
+   "statement": "(1 : ℕ) = Nat.succ 0",
+   "sentence": "One is the successor of zero.",
+   "source": "written by hand",
+   "appended": false,
+   "elaborates": true
+  },
+  {
+   "index": 1,
+   "statement": "(2 : ℕ) = Nat.succ 1",
+   "sentence": "Two is the successor of one.",
+   "source": "written by hand",
+   "appended": false,
+   "elaborates": true
+  },
+  {
+   "index": 2,
+   "statement": "∀ n : ℕ, n + 1 = Nat.succ n",
+   "sentence": "Adding one to a number gives its successor.",
+   "source": "written by hand",
+   "appended": false,
+   "elaborates": true
+  },
+  {
+   "index": 3,
+   "statement": "(1 : ℕ) + 1 = Nat.succ 1",
+   "sentence": "So one plus one is the successor of one.",
+   "source": "written by hand",
+   "appended": false,
+   "elaborates": true
+  },
+  {
+   "index": 4,
+   "statement": "(1 : ℕ) + 1 = 2",
+   "sentence": "So one plus one is two.",
+   "source": "the theorem",
+   "appended": false,
+   "elaborates": true
+  }
+ ],
+ "opens": [],
+ "imports": [
+  "Mathlib"
+ ],
+ "frames": [
+  {
+   "closer": "simp",
+   "tactic": "simp",
+   "budget": 500,
+   "order": "left-to-right",
+   "closes": true,
+   "k": 1,
+   "chain": [
+    4
+   ],
+   "dropped": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "necessity": [
+    {
+     "checkpoint": 4,
+     "necessary": true,
+     "theorem": true
+    }
+   ],
+   "all_necessary": true
+  },
+  {
+   "closer": "simp",
+   "tactic": "simp",
+   "budget": 500,
+   "order": "right-to-left",
+   "closes": true,
+   "k": 1,
+   "chain": [
+    4
+   ],
+   "dropped": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "necessity": [
+    {
+     "checkpoint": 4,
+     "necessary": true,
+     "theorem": true
+    }
+   ],
+   "all_necessary": true
+  },
+  {
+   "closer": "simp",
+   "tactic": "simp",
+   "budget": 200000,
+   "order": "left-to-right",
+   "closes": true,
+   "k": 1,
+   "chain": [
+    4
+   ],
+   "dropped": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "necessity": [
+    {
+     "checkpoint": 4,
+     "necessary": true,
+     "theorem": true
+    }
+   ],
+   "all_necessary": true
+  },
+  {
+   "closer": "simp",
+   "tactic": "simp",
+   "budget": 200000,
+   "order": "right-to-left",
+   "closes": true,
+   "k": 1,
+   "chain": [
+    4
+   ],
+   "dropped": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "necessity": [
+    {
+     "checkpoint": 4,
+     "necessary": true,
+     "theorem": true
+    }
+   ],
+   "all_necessary": true
+  },
+  {
+   "closer": "simp [*]",
+   "tactic": "simp [*]",
+   "budget": 500,
+   "order": "left-to-right",
+   "closes": false,
+   "k": null,
+   "chain": null,
+   "dropped": [],
+   "necessity": [],
+   "failing_targets": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "closer": "simp [*]",
+   "tactic": "simp [*]",
+   "budget": 500,
+   "order": "right-to-left",
+   "closes": false,
+   "k": null,
+   "chain": null,
+   "dropped": [],
+   "necessity": [],
+   "failing_targets": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "closer": "simp [*]",
+   "tactic": "simp [*]",
+   "budget": 200000,
+   "order": "left-to-right",
+   "closes": false,
+   "k": null,
+   "chain": null,
+   "dropped": [],
+   "necessity": [],
+   "failing_targets": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "closer": "simp [*]",
+   "tactic": "simp [*]",
+   "budget": 200000,
+   "order": "right-to-left",
+   "closes": false,
+   "k": null,
+   "chain": null,
+   "dropped": [],
+   "necessity": [],
+   "failing_targets": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "closer": "aesop",
+   "tactic": "aesop",
+   "budget": 500,
+   "order": "left-to-right",
+   "closes": false,
+   "k": null,
+   "chain": null,
+   "dropped": [],
+   "necessity": [],
+   "failing_targets": [
+    3,
+    4
+   ]
+  },
+  {
+   "closer": "aesop",
+   "tactic": "aesop",
+   "budget": 500,
+   "order": "right-to-left",
+   "closes": false,
+   "k": null,
+   "chain": null,
+   "dropped": [],
+   "necessity": [],
+   "failing_targets": [
+    3,
+    4
+   ]
+  },
+  {
+   "closer": "aesop",
+   "tactic": "aesop",
+   "budget": 200000,
+   "order": "left-to-right",
+   "closes": false,
+   "k": null,
+   "chain": null,
+   "dropped": [],
+   "necessity": [],
+   "failing_targets": [
+    3,
+    4
+   ]
+  },
+  {
+   "closer": "aesop",
+   "tactic": "aesop",
+   "budget": 200000,
+   "order": "right-to-left",
+   "closes": false,
+   "k": null,
+   "chain": null,
+   "dropped": [],
+   "necessity": [],
+   "failing_targets": [
+    3,
+    4
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "closer": "simp",
+   "budget": 500,
+   "k_by_order": {
+    "left-to-right": 1,
+    "right-to-left": 1
+   },
+   "spread": [
+    1,
+    1
+   ]
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "k_by_order": {
+    "left-to-right": 1,
+    "right-to-left": 1
+   },
+   "spread": [
+    1,
+    1
+   ]
+  },
+  {
+   "closer": "simp [*]",
+   "budget": 500,
+   "k_by_order": {
+    "left-to-right": null,
+    "right-to-left": null
+   },
+   "spread": null
+  },
+  {
+   "closer": "simp [*]",
+   "budget": 200000,
+   "k_by_order": {
+    "left-to-right": null,
+    "right-to-left": null
+   },
+   "spread": null
+  },
+  {
+   "closer": "aesop",
+   "budget": 500,
+   "k_by_order": {
+    "left-to-right": null,
+    "right-to-left": null
+   },
+   "spread": null
+  },
+  {
+   "closer": "aesop",
+   "budget": 200000,
+   "k_by_order": {
+    "left-to-right": null,
+    "right-to-left": null
+   },
+   "spread": null
+  }
+ ],
+ "gaps": [
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [],
+   "target": 0,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    0
+   ],
+   "target": 1,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    0,
+    1
+   ],
+   "target": 2,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    0,
+    1,
+    2
+   ],
+   "target": 3,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [],
+   "target": 0,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    0
+   ],
+   "target": 1,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    0,
+    1
+   ],
+   "target": 2,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    0,
+    1,
+    2
+   ],
+   "target": 3,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp [*]",
+   "budget": 500,
+   "hypotheses": [],
+   "target": 0,
+   "closes": true
+  },
+  {
+   "closer": "simp [*]",
+   "budget": 500,
+   "hypotheses": [
+    0
+   ],
+   "target": 1,
+   "closes": false,
+   "error": "Tactic `simp` failed with a nested error: maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "closer": "simp [*]",
+   "budget": 500,
+   "hypotheses": [
+    0,
+    1
+   ],
+   "target": 2,
+   "closes": false,
+   "error": "Tactic `simp` failed with a nested error: maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "closer": "simp [*]",
+   "budget": 500,
+   "hypotheses": [
+    0,
+    1,
+    2
+   ],
+   "target": 3,
+   "closes": false,
+   "error": "Tactic `simp` failed with a nested error: maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "closer": "simp [*]",
+   "budget": 500,
+   "hypotheses": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "target": 4,
+   "closes": false,
+   "error": "Tactic `simp` failed with a nested error: maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "closer": "simp [*]",
+   "budget": 200000,
+   "hypotheses": [],
+   "target": 0,
+   "closes": true
+  },
+  {
+   "closer": "simp [*]",
+   "budget": 200000,
+   "hypotheses": [
+    0
+   ],
+   "target": 1,
+   "closes": false,
+   "error": "Tactic `simp` failed with a nested error: maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "closer": "simp [*]",
+   "budget": 200000,
+   "hypotheses": [
+    0,
+    1
+   ],
+   "target": 2,
+   "closes": false,
+   "error": "Tactic `simp` failed with a nested error: maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "closer": "simp [*]",
+   "budget": 200000,
+   "hypotheses": [
+    0,
+    1,
+    2
+   ],
+   "target": 3,
+   "closes": false,
+   "error": "Tactic `simp` failed with a nested error: maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "closer": "simp [*]",
+   "budget": 200000,
+   "hypotheses": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "target": 4,
+   "closes": false,
+   "error": "Tactic `simp` failed with a nested error: maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "closer": "aesop",
+   "budget": 500,
+   "hypotheses": [],
+   "target": 0,
+   "closes": true
+  },
+  {
+   "closer": "aesop",
+   "budget": 500,
+   "hypotheses": [
+    0
+   ],
+   "target": 1,
+   "closes": true
+  },
+  {
+   "closer": "aesop",
+   "budget": 500,
+   "hypotheses": [
+    0,
+    1
+   ],
+   "target": 2,
+   "closes": true
+  },
+  {
+   "closer": "aesop",
+   "budget": 500,
+   "hypotheses": [
+    0,
+    1,
+    2
+   ],
+   "target": 3,
+   "closes": false,
+   "error": "Tactic `simp` failed with a nested error: maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "closer": "aesop",
+   "budget": 500,
+   "hypotheses": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "target": 4,
+   "closes": false,
+   "error": "Tactic `simp` failed with a nested error: maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "closer": "aesop",
+   "budget": 200000,
+   "hypotheses": [],
+   "target": 0,
+   "closes": true
+  },
+  {
+   "closer": "aesop",
+   "budget": 200000,
+   "hypotheses": [
+    0
+   ],
+   "target": 1,
+   "closes": true
+  },
+  {
+   "closer": "aesop",
+   "budget": 200000,
+   "hypotheses": [
+    0,
+    1
+   ],
+   "target": 2,
+   "closes": true
+  },
+  {
+   "closer": "aesop",
+   "budget": 200000,
+   "hypotheses": [
+    0,
+    1,
+    2
+   ],
+   "target": 3,
+   "closes": false,
+   "error": "Tactic `simp` failed with a nested error: maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "closer": "aesop",
+   "budget": 200000,
+   "hypotheses": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "target": 4,
+   "closes": false,
+   "error": "Tactic `simp` failed with a nested error: maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information"
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [],
+   "target": 1,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    1
+   ],
+   "target": 2,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    1,
+    2
+   ],
+   "target": 3,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    1,
+    2,
+    3
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    0
+   ],
+   "target": 2,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    0,
+    2
+   ],
+   "target": 3,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    0,
+    2,
+    3
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    0,
+    1
+   ],
+   "target": 3,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    0,
+    1,
+    3
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    0,
+    1,
+    2
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [],
+   "target": 1,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    1
+   ],
+   "target": 2,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    1,
+    2
+   ],
+   "target": 3,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    1,
+    2,
+    3
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    0
+   ],
+   "target": 2,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    0,
+    2
+   ],
+   "target": 3,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    0,
+    2,
+    3
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    0,
+    1
+   ],
+   "target": 3,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    0,
+    1,
+    3
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    0,
+    1,
+    2
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [],
+   "target": 2,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    2
+   ],
+   "target": 3,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    2,
+    3
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    1
+   ],
+   "target": 3,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    1,
+    3
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    1,
+    2
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    0,
+    1
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    0,
+    2
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [],
+   "target": 2,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    2
+   ],
+   "target": 3,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    2,
+    3
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    1
+   ],
+   "target": 3,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    1,
+    3
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    1,
+    2
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    0,
+    1
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    0,
+    2
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [],
+   "target": 3,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    3
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    2
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    0
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [
+    1
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [],
+   "target": 3,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    3
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    2
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    0
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [
+    1
+   ],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 500,
+   "hypotheses": [],
+   "target": 4,
+   "closes": true
+  },
+  {
+   "closer": "simp",
+   "budget": 200000,
+   "hypotheses": [],
+   "target": 4,
+   "closes": true
+  }
+ ],
+ "rounds": 6,
+ "runs": [
+  {
+   "run": 1,
+   "gaps": 30,
+   "seconds": 15.2,
+   "exit": 1,
+   "command": [
+    "lake",
+    "env",
+    "lean",
+    "--json",
+    "AphorismProof.lean"
+   ],
+   "source_sha256": "9b4e146f6d5065f8228574b5f1112a553db8b3a1d03e0ed6fb3cf8ad95ff2343",
+   "source": "import Mathlib\nexample : Prop := ((1 : ℕ) = Nat.succ 0)\nexample : Prop := ((2 : ℕ) = Nat.succ 1)\nexample : Prop := (∀ n : ℕ, n + 1 = Nat.succ n)\nexample : Prop := ((1 : ℕ) + 1 = Nat.succ 1)\nexample : Prop := ((1 : ℕ) + 1 = 2)\nset_option maxHeartbeats 500 in example : ((1 : ℕ) = Nat.succ 0) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) : ((2 : ℕ) = Nat.succ 1) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) : (∀ n : ℕ, n + 1 = Nat.succ n) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) (hyp_3 : (∀ n : ℕ, n + 1 = Nat.succ n)) : ((1 : ℕ) + 1 = Nat.succ 1) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) (hyp_3 : (∀ n : ℕ, n + 1 = Nat.succ n)) (hyp_4 : ((1 : ℕ) + 1 = Nat.succ 1)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 200000 in example : ((1 : ℕ) = Nat.succ 0) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) : ((2 : ℕ) = Nat.succ 1) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) : (∀ n : ℕ, n + 1 = Nat.succ n) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) (hyp_3 : (∀ n : ℕ, n + 1 = Nat.succ n)) : ((1 : ℕ) + 1 = Nat.succ 1) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) (hyp_3 : (∀ n : ℕ, n + 1 = Nat.succ n)) (hyp_4 : ((1 : ℕ) + 1 = Nat.succ 1)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 500 in example : ((1 : ℕ) = Nat.succ 0) := by simp [*]\nset_option maxHeartbeats 500 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) : ((2 : ℕ) = Nat.succ 1) := by simp [*]\nset_option maxHeartbeats 500 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) : (∀ n : ℕ, n + 1 = Nat.succ n) := by simp [*]\nset_option maxHeartbeats 500 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) (hyp_3 : (∀ n : ℕ, n + 1 = Nat.succ n)) : ((1 : ℕ) + 1 = Nat.succ 1) := by simp [*]\nset_option maxHeartbeats 500 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) (hyp_3 : (∀ n : ℕ, n + 1 = Nat.succ n)) (hyp_4 : ((1 : ℕ) + 1 = Nat.succ 1)) : ((1 : ℕ) + 1 = 2) := by simp [*]\nset_option maxHeartbeats 200000 in example : ((1 : ℕ) = Nat.succ 0) := by simp [*]\nset_option maxHeartbeats 200000 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) : ((2 : ℕ) = Nat.succ 1) := by simp [*]\nset_option maxHeartbeats 200000 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) : (∀ n : ℕ, n + 1 = Nat.succ n) := by simp [*]\nset_option maxHeartbeats 200000 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) (hyp_3 : (∀ n : ℕ, n + 1 = Nat.succ n)) : ((1 : ℕ) + 1 = Nat.succ 1) := by simp [*]\nset_option maxHeartbeats 200000 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) (hyp_3 : (∀ n : ℕ, n + 1 = Nat.succ n)) (hyp_4 : ((1 : ℕ) + 1 = Nat.succ 1)) : ((1 : ℕ) + 1 = 2) := by simp [*]\nset_option maxHeartbeats 500 in example : ((1 : ℕ) = Nat.succ 0) := by aesop\nset_option maxHeartbeats 500 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) : ((2 : ℕ) = Nat.succ 1) := by aesop\nset_option maxHeartbeats 500 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) : (∀ n : ℕ, n + 1 = Nat.succ n) := by aesop\nset_option maxHeartbeats 500 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) (hyp_3 : (∀ n : ℕ, n + 1 = Nat.succ n)) : ((1 : ℕ) + 1 = Nat.succ 1) := by aesop\nset_option maxHeartbeats 500 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) (hyp_3 : (∀ n : ℕ, n + 1 = Nat.succ n)) (hyp_4 : ((1 : ℕ) + 1 = Nat.succ 1)) : ((1 : ℕ) + 1 = 2) := by aesop\nset_option maxHeartbeats 200000 in example : ((1 : ℕ) = Nat.succ 0) := by aesop\nset_option maxHeartbeats 200000 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) : ((2 : ℕ) = Nat.succ 1) := by aesop\nset_option maxHeartbeats 200000 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) : (∀ n : ℕ, n + 1 = Nat.succ n) := by aesop\nset_option maxHeartbeats 200000 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) (hyp_3 : (∀ n : ℕ, n + 1 = Nat.succ n)) : ((1 : ℕ) + 1 = Nat.succ 1) := by aesop\nset_option maxHeartbeats 200000 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) (hyp_3 : (∀ n : ℕ, n + 1 = Nat.succ n)) (hyp_4 : ((1 : ℕ) + 1 = Nat.succ 1)) : ((1 : ℕ) + 1 = 2) := by aesop\n#print \"aphorism-proof-end 81a820572e1c3353\"\n"
+  },
+  {
+   "run": 2,
+   "gaps": 20,
+   "seconds": 14.5,
+   "exit": 0,
+   "command": [
+    "lake",
+    "env",
+    "lean",
+    "--json",
+    "AphorismProof.lean"
+   ],
+   "source_sha256": "26d4e1826e1c299d4e83297f0c04e652c85db3df31488b8cc2d17e9959e95aea",
+   "source": "import Mathlib\nset_option maxHeartbeats 500 in example : ((2 : ℕ) = Nat.succ 1) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : ((2 : ℕ) = Nat.succ 1)) : (∀ n : ℕ, n + 1 = Nat.succ n) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : ((2 : ℕ) = Nat.succ 1)) (hyp_2 : (∀ n : ℕ, n + 1 = Nat.succ n)) : ((1 : ℕ) + 1 = Nat.succ 1) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : ((2 : ℕ) = Nat.succ 1)) (hyp_2 : (∀ n : ℕ, n + 1 = Nat.succ n)) (hyp_3 : ((1 : ℕ) + 1 = Nat.succ 1)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) : (∀ n : ℕ, n + 1 = Nat.succ n) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : (∀ n : ℕ, n + 1 = Nat.succ n)) : ((1 : ℕ) + 1 = Nat.succ 1) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : (∀ n : ℕ, n + 1 = Nat.succ n)) (hyp_3 : ((1 : ℕ) + 1 = Nat.succ 1)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) : ((1 : ℕ) + 1 = Nat.succ 1) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) (hyp_3 : ((1 : ℕ) + 1 = Nat.succ 1)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) (hyp_3 : (∀ n : ℕ, n + 1 = Nat.succ n)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 200000 in example : ((2 : ℕ) = Nat.succ 1) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : ((2 : ℕ) = Nat.succ 1)) : (∀ n : ℕ, n + 1 = Nat.succ n) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : ((2 : ℕ) = Nat.succ 1)) (hyp_2 : (∀ n : ℕ, n + 1 = Nat.succ n)) : ((1 : ℕ) + 1 = Nat.succ 1) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : ((2 : ℕ) = Nat.succ 1)) (hyp_2 : (∀ n : ℕ, n + 1 = Nat.succ n)) (hyp_3 : ((1 : ℕ) + 1 = Nat.succ 1)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) : (∀ n : ℕ, n + 1 = Nat.succ n) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : (∀ n : ℕ, n + 1 = Nat.succ n)) : ((1 : ℕ) + 1 = Nat.succ 1) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : (∀ n : ℕ, n + 1 = Nat.succ n)) (hyp_3 : ((1 : ℕ) + 1 = Nat.succ 1)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) : ((1 : ℕ) + 1 = Nat.succ 1) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) (hyp_3 : ((1 : ℕ) + 1 = Nat.succ 1)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) (hyp_3 : (∀ n : ℕ, n + 1 = Nat.succ n)) : ((1 : ℕ) + 1 = 2) := by simp\n#print \"aphorism-proof-end a76dabf602d72774\"\n"
+  },
+  {
+   "run": 3,
+   "gaps": 16,
+   "seconds": 14.4,
+   "exit": 0,
+   "command": [
+    "lake",
+    "env",
+    "lean",
+    "--json",
+    "AphorismProof.lean"
+   ],
+   "source_sha256": "c291a939c59fc1e00f2b73808100301dc16ff0aa0b7a76a8f5ee9daac3b2e26d",
+   "source": "import Mathlib\nset_option maxHeartbeats 500 in example : (∀ n : ℕ, n + 1 = Nat.succ n) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : (∀ n : ℕ, n + 1 = Nat.succ n)) : ((1 : ℕ) + 1 = Nat.succ 1) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : (∀ n : ℕ, n + 1 = Nat.succ n)) (hyp_2 : ((1 : ℕ) + 1 = Nat.succ 1)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : ((2 : ℕ) = Nat.succ 1)) : ((1 : ℕ) + 1 = Nat.succ 1) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : ((2 : ℕ) = Nat.succ 1)) (hyp_2 : ((1 : ℕ) + 1 = Nat.succ 1)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : ((2 : ℕ) = Nat.succ 1)) (hyp_2 : (∀ n : ℕ, n + 1 = Nat.succ n)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : (∀ n : ℕ, n + 1 = Nat.succ n)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 200000 in example : (∀ n : ℕ, n + 1 = Nat.succ n) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : (∀ n : ℕ, n + 1 = Nat.succ n)) : ((1 : ℕ) + 1 = Nat.succ 1) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : (∀ n : ℕ, n + 1 = Nat.succ n)) (hyp_2 : ((1 : ℕ) + 1 = Nat.succ 1)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : ((2 : ℕ) = Nat.succ 1)) : ((1 : ℕ) + 1 = Nat.succ 1) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : ((2 : ℕ) = Nat.succ 1)) (hyp_2 : ((1 : ℕ) + 1 = Nat.succ 1)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : ((2 : ℕ) = Nat.succ 1)) (hyp_2 : (∀ n : ℕ, n + 1 = Nat.succ n)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : ((2 : ℕ) = Nat.succ 1)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) (hyp_2 : (∀ n : ℕ, n + 1 = Nat.succ n)) : ((1 : ℕ) + 1 = 2) := by simp\n#print \"aphorism-proof-end 9ebca3a164225ee3\"\n"
+  },
+  {
+   "run": 4,
+   "gaps": 10,
+   "seconds": 14.4,
+   "exit": 0,
+   "command": [
+    "lake",
+    "env",
+    "lean",
+    "--json",
+    "AphorismProof.lean"
+   ],
+   "source_sha256": "5e108755e943f3c7ad22f1ba676f648e1c85a443ed2417fecf524ad713153585",
+   "source": "import Mathlib\nset_option maxHeartbeats 500 in example : ((1 : ℕ) + 1 = Nat.succ 1) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : ((1 : ℕ) + 1 = Nat.succ 1)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : (∀ n : ℕ, n + 1 = Nat.succ n)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 500 in example (hyp_1 : ((2 : ℕ) = Nat.succ 1)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 200000 in example : ((1 : ℕ) + 1 = Nat.succ 1) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : ((1 : ℕ) + 1 = Nat.succ 1)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : (∀ n : ℕ, n + 1 = Nat.succ n)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : ((1 : ℕ) = Nat.succ 0)) : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 200000 in example (hyp_1 : ((2 : ℕ) = Nat.succ 1)) : ((1 : ℕ) + 1 = 2) := by simp\n#print \"aphorism-proof-end 0f291d6954a65fe2\"\n"
+  },
+  {
+   "run": 5,
+   "gaps": 2,
+   "seconds": 14.4,
+   "exit": 0,
+   "command": [
+    "lake",
+    "env",
+    "lean",
+    "--json",
+    "AphorismProof.lean"
+   ],
+   "source_sha256": "d5e5e6586c676e94556ef5329f838f65916b05f55cc7b31f62f6bce6d1fe8633",
+   "source": "import Mathlib\nset_option maxHeartbeats 500 in example : ((1 : ℕ) + 1 = 2) := by simp\nset_option maxHeartbeats 200000 in example : ((1 : ℕ) + 1 = 2) := by simp\n#print \"aphorism-proof-end 22077510da7b0c30\"\n"
+  }
+ ],
+ "seconds": 74.7,
+ "notes": [
+  "k is an upper bound from a greedy merge in the stated order, never a claimed minimum",
+  "every number here comes from the Lean runs listed in runs",
+  "a sentence's faithfulness to its statement is the player's choice and is not judged"
+ ],
+ "versions": {
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+ },
+ "spec": "lab/specs/one-plus-one.toml"
+}

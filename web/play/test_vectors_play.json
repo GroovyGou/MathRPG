@@ -2,7 +2,7 @@
   "menu": {
     "main": [["Play", "atlas"], ["Learn", "learn"], ["My work", "mywork"]],
     "settings": ["Settings", "settings"],
-    "learn": [["Lessons", "lessons"], ["Encounters", "encounters"], ["Aphorisms and frames", "stories"], ["Claims", "claims"], ["Help", "help"]],
+    "learn": [["Lessons", "lessons"], ["Encounters", "encounters"], ["Aphorisms and frames", "stories"], ["Aphorism lab", "lab"], ["Claims", "claims"], ["Help", "help"]],
     "mywork": [["Journal", "journal"], ["Workbench", "workbench"]],
     "play": [
       [null, "#/atlas"], ["", "#/atlas"], ["#/", "#/atlas"], ["#/bogus", "#/atlas"], ["world/ivt", "#/atlas"],
@@ -37,6 +37,7 @@
         ["#/encounters", [["Menu", "#/"], ["Learn", "#/learn"], ["Encounters", null]]],
         ["#/encounter/square", [["Menu", "#/"], ["Learn", "#/learn"], ["Encounters", "#/encounters"], ["square", null]]],
         ["#/stories", [["Menu", "#/"], ["Learn", "#/learn"], ["Aphorisms and frames", null]]],
+        ["#/lab", [["Menu", "#/"], ["Learn", "#/learn"], ["Aphorism lab", null]]],
         ["#/claims", [["Menu", "#/"], ["Learn", "#/learn"], ["Claims", null]]],
         ["#/help", [["Menu", "#/"], ["Learn", "#/learn"], ["Help", null]]],
         ["#/help/controls", [["Menu", "#/"], ["Learn", "#/learn"], ["Help", "#/help"], ["Controls", null]]],

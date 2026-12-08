@@ -4,8 +4,10 @@
  "kind": "essay",
  "title": "What rank tells about very large proofs, and what stays with people",
  "title_tr": "Rank çok büyük ispatlar hakkında ne söylüyor, ne insanda kalıyor",
+ "title_de": "Was Rang über sehr große Beweise sagt und was bei den Menschen bleibt",
  "summary": "The Riemann hypothesis formalisation stands on {{results.rh_own_places}} places of its own, more than twice all of Mathlib, and {{results.rh_own_above_mathlib}} of them stand higher than anything in Mathlib. Rank makes such size visible; whether the statement says the right thing is still for people to judge.",
  "summary_tr": "Riemann hipotezi formalleştirmesi kendine ait {{results.rh_own_places}} yerin üzerinde duruyor; bu, Mathlib'in tamamının iki katından fazla ve {{results.rh_own_above_mathlib}} tanesi Mathlib'deki her şeyden yukarıda. Rank bu büyüklüğü görünür kılıyor; önermenin doğru şeyi söyleyip söylemediğine ise hâlâ insanlar karar veriyor.",
+ "summary_de": "Die Formalisierung der Riemannschen Vermutung steht auf {{results.rh_own_places}} eigenen Orten, mehr als doppelt so vielen wie ganz Mathlib, und {{results.rh_own_above_mathlib}} davon stehen höher als alles in Mathlib. Rang macht solche Größe sichtbar; ob die Aussage das Richtige sagt, müssen weiterhin Menschen beurteilen.",
  "subject": "rank as a measure of the size of large formal developments, with this site's measurements",
  "pin": {
   "repo": "https://github.com/leanprover-community/riemann-hypothesis",

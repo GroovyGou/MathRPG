@@ -84,10 +84,20 @@ game with `tools/serve.py`, which forwards `/api/` to the provider.
 
 **`provider_offline` · "no check provider at http://127.0.0.1:8801"** (also on a quest card and in lesson 6)
 `tools/serve.py` could not reach the provider. In your own copy this means that no provider is running: the message
-"run your own copy" in the workbench means one with a provider. Start `server/play.py`, or pass its address with
+"run your own copy" in the workbench means one with a provider. Start `server/save.py` (`server/play.py` serves checks only), or pass its address with
 `--provider`. The reference provider runs inside an isolated Linux sandbox with Lean and Mathlib (`AGENTS.md`
 section 5, `server/setup-check-sandbox.sh`, `server/deploy.py`); setting one up downloads several GB. Everything
 except Check, Typeset PDF and Render video works without it.
+
+**`provider_timeout` · "the check provider did not answer within … s"**
+`tools/serve.py` waited 60 s (15 minutes for saving and upstream patches) without an answer. A save can wait behind a
+video render; it may still finish on the provider, so open the journal before you save again (a second save of the
+same proof answers `already_saved`).
+
+**`internal` · "the provider failed: …"**
+The provider hit an error it did not expect and answered instead of dropping the connection; it keeps running. A job
+that failed this way says `runner_failed` with the error's type. Run the request again; if it repeats, report the error
+type.
 
 **`environment_missing` · "environment '…' is not installed, or the isolation is missing"**
 The provider has no Lean project for this quest's environment, or its sandbox is not set up. See `server/deploy.py`

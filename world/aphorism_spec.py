@@ -119,8 +119,12 @@ def find_tables(root: Path) -> tuple[dict, bool]:
 
 
 class MathlibModel(Model):
-    def __init__(self, root: Path = ROOT):
-        tables, lite = find_tables(root)
+    def __init__(self, root: Path = ROOT, lite_only: bool = False):
+        if lite_only:
+            tables = {k: (root / q if (root / q).exists() else None) for k, q in LITE.items()}
+            lite = True
+        else:
+            tables, lite = find_tables(root)
         if tables["ranks"] is None or tables["edges"] is None or not (root / "topology/world-heights.json").exists():
             raise SpecError("model 'mathlib' needs the Mathlib tables (rank/mathlib-lite*.tsv.xz ship with the "
                             "repository; the full tables are made with Lean or downloaded: docs/aphorism-specs.md, "
