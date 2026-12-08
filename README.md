@@ -6,6 +6,8 @@ A game about the shape of formal mathematics. Every definition and theorem of [M
 
 **Play it online: [mathrpg.groovestudies.com](https://mathrpg.groovestudies.com)** (nothing to install), or run it locally below.
 
+**Measured takes on X: [@aphorismlab](https://x.com/aphorismlab)** — short claims about mathematics, each measured in a stated frame, with a reproducible note and the verdict re-checked when the frame changes.
+
 | | |
 |---|---|
 | ![The atlas: each disc is a famous theorem with everything it stands on, grouped into islands by Mathlib folder; in 3D a disc stands at its rank](docs/images/atlas.png) | ![The world of the intermediate value theorem: 375 places, the gold longest chain down to Lean's ground](docs/images/world-ivt.png) |
